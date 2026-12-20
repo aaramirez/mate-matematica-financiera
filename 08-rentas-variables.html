@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rentas variables · Matemática financiera · Matemática financiera</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática del valor del dinero en el tiempo: interés y descuento simple, compuesto y continuo, la fuerza de interés, rentas ciertas constantes, fraccionadas, variables y continuas, amortización, bonos y empréstitos, duración e inmunización, títulos de capitalización y el cálculo de la tasa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="rentas-variables">
+<header class="topbar"><a class="brand" href="index.html">Matemática <b>financiera</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 08 DE 14</span><h1>Rentas variables y el cálculo de diferencias finitas</h1><p class="lede">Los sueldos suben, los depósitos de un plan de ahorro se reajustan y las cuotas de algunos créditos crecen con el tiempo. ¿Cuánto vale hoy una renta cuyos pagos no son iguales? Si los pagos crecen en una cantidad fija, son una progresión aritmética y su valor es $(Ia)_{\overline{n}|}=(\ddot a_{\overline{n}|}-nv^n)/i$; si crecen en un porcentaje fijo, son geométricos y bastan una renta constante y una tasa ajustada. Este capítulo deduce las dos familias, las lleva a pagos fraccionados y continuos y da la herramienta que las explica a todas: el cálculo de diferencias finitas, con los operadores $\Delta$ y $E$ y la suma por partes, que es la integración por partes de las sumas.</p><p class="descargas"><a href="08-rentas-variables.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>El <a href="06-rentas-ciertas.html">cap. 6</a> sumó pagos iguales y el <a href="07-rentas-fraccionadas-y-continuas.html">cap. 7</a> los repartió en el año. Aquí los pagos cambian de un período al siguiente, lo que da una <b>renta variable</b> (<i>varying annuity</i>). Hay dos formas de cambio que se repiten en la vida real: <b>sumar</b> una cantidad fija (el sueldo sube 100 dólares por año), que es una <b>progresión aritmética</b> (<i>arithmetic progression</i>), y <b>multiplicar</b> por un factor fijo (sube 3 % por año), que es una <b>progresión geométrica</b> (<i>geometric progression</i>). Las dos tienen fórmula cerrada. Y debajo de las dos hay una herramienta, el cálculo de <b>diferencias finitas</b> (<i>finite differences</i>), que es el análogo discreto del cálculo diferencial e integral del <a href="https://aaramirez.github.io/mate-calculo/" target="_blank" rel="noopener">curso de Cálculo</a>.</p></div></section>
+<section><h2>Rentas en progresión aritmética: (Ia)ₙ y (Da)ₙ</h2><div class="analogia"><b>Imagínalo así</b><p>Subir una escalera es sumar el mismo escalón una y otra vez. Una renta en progresión aritmética es una escalera de pagos: el primero vale <span class="math">P</span>, el segundo <span class="math">P+Q</span>, el tercero <span class="math">P+2Q</span>. Para sumar lo que vale hoy cada peldaño hace falta un truco: cortar la escalera en capas horizontales, y cada capa es una renta constante, que ya sabemos valorar.</p></div><div class="enunciado enunciado-observacion" id="mf08-emilia"><p class="enunciado-t"><b>Observación 8.1</b> <span class="nombre">(Las finanzas de Emilia)</span></p><p><b>Emilia Tobar</b> decide que su aporte al plan de la universidad de <b>Lara</b> suba 100 dólares cada año: 100 dólares al final del primer año, 200 al final del segundo, y así hasta 1 000 al final del décimo, con la tasa de referencia del 6 % efectivo anual (cuenta de <b>Banco Ejemplo</b>). Son <span class="math">100,\,200,\dots,\,1\,000</span>. ¿Cuánto vale hoy ese plan, y cuánto acumula? Y si en lugar de subir bajara, de 1 000 a 100, ¿cuánto valdría?</p></div><div class="enunciado enunciado-definicion" id="mf08-def-ia"><p class="enunciado-t"><b>Definición 8.2</b> <span class="nombre">(renta creciente y decreciente)</span></p><p>La <b>renta creciente</b> (<i>increasing annuity</i>) <span class="math">(Ia)_{\overline{n}|}</span> es el valor actual de <span class="math">n</span> pagos al final de cada año de <span class="math">1,2,\dots,n</span>:</p><div class="math-display" id="eq:mf08-ia-def">(Ia)_{\overline{n}|}=\sum_{k=1}^nk\,v^k.\tag{8.1}</div><p>La <b>renta decreciente</b> (<i>decreasing annuity</i>) <span class="math">(Da)_{\overline{n}|}</span> paga <span class="math">n,n-1,\dots,1</span>: <span class="math">(Da)_{\overline{n}|}=\sum_{k=1}^n(n+1-k)\,v^k</span>. Sus valores finales son <span class="math">(Is)_{\overline{n}|}=(1+i)^n(Ia)_{\overline{n}|}</span> y <span class="math">(Ds)_{\overline{n}|}=(1+i)^n(Da)_{\overline{n}|}</span>, y las versiones anticipadas, <span class="math">(I\ddot a)_{\overline{n}|}=(1+i)(Ia)_{\overline{n}|}</span>.</p></div><div class="enunciado enunciado-teorema" id="mf08-teo-ia"><p class="enunciado-t"><b>Teorema 8.3</b> <span class="nombre">(valor actual de la renta creciente)</span></p><div class="math-display" id="eq:mf08-ia">(Ia)_{\overline{n}|}=\frac{\ddot a_{\overline{n}|}-n\,v^n}{i},\qquad (Da)_{\overline{n}|}=\frac{n-a_{\overline{n}|}}{i}.\tag{8.2}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf08-teo-ia">Teorema 8.3</a></summary><p><b>Rebanadas para <span class="math">(Ia)</span>.</b> El pago <span class="math">k</span> es la suma de <span class="math">k</span> unos. Reparte los unos en <span class="math">n</span> capas: la capa <span class="math">j</span> (para <span class="math">j=1,\dots,n</span>) paga 1 en cada fecha desde <span class="math">j</span> hasta <span class="math">n</span>, es decir, <span class="math">n-j+1</span> pagos de 1. Así el pago de la fecha <span class="math">k</span> es la suma de las capas <span class="math">j=1,\dots,k</span>, que son <span class="math">k</span> unos. Cada capa es una renta unitaria de <span class="math">n-j+1</span> pagos que vale <span class="math">a_{\overline{n-j+1}|}</span> <b>un año antes de su primer pago</b>, esto es, en el año <span class="math">j-1</span>; llevada a hoy, <span class="math">v^{j-1}a_{\overline{n-j+1}|}</span>. Como <span class="math">a_{\overline{m}|}=(1-v^m)/i</span>,</p><div class="math-display">v^{j-1}\,a_{\overline{n-j+1}|}=v^{j-1}\cdot\frac{1-v^{n-j+1}}{i}=\frac{v^{j-1}-v^n}{i}.</div><p>Sumando las <span class="math">n</span> capas, <span class="math">\sum_{j=1}^nv^{j-1}=\ddot a_{\overline{n}|}</span> y se resta <span class="math">n</span> veces <span class="math">v^n</span>:</p><div class="math-display">(Ia)_{\overline{n}|}=\frac{\ddot a_{\overline{n}|}-n\,v^n}{i}.</div><p><b>Rebanadas para <span class="math">(Da)</span>.</b> Ahora la capa <span class="math">j</span> (<span class="math">j=1,\dots,n</span>) paga 1 en las fechas <span class="math">1,\dots,j</span>, de modo que en la fecha <span class="math">k</span> hay una capa por cada <span class="math">j\ge k</span>: <span class="math">n-k+1</span> unos, como pide la renta. La capa <span class="math">j</span> vale <span class="math">a_{\overline{j}|}=(1-v^j)/i</span> y</p><div class="math-display">(Da)_{\overline{n}|}=\sum_{j=1}^n\frac{1-v^j}{i}=\frac{n-a_{\overline{n}|}}{i}.\ \blacksquare</div><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="08-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Escalera de bloques para los pagos 1, 2, 3, 4 y 5. Cada capa horizontal es una renta de 1 que empieza en un año distinto y termina en el año 5: la capa de abajo paga los cinco años, la siguiente desde el año 2, y así hasta la de arriba que paga solo en el año 5. El valor de la capa que empieza en el año j es v elevado a j menos 1 por a de n menos j más 1, igual a v elevado a j menos 1 menos v a la n, sobre i.">
+<defs><marker id="p08d2-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<rect x="113.0" y="263.0" width="64.0" height="34.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;opacity:0.8"/>
+<text x="145.0" y="322.0" class="t t-s t-m" text-anchor="middle">pago 1</text>
+<rect x="183.0" y="263.0" width="64.0" height="34.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;opacity:0.8"/>
+<rect x="183.0" y="223.0" width="64.0" height="34.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;opacity:0.8"/>
+<text x="215.0" y="322.0" class="t t-s t-m" text-anchor="middle">pago 2</text>
+<rect x="253.0" y="263.0" width="64.0" height="34.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;opacity:0.8"/>
+<rect x="253.0" y="223.0" width="64.0" height="34.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;opacity:0.8"/>
+<rect x="253.0" y="183.0" width="64.0" height="34.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;opacity:0.8"/>
+<text x="285.0" y="322.0" class="t t-s t-m" text-anchor="middle">pago 3</text>
+<rect x="323.0" y="263.0" width="64.0" height="34.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;opacity:0.8"/>
+<rect x="323.0" y="223.0" width="64.0" height="34.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;opacity:0.8"/>
+<rect x="323.0" y="183.0" width="64.0" height="34.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;opacity:0.8"/>
+<rect x="323.0" y="143.0" width="64.0" height="34.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;opacity:0.8"/>
+<text x="355.0" y="322.0" class="t t-s t-m" text-anchor="middle">pago 4</text>
+<rect x="393.0" y="263.0" width="64.0" height="34.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;opacity:0.8"/>
+<rect x="393.0" y="223.0" width="64.0" height="34.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;opacity:0.8"/>
+<rect x="393.0" y="183.0" width="64.0" height="34.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;opacity:0.8"/>
+<rect x="393.0" y="143.0" width="64.0" height="34.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;opacity:0.8"/>
+<rect x="393.0" y="103.0" width="64.0" height="34.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;opacity:0.8"/>
+<text x="425.0" y="322.0" class="t t-s t-m" text-anchor="middle">pago 5</text>
+<path d="M100.0 300.0 L470.0 300.0" class="ln" style="stroke:var(--ink);stroke-width:1.6;fill:none" marker-end="url(#p08d2-ink)"/>
+<text x="480.0" y="304.0" class="t t-s t-m" text-anchor="start">años</text>
+<text x="494.0" y="284.0" class="t t-s" text-anchor="start" style="fill:var(--accent)">capa 1: renta de 1 desde el año 1</text>
+<text x="494.0" y="244.0" class="t t-s" text-anchor="start" style="fill:var(--good)">capa 2: renta de 1 desde el año 2</text>
+<text x="494.0" y="204.0" class="t t-s" text-anchor="start" style="fill:var(--warm)">capa 3: renta de 1 desde el año 3</text>
+<text x="494.0" y="164.0" class="t t-s" text-anchor="start" style="fill:var(--accent)">capa 4: renta de 1 desde el año 4</text>
+<text x="494.0" y="124.0" class="t t-s" text-anchor="start" style="fill:var(--good)">capa 5: renta de 1 desde el año 5</text>
+<text x="70.0" y="26.0" class="t t-b" text-anchor="start">(Ia)ₙ = suma de n rentas de 1 que terminan en n</text>
+<text x="70.0" y="48.0" class="t t-s t-m" text-anchor="start">La capa j empieza en el año j: vale v^(j−1) · a_(n−j+1) = (v^(j−1) − vⁿ)/i</text>
+<text x="380.0" y="358.0" class="t t-s t-b" text-anchor="middle">Sumar las n capas: (Σ v^(j−1) − n vⁿ)/i = (äₙ − n vⁿ)/i</text>
+</svg></div><figcaption><b>La escalera en capas.</b> Los pagos <span class="math">1,2,3,4,5</span> son una escalera de bloques. Cada capa horizontal (un color) es una renta de 1 que empieza en un año distinto y termina en <span class="math">n</span>. Cada una vale <span class="math">(v^{j-1}-v^n)/i</span> hoy, y la suma es <span class="math">(\ddot a_{\overline{n}|}-nv^n)/i</span>.</figcaption></figure><div class="prose"><p>Una consecuencia directa:</p></div><div class="enunciado enunciado-corolario" id="mf08-cor-suma"><p class="enunciado-t"><b>Corolario 8.4</b> <span class="nombre">(creciente más decreciente)</span></p><p><span class="math">(Ia)_{\overline{n}|}+(Da)_{\overline{n}|}=(n+1)\,a_{\overline{n}|}</span>. Además, para una renta aritmética <span class="math">P,\,P+Q,\dots,P+(n-1)Q</span>,</p><div class="math-display" id="eq:mf08-aritmetica">\text{VA}=P\,a_{\overline{n}|}+Q\,\frac{a_{\overline{n}|}-n\,v^n}{i},\tag{8.3}</div><p>y la perpetuidad creciente vale <span class="math">(Ia)_{\overline{\infty}|}=1/(i\,d)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf08-cor-suma">Corolario 8.4</a></summary><p>En la fecha <span class="math">k</span> los pagos de las dos rentas suman <span class="math">k+(n+1-k)=n+1</span>: son <span class="math">n+1</span> pagos iguales, una renta constante de <span class="math">n+1</span>. Para la aritmética, <span class="math">P+(k-1)Q=P+Q(k-1)</span> y <span class="math">\sum_{k=1}^n(k-1)v^k=(Ia)_{\overline{n}|}-a_{\overline{n}|}=\dfrac{\ddot a_{\overline{n}|}-nv^n-i\,a_{\overline{n}|}}{i}=\dfrac{a_{\overline{n}|}-nv^n}{i}</span>, pues <span class="math">\ddot a_{\overline{n}|}=(1+i)a_{\overline{n}|}</span>. Para la perpetuidad, <span class="math">v^n\to0</span> y <span class="math">nv^n\to0</span> (el factor geométrico gana al lineal, <a href="https://aaramirez.github.io/mate-sucesiones-y-series/04-series-y-suma.html" target="_blank" rel="noopener">Sucesiones y series</a>), y <span class="math">\ddot a_{\overline{\infty}|}=1/d</span> da <span class="math">(Ia)_{\overline{\infty}|}=1/(id)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="08-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Dos escaleras de cinco pasos. Una crece 1, 2, 3, 4, 5 y la otra decrece 5, 4, 3, 2, 1. Puestas una sobre otra forman un rectángulo de altura 6 en cada año, es decir seis pagos iguales a 6. Por eso (Ia) más (Da) es igual a (n más 1) por a de n. Con n igual a 10 y 6 por ciento, 36,962408 más 43,998549 es 11 por 7,360087 igual a 80,960957.">
+<rect x="62.0" y="224.0" width="44.0" height="24.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;opacity:0.75"/>
+<rect x="62.0" y="84.0" width="44.0" height="136.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;opacity:0.75"/>
+<text x="84.0" y="266.0" class="t t-s t-m" text-anchor="middle">1</text>
+<rect x="110.0" y="196.0" width="44.0" height="52.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;opacity:0.75"/>
+<rect x="110.0" y="84.0" width="44.0" height="108.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;opacity:0.75"/>
+<text x="132.0" y="266.0" class="t t-s t-m" text-anchor="middle">2</text>
+<rect x="158.0" y="168.0" width="44.0" height="80.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;opacity:0.75"/>
+<rect x="158.0" y="84.0" width="44.0" height="80.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;opacity:0.75"/>
+<text x="180.0" y="266.0" class="t t-s t-m" text-anchor="middle">3</text>
+<rect x="206.0" y="140.0" width="44.0" height="108.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;opacity:0.75"/>
+<rect x="206.0" y="84.0" width="44.0" height="52.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;opacity:0.75"/>
+<text x="228.0" y="266.0" class="t t-s t-m" text-anchor="middle">4</text>
+<rect x="254.0" y="112.0" width="44.0" height="136.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;opacity:0.75"/>
+<rect x="254.0" y="84.0" width="44.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;opacity:0.75"/>
+<text x="276.0" y="266.0" class="t t-s t-m" text-anchor="middle">5</text>
+<text x="180.0" y="286.0" class="t t-s t-m" text-anchor="middle">años</text>
+<text x="180.0" y="70.0" class="t t-b" text-anchor="middle">(Ia)₅ + (Da)₅ = 6 · a₅</text>
+<text x="180.0" y="310.0" class="t t-s t-m" text-anchor="middle">azul: pagos 1 a 5 · naranja: lo que falta para 6</text>
+<rect x="440.0" y="60.0" width="290.0" height="52.0" rx="8" style="fill:var(--card);stroke:var(--warm);stroke-width:1.4"/>
+<text x="585.0" y="83.0" class="t t-s t-b" text-anchor="middle">(Da)ₙ = Σ aₖ| , k = 1…n</text>
+<text x="585.0" y="100.0" class="t t-s" text-anchor="middle">la capa k es una renta de k pagos</text>
+<rect x="440.0" y="126.0" width="290.0" height="52.0" rx="8" style="fill:var(--card);stroke:var(--warm);stroke-width:1.4"/>
+<text x="585.0" y="149.0" class="t t-s t-b" text-anchor="middle">= Σ (1 − vᵏ)/i = (n − aₙ)/i</text>
+<text x="585.0" y="166.0" class="t t-s" text-anchor="middle"></text>
+<rect x="440.0" y="196.0" width="290.0" height="52.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="585.0" y="219.0" class="t t-s t-b" text-anchor="middle">(Ia)ₙ + (Da)ₙ = (n+1) aₙ</text>
+<text x="585.0" y="236.0" class="t t-s" text-anchor="middle">cada año suma n + 1</text>
+<rect x="440.0" y="262.0" width="290.0" height="66.0" rx="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="585.0" y="292.0" class="t t-s t-b" text-anchor="middle">Con i = 6 % y n = 10</text>
+<text x="585.0" y="309.0" class="t t-s" text-anchor="middle">(Ia) = 36,962408 · (Da) = 43,998549</text>
+</svg></div><figcaption><b>Creciente más decreciente.</b> Las dos escaleras (<span class="math">1,\dots,5</span> y <span class="math">5,\dots,1</span>) encajan y forman un rectángulo de altura <span class="math">n+1=6</span>: cada año suman <span class="math">n+1</span>. Por eso <span class="math">(Ia)+(Da)=(n+1)a_{\overline{n}|}</span>. A la derecha, la demostración de <span class="math">(Da)</span> por capas y los valores con <span class="math">i=6\,\%</span>, <span class="math">n=10</span>.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="mf08-ej-emilia"><p class="enunciado-t"><b>Ejemplo 8.5</b> <span class="nombre">(los depósitos que suben 100)</span></p><p>Al 6 %, <span class="math">(Ia)_{\overline{10}|}=36{,}962408</span> y <span class="math">(Da)_{\overline{10}|}=43{,}998549</span>. Los depósitos <span class="math">100,200,\dots,1\,000</span> son <span class="math">100\,(Ia)_{\overline{10}|}</span>: su valor actual es <span class="math">3\,696{,}24</span> dólares y su valor final, <span class="math">100\,(Is)_{\overline{10}|}=100\cdot66{,}194044=6\,619{,}40</span>. Si bajaran, de 1 000 a 100, valdrían <span class="math">100\,(Da)_{\overline{10}|}=4\,399{,}85</span>: más, porque los pagos grandes llegan antes y se descuentan menos. Con la regla de la <a class="ref" href="#eq:mf08-aritmetica">(8.3)</a>, depósitos que empiezan en <span class="math">200</span> y suben <span class="math">50</span> cada año valen <span class="math">200\cdot7{,}360087+50\cdot\frac{7{,}360087-5{,}583948}{0{,}06}=2\,952{,}13</span>.</p></div><figure class="fig fig-esquema" id="08-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 410" role="img" aria-label="Diez depósitos de Emilia que crecen 100 dólares por año, de 100 a 1 000, y debajo el valor actual de cada uno, 100 k por v a la k, que suman 3 696,24 dólares, igual a 100 por (Ia) de 10 al 6 por ciento, con (Ia) igual a 36,962408.">
+<defs><marker id="p08d1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<path d="M60.0 110.0 L714.0 110.0" class="ln" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#p08d1-ink)"/>
+<text x="722.0" y="114.0" class="t t-s t-m" text-anchor="start">años</text>
+<path d="M70.0 106.0 L70.0 114.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="70.0" y="98.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M133.0 106.0 L133.0 114.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="133.0" y="98.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M196.0 106.0 L196.0 114.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="196.0" y="98.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M259.0 106.0 L259.0 114.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="259.0" y="98.0" class="t t-s t-m" text-anchor="middle">3</text>
+<path d="M322.0 106.0 L322.0 114.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="322.0" y="98.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M385.0 106.0 L385.0 114.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="385.0" y="98.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M448.0 106.0 L448.0 114.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="448.0" y="98.0" class="t t-s t-m" text-anchor="middle">6</text>
+<path d="M511.0 106.0 L511.0 114.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="511.0" y="98.0" class="t t-s t-m" text-anchor="middle">7</text>
+<path d="M574.0 106.0 L574.0 114.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="574.0" y="98.0" class="t t-s t-m" text-anchor="middle">8</text>
+<path d="M637.0 106.0 L637.0 114.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="637.0" y="98.0" class="t t-s t-m" text-anchor="middle">9</text>
+<path d="M700.0 106.0 L700.0 114.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="700.0" y="98.0" class="t t-s t-m" text-anchor="middle">10</text>
+<text x="70.0" y="30.0" class="t t-b" text-anchor="start">Depósitos: 100, 200, …, 1 000 al final de cada año</text>
+<rect x="127.0" y="110.0" width="12.0" height="13.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="133.0" y="137.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">100</text>
+<rect x="190.0" y="110.0" width="12.0" height="26.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="196.0" y="150.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">200</text>
+<rect x="253.0" y="110.0" width="12.0" height="39.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="259.0" y="163.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">300</text>
+<rect x="316.0" y="110.0" width="12.0" height="52.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="322.0" y="176.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">400</text>
+<rect x="379.0" y="110.0" width="12.0" height="65.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="385.0" y="189.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">500</text>
+<rect x="442.0" y="110.0" width="12.0" height="78.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="448.0" y="202.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">600</text>
+<rect x="505.0" y="110.0" width="12.0" height="91.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="511.0" y="215.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">700</text>
+<rect x="568.0" y="110.0" width="12.0" height="104.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="574.0" y="228.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">800</text>
+<rect x="631.0" y="110.0" width="12.0" height="117.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="637.0" y="241.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">900</text>
+<rect x="694.0" y="110.0" width="12.0" height="130.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="700.0" y="254.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">1 000</text>
+<text x="70.0" y="282.0" class="t t-b" text-anchor="start">Valor actual de cada uno: 100·k·vᵏ  (suman 3 696,24)</text>
+<path d="M70.0 376.0 L700.0 376.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 376.0 L70.0 376.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="380.0" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M70.0 348.0 L700.0 348.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 348.0 L70.0 348.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="352.0" class="t t-s t-m" text-anchor="end">200</text>
+<path d="M70.0 320.0 L700.0 320.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 320.0 L70.0 320.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="324.0" class="t t-s t-m" text-anchor="end">400</text>
+<path d="M70.0 292.0 L700.0 292.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 292.0 L70.0 292.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="296.0" class="t t-s t-m" text-anchor="end">600</text>
+<path d="M70.0 376.0 L700.0 376.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M70.0 376.0 L70.0 292.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<rect x="111.6" y="362.8" width="35.7" height="13.2" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="129.4" y="357.8" class="t t-xs" text-anchor="middle">94</text>
+<text x="129.4" y="390.0" class="t t-s t-m" text-anchor="middle">1</text>
+<rect x="171.0" y="351.1" width="35.7" height="24.9" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="188.9" y="346.1" class="t t-xs" text-anchor="middle">178</text>
+<text x="188.9" y="390.0" class="t t-s t-m" text-anchor="middle">2</text>
+<rect x="230.5" y="340.7" width="35.7" height="35.3" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="248.3" y="335.7" class="t t-xs" text-anchor="middle">252</text>
+<text x="248.3" y="390.0" class="t t-s t-m" text-anchor="middle">3</text>
+<rect x="289.9" y="331.6" width="35.7" height="44.4" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="307.7" y="326.6" class="t t-xs" text-anchor="middle">317</text>
+<text x="307.7" y="390.0" class="t t-s t-m" text-anchor="middle">4</text>
+<rect x="349.3" y="323.7" width="35.7" height="52.3" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="367.2" y="318.7" class="t t-xs" text-anchor="middle">374</text>
+<text x="367.2" y="390.0" class="t t-s t-m" text-anchor="middle">5</text>
+<rect x="408.8" y="316.8" width="35.7" height="59.2" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="426.6" y="311.8" class="t t-xs" text-anchor="middle">423</text>
+<text x="426.6" y="390.0" class="t t-s t-m" text-anchor="middle">6</text>
+<rect x="468.2" y="310.8" width="35.7" height="65.2" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="486.0" y="305.8" class="t t-xs" text-anchor="middle">466</text>
+<text x="486.0" y="390.0" class="t t-s t-m" text-anchor="middle">7</text>
+<rect x="527.6" y="305.7" width="35.7" height="70.3" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="545.5" y="300.7" class="t t-xs" text-anchor="middle">502</text>
+<text x="545.5" y="390.0" class="t t-s t-m" text-anchor="middle">8</text>
+<rect x="587.1" y="301.4" width="35.7" height="74.6" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="604.9" y="296.4" class="t t-xs" text-anchor="middle">533</text>
+<text x="604.9" y="390.0" class="t t-s t-m" text-anchor="middle">9</text>
+<rect x="646.5" y="297.8" width="35.7" height="78.2" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="664.3" y="292.8" class="t t-xs" text-anchor="middle">558</text>
+<text x="664.3" y="390.0" class="t t-s t-m" text-anchor="middle">10</text>
+</svg></div><figcaption><b>Los depósitos crecientes de Emilia.</b> Arriba, los depósitos <span class="math">100,200,\dots,1\,000</span> en la línea de tiempo (hacia abajo, porque Emilia paga). Abajo, el valor actual de cada uno, <span class="math">100\,k\,v^k</span>, que sube de 94 a 558 y se frena porque el descuento crece: suman <span class="math">3\,696{,}24</span>.</figcaption></figure></section>
+<section><h2>Rentas en progresión geométrica y la tasa ajustada</h2><div class="prose"><p>Cuando los pagos suben un porcentaje fijo, la progresión es geométrica. Es el caso de un sueldo que se ajusta por inflación o de un aporte que se reajusta con el ingreso.</p></div><div class="enunciado enunciado-definicion" id="mf08-def-geo"><p class="enunciado-t"><b>Definición 8.6</b> <span class="nombre">(renta geométrica)</span></p><p>Una <b>renta geométrica</b> (<i>geometric annuity</i>) de primer pago <span class="math">P</span> y <b>tasa de crecimiento</b> <span class="math">g</span> (<i>growth rate</i>) paga <span class="math">P(1+g)^{k-1}</span> al final del año <span class="math">k</span>, para <span class="math">k=1,\dots,n</span>.</p></div><div class="enunciado enunciado-teorema" id="mf08-teo-geo"><p class="enunciado-t"><b>Teorema 8.7</b> <span class="nombre">(la tasa ajustada)</span></p><p>Si <span class="math">i\ne g</span>, defínase la <b>tasa ajustada</b> (<i>adjusted rate</i>)</p><div class="math-display" id="eq:mf08-ajustada">i'=\frac{i-g}{1+g}.\tag{8.4}</div><p>El valor actual de la renta geométrica es</p><div class="math-display" id="eq:mf08-geo">\text{VA}=\frac{P}{1+g}\,a_{\overline{n}|i'}=\frac{P}{1+g}\cdot\frac{1-(1+i')^{-n}}{i'},\tag{8.5}</div><p>y el valor final es <span class="math">\text{VA}\,(1+i)^n</span>. Si <span class="math">g=i</span>, <span class="math">i'=0</span> y <span class="math">\text{VA}=nPv=nP/(1+i)</span>. Si <span class="math">g&lt;i</span>, la perpetuidad geométrica vale <span class="math">P/(i-g)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf08-teo-geo">Teorema 8.7</a></summary><div class="math-display">\text{VA}=\sum_{k=1}^nP(1+g)^{k-1}v^k=\frac P{1+g}\sum_{k=1}^n\Bigl(\frac{1+g}{1+i}\Bigr)^k.</div><p>La razón de la serie es <span class="math">r=\dfrac{1+g}{1+i}</span>. Se define <span class="math">i'</span> por <span class="math">r=\dfrac1{1+i'}</span>, es decir <span class="math">1+i'=\dfrac{1+i}{1+g}</span>, de donde <span class="math">i'=\dfrac{1+i}{1+g}-1=\dfrac{i-g}{1+g}</span>. Entonces <span class="math">\sum_{k=1}^nr^k=\sum_{k=1}^n(1+i')^{-k}=a_{\overline{n}|i'}</span>, y sale la fórmula. Esto vale aunque <span class="math">i'</span> sea negativa, mientras <span class="math">1+i'&gt;0</span>, porque la suma geométrica finita no pide <span class="math">|r|&lt;1</span>. Si <span class="math">g=i</span>, <span class="math">r=1</span> y la suma es <span class="math">n</span>, así que <span class="math">\text{VA}=nP/(1+g)</span>. Para la perpetuidad, con <span class="math">g&lt;i</span> se tiene <span class="math">0&lt;r&lt;1</span> y la serie converge a <span class="math">r/(1-r)=\dfrac{1+g}{i-g}</span>, de donde <span class="math">\text{VA}=\dfrac P{1+g}\cdot\dfrac{1+g}{i-g}=\dfrac P{i-g}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="mf08-ej-geo"><p class="enunciado-t"><b>Ejemplo 8.8</b> <span class="nombre">(el aporte que crece 3 %)</span></p><p>Emilia aporta 3 600 dólares el primer año, y cada año reajusta el aporte 3 %: <span class="math">3\,600,\ 3\,708,\ 3\,819{,}24,\dots</span> durante 10 años, con la tasa del 6 %. La tasa ajustada es <span class="math">i'=\frac{0{,}06-0{,}03}{1{,}03}=2{,}912621\,\%</span> y</p><div class="math-display" id="eq:mf08-emilia-geo">\text{VA}=\frac{3\,600}{1{,}03}\,a_{\overline{10}|0{,}02912621}=29\,947{,}69,\qquad \text{VF}=29\,947{,}69\cdot1{,}06^{10}=53\,631{,}76.\tag{8.6}</div><p>Con aporte constante de 3 600, el valor actual era <span class="math">26\,496{,}31</span> y el final <span class="math">47\,450{,}86</span>: el reajuste del 3 % suma <span class="math">3\,451{,}38</span> al valor actual. Si el aporte se reajustara al 6 %, igual que la tasa, todos los pagos valdrían lo mismo hoy, <span class="math">3\,600/1{,}06</span>, y la renta valdría <span class="math">10\cdot3\,396{,}23=33\,962{,}26</span>.</p></div><figure class="fig fig-esquema" id="08-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Pagos que crecen 3 por ciento al año, de 3 600 en el año 1 hasta 3 600 por 1,03 a la nueve en el año 10. Debajo, el esquema de la tasa ajustada: el factor de crecimiento 1,03 por el factor de descuento v es 1 sobre 1 más i prima, con i prima igual a la diferencia entre i y g sobre 1 más g, 2,912621 por ciento. La renta geométrica es una renta constante a la tasa i prima.">
+<defs><marker id="p08d4-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="p08d4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<path d="M50.0 170.0 L714.0 170.0" class="ln" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#p08d4-ink)"/>
+<path d="M60.0 166.0 L60.0 174.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="60.0" y="190.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M124.0 166.0 L124.0 174.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="124.0" y="190.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M188.0 166.0 L188.0 174.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="188.0" y="190.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M252.0 166.0 L252.0 174.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="252.0" y="190.0" class="t t-s t-m" text-anchor="middle">3</text>
+<path d="M316.0 166.0 L316.0 174.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="316.0" y="190.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M380.0 166.0 L380.0 174.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="380.0" y="190.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M444.0 166.0 L444.0 174.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="444.0" y="190.0" class="t t-s t-m" text-anchor="middle">6</text>
+<path d="M508.0 166.0 L508.0 174.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="508.0" y="190.0" class="t t-s t-m" text-anchor="middle">7</text>
+<path d="M572.0 166.0 L572.0 174.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="572.0" y="190.0" class="t t-s t-m" text-anchor="middle">8</text>
+<path d="M636.0 166.0 L636.0 174.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="636.0" y="190.0" class="t t-s t-m" text-anchor="middle">9</text>
+<path d="M700.0 166.0 L700.0 174.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="700.0" y="190.0" class="t t-s t-m" text-anchor="middle">10</text>
+<text x="722.0" y="174.0" class="t t-s t-m" text-anchor="start">años</text>
+<path d="M124.0 170.0 L124.0 100.0" class="ln" style="stroke:var(--accent);stroke-width:5;fill:none"/>
+<text x="124.0" y="94.0" class="t t-xs" text-anchor="middle">3 600</text>
+<path d="M188.0 170.0 L188.0 97.9" class="ln" style="stroke:var(--accent);stroke-width:5;fill:none"/>
+<text x="188.0" y="91.9" class="t t-xs" text-anchor="middle">3 708</text>
+<path d="M252.0 170.0 L252.0 95.7" class="ln" style="stroke:var(--accent);stroke-width:5;fill:none"/>
+<text x="252.0" y="89.7" class="t t-xs" text-anchor="middle">3 819</text>
+<path d="M316.0 170.0 L316.0 93.5" class="ln" style="stroke:var(--accent);stroke-width:5;fill:none"/>
+<text x="316.0" y="87.5" class="t t-xs" text-anchor="middle">3 934</text>
+<path d="M380.0 170.0 L380.0 91.2" class="ln" style="stroke:var(--accent);stroke-width:5;fill:none"/>
+<text x="380.0" y="85.2" class="t t-xs" text-anchor="middle">4 052</text>
+<path d="M444.0 170.0 L444.0 88.9" class="ln" style="stroke:var(--accent);stroke-width:5;fill:none"/>
+<text x="444.0" y="82.9" class="t t-xs" text-anchor="middle">4 173</text>
+<path d="M508.0 170.0 L508.0 86.4" class="ln" style="stroke:var(--accent);stroke-width:5;fill:none"/>
+<text x="508.0" y="80.4" class="t t-xs" text-anchor="middle">4 299</text>
+<path d="M572.0 170.0 L572.0 83.9" class="ln" style="stroke:var(--accent);stroke-width:5;fill:none"/>
+<text x="572.0" y="77.9" class="t t-xs" text-anchor="middle">4 428</text>
+<path d="M636.0 170.0 L636.0 81.3" class="ln" style="stroke:var(--accent);stroke-width:5;fill:none"/>
+<text x="636.0" y="75.3" class="t t-xs" text-anchor="middle">4 560</text>
+<path d="M700.0 170.0 L700.0 78.7" class="ln" style="stroke:var(--accent);stroke-width:5;fill:none"/>
+<text x="700.0" y="72.7" class="t t-xs" text-anchor="middle">4 697</text>
+<text x="60.0" y="26.0" class="t t-b" text-anchor="start">Pagos de 3 600 que crecen 3 % al año: Pₖ = 3 600 · 1,03^(k−1)</text>
+<rect x="40.0" y="222.0" width="200.0" height="56.0" rx="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="140.0" y="247.0" class="t t-s t-b" text-anchor="middle">Pₖ·vᵏ</text>
+<text x="140.0" y="264.0" class="t t-s" text-anchor="middle">3 600 · 1,03^(k−1) / 1,06ᵏ</text>
+<path d="M240.0 250.0 L290.0 250.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#p08d4-muted)"/>
+<rect x="290.0" y="222.0" width="220.0" height="56.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="400.0" y="247.0" class="t t-s t-b" text-anchor="middle">= (P/(1+g)) · (1/(1+i&#x27;))ᵏ</text>
+<text x="400.0" y="264.0" class="t t-s" text-anchor="middle">con 1/(1+i&#x27;) = (1+g)/(1+i)</text>
+<path d="M510.0 250.0 L560.0 250.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#p08d4-muted)"/>
+<rect x="560.0" y="222.0" width="170.0" height="56.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="645.0" y="247.0" class="t t-s t-b" text-anchor="middle">i&#x27; = (i − g)/(1 + g)</text>
+<text x="645.0" y="264.0" class="t t-s" text-anchor="middle">= 2,912621 %</text>
+<rect x="150.0" y="306.0" width="460.0" height="52.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="380.0" y="329.0" class="t t-s t-b" text-anchor="middle">VA = (P/(1+g)) · a<tspan style="baseline-shift:sub;font-size:72%">n|i&#x27;</tspan> = 29 947,69</text>
+<text x="380.0" y="346.0" class="t t-s" text-anchor="middle">VF = VA · 1,06¹⁰ = 53 631,76</text>
+<path d="M645.0 278.0 L540.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#p08d4-muted)"/>
+<path d="M400.0 278.0 L400.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#p08d4-muted)"/>
+</svg></div><figcaption><b>Una renta geométrica es una constante con otra tasa.</b> Los pagos <span class="math">3\,600\cdot1{,}03^{k-1}</span> (arriba) y la cadena de la demostración: el factor de crecimiento por el de descuento da <span class="math">(1+g)/(1+i)=1/(1+i')</span>, con <span class="math">i'=2{,}912621\,\%</span>; así la renta equivale a una constante a esa tasa, dividida entre <span class="math">1+g</span>.</figcaption></figure><figure class="fig fig-comparacion" id="08-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Dos gráficas en función de la tasa de crecimiento g de 0 a 10 por ciento, con i igual a 6 por ciento. A la izquierda, el valor actual de la renta geométrica de 3 600: crece de 26 496,31 con g igual a 0 hasta 33 962,26 cuando g es igual a i, y sigue creciendo. A la derecha, la tasa ajustada, que baja linealmente de 6 por ciento y cruza cero cuando g es igual a i.">
+<path d="M70.0 310.0 L340.0 310.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 310.0 L70.0 310.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="314.0" class="t t-s t-m" text-anchor="end">24 000</text>
+<path d="M70.0 252.2 L340.0 252.2" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 252.2 L70.0 252.2" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="256.2" class="t t-s t-m" text-anchor="end">28 000</text>
+<path d="M70.0 194.4 L340.0 194.4" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 194.4 L70.0 194.4" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="198.4" class="t t-s t-m" text-anchor="end">32 000</text>
+<path d="M70.0 136.7 L340.0 136.7" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 136.7 L70.0 136.7" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="140.7" class="t t-s t-m" text-anchor="end">36 000</text>
+<path d="M70.0 78.9 L340.0 78.9" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 78.9 L70.0 78.9" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="82.9" class="t t-s t-m" text-anchor="end">40 000</text>
+<path d="M70.0 310.0 L70.0 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="70.0" y="327.0" class="t t-s t-m" text-anchor="middle">0 %</text>
+<path d="M124.0 310.0 L124.0 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="124.0" y="327.0" class="t t-s t-m" text-anchor="middle">2 %</text>
+<path d="M178.0 310.0 L178.0 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="178.0" y="327.0" class="t t-s t-m" text-anchor="middle">4 %</text>
+<path d="M232.0 310.0 L232.0 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="232.0" y="327.0" class="t t-s t-m" text-anchor="middle">6 %</text>
+<path d="M286.0 310.0 L286.0 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="286.0" y="327.0" class="t t-s t-m" text-anchor="middle">8 %</text>
+<path d="M340.0 310.0 L340.0 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="340.0" y="327.0" class="t t-s t-m" text-anchor="middle">10 %</text>
+<path d="M70.0 310.0 L340.0 310.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M70.0 310.0 L70.0 50.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="340.0" y="343.0" class="t t-s t-m" text-anchor="end">g</text>
+<text x="70.0" y="32.0" class="t t-s t-b" text-anchor="start">Valor actual (US$)</text>
+<path d="M70.0 273.9 L72.7 272.4 L75.4 270.8 L78.1 269.3 L80.8 267.7 L83.5 266.1 L86.2 264.6 L88.9 263.0 L91.6 261.4 L94.3 259.8 L97.0 258.2 L99.7 256.5 L102.4 254.9 L105.1 253.3 L107.8 251.6 L110.5 250.0 L113.2 248.3 L115.9 246.6 L118.6 244.9 L121.3 243.2 L124.0 241.6 L126.7 239.8 L129.4 238.1 L132.1 236.4 L134.8 234.7 L137.5 232.9 L140.2 231.2 L142.9 229.4 L145.6 227.7 L148.3 225.9 L151.0 224.1 L153.7 222.3 L156.4 220.5 L159.1 218.7 L161.8 216.9 L164.5 215.0 L167.2 213.2 L169.9 211.3 L172.6 209.5 L175.3 207.6 L178.0 205.7 L180.7 203.8 L183.4 201.9 L186.1 200.0 L188.8 198.1 L191.5 196.2 L194.2 194.3 L196.9 192.3 L199.6 190.4 L202.3 188.4 L205.0 186.4 L207.7 184.4 L210.4 182.4 L213.1 180.4 L215.8 178.4 L218.5 176.4 L221.2 174.3 L223.9 172.3 L226.6 170.2 L229.3 168.2 L232.0 166.1 L234.7 164.0 L237.4 161.9 L240.1 159.8 L242.8 157.7 L245.5 155.6 L248.2 153.4 L250.9 151.3 L253.6 149.1 L256.3 146.9 L259.0 144.7 L261.7 142.5 L264.4 140.3 L267.1 138.1 L269.8 135.9 L272.5 133.7 L275.2 131.4 L277.9 129.1 L280.6 126.9 L283.3 124.6 L286.0 122.3 L288.7 120.0 L291.4 117.7 L294.1 115.3 L296.8 113.0 L299.5 110.6 L302.2 108.3 L304.9 105.9 L307.6 103.5 L310.3 101.1 L313.0 98.7 L315.7 96.2 L318.4 93.8 L321.1 91.3 L323.8 88.9 L326.5 86.4 L329.2 83.9 L331.9 81.4 L334.6 78.9 L337.3 76.4 L340.0 73.8" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="151.0" cy="224.1" r="5" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<text x="159.0" y="244.1" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">g = 3 %: 29 947,69</text>
+<circle cx="232.0" cy="166.1" r="5" style="fill:var(--good);stroke:none;stroke-width:2"/>
+<text x="226.0" y="154.1" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">g = i: n·P·v = 33 962,26</text>
+<path d="M232.0 310.0 L232.0 166.1" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none;stroke-dasharray:4 3"/>
+<path d="M440.0 298.2 L710.0 298.2" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M436.0 298.2 L440.0 298.2" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="433.0" y="302.2" class="t t-s t-m" text-anchor="end">−4 %</text>
+<path d="M440.0 250.9 L710.0 250.9" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M436.0 250.9 L440.0 250.9" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="433.0" y="254.9" class="t t-s t-m" text-anchor="end">−2 %</text>
+<path d="M440.0 203.6 L710.0 203.6" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M436.0 203.6 L440.0 203.6" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="433.0" y="207.6" class="t t-s t-m" text-anchor="end">0 %</text>
+<path d="M440.0 156.4 L710.0 156.4" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M436.0 156.4 L440.0 156.4" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="433.0" y="160.4" class="t t-s t-m" text-anchor="end">2 %</text>
+<path d="M440.0 109.1 L710.0 109.1" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M436.0 109.1 L440.0 109.1" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="433.0" y="113.1" class="t t-s t-m" text-anchor="end">4 %</text>
+<path d="M440.0 61.8 L710.0 61.8" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M436.0 61.8 L440.0 61.8" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="433.0" y="65.8" class="t t-s t-m" text-anchor="end">6 %</text>
+<path d="M440.0 310.0 L440.0 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="440.0" y="327.0" class="t t-s t-m" text-anchor="middle">0 %</text>
+<path d="M494.0 310.0 L494.0 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="494.0" y="327.0" class="t t-s t-m" text-anchor="middle">2 %</text>
+<path d="M548.0 310.0 L548.0 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="548.0" y="327.0" class="t t-s t-m" text-anchor="middle">4 %</text>
+<path d="M602.0 310.0 L602.0 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="602.0" y="327.0" class="t t-s t-m" text-anchor="middle">6 %</text>
+<path d="M656.0 310.0 L656.0 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="656.0" y="327.0" class="t t-s t-m" text-anchor="middle">8 %</text>
+<path d="M710.0 310.0 L710.0 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="710.0" y="327.0" class="t t-s t-m" text-anchor="middle">10 %</text>
+<path d="M440.0 310.0 L710.0 310.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M440.0 310.0 L440.0 50.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="710.0" y="343.0" class="t t-s t-m" text-anchor="end">g</text>
+<text x="440.0" y="32.0" class="t t-s t-b" text-anchor="start">Tasa ajustada i&#x27; = (i − g)/(1 + g)</text>
+<path d="M440.0 61.8 L442.7 64.3 L445.4 66.8 L448.1 69.3 L450.8 71.8 L453.5 74.3 L456.2 76.8 L458.9 79.2 L461.6 81.7 L464.3 84.2 L467.0 86.6 L469.7 89.1 L472.4 91.5 L475.1 94.0 L477.8 96.4 L480.5 98.8 L483.2 101.3 L485.9 103.7 L488.6 106.1 L491.3 108.5 L494.0 110.9 L496.7 113.4 L499.4 115.8 L502.1 118.1 L504.8 120.5 L507.5 122.9 L510.2 125.3 L512.9 127.7 L515.6 130.1 L518.3 132.4 L521.0 134.8 L523.7 137.2 L526.4 139.5 L529.1 141.9 L531.8 144.2 L534.5 146.5 L537.2 148.9 L539.9 151.2 L542.6 153.5 L545.3 155.9 L548.0 158.2 L550.7 160.5 L553.4 162.8 L556.1 165.1 L558.8 167.4 L561.5 169.7 L564.2 172.0 L566.9 174.3 L569.6 176.6 L572.3 178.9 L575.0 181.1 L577.7 183.4 L580.4 185.7 L583.1 187.9 L585.8 190.2 L588.5 192.4 L591.2 194.7 L593.9 196.9 L596.6 199.2 L599.3 201.4 L602.0 203.6 L604.7 205.9 L607.4 208.1 L610.1 210.3 L612.8 212.5 L615.5 214.7 L618.2 216.9 L620.9 219.1 L623.6 221.3 L626.3 223.5 L629.0 225.7 L631.7 227.9 L634.4 230.1 L637.1 232.3 L639.8 234.4 L642.5 236.6 L645.2 238.8 L647.9 240.9 L650.6 243.1 L653.3 245.3 L656.0 247.4 L658.7 249.6 L661.4 251.7 L664.1 253.8 L666.8 256.0 L669.5 258.1 L672.2 260.2 L674.9 262.3 L677.6 264.5 L680.3 266.6 L683.0 268.7 L685.7 270.8 L688.4 272.9 L691.1 275.0 L693.8 277.1 L696.5 279.2 L699.2 281.3 L701.9 283.4 L704.6 285.4 L707.3 287.5 L710.0 289.6" style="stroke:var(--warm);stroke-width:2.6;fill:none"/>
+<path d="M440.0 203.6 L710.0 203.6" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:4 3"/>
+<circle cx="521.0" cy="134.8" r="5" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<text x="529.0" y="126.8" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">2,9126 %</text>
+<circle cx="602.0" cy="203.6" r="5" style="fill:var(--good);stroke:none;stroke-width:2"/>
+<text x="610.0" y="193.6" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">i&#x27; = 0 si g = i</text>
+<text x="380.0" y="360.0" class="t t-s t-m" text-anchor="middle">Si g &gt; i, la tasa ajustada es negativa y la fórmula sigue valiendo; el valor actual sigue creciendo (la perpetuidad P/(i − g) deja de existir).</text>
+</svg></div><figcaption><b>Qué pasa cuando <span class="math">g</span> se acerca a <span class="math">i</span>.</b> A la izquierda, el valor actual de la renta geométrica de 3 600 en función de <span class="math">g</span> (con <span class="math">i=6\,\%</span>): crece con <span class="math">g</span> y pasa por <span class="math">33\,962{,}26</span> cuando <span class="math">g=i</span>. A la derecha, la tasa ajustada, que baja en línea casi recta y cruza el cero en <span class="math">g=i</span>. Con <span class="math">g&gt;i</span> la tasa ajustada es negativa y la fórmula sigue valiendo.</figcaption></figure><div class="prose"><p>La razón <span class="math">(1+g)/(1+i)</span> es lo que cuenta: dice si cada pago pesa hoy más o menos que el anterior. La perpetuidad <span class="math">P/(i-g)</span>, con su restricción <span class="math">g&lt;i</span>, es la base del <b>modelo de descuento de dividendos</b> de Gordon (<i>Gordon growth model</i>): el precio de una acción que paga un dividendo que crece a <span class="math">g</span> para siempre. Su valoración completa es de <a href="https://aaramirez.github.io/finanzas/temario.html" target="_blank" rel="noopener">Finanzas</a>, en preparación.</p></div><div class="lab" id="08-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Elige pagos crecientes, decrecientes o geométricos y mira las barras de pagos y su valor actual</h3></div><p class="hint">Elige el tipo de renta (creciente aritmética, decreciente aritmética o geométrica) y mueve el primer pago <span class="math">P</span>, el paso <span class="math">Q</span> o la tasa de crecimiento <span class="math">g</span>, los años y la tasa de interés. Arriba, los pagos como barras en la línea de tiempo, con una línea naranja de fecha de valoración que arrastras (o usas el deslizador); abajo, el valor actual de cada pago. La lectura da el valor actual por la fórmula cerrada y por la suma pago a pago (coinciden), el valor final y el valor en la fecha. Con <span class="math">P=Q=100</span>, <span class="math">n=10</span> y <span class="math">i=6\,\%</span> da <span class="math">3\,696{,}24</span>; con 3 600 y <span class="math">g=3\,\%</span>, <span class="math">29\,947{,}69</span>.</p><style>
+[id="08-lab-1"] canvas{max-width:760px;margin:0 auto;touch-action:pan-y}
+[id="08-lab-1"] .off{opacity:.4}
+</style>
+<div class="opciones">
+  <label>Tipo de pagos
+    <select id="f8a-tipo">
+      <option value="crec" selected>Aritmética creciente: P, P+Q, P+2Q…</option>
+      <option value="dec">Aritmética decreciente: …, P+Q, P</option>
+      <option value="geo">Geométrica: P, P(1+g), P(1+g)²…</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Tasa efectiva i = <output id="f8a-i-o"></output><input id="f8a-i" type="range" min="1" max="15" step="0.1" value="6"></label>
+  <label class="ctl">Pagos n = <output id="f8a-n-o"></output><input id="f8a-n" type="range" min="2" max="20" step="1" value="10"></label>
+  <label class="ctl">Primer (o menor) pago P = <output id="f8a-p-o"></output><input id="f8a-p" type="range" min="50" max="5000" step="50" value="100"></label>
+  <label class="ctl" id="f8a-qw">Paso Q = <output id="f8a-q-o"></output><input id="f8a-q" type="range" min="0" max="500" step="10" value="100"></label>
+  <label class="ctl" id="f8a-gw">Crecimiento g = <output id="f8a-g-o"></output><input id="f8a-g" type="range" min="0" max="12" step="0.1" value="3"></label>
+  <label class="ctl">Fecha t (años) = <output id="f8a-t-o"></output><input id="f8a-t" type="range" min="0" max="10" step="0.05" value="0"></label>
+</div>
+<canvas id="f8a-cv" role="img" aria-label="Arriba, la línea de tiempo con los pagos como barras hacia abajo, cuya longitud es el monto, y una línea vertical de valoración que se arrastra. Abajo, el valor actual de cada pago, es decir el pago multiplicado por v elevado a su fecha, con el total."></canvas>
+<p class="hint">Cada pago de arriba tiene su valor actual debajo: es el pago por v^k. La suma de las barras verdes es el valor actual de la renta. Arrastra la línea naranja para valorar en otra fecha.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>pago de la renta</span><span><i style="background:var(--good)"></i>valor actual de cada pago</span><span><i style="background:var(--warm)"></i>fecha de valoración</span></div>
+<div class="readout texto" id="f8a-out" aria-live="polite"></div></div><div class="lab" id="08-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Renta geométrica: sube la tasa de crecimiento hasta igualar la de interés y mira la tasa ajustada llegar a cero</h3></div><p class="hint">Mueve la tasa de crecimiento <span class="math">g</span>, la tasa de interés <span class="math">i</span>, los años y el primer pago. Arriba, los pagos que crecen y su valor actual; abajo, la tasa ajustada <span class="math">i'=(i-g)/(1+g)</span> en función de <span class="math">g</span>, con un punto en el valor elegido y una línea en <span class="math">g=i</span>. El botón «Llevar g hasta i» pone <span class="math">g=i</span>: la tasa ajustada vale cero, todos los pagos valen lo mismo hoy y la renta vale <span class="math">nP/(1+i)</span>. Si pasas de <span class="math">i</span>, la tasa ajustada es negativa y la fórmula sigue valiendo. Con <span class="math">g=3\,\%</span>, <span class="math">i=6\,\%</span>, <span class="math">n=10</span> y 3 600, la lectura da <span class="math">i'=2{,}912621\,\%</span> y <span class="math">29\,947{,}69</span>.</p><style>
+[id="08-lab-3"] canvas{max-width:760px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Crecimiento g = <output id="f8c-g-o"></output><input id="f8c-g" type="range" min="0" max="12" step="0.1" value="3"></label>
+  <label class="ctl">Tasa efectiva i = <output id="f8c-i-o"></output><input id="f8c-i" type="range" min="1" max="15" step="0.1" value="6"></label>
+  <label class="ctl">Años n = <output id="f8c-n-o"></output><input id="f8c-n" type="range" min="2" max="30" step="1" value="10"></label>
+  <label class="ctl">Primer pago P = <output id="f8c-p-o"></output><input id="f8c-p" type="range" min="500" max="10000" step="100" value="3600"></label>
+</div>
+<div class="btns"><button type="button" id="f8c-igual">Llevar g hasta i</button></div>
+<canvas id="f8c-cv1" role="img" aria-label="Los pagos de la renta geométrica como barras que crecen a razón de uno más g por año, junto con sus valores actuales, que crecen si g es mayor que i y decrecen si es menor."></canvas>
+<canvas id="f8c-cv2" role="img" aria-label="La tasa ajustada en función de g de 0 a 12 por ciento: baja linealmente y cruza cero cuando g es igual a i. Un punto marca el g elegido."></canvas>
+<p class="hint">Con g = i cada pago vale lo mismo hoy: P/(1+i), y la renta vale n·P/(1+i). Con g &gt; i la tasa ajustada es negativa y la fórmula sigue valiendo.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>pagos</span><span><i style="background:var(--good)"></i>valores actuales</span><span><i style="background:var(--warm)"></i>tasa ajustada i′</span></div>
+<div class="readout texto" id="f8c-out" aria-live="polite"></div></div></section>
+<section><h2>Rentas variables fraccionadas</h2><div class="prose"><p>Si los pagos varían y además se reparten en <span class="math">m</span> partes dentro de cada año, aparecen dos modelos. En el primero, el pago anual <span class="math">k</span> se paga en <span class="math">m</span> cuotas iguales de <span class="math">k/m</span> (el monto sube en escalones de año en año). En el segundo, la cuota misma sube cada <span class="math">m</span>-ésimo de año.</p></div><div class="enunciado enunciado-definicion" id="mf08-def-iam"><p class="enunciado-t"><b>Definición 8.9</b> <span class="nombre">(rentas variables fraccionadas)</span></p><p><span class="math">(Ia)^{(m)}_{\overline{n}|}</span> es el valor actual de una renta que paga, en el año <span class="math">k</span>, <span class="math">m</span> cuotas de <span class="math">k/m</span> al final de cada <span class="math">m</span>-ésimo de año. <span class="math">(I^{(m)}a)^{(m)}_{\overline{n}|}</span> paga, al final del <span class="math">r</span>-ésimo <span class="math">m</span>-ésimo de año contado desde 0, la cuota <span class="math">r/m^2</span>: la tasa anual de pago, <span class="math">r/m</span>, sube un <span class="math">m</span>-ésimo cada período y llega a <span class="math">k</span> al final del año <span class="math">k</span>. <span class="math">(Da)^{(m)}_{\overline{n}|}</span> es el análogo decreciente de <span class="math">(Ia)^{(m)}_{\overline{n}|}</span>: el año <span class="math">k</span> paga <span class="math">n+1-k</span> en <span class="math">m</span> cuotas iguales.</p></div><div class="enunciado enunciado-proposicion" id="mf08-prop-iam"><p class="enunciado-t"><b>Proposición 8.10</b> <span class="nombre">(fórmulas de las rentas variables fraccionadas)</span></p><div class="math-display" id="eq:mf08-iam">(Ia)^{(m)}_{\overline{n}|}=\frac{\ddot a_{\overline{n}|}-nv^n}{i^{(m)}},\qquad (I^{(m)}a)^{(m)}_{\overline{n}|}=\frac{\ddot a^{(m)}_{\overline{n}|}-nv^n}{i^{(m)}},\qquad (Da)^{(m)}_{\overline{n}|}=\frac{n-a_{\overline{n}|}}{i^{(m)}}.\tag{8.7}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf08-prop-iam">Proposición 8.10</a></summary><p>(1) En el año <span class="math">k</span> las <span class="math">m</span> cuotas de <span class="math">k/m</span> valen, en el comienzo del año, <span class="math">k\,a^{(m)}_{\overline{1}|}=k\,(1-v)/i^{(m)}</span>, y llevadas a hoy, <span class="math">k\,v^{k-1}(1-v)/i^{(m)}=k\,v^{k}\,\frac{i}{i^{(m)}}</span>, porque <span class="math">1-v=iv</span>. Sumando, <span class="math">(Ia)^{(m)}_{\overline{n}|}=\frac i{i^{(m)}}(Ia)_{\overline{n}|}=\frac{\ddot a_{\overline{n}|}-nv^n}{i^{(m)}}</span>. (3) es igual con <span class="math">(Da)</span>. (2) Con <span class="math">j=i^{(m)}/m</span>, las <span class="math">mn</span> cuotas <span class="math">r/m^2</span> en <span class="math">r=1,\dots,mn</span> son <span class="math">\frac1{m^2}</span> veces la renta creciente de <span class="math">mn</span> pagos a la tasa <span class="math">j</span>, cuyo valor es, por el <a class="ref" href="#mf08-teo-ia">Teorema 8.3</a>, <span class="math">\frac1{m^2}\cdot\frac{\ddot a_{\overline{mn}|j}-mn(1+j)^{-mn}}{j}</span>. Como <span class="math">\ddot a_{\overline{mn}|j}=m\,\ddot a^{(m)}_{\overline{n}|}</span> (la renta fraccionada de la sección anterior), <span class="math">(1+j)^{-mn}=v^n</span> y <span class="math">j=i^{(m)}/m</span>, queda <span class="math">\frac1{m^2}\cdot\frac{m(\ddot a^{(m)}_{\overline{n}|}-nv^n)}{i^{(m)}/m}=\frac{\ddot a^{(m)}_{\overline{n}|}-nv^n}{i^{(m)}}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="mf08-ej-fraccion"><p class="enunciado-t"><b>Ejemplo 8.11</b> <span class="nombre">(los depósitos de Emilia, pagados cada mes)</span></p><p>Si Emilia deposita <span class="math">100\,k</span> dólares <b>en el año <span class="math">k</span></b>, pero repartidos en 12 cuotas mensuales iguales, su valor actual es <span class="math">100\,(Ia)^{(12)}_{\overline{10}|}=100\cdot37{,}968181=3\,796{,}82</span> dólares, que es <span class="math">\frac{i}{i^{(12)}}=1{,}027211</span> veces los <span class="math">3\,696{,}24</span> del depósito anual (porque la razón vale igual para toda la renta). Si en cambio la cuota mensual sube cada mes, con la misma regla de subida de 1 al año, <span class="math">(I^{(12)}a)^{(12)}_{\overline{10}|}=34{,}466562</span> y el valor actual con unidad de 100 dólares por año es <span class="math">3\,446{,}66</span>: menos que arriba, porque las primeras cuotas son pequeñas (la tasa anual de pago parte de <span class="math">100/12</span> y solo llega a <span class="math">100\,k</span> al final del año <span class="math">k</span>).</p></div><div class="prose"><p>El principio general: <b>si el patrón anual de los pagos es el mismo y solo se reparten en <span class="math">m</span> partes dentro de cada año, el valor se multiplica por <span class="math">i/i^{(m)}</span></b> (o por <span class="math">i/d^{(m)}</span> si son anticipados). La razón es la misma del <a href="07-rentas-fraccionadas-y-continuas.html">cap. 7</a>.</p></div></section>
+<section><h2>Rentas variables continuas: (Īā)ₙ</h2><div class="prose"><p>Cuando el flujo cambia de manera continua, el pago por unidad de tiempo es una función <span class="math">\rho(t)</span> y el valor actual es <span class="math">\int_0^n\rho(t)\,v^t\,dt</span>. Dos casos dan fórmula cerrada.</p></div><div class="enunciado enunciado-definicion" id="mf08-def-ibar"><p class="enunciado-t"><b>Definición 8.12</b> <span class="nombre">(rentas continuas variables)</span></p><p><span class="math">(I\bar a)_{\overline{n}|}</span> es el valor actual de una renta continua cuya tasa de pago es <span class="math">k</span> durante el año <span class="math">k</span> (<span class="math">\rho(t)=\lceil t\rceil</span>, un escalón por año). <span class="math">(\bar I\bar a)_{\overline{n}|}</span> es el de una renta cuya tasa de pago en el instante <span class="math">t</span> es <span class="math">t</span> (<span class="math">\rho(t)=t</span>, crece continuamente):</p><div class="math-display">(I\bar a)_{\overline{n}|}=\int_0^n\lceil t\rceil\,v^t\,dt,\qquad(\bar I\bar a)_{\overline{n}|}=\int_0^nt\,v^t\,dt.</div></div><div class="enunciado enunciado-proposicion" id="mf08-prop-ibar"><p class="enunciado-t"><b>Proposición 8.13</b> <span class="nombre">(fórmulas de las rentas variables continuas)</span></p><div class="math-display" id="eq:mf08-ibar">\begin{gathered}
+(I\bar a)_{\overline{n}|}=\frac{\ddot a_{\overline{n}|}-nv^n}{\delta},\qquad(\bar I\bar a)_{\overline{n}|}=\frac{\bar a_{\overline{n}|}-nv^n}{\delta},\\[4pt]
+(\bar D\bar a)_{\overline{n}|}=\int_0^n(n-t)v^t\,dt=\frac{n-\bar a_{\overline{n}|}}{\delta}.
+\end{gathered}\tag{8.8}</div></div><div class="prose"><p>La idea: la tasa en escalón vale <span class="math">k</span> durante todo el año <span class="math">k</span>, así que se integra año por año; la tasa lineal <span class="math">t</span> se integra por partes; y la tercera fórmula sale de restar la segunda a <span class="math">n\bar a_{\overline{n}|}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf08-prop-ibar">Proposición 8.13</a></summary><p>(1) En el año <span class="math">k</span>, <span class="math">\int_{k-1}^kk\,v^t\,dt=k\,v^{k-1}\cdot\dfrac{1-v}\delta=k\,v^k\,\dfrac i\delta</span>, y sumando, <span class="math">(I\bar a)_{\overline{n}|}=\frac i\delta(Ia)_{\overline{n}|}=\dfrac{\ddot a_{\overline{n}|}-nv^n}{\delta}</span>. (2) Integrando por partes (<a href="https://aaramirez.github.io/mate-calculo/10-tecnicas-de-integracion.html" target="_blank" rel="noopener">Cálculo, cap. 10</a>) con <span class="math">u=t</span> y <span class="math">dw=e^{-\delta t}dt</span>, <span class="math">w=-e^{-\delta t}/\delta=-v^t/\delta</span>:</p><div class="math-display">\int_0^nt\,v^t\,dt=\Bigl[-\frac{t\,v^t}\delta\Bigr]_0^n+\frac1\delta\int_0^nv^t\,dt=-\frac{nv^n}\delta+\frac{\bar a_{\overline{n}|}}\delta.</div><p>(3) <span class="math">\int_0^n(n-t)v^t\,dt=n\bar a_{\overline{n}|}-(\bar I\bar a)_{\overline{n}|}=n\,\bar a_{\overline{n}|}-\frac{\bar a_{\overline{n}|}-nv^n}{\delta}</span>, y con <span class="math">\bar a_{\overline{n}|}=(1-v^n)/\delta</span> resulta <span class="math">\dfrac{n-\bar a_{\overline{n}|}}{\delta}</span> tras simplificar (<span class="math">n\delta\bar a_{\overline{n}|}=n(1-v^n)</span>). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">i=6\,\%</span> y <span class="math">n=10</span>: <span class="math">(I\bar a)_{\overline{10}|}=38{,}060512</span> y <span class="math">(\bar I\bar a)_{\overline{10}|}=34{,}234341</span>, que <code>scipy.integrate.quad</code> confirma integrando <span class="math">t\,v^t</span>. El escalón da más que la recta porque la tasa <span class="math">\lceil t\rceil\ge t</span>. Los dos son límites de las rentas fraccionadas: cuando <span class="math">m\to\infty</span>, <span class="math">i^{(m)}\to\delta</span> y <span class="math">\ddot a^{(m)}_{\overline{n}|}\to\bar a_{\overline{n}|}</span>, de modo que <span class="math">(Ia)^{(m)}\to(I\bar a)</span> y <span class="math">(I^{(m)}a)^{(m)}\to(\bar I\bar a)</span> (los dos primeros términos del <a class="ref" href="#eq:mf08-iam">(8.7)</a> pasan a los del <a class="ref" href="#eq:mf08-ibar">(8.8)</a>).</p></div><figure class="fig fig-comparacion" id="08-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Dos tasas de flujo sobre cinco años. El escalón rho de t igual a techo de t, que paga a la tasa k durante el año k, y la recta rho de t igual a t que crece continuamente. Debajo, sus valores actuales por unidad de tiempo, rho de t por v a la t. Las áreas son (Ia con barra) y (I barra a barra) de n.">
+<path d="M70.0 170.0 L360.0 170.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 170.0 L70.0 170.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="174.0" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M70.0 145.9 L360.0 145.9" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 145.9 L70.0 145.9" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="149.9" class="t t-s t-m" text-anchor="end">1</text>
+<path d="M70.0 121.9 L360.0 121.9" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 121.9 L70.0 121.9" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="125.9" class="t t-s t-m" text-anchor="end">2</text>
+<path d="M70.0 97.8 L360.0 97.8" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 97.8 L70.0 97.8" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="101.8" class="t t-s t-m" text-anchor="end">3</text>
+<path d="M70.0 73.7 L360.0 73.7" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 73.7 L70.0 73.7" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="77.7" class="t t-s t-m" text-anchor="end">4</text>
+<path d="M70.0 49.6 L360.0 49.6" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 49.6 L70.0 49.6" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="53.6" class="t t-s t-m" text-anchor="end">5</text>
+<path d="M70.0 170.0 L70.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="70.0" y="187.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M128.0 170.0 L128.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="128.0" y="187.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M186.0 170.0 L186.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="186.0" y="187.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M244.0 170.0 L244.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="244.0" y="187.0" class="t t-s t-m" text-anchor="middle">3</text>
+<path d="M302.0 170.0 L302.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="302.0" y="187.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M360.0 170.0 L360.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="360.0" y="187.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M70.0 170.0 L360.0 170.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M70.0 170.0 L70.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="360.0" y="203.0" class="t t-s t-m" text-anchor="end">t (años)</text>
+<text x="70.0" y="26.0" class="t t-s t-b" text-anchor="start">Tasa de pago ρ(t)</text>
+<rect x="70.0" y="145.9" width="58.0" height="24.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.8;opacity:0.3"/>
+<rect x="128.0" y="121.9" width="58.0" height="48.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.8;opacity:0.3"/>
+<rect x="186.0" y="97.8" width="58.0" height="72.2" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.8;opacity:0.3"/>
+<rect x="244.0" y="73.7" width="58.0" height="96.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.8;opacity:0.3"/>
+<rect x="302.0" y="49.6" width="58.0" height="120.4" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.8;opacity:0.3"/>
+<path d="M70.0 170.0 L77.2 167.0 L84.5 164.0 L91.8 161.0 L99.0 158.0 L106.2 155.0 L113.5 151.9 L120.8 148.9 L128.0 145.9 L135.2 142.9 L142.5 139.9 L149.8 136.9 L157.0 133.9 L164.2 130.9 L171.5 127.9 L178.8 124.9 L186.0 121.9 L193.2 118.8 L200.5 115.8 L207.8 112.8 L215.0 109.8 L222.2 106.8 L229.5 103.8 L236.8 100.8 L244.0 97.8 L251.2 94.8 L258.5 91.8 L265.8 88.8 L273.0 85.7 L280.2 82.7 L287.5 79.7 L294.8 76.7 L302.0 73.7 L309.2 70.7 L316.5 67.7 L323.8 64.7 L331.0 61.7 L338.2 58.7 L345.5 55.6 L352.8 52.6 L360.0 49.6" style="stroke:var(--warm);stroke-width:2.6;fill:none"/>
+<text x="81.6" y="64.1" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">escalón ⌈t⌉</text>
+<text x="209.2" y="138.7" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">recta t</text>
+<path d="M440.0 170.0 L710.0 170.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M436.0 170.0 L440.0 170.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="433.0" y="174.0" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M440.0 145.9 L710.0 145.9" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M436.0 145.9 L440.0 145.9" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="433.0" y="149.9" class="t t-s t-m" text-anchor="end">1</text>
+<path d="M440.0 121.9 L710.0 121.9" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M436.0 121.9 L440.0 121.9" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="433.0" y="125.9" class="t t-s t-m" text-anchor="end">2</text>
+<path d="M440.0 97.8 L710.0 97.8" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M436.0 97.8 L440.0 97.8" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="433.0" y="101.8" class="t t-s t-m" text-anchor="end">3</text>
+<path d="M440.0 73.7 L710.0 73.7" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M436.0 73.7 L440.0 73.7" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="433.0" y="77.7" class="t t-s t-m" text-anchor="end">4</text>
+<path d="M440.0 49.6 L710.0 49.6" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M436.0 49.6 L440.0 49.6" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="433.0" y="53.6" class="t t-s t-m" text-anchor="end">5</text>
+<path d="M440.0 170.0 L440.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="440.0" y="187.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M494.0 170.0 L494.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="494.0" y="187.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M548.0 170.0 L548.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="548.0" y="187.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M602.0 170.0 L602.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="602.0" y="187.0" class="t t-s t-m" text-anchor="middle">3</text>
+<path d="M656.0 170.0 L656.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="656.0" y="187.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M710.0 170.0 L710.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="710.0" y="187.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M440.0 170.0 L710.0 170.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M440.0 170.0 L440.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="710.0" y="203.0" class="t t-s t-m" text-anchor="end">t (años)</text>
+<text x="440.0" y="26.0" class="t t-s t-b" text-anchor="start">Valor actual por año: ρ(t)·vᵗ</text>
+<path d="M440.0 145.9 L441.4 146.0 L442.7 146.0 L444.1 146.0 L445.4 146.1 L446.8 146.1 L448.1 146.1 L449.5 146.2 L450.8 146.2 L452.2 146.2 L453.5 146.3 L454.9 146.3 L456.2 146.3 L457.6 146.4 L458.9 146.4 L460.3 146.4 L461.6 146.5 L463.0 146.5 L464.3 146.5 L465.7 146.6 L467.0 146.6 L468.4 146.7 L469.7 146.7 L471.1 146.7 L472.4 146.8 L473.8 146.8 L475.1 146.8 L476.5 146.9 L477.8 146.9 L479.2 146.9 L480.5 147.0 L481.9 147.0 L483.2 147.0 L484.6 147.1 L485.9 147.1 L487.3 147.1 L488.6 147.2 L490.0 147.2 L491.3 147.2 L492.7 147.3 L494.0 124.6 L495.4 124.6 L496.7 124.7 L498.1 124.8 L499.4 124.8 L500.8 124.9 L502.1 125.0 L503.5 125.0 L504.8 125.1 L506.2 125.2 L507.5 125.2 L508.9 125.3 L510.2 125.4 L511.6 125.4 L512.9 125.5 L514.3 125.6 L515.6 125.6 L517.0 125.7 L518.3 125.8 L519.7 125.8 L521.0 125.9 L522.4 125.9 L523.7 126.0 L525.1 126.1 L526.4 126.1 L527.8 126.2 L529.1 126.3 L530.5 126.3 L531.8 126.4 L533.2 126.5 L534.5 126.5 L535.9 126.6 L537.2 126.6 L538.6 126.7 L539.9 126.8 L541.3 126.8 L542.6 126.9 L544.0 127.0 L545.3 127.0 L546.7 127.1 L548.0 105.7 L549.4 105.8 L550.7 105.9 L552.1 106.0 L553.4 106.1 L554.8 106.2 L556.1 106.3 L557.5 106.4 L558.8 106.5 L560.2 106.6 L561.5 106.7 L562.9 106.7 L564.2 106.8 L565.6 106.9 L566.9 107.0 L568.3 107.1 L569.6 107.2 L571.0 107.3 L572.3 107.4 L573.7 107.5 L575.0 107.6 L576.4 107.7 L577.7 107.7 L579.1 107.8 L580.4 107.9 L581.8 108.0 L583.1 108.1 L584.5 108.2 L585.8 108.3 L587.2 108.4 L588.5 108.5 L589.9 108.6 L591.2 108.7 L592.6 108.7 L593.9 108.8 L595.3 108.9 L596.6 109.0 L598.0 109.1 L599.3 109.2 L600.7 109.3 L602.0 89.1 L603.4 89.3 L604.7 89.4 L606.1 89.5 L607.4 89.6 L608.8 89.7 L610.1 89.9 L611.5 90.0 L612.8 90.1 L614.2 90.2 L615.5 90.3 L616.9 90.4 L618.2 90.5 L619.6 90.7 L620.9 90.8 L622.3 90.9 L623.6 91.0 L625.0 91.1 L626.3 91.2 L627.7 91.4 L629.0 91.5 L630.4 91.6 L631.7 91.7 L633.1 91.8 L634.4 91.9 L635.8 92.0 L637.1 92.2 L638.5 92.3 L639.8 92.4 L641.2 92.5 L642.5 92.6 L643.9 92.7 L645.2 92.8 L646.6 92.9 L647.9 93.1 L649.3 93.2 L650.6 93.3 L652.0 93.4 L653.3 93.5 L654.7 93.6 L656.0 74.7 L657.4 74.8 L658.7 74.9 L660.1 75.1 L661.4 75.2 L662.8 75.3 L664.1 75.5 L665.5 75.6 L666.8 75.8 L668.2 75.9 L669.5 76.0 L670.9 76.2 L672.2 76.3 L673.6 76.4 L674.9 76.6 L676.3 76.7 L677.6 76.9 L679.0 77.0 L680.3 77.1 L681.7 77.3 L683.0 77.4 L684.4 77.5 L685.7 77.7 L687.1 77.8 L688.4 77.9 L689.8 78.1 L691.1 78.2 L692.5 78.3 L693.8 78.5 L695.2 78.6 L696.5 78.7 L697.9 78.9 L699.2 79.0 L700.6 79.1 L701.9 79.3 L703.3 79.4 L704.6 79.5 L706.0 79.7 L707.3 79.8 L708.7 79.9 L710.0 80.1" style="stroke:var(--accent);stroke-width:2.2;fill:none"/>
+<path d="M440.0 170.0 L442.7 168.8 L445.4 167.6 L448.1 166.4 L450.8 165.2 L453.5 164.1 L456.2 162.9 L458.9 161.7 L461.6 160.6 L464.3 159.4 L467.0 158.3 L469.7 157.2 L472.4 156.1 L475.1 154.9 L477.8 153.8 L480.5 152.7 L483.2 151.6 L485.9 150.5 L488.6 149.4 L491.3 148.4 L494.0 147.3 L496.7 146.2 L499.4 145.2 L502.1 144.1 L504.8 143.1 L507.5 142.0 L510.2 141.0 L512.9 140.0 L515.6 138.9 L518.3 137.9 L521.0 136.9 L523.7 135.9 L526.4 134.9 L529.1 133.9 L531.8 132.9 L534.5 132.0 L537.2 131.0 L539.9 130.0 L542.6 129.1 L545.3 128.1 L548.0 127.1 L550.7 126.2 L553.4 125.3 L556.1 124.3 L558.8 123.4 L561.5 122.5 L564.2 121.6 L566.9 120.7 L569.6 119.8 L572.3 118.9 L575.0 118.0 L577.7 117.1 L580.4 116.2 L583.1 115.3 L585.8 114.5 L588.5 113.6 L591.2 112.7 L593.9 111.9 L596.6 111.0 L599.3 110.2 L602.0 109.4 L604.7 108.5 L607.4 107.7 L610.1 106.9 L612.8 106.1 L615.5 105.3 L618.2 104.5 L620.9 103.7 L623.6 102.9 L626.3 102.1 L629.0 101.3 L631.7 100.5 L634.4 99.7 L637.1 99.0 L639.8 98.2 L642.5 97.4 L645.2 96.7 L647.9 95.9 L650.6 95.2 L653.3 94.5 L656.0 93.7 L658.7 93.0 L661.4 92.3 L664.1 91.6 L666.8 90.8 L669.5 90.1 L672.2 89.4 L674.9 88.7 L677.6 88.0 L680.3 87.3 L683.0 86.7 L685.7 86.0 L688.4 85.3 L691.1 84.6 L693.8 84.0 L696.5 83.3 L699.2 82.6 L701.9 82.0 L704.6 81.3 L707.3 80.7 L710.0 80.1" style="stroke:var(--warm);stroke-width:2.6;fill:none"/>
+<rect x="40.0" y="226.0" width="320.0" height="58.0" rx="8" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="200.0" y="252.0" class="t t-s t-b" text-anchor="middle">(Iā)ₙ = (äₙ − n vⁿ)/δ</text>
+<text x="200.0" y="269.0" class="t t-s" text-anchor="middle">paso k durante el año k</text>
+<rect x="400.0" y="226.0" width="320.0" height="58.0" rx="8" style="fill:var(--card);stroke:var(--warm);stroke-width:1.4"/>
+<text x="560.0" y="252.0" class="t t-s t-b" text-anchor="middle">(Īā)ₙ = (āₙ − n vⁿ)/δ</text>
+<text x="560.0" y="269.0" class="t t-s" text-anchor="middle">tasa t en el instante t</text>
+<text x="380.0" y="314.0" class="t t-s t-b" text-anchor="middle">Con i = 6 % y n = 10:  (Ia)ₙ = 36,962408,  (Iā)ₙ = 38,060512,  (Īā)ₙ = 34,234341</text>
+<text x="380.0" y="338.0" class="t t-s t-m" text-anchor="middle">(Iā)ₙ − (Īā)ₙ = (äₙ − āₙ)/δ = 3,826171: el escalón redondea el tiempo hacia arriba y paga más que la recta.</text>
+</svg></div><figcaption><b>Dos tasas de pago.</b> A la izquierda, la tasa en escalón <span class="math">\lceil t\rceil</span> y la recta <span class="math">t</span> durante 5 años. A la derecha, su valor actual por año, <span class="math">\rho(t)v^t</span>: el área bajo cada curva es <span class="math">(I\bar a)</span> y <span class="math">(\bar I\bar a)</span>. Abajo, las fórmulas y los valores a 10 años y 6 %: la diferencia es <span class="math">(\ddot a_{\overline{n}|}-\bar a_{\overline{n}|})/\delta=3{,}826171</span>.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="mf08-ej-ibar"><p class="enunciado-t"><b>Ejemplo 8.14</b> <span class="nombre">(aporte continuo que sube)</span></p><p>Si Emilia pudiera aportar sin interrupción a una tasa de <span class="math">100\,t</span> dólares por año en el instante <span class="math">t</span> (nada al principio, 1 000 por año al final del décimo año), el valor actual sería <span class="math">100\,(\bar I\bar a)_{\overline{10}|}=3\,423{,}43</span> dólares: menos que los depósitos anuales <span class="math">100,200,\dots,1\,000</span> (<span class="math">3\,696{,}24</span>), porque el aporte continuo de <span class="math">100\,t</span> entrega en promedio <span class="math">100\,(k-\tfrac12)</span> durante el año <span class="math">k</span>.</p></div></section>
+<section><h2>Diferencias finitas: los operadores Δ y E y la suma por partes</h2><div class="prose"><p>Los pagos de una renta son una <b>sucesión</b> <span class="math">f(0),f(1),f(2),\dots</span> Lo que sigue es un cálculo de sucesiones, análogo discreto al de funciones: la <b>diferencia</b> hace de derivada y la <b>suma</b> hace de integral. Con ellas se obtiene la <b>suma por partes</b> (<i>summation by parts</i>), el análogo de la integración por partes.</p></div><div class="enunciado enunciado-definicion" id="mf08-def-operadores"><p class="enunciado-t"><b>Definición 8.15</b> <span class="nombre">(los operadores Δ, E y la identidad)</span></p><p>Para una sucesión <span class="math">f</span>, el <b>operador de desplazamiento</b> (<i>shift operator</i>) es <span class="math">Ef(k)=f(k+1)</span> y el <b>operador de diferencia</b> (<i>forward difference operator</i>) es <span class="math">\Delta f(k)=f(k+1)-f(k)</span>. La <b>identidad</b> es <span class="math">1\cdot f=f</span>. Los operadores se componen: <span class="math">\Delta^2f=\Delta(\Delta f)</span>, <span class="math">E^2f(k)=f(k+2)</span>.</p></div><div class="enunciado enunciado-proposicion" id="mf08-prop-delta"><p class="enunciado-t"><b>Proposición 8.16</b> <span class="nombre">(propiedades de Δ y E)</span></p><p>(a) <span class="math">E=1+\Delta</span>. (b) <span class="math">\Delta</span> y <span class="math">E</span> son lineales y conmutan. (c) <span class="math">\Delta^nf(k)=\sum_{r=0}^n(-1)^{n-r}\binom nr f(k+r)</span>. (d) <b>Fórmula de Newton</b>: <span class="math">f(k)=\sum_{r=0}^k\binom kr\Delta^rf(0)</span>. (e) Suma telescópica: <span class="math">\sum_{k=a}^{b-1}\Delta f(k)=f(b)-f(a)</span>. (f) Regla del producto: <span class="math">\Delta(fg)(k)=f(k+1)\Delta g(k)+g(k)\Delta f(k)</span>.</p></div><div class="prose"><p>La idea: <span class="math">E</span> y <span class="math">\Delta</span> son desplazar y restar, y el binomio de Newton vale para operadores que conmutan; todo sale de <span class="math">E=1+\Delta</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf08-prop-delta">Proposición 8.16</a></summary><p>(a) <span class="math">(1+\Delta)f(k)=f(k)+f(k+1)-f(k)=f(k+1)</span>. (b) La linealidad es la de la suma, y <span class="math">\Delta Ef(k)=f(k+2)-f(k+1)=E\Delta f(k)</span>. (c) Como <span class="math">E</span> y <span class="math">1</span> conmutan, el binomio de Newton vale para <span class="math">(E-1)^n</span>: <span class="math">\Delta^n=(E-1)^n=\sum_r\binom nr(-1)^{n-r}E^r</span>, y <span class="math">E^rf(k)=f(k+r)</span>. (d) <span class="math">f(k)=E^kf(0)=(1+\Delta)^kf(0)=\sum_r\binom kr\Delta^rf(0)</span>, de nuevo por el binomio. (e) Los términos <span class="math">f(k+1)-f(k)</span> se cancelan de dos en dos, y queda <span class="math">f(b)-f(a)</span>. (f) <span class="math">f(k+1)g(k+1)-f(k)g(k)=f(k+1)[g(k+1)-g(k)]+g(k)[f(k+1)-f(k)]</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="08-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Los operadores E y delta sobre una sucesión. E desplaza un lugar: E f de k es f de k más 1. Delta es la diferencia: delta f de k es f de k más 1 menos f de k. Por eso E es igual a 1 más delta. Abajo, la tabla de reglas: delta de k elevado a r (factorial descendente) es r por k elevado a r menos 1; delta de c a la k es c menos 1 por c a la k; delta de v a la k es menos d por v a la k; delta de f por g es E f por delta g más g por delta f.">
+<defs><marker id="p08d7-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<rect x="50.0" y="50.0" width="60.0" height="40.0" rx="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="80.0" y="67.0" class="t t-s t-b" text-anchor="middle">f(0) = 3</text>
+<text x="80.0" y="84.0" class="t t-s" text-anchor="middle"></text>
+<rect x="160.0" y="50.0" width="60.0" height="40.0" rx="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="190.0" y="67.0" class="t t-s t-b" text-anchor="middle">f(1) = 5</text>
+<text x="190.0" y="84.0" class="t t-s" text-anchor="middle"></text>
+<rect x="270.0" y="50.0" width="60.0" height="40.0" rx="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="300.0" y="67.0" class="t t-s t-b" text-anchor="middle">f(2) = 6</text>
+<text x="300.0" y="84.0" class="t t-s" text-anchor="middle"></text>
+<rect x="380.0" y="50.0" width="60.0" height="40.0" rx="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="410.0" y="67.0" class="t t-s t-b" text-anchor="middle">f(3) = 10</text>
+<text x="410.0" y="84.0" class="t t-s" text-anchor="middle"></text>
+<rect x="490.0" y="50.0" width="60.0" height="40.0" rx="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="520.0" y="67.0" class="t t-s t-b" text-anchor="middle">f(4) = 15</text>
+<text x="520.0" y="84.0" class="t t-s" text-anchor="middle"></text>
+<rect x="600.0" y="50.0" width="60.0" height="40.0" rx="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="630.0" y="67.0" class="t t-s t-b" text-anchor="middle">f(5) = 16</text>
+<text x="630.0" y="84.0" class="t t-s" text-anchor="middle"></text>
+<path d="M84.0 46.0 Q135.0 10.0 186.0 46.0" style="stroke:var(--accent);stroke-width:2.2;fill:none" marker-end="url(#p08d7-accent)"/>
+<path d="M194.0 46.0 Q245.0 10.0 296.0 46.0" style="stroke:var(--accent);stroke-width:2.2;fill:none" marker-end="url(#p08d7-accent)"/>
+<path d="M304.0 46.0 Q355.0 10.0 406.0 46.0" style="stroke:var(--accent);stroke-width:2.2;fill:none" marker-end="url(#p08d7-accent)"/>
+<path d="M414.0 46.0 Q465.0 10.0 516.0 46.0" style="stroke:var(--accent);stroke-width:2.2;fill:none" marker-end="url(#p08d7-accent)"/>
+<path d="M524.0 46.0 Q575.0 10.0 626.0 46.0" style="stroke:var(--accent);stroke-width:2.2;fill:none" marker-end="url(#p08d7-accent)"/>
+<text x="190.0" y="18.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">E: f(k) ↦ f(k+1)  (desplaza un lugar)</text>
+<text x="135.0" y="116.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">Δf(0) = 2</text>
+<path d="M110.0 92.0 L121.0 106.0" class="ln" style="stroke:var(--good);stroke-width:1.1;fill:none"/>
+<path d="M160.0 92.0 L149.0 106.0" class="ln" style="stroke:var(--good);stroke-width:1.1;fill:none"/>
+<text x="245.0" y="116.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">Δf(1) = 1</text>
+<path d="M220.0 92.0 L231.0 106.0" class="ln" style="stroke:var(--good);stroke-width:1.1;fill:none"/>
+<path d="M270.0 92.0 L259.0 106.0" class="ln" style="stroke:var(--good);stroke-width:1.1;fill:none"/>
+<text x="355.0" y="116.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">Δf(2) = 4</text>
+<path d="M330.0 92.0 L341.0 106.0" class="ln" style="stroke:var(--good);stroke-width:1.1;fill:none"/>
+<path d="M380.0 92.0 L369.0 106.0" class="ln" style="stroke:var(--good);stroke-width:1.1;fill:none"/>
+<text x="465.0" y="116.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">Δf(3) = 5</text>
+<path d="M440.0 92.0 L451.0 106.0" class="ln" style="stroke:var(--good);stroke-width:1.1;fill:none"/>
+<path d="M490.0 92.0 L479.0 106.0" class="ln" style="stroke:var(--good);stroke-width:1.1;fill:none"/>
+<text x="575.0" y="116.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">Δf(4) = 1</text>
+<path d="M550.0 92.0 L561.0 106.0" class="ln" style="stroke:var(--good);stroke-width:1.1;fill:none"/>
+<path d="M600.0 92.0 L589.0 106.0" class="ln" style="stroke:var(--good);stroke-width:1.1;fill:none"/>
+<text x="380.0" y="150.0" class="t t-b" text-anchor="middle">Δ = E − 1   ⇔   E = 1 + Δ</text>
+<rect x="60.0" y="170.0" width="640.0" height="170.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="80.0" y="200.0" class="t t-s t-b" text-anchor="start">Δ f(k) = f(k+1) − f(k)</text>
+<text x="380.0" y="200.0" class="t t-s t-m" text-anchor="start">definición</text>
+<text x="80.0" y="230.0" class="t t-s t-b" text-anchor="start">Δ c<tspan style="baseline-shift:super;font-size:72%">k</tspan> = (c − 1) c<tspan style="baseline-shift:super;font-size:72%">k</tspan></text>
+<text x="380.0" y="230.0" class="t t-s t-m" text-anchor="start">exponencial; con c = v: Δ vᵏ = −d vᵏ</text>
+<text x="80.0" y="260.0" class="t t-s t-b" text-anchor="start">Δ k⁽ʳ⁾ = r k⁽ʳ⁻¹⁾</text>
+<text x="380.0" y="260.0" class="t t-s t-m" text-anchor="start">k⁽ʳ⁾ = k(k−1)…(k−r+1), factorial descendente</text>
+<text x="80.0" y="290.0" class="t t-s t-b" text-anchor="start">Δ(f g)(k) = f(k+1) Δg(k) + g(k) Δf(k)</text>
+<text x="380.0" y="290.0" class="t t-s t-m" text-anchor="start">regla del producto</text>
+<text x="80.0" y="320.0" class="t t-s t-b" text-anchor="start">Σ<tspan style="baseline-shift:sub;font-size:72%">k=a</tspan><tspan style="baseline-shift:super;font-size:72%">b−1</tspan> Δf(k) = f(b) − f(a)</text>
+<text x="380.0" y="320.0" class="t t-s t-m" text-anchor="start">suma telescópica, el teorema fundamental discreto</text>
+</svg></div><figcaption><b>Los operadores sobre una sucesión.</b> Arriba, una sucesión de seis valores: <span class="math">E</span> lleva cada <span class="math">f(k)</span> a <span class="math">f(k+1)</span> y <span class="math">\Delta</span> es la diferencia entre dos vecinos; de ahí <span class="math">E=1+\Delta</span>. Abajo, la tabla de reglas que se usan en todo el capítulo: la diferencia de una exponencial, de <span class="math">v^k</span>, de un factorial descendente y de un producto, y la suma telescópica.</figcaption></figure><div class="prose"><p>Dos sucesiones juegan el papel de <span class="math">e^x</span> y de <span class="math">x^r</span>:</p></div><div class="enunciado enunciado-proposicion" id="mf08-prop-reglas"><p class="enunciado-t"><b>Proposición 8.17</b> <span class="nombre">(diferencias de las sucesiones básicas)</span></p><p>(a) <span class="math">\Delta c^k=(c-1)c^k</span>; en particular <span class="math">\Delta v^k=-d\,v^k</span>. (b) Con el <b>factorial descendente</b> (<i>falling factorial</i>) <span class="math">k^{(r)}=k(k-1)\cdots(k-r+1)</span>, <span class="math">\Delta k^{(r)}=r\,k^{(r-1)}</span>. (c) Todo polinomio de grado <span class="math">r</span> tiene <span class="math">\Delta^rf</span> constante y <span class="math">\Delta^{r+1}f=0</span>.</p></div><div class="prose"><p>La idea: la diferencia de <span class="math">c^k</span> y de <span class="math">k^{(r)}</span> sale de factorizar; para (c) se usa que <span class="math">k^{(r)}</span> tiene grado exacto <span class="math">r</span> y que <span class="math">\Delta</span> lo baja a <span class="math">r-1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf08-prop-reglas">Proposición 8.17</a></summary><p>(a) <span class="math">c^{k+1}-c^k=(c-1)c^k</span>; con <span class="math">c=v</span>, <span class="math">v-1=-(1-v)=-d</span>. (b) <span class="math">(k+1)^{(r)}=(k+1)\,k^{(r-1)}</span> y <span class="math">k^{(r)}=k^{(r-1)}(k-r+1)</span>, así que <span class="math">\Delta k^{(r)}=k^{(r-1)}[(k+1)-(k-r+1)]=r\,k^{(r-1)}</span>. (c) Los <span class="math">k^{(r)}</span> para <span class="math">r=0,\dots,\deg f</span> forman una base de los polinomios: <span class="math">k^{(r)}</span> tiene grado exacto <span class="math">r</span> (su coeficiente principal es 1), así que la matriz que expresa <span class="math">1,k^{(1)},\dots,k^{(r)}</span> en las potencias <span class="math">1,k,\dots,k^{r}</span> es triangular con unos en la diagonal y, por tanto, invertible. <span class="math">\Delta</span> baja un grado cada vez y la diferencia de orden <span class="math">r</span> de <span class="math">k^{(r)}</span> es <span class="math">r!</span>, constante. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="08-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Tabla de diferencias finitas de la sucesión f de k igual a k al cuadrado para k de 0 a 5: los valores 0, 1, 4, 9, 16, 25; la primera diferencia 1, 3, 5, 7, 9; la segunda diferencia es constante e igual a 2 y la tercera es cero. Para un polinomio de grado r, la diferencia de orden r es constante.">
+<defs><marker id="p08d6-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="70.0" y="75.0" class="t t-b" text-anchor="middle" style="fill:var(--ink)">f(k)</text>
+<rect x="106.0" y="50.0" width="48.0" height="36.0" rx="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="130.0" y="75.0" class="t t-b" text-anchor="middle">0</text>
+<path d="M146.0 88.0 L208.0 118.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none" marker-end="url(#p08d6-muted)"/>
+<rect x="196.0" y="50.0" width="48.0" height="36.0" rx="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="220.0" y="75.0" class="t t-b" text-anchor="middle">1</text>
+<path d="M236.0 88.0 L298.0 118.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none" marker-end="url(#p08d6-muted)"/>
+<rect x="286.0" y="50.0" width="48.0" height="36.0" rx="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="310.0" y="75.0" class="t t-b" text-anchor="middle">4</text>
+<path d="M326.0 88.0 L388.0 118.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none" marker-end="url(#p08d6-muted)"/>
+<rect x="376.0" y="50.0" width="48.0" height="36.0" rx="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="400.0" y="75.0" class="t t-b" text-anchor="middle">9</text>
+<path d="M416.0 88.0 L478.0 118.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none" marker-end="url(#p08d6-muted)"/>
+<rect x="466.0" y="50.0" width="48.0" height="36.0" rx="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="490.0" y="75.0" class="t t-b" text-anchor="middle">16</text>
+<path d="M506.0 88.0 L568.0 118.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none" marker-end="url(#p08d6-muted)"/>
+<rect x="556.0" y="50.0" width="48.0" height="36.0" rx="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="580.0" y="75.0" class="t t-b" text-anchor="middle">25</text>
+<text x="70.0" y="145.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">Δf(k)</text>
+<rect x="151.0" y="120.0" width="48.0" height="36.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="175.0" y="145.0" class="t t-b" text-anchor="middle">1</text>
+<path d="M191.0 158.0 L253.0 188.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none" marker-end="url(#p08d6-muted)"/>
+<rect x="241.0" y="120.0" width="48.0" height="36.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="265.0" y="145.0" class="t t-b" text-anchor="middle">3</text>
+<path d="M281.0 158.0 L343.0 188.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none" marker-end="url(#p08d6-muted)"/>
+<rect x="331.0" y="120.0" width="48.0" height="36.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="355.0" y="145.0" class="t t-b" text-anchor="middle">5</text>
+<path d="M371.0 158.0 L433.0 188.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none" marker-end="url(#p08d6-muted)"/>
+<rect x="421.0" y="120.0" width="48.0" height="36.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="445.0" y="145.0" class="t t-b" text-anchor="middle">7</text>
+<path d="M461.0 158.0 L523.0 188.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none" marker-end="url(#p08d6-muted)"/>
+<rect x="511.0" y="120.0" width="48.0" height="36.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="535.0" y="145.0" class="t t-b" text-anchor="middle">9</text>
+<text x="70.0" y="215.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">Δ²f(k)</text>
+<rect x="196.0" y="190.0" width="48.0" height="36.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="220.0" y="215.0" class="t t-b" text-anchor="middle">2</text>
+<path d="M236.0 228.0 L298.0 258.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none" marker-end="url(#p08d6-muted)"/>
+<rect x="286.0" y="190.0" width="48.0" height="36.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="310.0" y="215.0" class="t t-b" text-anchor="middle">2</text>
+<path d="M326.0 228.0 L388.0 258.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none" marker-end="url(#p08d6-muted)"/>
+<rect x="376.0" y="190.0" width="48.0" height="36.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="400.0" y="215.0" class="t t-b" text-anchor="middle">2</text>
+<path d="M416.0 228.0 L478.0 258.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none" marker-end="url(#p08d6-muted)"/>
+<rect x="466.0" y="190.0" width="48.0" height="36.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="490.0" y="215.0" class="t t-b" text-anchor="middle">2</text>
+<text x="70.0" y="285.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">Δ³f(k)</text>
+<rect x="241.0" y="260.0" width="48.0" height="36.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="265.0" y="285.0" class="t t-b" text-anchor="middle">0</text>
+<rect x="331.0" y="260.0" width="48.0" height="36.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="355.0" y="285.0" class="t t-b" text-anchor="middle">0</text>
+<rect x="421.0" y="260.0" width="48.0" height="36.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="445.0" y="285.0" class="t t-b" text-anchor="middle">0</text>
+<text x="380.0" y="330.0" class="t t-b" text-anchor="middle">Fórmula de Newton: f(k) = f(0) + C(k,1)·Δf(0) + C(k,2)·Δ²f(0) + …</text>
+<text x="380.0" y="354.0" class="t t-s t-m" text-anchor="middle">k² = 0 + k·1 + C(k,2)·2; las diferencias de la diagonal izquierda (0, 1, 2, 0) lo reconstruyen</text>
+<text x="130.0" y="36.0" class="t t-xs t-m" text-anchor="middle">k = 0</text>
+<text x="220.0" y="36.0" class="t t-xs t-m" text-anchor="middle">k = 1</text>
+<text x="310.0" y="36.0" class="t t-xs t-m" text-anchor="middle">k = 2</text>
+<text x="400.0" y="36.0" class="t t-xs t-m" text-anchor="middle">k = 3</text>
+<text x="490.0" y="36.0" class="t t-xs t-m" text-anchor="middle">k = 4</text>
+<text x="580.0" y="36.0" class="t t-xs t-m" text-anchor="middle">k = 5</text>
+</svg></div><figcaption><b>La tabla de diferencias.</b> Para <span class="math">f(k)=k^2</span>, con <span class="math">k=0,\dots,5</span>: valores <span class="math">0,1,4,9,16,25</span>; primeras diferencias <span class="math">1,3,5,7,9</span>; segundas, todas 2; terceras, 0. Es la señal de un polinomio de grado 2. La diagonal izquierda <span class="math">(0,1,2,0)</span> reconstruye <span class="math">k^2=k+2\binom k2</span> por la fórmula de Newton.</figcaption></figure><div class="prose"><p>El resultado que usan todas las rentas variables es el análogo de la integración por partes.</p></div><div class="enunciado enunciado-teorema" id="mf08-teo-partes"><p class="enunciado-t"><b>Teorema 8.18</b> <span class="nombre">(suma por partes)</span></p><div class="math-display" id="eq:mf08-partes">\sum_{k=a}^{b-1}f(k)\,\Delta g(k)=f(b)g(b)-f(a)g(a)-\sum_{k=a}^{b-1}g(k+1)\,\Delta f(k).\tag{8.9}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf08-teo-partes">Teorema 8.18</a></summary><p>De la regla del producto, <span class="math">f(k+1)g(k+1)-f(k)g(k)=f(k)\Delta g(k)+g(k+1)\Delta f(k)</span> (se reordena <span class="math">f(k+1)g(k+1)-f(k)g(k)=f(k)[g(k+1)-g(k)]+g(k+1)[f(k+1)-f(k)]</span>). Se suma de <span class="math">k=a</span> a <span class="math">b-1</span>: el lado izquierdo es telescópico y vale <span class="math">f(b)g(b)-f(a)g(a)</span>. Se pasa la segunda suma del lado derecho al izquierdo. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="08-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Suma por partes como áreas. En un plano con g en el eje horizontal y f en el vertical, los puntos g(k), f(k) trazan una escalera. Las franjas verticales f(k) por delta g(k) (azul) y las horizontales g(k más 1) por delta f(k) (naranja) cubren el rectángulo grande f(b) g(b) menos el rectángulo inicial f(a) g(a). Por eso la suma de f delta g es el producto en los extremos menos la suma de g(k más 1) delta f.">
+<defs><marker id="p08d8-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<rect x="70.0" y="302.0" width="33.6" height="28.0" rx="0" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3"/>
+<text x="82.8" y="320.0" class="t t-xs t-m" text-anchor="middle">f(a)g(a)</text>
+<rect x="103.6" y="302.0" width="50.4" height="28.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.8;opacity:0.35"/>
+<rect x="70.0" y="257.2" width="84.0" height="44.8" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:0.8;opacity:0.3"/>
+<rect x="154.0" y="257.2" width="67.2" height="72.8" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.8;opacity:0.35"/>
+<rect x="70.0" y="212.4" width="151.2" height="44.8" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:0.8;opacity:0.3"/>
+<rect x="221.2" y="212.4" width="72.8" height="117.6" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.8;opacity:0.35"/>
+<rect x="70.0" y="173.2" width="224.0" height="39.2" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:0.8;opacity:0.3"/>
+<rect x="294.0" y="173.2" width="72.8" height="156.8" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.8;opacity:0.35"/>
+<rect x="70.0" y="145.2" width="296.8" height="28.0" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:0.8;opacity:0.3"/>
+<path d="M70.0 330.0 L406.0 330.0" class="ln" style="stroke:var(--ink);stroke-width:1.6;fill:none" marker-end="url(#p08d8-ink)"/>
+<path d="M70.0 330.0 L70.0 106.0" class="ln" style="stroke:var(--ink);stroke-width:1.6;fill:none" marker-end="url(#p08d8-ink)"/>
+<text x="412.0" y="334.0" class="t t-b" text-anchor="start">g</text>
+<text x="64.0" y="102.0" class="t t-b" text-anchor="end">f</text>
+<path d="M103.6 302.0 L154.0 257.2 L221.2 212.4 L294.0 173.2 L366.8 145.2" style="stroke:var(--ink);stroke-width:1.8;fill:none;stroke-dasharray:4 3"/>
+<circle cx="103.6" cy="302.0" r="4.5" style="fill:var(--ink);stroke:none;stroke-width:2"/>
+<text x="110.6" y="318.0" class="t t-xs" text-anchor="start">k=0</text>
+<circle cx="154.0" cy="257.2" r="4.5" style="fill:var(--ink);stroke:none;stroke-width:2"/>
+<text x="161.0" y="273.2" class="t t-xs" text-anchor="start">k=1</text>
+<circle cx="221.2" cy="212.4" r="4.5" style="fill:var(--ink);stroke:none;stroke-width:2"/>
+<text x="228.2" y="228.4" class="t t-xs" text-anchor="start">k=2</text>
+<circle cx="294.0" cy="173.2" r="4.5" style="fill:var(--ink);stroke:none;stroke-width:2"/>
+<text x="301.0" y="189.2" class="t t-xs" text-anchor="start">k=3</text>
+<circle cx="366.8" cy="145.2" r="4.5" style="fill:var(--ink);stroke:none;stroke-width:2"/>
+<text x="373.8" y="161.2" class="t t-xs" text-anchor="start">k=4</text>
+<text x="430.0" y="50.0" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">azul: Σ f(k)·Δg(k)  (franjas verticales)</text>
+<text x="430.0" y="72.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">naranja: Σ g(k+1)·Δf(k)  (franjas horizontales)</text>
+<text x="430.0" y="108.0" class="t t-s t-b" text-anchor="start">Σ f(k)Δg(k) = f(b)g(b) − f(a)g(a) − Σ g(k+1)Δf(k)</text>
+<text x="430.0" y="130.0" class="t t-s" text-anchor="start">Es la integración por partes ∫ f dg = fg − ∫ g df,</text>
+<text x="430.0" y="150.0" class="t t-s" text-anchor="start">con g(k+1) en lugar de g(k) porque Δ(fg) = Ef·Δg + g·Δf.</text>
+<rect x="430.0" y="176.0" width="290.0" height="58.0" rx="8" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<text x="575.0" y="202.0" class="t t-s t-b" text-anchor="middle">En la prueba de (Ia):</text>
+<text x="575.0" y="219.0" class="t t-s" text-anchor="middle">f(k) = k,   Δg(k) = vᵏ</text>
+<rect x="430.0" y="250.0" width="290.0" height="70.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="575.0" y="282.0" class="t t-s t-b" text-anchor="middle">g(k) = −vᵏ/d  y  Δf = 1</text>
+<text x="575.0" y="299.0" class="t t-s" text-anchor="middle">resultado: (äₙ − n vⁿ)/i</text>
+</svg></div><figcaption><b>La suma por partes en áreas.</b> Los puntos <span class="math">(g(k),f(k))</span> forman una escalera. Las franjas verticales azules suman <span class="math">\sum f(k)\Delta g(k)</span> y las horizontales naranja suman <span class="math">\sum g(k+1)\Delta f(k)</span>. Juntas cubren el rectángulo de <span class="math">f(b)g(b)</span> menos el rectángulo inicial <span class="math">f(a)g(a)</span>: esa es la identidad, y es la integración por partes de <span class="math">\int f\,dg</span>.</figcaption></figure><div class="prose"><p>El paralelismo con el cálculo es casi una traducción:</p><div class="tbl"><table><thead><tr><th>Cálculo</th><th>Diferencias finitas</th></tr></thead><tbody><tr><td><span class="math">D=d/dx</span></td><td><span class="math">\Delta</span></td></tr><tr><td><span class="math">x^r</span>, con <span class="math">D\,x^r=rx^{r-1}</span></td><td><span class="math">k^{(r)}</span>, con <span class="math">\Delta k^{(r)}=rk^{(r-1)}</span></td></tr><tr><td><span class="math">e^{ax}</span>, con <span class="math">D\,e^{ax}=ae^{ax}</span></td><td><span class="math">c^k</span>, con <span class="math">\Delta c^k=(c-1)c^k</span></td></tr><tr><td><span class="math">\int_a^bDf=f(b)-f(a)</span></td><td><span class="math">\sum_{k=a}^{b-1}\Delta f(k)=f(b)-f(a)</span></td></tr><tr><td><span class="math">\int f\,dg=fg-\int g\,df</span></td><td>suma por partes</td></tr><tr><td>Taylor: <span class="math">f(x)=\sum f^{(r)}(0)x^r/r!</span></td><td>Newton: <span class="math">f(k)=\sum\Delta^rf(0)\binom kr</span></td></tr></tbody></table></div></div><div class="lab" id="08-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Operadores Δ y E: aplícalos a una sucesión que escribes y mira formarse la tabla de diferencias</h3></div><p class="hint">Escribe una sucesión (por ejemplo, los pagos de una renta) o elige una de las de ejemplo, y mueve <span class="math">k</span>. La página arma la tabla de diferencias hasta el orden que alcance, dibuja los puntos y el polinomio de Newton que pasa por ellos, y muestra <span class="math">Ef(k)</span>, <span class="math">\Delta f(k)</span> y que <span class="math">E=1+\Delta</span> con los números. Si alguna diferencia se anula, te dice el grado del polinomio. Con <span class="math">k^2</span> ves las segundas diferencias constantes; con <span class="math">v^k</span>, que <span class="math">\Delta</span> es multiplicar por <span class="math">-d</span>.</p><style>
+[id="08-lab-4"] canvas{max-width:760px;margin:0 auto}
+[id="08-lab-4"] .tabla{overflow-x:auto}
+[id="08-lab-4"] table{border-collapse:collapse;font:500 .85rem var(--f-mono);font-variant-numeric:tabular-nums;margin:0 auto}
+[id="08-lab-4"] td,[id="08-lab-4"] th{padding:3px 9px;border:1px solid var(--line);text-align:right;white-space:nowrap}
+[id="08-lab-4"] th{background:var(--paper);color:var(--muted);font-weight:600}
+</style>
+<div class="opciones">
+  <label>Sucesión de ejemplo
+    <select id="f8d-pre">
+      <option value="0">k² (0, 1, 4, 9, …)</option>
+      <option value="1">k³</option>
+      <option value="2">2ᵏ</option>
+      <option value="3">3 + 2k (progresión aritmética)</option>
+      <option value="4">vᵏ al 6 %</option>
+      <option value="5">100·k (depósitos de Emilia)</option>
+      <option value="6" selected>Mi sucesión (escríbela aquí al lado)</option>
+    </select></label>
+  <label>Mi sucesión f(0), f(1), f(2), … (separa con espacios o «;»; coma decimal)
+    <input id="f8d-txt" type="text" value="3 5 6 10 15 16" style="font:500 .92rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)"></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Valores de los ejemplos, N = <output id="f8d-n-o"></output><input id="f8d-n" type="range" min="4" max="9" step="1" value="6"></label>
+  <label class="ctl">k para evaluar Δf(k) y Ef(k) = <output id="f8d-k-o"></output><input id="f8d-k" type="range" min="0" max="7" step="1" value="1"></label>
+</div>
+<div class="tabla" id="f8d-tab"></div>
+<canvas id="f8d-cv" role="img" aria-label="Los puntos de la sucesión f de k y la curva del polinomio de Newton que pasa por ellos, construido con las diferencias de la primera columna de la tabla. Una flecha marca el desplazamiento E de f de k a f de k más 1 y otra la diferencia delta, para el k elegido."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>f(k)</span><span><i style="background:var(--good)"></i>Δf(k)</span><span><i style="background:var(--warm)"></i>polinomio de Newton</span></div>
+<div class="readout texto" id="f8d-out" aria-live="polite"></div></div></section>
+<section><h2>Calcular rentas variables con diferencias finitas (demostración de (Ia)ₙ)</h2><div class="prose"><p>La suma por partes explica por qué las fórmulas de las secciones anteriores tienen la forma que tienen. Para <span class="math">(Ia)_{\overline{n}|}=\sum_{k=1}^nkv^k</span> se escoge qué factor se «deriva» (el que baja de grado, <span class="math">k</span>) y cuál se «integra» (el exponencial <span class="math">v^k</span>).</p></div><details class="demostracion" open><summary>Demostración · <a class="ref" href="#mf08-teo-ia">Teorema 8.3</a></summary><p><b>Segunda demostración de <span class="math">(Ia)_{\overline{n}|}</span>, con <span class="math">\Delta</span> y <span class="math">E</span>.</b> Sea <span class="math">f(k)=k</span>, de modo que <span class="math">\Delta f(k)=1</span>, y sea <span class="math">g(k)=-v^k/d</span>, que cumple <span class="math">\Delta g(k)=-\frac{v^{k+1}-v^k}d=\frac{v^k(1-v)}d=v^k</span>, pues <span class="math">\Delta v^k=-dv^k</span>. Entonces, con <span class="math">a=1</span> y <span class="math">b=n+1</span> en el <a class="ref" href="#mf08-teo-partes">Teorema 8.18</a>,</p><div class="math-display">\sum_{k=1}^nk\,v^k=\bigl[(n+1)g(n+1)-g(1)\bigr]-\sum_{k=1}^ng(k+1)\cdot1=\frac{v-(n+1)v^{n+1}}d+\frac vd\sum_{k=1}^nv^k.</div><p>Como <span class="math">d=iv</span>, <span class="math">\dfrac vd=\dfrac1i</span> y <span class="math">\dfrac{v^{n+1}}d=\dfrac{v^n}i</span>, y como <span class="math">\sum_{k=1}^nv^k=a_{\overline{n}|}</span>,</p><div class="math-display">(Ia)_{\overline{n}|}=\frac{1-(n+1)v^n+a_{\overline{n}|}}i=\frac{\ddot a_{\overline{n}|}-nv^n}i,</div><p>porque <span class="math">\ddot a_{\overline{n}|}=1+a_{\overline{n}|}-v^n</span> (se cambia el primer pago de la vencida al instante 0 y se quita el último). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="lab" id="08-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Suma por partes: mira cómo la fórmula de (Ia)ₙ se arma paso a paso</h3></div><p class="hint">Elige la demostración (por rebanadas o por partes con <span class="math">\Delta</span> y <span class="math">E</span>) y avanza con «Siguiente paso». Por rebanadas: la escalera de pagos, su corte en <span class="math">n</span> capas de rentas de 1, el valor de cada capa y la suma. Por partes: los términos <span class="math">k\,v^k</span>, la elección <span class="math">f(k)=k</span> y <span class="math">\Delta g=v^k</span>, la frontera y el resto. En cada paso la lectura compara la suma directa con <span class="math">(\ddot a_{\overline{n}|}-nv^n)/i</span>. Con <span class="math">n=10</span> y <span class="math">i=6\,\%</span> llegan a <span class="math">36{,}962408</span>.</p><style>
+[id="08-lab-2"] canvas{max-width:760px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Demostración
+    <select id="f8b-met">
+      <option value="reb" selected>Por rebanadas: n rentas de 1</option>
+      <option value="par">Por partes con Δ y E</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Pagos n = <output id="f8b-n-o"></output><input id="f8b-n" type="range" min="3" max="12" step="1" value="10"></label>
+  <label class="ctl">Tasa i = <output id="f8b-i-o"></output><input id="f8b-i" type="range" min="1" max="20" step="0.1" value="6"></label>
+  <label class="ctl">Paso = <output id="f8b-s-o"></output><input id="f8b-s" type="range" min="0" max="3" step="1" value="0"></label>
+</div>
+<div class="btns"><button type="button" id="f8b-ant">Paso anterior</button><button type="button" class="primary" id="f8b-sig">Siguiente paso</button></div>
+<canvas id="f8b-cv" role="img" aria-label="Gráfica de barras que cambia con el paso de la demostración de la fórmula del valor actual de la renta creciente (Ia). Por rebanadas: primero los pagos 1 a n, luego las n capas de rentas de 1, luego el valor de cada capa y por último la suma, que coincide con (ä menos n vⁿ) sobre i. Por partes: los términos k vᵏ, la elección de f y g, el término de frontera y el resto."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>pagos / capas</span><span><i style="background:var(--good)"></i>valores actuales</span><span><i style="background:var(--warm)"></i>término de frontera o corrección</span></div>
+<div class="readout texto" id="f8b-out" aria-live="polite"></div></div><div class="prose"><p>El método sirve para pagos que son un polinomio en <span class="math">k</span>. Cada vez que se aplica, baja un grado.</p></div><div class="enunciado enunciado-ejemplo" id="mf08-ej-cuadrados"><p class="enunciado-t"><b>Ejemplo 8.19</b> <span class="nombre">(pagos que crecen como k²)</span></p><p>Los pagos <span class="math">k^2</span> en el año <span class="math">k</span> suman <span class="math">\sum_{k=1}^nk^2v^k</span>. Se escribe <span class="math">k^2=k^{(2)}+k</span>, con <span class="math">k^{(2)}=k(k-1)</span>, y se aplica la suma por partes a <span class="math">k^{(2)}</span> con <span class="math">\Delta k^{(2)}=2k</span> y el mismo <span class="math">g</span>:</p><div class="math-display">\sum_{k=1}^nk(k-1)v^k=\frac{-(n+1)n\,v^{n+1}}d+\frac vd\sum_{k=1}^n2k\,v^k=\frac{2\,(Ia)_{\overline{n}|}-n(n+1)\,v^n}{i},</div><p>pues <span class="math">f(1)=1\cdot0=0</span> y no hay término de frontera inferior. Con <span class="math">n=10</span> e <span class="math">i=6\,\%</span>: <span class="math">\dfrac{2\cdot36{,}962408-110\cdot0{,}558395}{0{,}06}=208{,}3565</span>, y sumando <span class="math">(Ia)_{\overline{10}|}=36{,}9624</span> se obtiene <span class="math">\sum k^2v^k=245{,}3189</span>.</p></div><figure class="fig fig-flujo" id="08-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Diagrama de decisión para elegir la fórmula de una renta variable. Primero se pregunta cómo varían los pagos: en progresión aritmética (Ia y Da), en progresión geométrica (tasa ajustada), o con una función cualquiera (diferencias finitas). Después, si los pagos son anuales, fraccionados m veces al año o continuos, y se elige el símbolo correspondiente.">
+<defs><marker id="p08d9-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="280.0" y="14.0" width="200.0" height="44.0" rx="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="380.0" y="33.0" class="t t-s t-b" text-anchor="middle">Pagos que varían</text>
+<text x="380.0" y="50.0" class="t t-s" text-anchor="middle">¿cómo?</text>
+<path d="M380.0 58.0 L130.0 100.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#p08d9-muted)"/>
+<rect x="30.0" y="100.0" width="200.0" height="48.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="130.0" y="121.0" class="t t-s t-b" text-anchor="middle">aritmética</text>
+<text x="130.0" y="138.0" class="t t-s" text-anchor="middle">paso fijo Q</text>
+<path d="M380.0 58.0 L380.0 100.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#p08d9-muted)"/>
+<rect x="280.0" y="100.0" width="200.0" height="48.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="380.0" y="121.0" class="t t-s t-b" text-anchor="middle">geométrica</text>
+<text x="380.0" y="138.0" class="t t-s" text-anchor="middle">factor 1 + g</text>
+<path d="M380.0 58.0 L630.0 100.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#p08d9-muted)"/>
+<rect x="530.0" y="100.0" width="200.0" height="48.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="630.0" y="121.0" class="t t-s t-b" text-anchor="middle">cualquier otra</text>
+<text x="630.0" y="138.0" class="t t-s" text-anchor="middle">P(k) dada</text>
+<rect x="30.0" y="176.0" width="200.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="130.0" y="208.0" class="t t-s t-b" text-anchor="middle">(Ia)ₙ = (äₙ − n vⁿ)/i</text>
+<text x="130.0" y="225.0" class="t t-s" text-anchor="middle">(Da)ₙ = (n − aₙ)/i</text>
+<rect x="280.0" y="176.0" width="200.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<text x="380.0" y="208.0" class="t t-s t-b" text-anchor="middle">(P/(1+g)) · a<tspan style="baseline-shift:sub;font-size:72%">n|i&#x27;</tspan></text>
+<text x="380.0" y="225.0" class="t t-s" text-anchor="middle">i&#x27; = (i − g)/(1 + g)</text>
+<rect x="530.0" y="176.0" width="200.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--warm);stroke-width:1.4"/>
+<text x="630.0" y="208.0" class="t t-s t-b" text-anchor="middle">suma por partes</text>
+<text x="630.0" y="225.0" class="t t-s" text-anchor="middle">con Δ y E</text>
+<path d="M130.0 148.0 L130.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#p08d9-muted)"/>
+<path d="M380.0 148.0 L380.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#p08d9-muted)"/>
+<path d="M630.0 148.0 L630.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#p08d9-muted)"/>
+<text x="380.0" y="278.0" class="t t-b" text-anchor="middle">Si además los pagos son fraccionados o continuos:</text>
+<rect x="30.0" y="296.0" width="220.0" height="78.0" rx="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="140.0" y="332.0" class="t t-s t-b" text-anchor="middle">fraccionados m veces</text>
+<text x="140.0" y="349.0" class="t t-s" text-anchor="middle">(Ia)⁽ᵐ⁾ = (äₙ − nvⁿ)/i⁽ᵐ⁾</text>
+<rect x="270.0" y="296.0" width="220.0" height="78.0" rx="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="380.0" y="332.0" class="t t-s t-b" text-anchor="middle">escalonados continuos</text>
+<text x="380.0" y="349.0" class="t t-s" text-anchor="middle">(Iā)ₙ = (äₙ − nvⁿ)/δ</text>
+<rect x="510.0" y="296.0" width="220.0" height="78.0" rx="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="620.0" y="332.0" class="t t-s t-b" text-anchor="middle">flujo ρ(t) = t</text>
+<text x="620.0" y="349.0" class="t t-s" text-anchor="middle">(Īā)ₙ = (āₙ − nvⁿ)/δ</text>
+</svg></div><figcaption><b>Qué fórmula uso.</b> Según cómo varían los pagos: aritmética, que lleva a <span class="math">(Ia)</span> y <span class="math">(Da)</span>; geométrica, que lleva a la tasa ajustada; o cualquier otra, que se resuelve con la suma por partes. Si además los pagos se fraccionan en <span class="math">m</span> partes o son continuos, se cambia <span class="math">i</span> por <span class="math">i^{(m)}</span> o por <span class="math">\delta</span> en el denominador.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Deducir (Ia)ₙ con SymPy</h3></div><p>Vas a pedirle a SymPy que sume <span class="math">\sum k\,v^k</span> de forma simbólica, que la simplifique con <span class="math">v=1/(1+i)</span>, que la compare con la fórmula del capítulo y que calcule los valores de Emilia. Trabaja en la carpeta <code>matematica-financiera</code> del <a href="01-interes-simple.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\matematica-financiera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/matematica-financiera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>renta_creciente.py</code> dentro de <code>matematica-financiera</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Deduce (Ia)_n con SymPy y la compara con la fórmula del capítulo.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python renta_creciente.py</span>
+<span class="ln">"""</span>
+<span class="ln">import sympy as sp</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import numpy_financial as npf</span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln"></span>
+<span class="ln">k, n = sp.symbols("k n", positive=True, integer=True)</span>
+<span class="ln">v, i = sp.symbols("v i", positive=True)</span>
+<span class="ln"></span>
+<span class="ln"># 1. La suma Σ k v^k con SymPy</span>
+<span class="ln">suma = sp.summation(k * v**k, (k, 1, n))</span>
+<span class="ln">print("summation:", suma)</span>
+<span class="ln">Ia = sp.simplify(suma.subs(v, 1 / (1 + i)))</span>
+<span class="ln">print("(Ia)_n con v = 1/(1+i):", Ia)</span>
+<span class="ln"></span>
+<span class="ln"># 2. La fórmula del capítulo: (ä_n - n v^n)/i, con ä_n = (1 - v^n)/d y d = i v</span>
+<span class="ln">vv = 1 / (1 + i)</span>
+<span class="ln">a_dd = (1 - vv**n) / (i * vv)</span>
+<span class="ln">capitulo = (a_dd - n * vv**n) / i</span>
+<span class="ln">print("diferencia con la fórmula del capítulo:", sp.simplify(Ia - capitulo))</span>
+<span class="ln"></span>
+<span class="ln"># 3. Valores numéricos al 6 % y n = 10</span>
+<span class="ln">val = Ia.subs({i: sp.Rational(6, 100), n: 10})</span>
+<span class="ln">print("(Ia)_10 =", float(val))</span>
+<span class="ln">print("(Da)_10 =", float((10 - (1 - (1 / 1.06) ** 10) / 0.06) / 0.06))</span>
+<span class="ln"></span>
+<span class="ln"># 4. Los depósitos de Emilia 100, 200, ..., 1 000 con numpy-financial</span>
+<span class="ln"># (convención de signos de flujo de caja: lo que se paga es negativo)</span>
+<span class="ln">flujos = [0] + [-100 * t for t in range(1, 11)]</span>
+<span class="ln">print("VAN de los depósitos:", round(float(npf.npv(0.06, flujos)), 2))</span>
+<span class="ln"></span>
+<span class="ln"># 5. Figura: la suma crece con n y tiende a la perpetuidad 1/(i d)</span>
+<span class="ln">ns = np.arange(1, 31)</span>
+<span class="ln">y = [float(Ia.subs({i: sp.Rational(6, 100), n: int(m)})) for m in ns]</span>
+<span class="ln">plt.figure(figsize=(7, 4.2))</span>
+<span class="ln">plt.plot(ns, y, "o-")</span>
+<span class="ln">plt.axhline(1 / (0.06 * (0.06 / 1.06)), color="gray", linestyle="--", label="perpetuidad 1/(i d)")</span>
+<span class="ln">plt.xlabel("n")</span>
+<span class="ln">plt.ylabel("(Ia)_n")</span>
+<span class="ln">plt.title("Valor actual de pagos 1, 2, ..., n al 6 %")</span>
+<span class="ln">plt.legend()</span>
+<span class="ln">plt.tight_layout()</span>
+<span class="ln">plt.savefig("renta_creciente.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 47 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Ejecútalo:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python renta_creciente.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Mira la terminal y la figura <code>renta_creciente.png</code>.</span></li></ol><p><b>Qué observar:</b> <code>summation</code> devuelve una rama <code>Piecewise</code>: para <span class="math">v=1</span> la suma es <span class="math">n(n+1)/2</span>, y para <span class="math">v\neq1</span> es <span class="math">v\,(nv^{n+1}-nv^n-v^n+1)/(v-1)^2</span>, que con <span class="math">v=1/(1+i)</span> se simplifica a una fracción con <span class="math">(i+1)^n</span>. La diferencia con <span class="math">(\ddot a_{\overline{n}|}-nv^n)/i</span> da exactamente 0: es la misma fórmula escrita de otra manera. Los valores son <span class="math">(Ia)_{\overline{10}|}=36{,}962408</span> y <span class="math">(Da)_{\overline{10}|}=43{,}998549</span>. <code>npf.npv</code> da <span class="math">-3\,696{,}24</span> (negativo, porque son pagos de Emilia), igual a <span class="math">100\,(Ia)_{\overline{10}|}</span> con el signo cambiado. En la figura, <span class="math">(Ia)_{\overline{n}|}</span> crece sin pasarse de la perpetuidad <span class="math">1/(id)=294{,}44</span>.</p></div><div class="ml"><b>En la práctica</b><p><b>Cuotas que crecen y flujos que se reajustan.</b> Las cuotas de algunos créditos hipotecarios crecen por diseño en los primeros años (hipotecas de pago graduado) y los planes de ahorro programado reajustan el aporte con la inflación o el ingreso: ambos son rentas aritméticas o geométricas y el core bancario las calcula con la tasa ajustada. Una hoja de cálculo valora una renta geométrica con <code>VA(tasa_ajustada; n; -P/(1+g))</code> y una aritmética con una columna de pagos y <code>VNA</code>; en Python, <code>numpy_financial.npv(tasa, flujos)</code> suma <span class="math">\sum f(k)v^k</span> para cualquier sucesión, con el primer flujo en <span class="math">t=0</span>. El modelo de descuento de dividendos (la perpetuidad geométrica <span class="math">P/(i-g)</span>) es la base de la valoración de acciones; la regla de «crecimiento perpetuo» de los modelos de flujo de caja descontado usa la misma fórmula con <span class="math">g</span> menor que la tasa. Y las diferencias finitas están por debajo de los esquemas numéricos para ecuaciones diferenciales, de los filtros digitales (la diferencia es el filtro más simple) y de la contabilidad de series de tiempo: cada vez que se calcula la «variación de un período a otro», se aplica <span class="math">\Delta</span>.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="mf08-ejr-1"><p class="enunciado-t"><b>Ejercicio 8.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Emilia deposita <span class="math">200</span> dólares al final del primer año y sube <span class="math">50</span> cada año durante 10 años, con la tasa del 6 %. Calcula el valor actual y el valor final con la <a class="ref" href="#eq:mf08-aritmetica">(8.3)</a>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">a_{\overline{10}|}=7{,}360087</span> y <span class="math">nv^n=10\cdot0{,}558395</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\text{VA}=200\cdot7{,}360087+50\cdot\dfrac{7{,}360087-5{,}583948}{0{,}06}=1\,472{,}02+1\,480{,}12=2\,952{,}13</span> dólares, y <span class="math">\text{VF}=2\,952{,}13\cdot1{,}06^{10}=5\,286{,}82</span>. Es la suma de la renta constante de 200 y la creciente <span class="math">50,100,\dots,450</span> (que vale <span class="math">50\cdot((Ia)_{\overline{10}|}-a_{\overline{10}|})</span>).</p></details><div class="ejercicio" id="mf08-ejr-2"><p class="enunciado-t"><b>Ejercicio 8.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Demuestra con capas que <span class="math">(Da)_{\overline{n}|}=(n-a_{\overline{n}|})/i</span> y calcula el valor actual de los depósitos <span class="math">500,400,300,200,100</span> al 6 %.</p></div><details class="pista"><summary>Pista</summary><p>Escribe <span class="math">500,\dots,100</span> como <span class="math">100\,(Da)_{\overline{5}|}</span> y usa <span class="math">a_{\overline{5}|}=4{,}212364</span>.</p></details><details class="solucion"><summary>Solución</summary><p>La capa <span class="math">j</span> paga 1 en las fechas <span class="math">1,\dots,j</span> y vale <span class="math">a_{\overline{j}|}=(1-v^j)/i</span>; la suma de las capas es <span class="math">(n-a_{\overline{n}|})/i</span> (demostración del <a class="ref" href="#mf08-teo-ia">Teorema 8.3</a>). Con <span class="math">n=5</span>: <span class="math">(Da)_{\overline{5}|}=(5-4{,}212364)/0{,}06=13{,}127270</span> y <span class="math">100\,(Da)_{\overline{5}|}=1\,312{,}73</span> dólares.</p></details><div class="ejercicio" id="mf08-ejr-3"><p class="enunciado-t"><b>Ejercicio 8.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">(Is)_{\overline{n}|}=(\ddot s_{\overline{n}|}-n)/i</span> y calcula el valor final de los depósitos <span class="math">100,200,\dots,1\,000</span> de Emilia.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">(Is)=(1+i)^n(Ia)</span> y <span class="math">(1+i)^n\ddot a_{\overline{n}|}=\ddot s_{\overline{n}|}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(1+i)^n\dfrac{\ddot a_{\overline{n}|}-nv^n}{i}=\dfrac{\ddot s_{\overline{n}|}-n}{i}</span>. Con <span class="math">\ddot s_{\overline{10}|}=13{,}971643</span> el cálculo da <span class="math">(13{,}971643-10)/0{,}06=66{,}194</span>, y <span class="math">100\cdot66{,}194044=6\,619{,}40</span> dólares.</p></details><div class="ejercicio" id="mf08-ejr-4"><p class="enunciado-t"><b>Ejercicio 8.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Emilia imagina un aporte perpetuo de <span class="math">3\,600</span> dólares el primer año que se reajusta <span class="math">3\,\%</span> cada año, con la tasa del 6 %. Calcula su valor actual con la fórmula de la perpetuidad y demuestra esa fórmula desde la tasa ajustada.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\text{VA}=\frac P{1+g}\,a_{\overline{\infty}|i'}</span> y <span class="math">a_{\overline{\infty}|i'}=1/i'</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\dfrac P{1+g}\cdot\dfrac1{i'}=\dfrac P{1+g}\cdot\dfrac{1+g}{i-g}=\dfrac P{i-g}=\dfrac{3\,600}{0{,}03}=120\,000</span> dólares (la serie converge porque <span class="math">i'&gt;0</span> si <span class="math">g&lt;i</span>). Es el doble del valor de la perpetuidad sin reajuste, <span class="math">60\,000</span>.</p></details><div class="ejercicio" id="mf08-ejr-5"><p class="enunciado-t"><b>Ejercicio 8.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra la regla del producto <span class="math">\Delta(fg)=Ef\,\Delta g+g\,\Delta f</span> y úsala para calcular <span class="math">\Delta(k\,v^k)</span>. Comprueba con <span class="math">k=3</span> e <span class="math">i=6\,\%</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\Delta(k\,v^k)=(k+1)\Delta v^k+v^k\Delta k</span>, y <span class="math">\Delta v^k=-dv^k</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\Delta(kv^k)=(k+1)(-d\,v^k)+v^k\cdot1=v^k(1-d(k+1))</span>. Con <span class="math">k=3</span>: <span class="math">v^3=0{,}839619</span> y <span class="math">d=0{,}056604</span>, así que <span class="math">\Delta(3v^3)=0{,}839619\,(1-0{,}226415)=0{,}649517</span>. Directo: <span class="math">4v^4-3v^3=4\cdot0{,}792094-3\cdot0{,}839619=3{,}168374-2{,}518857=0{,}649517</span>.</p></details><div class="ejercicio" id="mf08-ejr-6"><p class="enunciado-t"><b>Ejercicio 8.6</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Deduce <span class="math">(Ia)_{\overline{n}|}</span> derivando: parte de <span class="math">\sum_{k=1}^nx^k=\dfrac{x-x^{n+1}}{1-x}</span>, deriva en <span class="math">x</span>, multiplica por <span class="math">x</span> y evalúa en <span class="math">x=v</span>.</p></div><details class="pista"><summary>Pista</summary><p>Si <span class="math">S(x)=\sum x^k</span>, entonces <span class="math">x\,S'(x)=\sum k\,x^k</span>. Deriva el cociente.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">S'(x)=\dfrac{(1-(n+1)x^n)(1-x)+(x-x^{n+1})}{(1-x)^2}=\dfrac{1-(n+1)x^n+nx^{n+1}}{(1-x)^2}</span>, así que <span class="math">\sum kx^k=\dfrac{x\,[1-(n+1)x^n+nx^{n+1}]}{(1-x)^2}</span>. Con <span class="math">x=v</span>, <span class="math">1-v=d=iv</span> y el denominador es <span class="math">i^2v^2</span>; queda <span class="math">\dfrac{1-(n+1)v^n+nv^{n+1}}{i^2v}</span>. Por otro lado, <span class="math">(\ddot a_{\overline{n}|}-nv^n)/i=\dfrac{1-v^n-n\,iv\cdot v^n}{i^2v}</span> y <span class="math">iv=1-v</span> da el mismo numerador, <span class="math">1-(n+1)v^n+nv^{n+1}</span>. <span class="math">\blacksquare</span> (La suma de potencias se deriva término a término porque es finita.)</p></details><div class="ejercicio" id="mf08-ejr-7"><p class="enunciado-t"><b>Ejercicio 8.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Un aporte continuo de <span class="math">100\,t</span> dólares por año en el instante <span class="math">t</span>, durante 10 años al 6 % efectivo, ¿cuánto vale hoy? Demuestra además la fórmula <span class="math">(\bar I\bar a)_{\overline{n}|}=(\bar a_{\overline{n}|}-nv^n)/\delta</span>.</p></div><details class="pista"><summary>Pista</summary><p>Integra por partes con <span class="math">u=t</span> y <span class="math">dw=v^t\,dt</span>.</p></details><details class="solucion"><summary>Solución</summary><p>La demostración está en la <a class="ref" href="#mf08-prop-ibar">Proposición 8.13</a>. Con <span class="math">\delta=0{,}058269</span>, <span class="math">\bar a_{\overline{10}|}=7{,}578745</span> y <span class="math">10v^{10}=5{,}583948</span> se obtiene <span class="math">(\bar I\bar a)_{\overline{10}|}=(7{,}578745-5{,}583948)/0{,}058269=34{,}234341</span>, y el aporte vale <span class="math">3\,423{,}43</span> dólares.</p></details><div class="ejercicio" id="mf08-ejr-8"><p class="enunciado-t"><b>Ejercicio 8.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra con la suma por partes que <span class="math">\sum_{k=1}^nk(k-1)v^k=\dfrac{2(Ia)_{\overline{n}|}-n(n+1)v^n}{i}</span> y calcula <span class="math">\sum_{k=1}^{10}k^2v^k</span> al 6 %.</p></div><details class="pista"><summary>Pista</summary><p>Toma <span class="math">f(k)=k(k-1)=k^{(2)}</span>, con <span class="math">\Delta f(k)=2k</span>, y <span class="math">g(k)=-v^k/d</span> como en la demostración de <span class="math">(Ia)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\sum f\Delta g=[(n+1)n\,g(n+1)-f(1)g(1)]-\sum g(k+1)\cdot2k</span>, con <span class="math">f(1)=0</span>. Como <span class="math">g(n+1)=-v^{n+1}/d</span> y <span class="math">-g(k+1)=v^{k+1}/d</span>, queda <span class="math">-\dfrac{n(n+1)v^{n+1}}d+\dfrac{2v}d\sum kv^k=\dfrac{2(Ia)-n(n+1)v^n}i</span>. Con <span class="math">n=10</span>, <span class="math">i=6\,\%</span>: <span class="math">\dfrac{73{,}924817-61{,}423}{0{,}06}=208{,}3565</span>, y <span class="math">\sum k^2v^k=208{,}3565+36{,}9624=245{,}3189</span>.</p></details><div class="ejercicio" id="mf08-ejr-9"><p class="enunciado-t"><b>Ejercicio 8.9</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Emilia deposita <span class="math">100\,k</span> dólares en el año <span class="math">k</span>, pero en 12 cuotas mensuales iguales. Calcula el valor actual con la <a class="ref" href="#mf08-prop-iam">Proposición 8.10</a> y explica por qué es <span class="math">1{,}027211</span> veces el del depósito anual.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">(Ia)^{(12)}_{\overline{10}|}=(\ddot a_{\overline{10}|}-10v^{10})/i^{(12)}</span> con <span class="math">i^{(12)}=0{,}058411</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(7{,}801692-5{,}583948)/0{,}058411=37{,}968181</span> y <span class="math">100\cdot37{,}968181=3\,796{,}82</span> dólares. Es <span class="math">\frac i{i^{(12)}}\cdot3\,696{,}24=1{,}027211\cdot3\,696{,}24=3\,796{,}82</span>: cada año, las 12 cuotas valen <span class="math">\frac i{i^{(12)}}</span> veces el pago único del fin de año, y esa razón no depende del año ni de <span class="math">k</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi renta creciente</h3></div><div class="code-copia"><pre><code>Te voy a dar una renta cuyos pagos suben una cantidad fija o un porcentaje fijo. Dime si es aritmética o geométrica, qué fórmula corresponde y si el primer pago está al final o al comienzo del año. Después calcula su valor actual con la fórmula y con la suma pago a pago, y señala el primer paso donde nuestros números se separan.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Suma por partes con otro ejemplo</h3></div><div class="code-copia"><pre><code>Explícame la suma por partes con un ejemplo distinto de $\sum k\,v^k$, por ejemplo $\sum k\,2^k$. Pídeme que yo elija $f$ y $g$ antes de seguir, y corrígeme si escojo $\Delta g=k$ en lugar de $\Delta g=2^k$. Muéstrame la analogía con la integración por partes del curso de Cálculo.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Una renta cuyos pagos crecen una cantidad fija se corta en capas de rentas constantes y vale <span class="math">(Ia)_{\overline{n}|}=(\ddot a_{\overline{n}|}-nv^n)/i</span>; una cuyos pagos crecen un porcentaje fijo es una renta constante a la tasa ajustada <span class="math">i'=(i-g)/(1+g)</span>, con perpetuidad <span class="math">P/(i-g)</span> mientras <span class="math">g&lt;i</span>. Fraccionar los pagos cambia <span class="math">i</span> por <span class="math">i^{(m)}</span> en el denominador, y hacerlos continuos lo cambia por <span class="math">\delta</span>. Debajo de todo hay un cálculo de sucesiones: <span class="math">\Delta</span> es la derivada, la suma es la integral, <span class="math">\Delta v^k=-dv^k</span> y <span class="math">k^{(r)}</span> hace de <span class="math">x^r</span>. <b>Una renta variable se reduce a rentas constantes con la suma por partes, como una integral por partes discreta.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuánto vale hoy el plan de Emilia con depósitos <span class="math">100,200,\dots,1\,000</span> al 6 %?</summary><p><span class="math">100\,(Ia)_{\overline{10}|}=3\,696{,}24</span> dólares.</p></details><details><summary>¿Qué fórmula da <span class="math">(Ia)_{\overline{n}|}</span> y cómo se prueba?</summary><p><span class="math">(\ddot a_{\overline{n}|}-nv^n)/i</span>; cortando la escalera de pagos en <span class="math">n</span> rentas de 1 que empiezan en años distintos.</p></details><details><summary>¿Por qué <span class="math">(Ia)+(Da)=(n+1)a_{\overline{n}|}</span>?</summary><p>Porque en cada fecha <span class="math">k</span> los dos pagos suman <span class="math">k+(n+1-k)=n+1</span>.</p></details><details><summary>¿Cuál es la tasa ajustada de una renta geométrica y qué pasa si <span class="math">g=i</span>?</summary><p><span class="math">i'=(i-g)/(1+g)</span>; si <span class="math">g=i</span>, <span class="math">i'=0</span> y la renta vale <span class="math">nP/(1+i)</span>.</p></details><details><summary>¿Qué fórmula tiene la perpetuidad geométrica y cuándo existe?</summary><p><span class="math">P/(i-g)</span>, solo si <span class="math">g&lt;i</span>.</p></details><details><summary>¿Qué es el operador <span class="math">E</span> y qué relación tiene con <span class="math">\Delta</span>?</summary><p><span class="math">Ef(k)=f(k+1)</span> y <span class="math">E=1+\Delta</span>.</p></details><details><summary>¿Qué dice la suma por partes?</summary><p><span class="math">\sum f\,\Delta g=[fg]-\sum g(k+1)\Delta f</span>: la integración por partes de las sumas.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es una hipoteca de pago graduado y por qué la amortización negativa puede hacer que la deuda crezca al principio?<small>Pista: busca «graduated payment mortgage negative amortization».</small></li><li>¿Qué dicen las fórmulas de Faulhaber sobre la suma de las potencias <span class="math">1^r+2^r+\dots+n^r</span> y qué relación tienen con los números de Bernoulli?<small>Pista: busca «Faulhaber's formula Bernoulli numbers sums of powers».</small></li><li>¿Cómo se calcula el precio de una acción con el modelo de Gordon cuando la tasa de crecimiento cambia por etapas?<small>Pista: busca «two-stage dividend discount model».</small></li><li>¿Qué es la transformada Z y por qué convierte la diferencia <span class="math">\Delta</span> en una multiplicación?<small>Pista: busca «Z-transform difference equation».</small></li><li>¿Qué relación hay entre las diferencias finitas y las derivadas numéricas que usan las hojas de cálculo y la ciencia de datos?<small>Pista: busca «finite difference approximation derivative forward central».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Finite_difference" target="_blank" rel="noopener">Finite difference <small>diferencias finitas, la fórmula de Newton y el paralelismo con el cálculo, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Summation_by_parts" target="_blank" rel="noopener">Summation by parts <small>la fórmula de Abel y su relación con la integración por partes, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Gordon_growth_model" target="_blank" rel="noopener">Gordon growth model <small>la perpetuidad geométrica aplicada a una acción, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Annuity" target="_blank" rel="noopener">Annuity <small>rentas constantes y variables con la notación actuarial, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/concrete.html" target="_blank" rel="noopener">SymPy: sumas y productos <small><code>summation</code> y el resto de las herramientas para sumas simbólicas, en inglés</small></a><a class="vid" href="https://numpy.org/numpy-financial/latest/" target="_blank" rel="noopener">numpy-financial <small><code>npv</code>, <code>pv</code> y <code>fv</code> con la convención de signos de flujo de caja, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,dot}=window.Lab;
+  const nf=(v,d)=>{const s=Math.abs(v).toFixed(d).replace('.',',');const p=s.split(',');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0?'−':'')+p.join(',');};
+  const usd=v=>'US$ '+nf(v,2);
+  const DEF={crec:{p:100,q:100,g:3},dec:{p:100,q:100,g:3},geo:{p:3600,q:100,g:3}};
+  const st={t:0};
+  function par(){
+    const tipo=$('#f8a-tipo').value,i=+$('#f8a-i').value/100,n=+$('#f8a-n').value,P=+$('#f8a-p').value,Q=+$('#f8a-q').value,g=+$('#f8a-g').value/100;
+    const v=1/(1+i),an=(1-Math.pow(v,n))/i,adn=an*(1+i);
+    const pago=k=>tipo==='crec'?P+(k-1)*Q:(tipo==='dec'?P+(n-k)*Q:P*Math.pow(1+g,k-1));
+    let va=0;for(let k=1;k<=n;k++)va+=pago(k)*Math.pow(v,k);
+    let cerrada,formula;
+    if(tipo==='crec'){cerrada=P*an+Q*(an-n*Math.pow(v,n))/i;formula='P·aₙ + Q·(aₙ − n vⁿ)/i';}
+    else if(tipo==='dec'){cerrada=P*an+Q*(n-adn)/i;formula='P·aₙ + Q·(n − äₙ)/i';}
+    else{const ip=(i-g)/(1+g);cerrada=P/(1+g)*(Math.abs(ip)<1e-12?n:(1-Math.pow(1+ip,-n))/ip);formula='P/(1+g) · a de n pagos a la tasa i′ = (i − g)/(1 + g)';}
+    return {tipo,i,n,P,Q,g,v,an,adn,pago,va,cerrada,formula};
+  }
+  const dibujar=canvasWidget($('#f8a-cv'),w=>w<520?0.95:0.6,(ctx,w,h)=>{
+    const P=par();ctx.clearRect(0,0,w,h);
+    const l=40,r=w-14,X=t=>l+t/P.n*(r-l);
+    const y0=h*0.2;let mx=0;for(let k=1;k<=P.n;k++)mx=Math.max(mx,P.pago(k));
+    const alto=h*0.2/(mx||1);
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(l-8,y0);ctx.lineTo(r+8,y0);ctx.stroke();
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='bottom';
+    const paso=P.n<=10?1:(P.n<=14?2:5);
+    for(let t=0;t<=P.n;t+=paso){ctx.beginPath();ctx.moveTo(X(t),y0-4);ctx.lineTo(X(t),y0+4);ctx.stroke();ctx.fillText(String(t),X(t),y0-6);}
+    const bw=Math.max(4,Math.min(26,(r-l)/P.n*0.5));
+    ctx.fillStyle=tok('--accent');
+    for(let k=1;k<=P.n;k++){const hh=P.pago(k)*alto;ctx.fillRect(X(k)-bw/2,y0,bw,hh);}
+    ctx.font='600 11px '+tok('--f-body');ctx.textAlign='center';ctx.textBaseline='top';
+    if(P.n<=12)for(let k=1;k<=P.n;k++){ctx.fillStyle=tok('--accent');ctx.fillText(nf(P.pago(k),0),X(k),y0+P.pago(k)*alto+3);}
+    const xt=X(st.t);ctx.strokeStyle=tok('--warm');ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(xt,y0-h*0.1);ctx.lineTo(xt,y0+h*0.3);ctx.stroke();dot(ctx,xt,y0-h*0.1,tok('--warm'),6);
+    const yb=h*0.96,hmax=h*0.34;let vm=0;for(let k=1;k<=P.n;k++)vm=Math.max(vm,P.pago(k)*Math.pow(P.v,k));
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(l-8,yb);ctx.lineTo(r+8,yb);ctx.stroke();
+    ctx.fillStyle=tok('--good');
+    for(let k=1;k<=P.n;k++){const vk=P.pago(k)*Math.pow(P.v,k),hh=vk/vm*hmax;ctx.fillRect(X(k)-bw/2,yb-hh,bw,hh);}
+    ctx.font='600 12px '+tok('--f-body');ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle=tok('--good');ctx.fillText('valor actual de cada pago (suma '+usd(P.va)+')',l,yb-hmax-12);
+  });
+  function leer(){
+    const P=par();
+    const T=$('#f8a-tipo').value;
+    $('#f8a-qw').classList.toggle('off',T==='geo');$('#f8a-gw').classList.toggle('off',T!=='geo');
+    $('#f8a-i-o').textContent=nf(P.i*100,1)+' %';$('#f8a-n-o').textContent=P.n;$('#f8a-p-o').textContent=usd(P.P);$('#f8a-q-o').textContent=usd(P.Q);$('#f8a-g-o').textContent=nf(P.g*100,1)+' %';
+    const t=$('#f8a-t');t.max=P.n;if(+t.value>P.n)t.value=P.n;st.t=+t.value;$('#f8a-t-o').textContent=nf(st.t,2);
+    const F=P.va*Math.pow(1+P.i,P.n),Vt=P.va*Math.pow(1+P.i,st.t);
+    let h='<span class="big">Valor actual = '+usd(P.va)+' · valor final = '+usd(F)+'</span>';
+    h+='<span>Fórmula cerrada: '+P.formula+' = '+usd(P.cerrada)+(Math.abs(P.cerrada-P.va)<1e-6*Math.max(1,P.va)?' (coincide con la suma pago a pago).':' (¡no coincide!).')+'</span>';
+    h+='<span>Valor en t = '+nf(st.t,2)+' años: '+usd(Vt)+'.</span>';
+    if(T==='geo'){const ip=(P.i-P.g)/(1+P.g);h+='<span class="'+(ip<=0?'warn':'ok')+'">Tasa ajustada i′ = '+nf(ip*100,6)+' %'+(ip<=0?': g ≥ i, los pagos crecen más rápido de lo que se descuentan.':'.')+'</span>';}
+    else{const Ia=(P.adn-P.n*Math.pow(P.v,P.n))/P.i,Da=(P.n-P.an)/P.i;h+='<span class="ok">(Ia)ₙ = '+nf(Ia,6)+' · (Da)ₙ = '+nf(Da,6)+' · aₙ = '+nf(P.an,6)+'. Con P = Q = 100 el valor actual es 100·(Ia)ₙ si crece y 100·(Da)ₙ si decrece.</span>';}
+    $('#f8a-out').innerHTML=h;dibujar();
+  }
+  $('#f8a-tipo').addEventListener('change',()=>{const d=DEF[$('#f8a-tipo').value];$('#f8a-p').value=d.p;$('#f8a-q').value=d.q;$('#f8a-g').value=d.g;leer();});
+  ['#f8a-i','#f8a-n','#f8a-p','#f8a-q','#f8a-g','#f8a-t'].forEach(s=>$(s).addEventListener('input',leer));
+  const cv=$('#f8a-cv');let arr=false;
+  function mover(e){const P=par();const rc=cv.getBoundingClientRect();const l=40,r=rc.width-14;let t=((e.clientX-rc.left)-l)/(r-l)*P.n;t=Math.max(0,Math.min(P.n,Math.round(t*20)/20));$('#f8a-t').value=t;leer();}
+  cv.addEventListener('pointerdown',e=>{arr=true;cv.setPointerCapture(e.pointerId);mover(e);});
+  cv.addEventListener('pointermove',e=>{if(arr)mover(e);});
+  cv.addEventListener('pointerup',()=>{arr=false;});cv.addEventListener('pointercancel',()=>{arr=false;});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const nf=(v,d)=>{const s=Math.abs(v).toFixed(d).replace('.',',');const p=s.split(',');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0?'−':'')+p.join(',');};
+  const usd=v=>'US$ '+nf(v,2);
+  function par(){
+    const g=+$('#f8c-g').value/100,i=+$('#f8c-i').value/100,n=+$('#f8c-n').value,P=+$('#f8c-p').value;
+    const v=1/(1+i);
+    const VA=gg=>{const ip=(i-gg)/(1+gg);return P/(1+gg)*(Math.abs(ip)<1e-12?n:(1-Math.pow(1+ip,-n))/ip);};
+    let suma=0;for(let k=1;k<=n;k++)suma+=P*Math.pow(1+g,k-1)*Math.pow(v,k);
+    return {g,i,n,P,v,VA,suma,ip:(i-g)/(1+g)};
+  }
+  const c1=canvasWidget($('#f8c-cv1'),w=>w<520?0.8:0.4,(ctx,w,h)=>{
+    const p=par();ctx.clearRect(0,0,w,h);
+    const l=44,r=w-12,bot=h-24,top=22,bw=(r-l)/p.n;
+    let mx=0;for(let k=1;k<=p.n;k++)mx=Math.max(mx,p.P*Math.pow(1+p.g,k-1));
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(l-6,bot);ctx.lineTo(r+4,bot);ctx.stroke();
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    const paso=p.n<=12?1:(p.n<=20?2:5);for(let k=1;k<=p.n;k+=paso)ctx.fillText(String(k),l+(k-1)*bw+bw/2,bot+5);
+    for(let k=1;k<=p.n;k++){const pk=p.P*Math.pow(1+p.g,k-1),vk=pk*Math.pow(p.v,k);
+      const x=l+(k-1)*bw+bw*0.1,ww=bw*0.38;
+      ctx.fillStyle=tok('--accent');ctx.globalAlpha=.85;ctx.fillRect(x,bot-(bot-top)*pk/mx,ww,(bot-top)*pk/mx);
+      ctx.fillStyle=tok('--good');ctx.fillRect(x+ww+2,bot-(bot-top)*vk/mx,ww,(bot-top)*vk/mx);ctx.globalAlpha=1;}
+    ctx.fillStyle=tok('--ink');ctx.font='600 12px '+tok('--f-body');ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('pago Pₖ (azul) y su valor actual Pₖ·vᵏ (verde), k = 1…n',l+4,2);
+  });
+  const c2=canvasWidget($('#f8c-cv2'),w=>w<520?0.7:0.34,(ctx,w,h)=>{
+    const p=par();
+    const F=frame(ctx,w,h,{x0:0,x1:0.12,y0:-0.06,y1:0.16,sx:0.02,sy:0.04,etiqueta:v=>nf(v*100,0)+' %'});
+    curve(ctx,F,gg=>(p.i-gg)/(1+gg),tok('--warm'),2.6);
+    ctx.setLineDash([4,4]);ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(F.X(p.i),F.p.t);ctx.lineTo(F.X(p.i),F.p.t+F.ph);ctx.stroke();ctx.setLineDash([]);
+    dot(ctx,F.X(p.g),F.Y(p.ip),tok('--warm'),6);
+    ctx.fillStyle=tok('--ink');ctx.font='600 12px '+tok('--f-body');ctx.textAlign='left';ctx.textBaseline='bottom';ctx.fillText('i′ = (i − g)/(1 + g) en función de g; la línea punteada es g = i',F.p.l+6,F.p.t+16);
+    ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-mono');ctx.textAlign='right';ctx.textBaseline='top';ctx.fillText('g →',F.p.l+F.pw,F.Y(0)+4);
+  });
+  function leer(){
+    const p=par();
+    $('#f8c-g-o').textContent=nf(p.g*100,1)+' %';$('#f8c-i-o').textContent=nf(p.i*100,1)+' %';$('#f8c-n-o').textContent=p.n;$('#f8c-p-o').textContent=usd(p.P);
+    const VF=p.suma*Math.pow(1+p.i,p.n);
+    let h='<span class="big">Tasa ajustada i′ = (i − g)/(1 + g) = '+nf(p.ip*100,6)+' %</span>';
+    h+='<span>Valor actual = P/(1 + g) · a a la tasa i′ = '+usd(p.VA(p.g))+' (suma pago a pago: '+usd(p.suma)+') · valor final = '+usd(VF)+'.</span>';
+    if(Math.abs(p.ip)<1e-9)h+='<span class="ok">g = i: i′ = 0, la renta vale n·P/(1 + i) = '+usd(p.n*p.P*p.v)+' y todos los pagos valen lo mismo hoy.</span>';
+    else if(p.ip<0)h+='<span class="warn">g &gt; i: i′ es negativa y los pagos valen más hoy cuanto más lejos están.</span>';
+    else h+='<span>Si la renta fuera perpetua valdría P/(i − g) = '+usd(p.P/(p.i-p.g))+'.</span>';
+    if(Math.abs(p.g-0.03)<1e-9&&Math.abs(p.i-0.06)<1e-9&&p.n===10&&p.P===3600)h+='<span class="ok">Es el aporte de Emilia que crece 3 % al año: 29 947,69 de valor actual y 53 631,76 de valor final.</span>';
+    $('#f8c-out').innerHTML=h;c1();c2();
+  }
+  ['#f8c-g','#f8c-i','#f8c-n','#f8c-p'].forEach(s=>$(s).addEventListener('input',leer));
+  $('#f8c-igual').addEventListener('click',()=>{$('#f8c-g').value=Math.min(12,+$('#f8c-i').value);leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot,arrow}=window.Lab;
+  const nf=(v,d)=>{const s=Math.abs(v).toFixed(d).replace('.',',');return (v<0?'−':'')+s;};
+  const nm=v=>Math.abs(v-Math.round(v))<1e-9?nf(v,0):nf(v,4);
+  const PRE=[k=>k*k,k=>k*k*k,k=>Math.pow(2,k),k=>3+2*k,k=>Math.pow(1/1.06,k),k=>100*k];
+  function valores(N){
+    const sel=+$('#f8d-pre').value;
+    if(sel<6){const a=[];for(let k=0;k<N;k++)a.push(PRE[sel](k));return a;}
+    const a=$('#f8d-txt').value.split(/[;\s]+/).filter(Boolean).map(t=>parseFloat(t.replace(',','.'))).filter(x=>isFinite(x));
+    return a.slice(0,9);
+  }
+  function diferencias(a){const T=[a];while(T[T.length-1].length>1){const p=T[T.length-1];T.push(p.slice(1).map((x,i)=>x-p[i]));}return T;}
+  function newton(T,x){let s=0,c=1;for(let r=0;r<T.length;r++){s+=c*T[r][0];c=c*(x-r)/(r+1);}return s;}
+  const dibujar=canvasWidget($('#f8d-cv'),w=>w<520?0.8:0.4,(ctx,w,h)=>{
+    const a=valores(+$('#f8d-n').value),N=a.length;if(N<2)return;const T=diferencias(a);const kk=Math.min(+$('#f8d-k').value,N-2);
+    const mn=Math.min(...a,0),mx=Math.max(...a),pad=(mx-mn||1)*0.18;
+    const F=frame(ctx,w,h,{x0:-0.4,x1:N-0.6,y0:mn-pad,y1:mx+pad,sx:1,etiqueta:v=>nm(v)});
+    curve(ctx,F,x=>newton(T,x),tok('--warm'),2.2,[6,4]);
+    a.forEach((y,k)=>dot(ctx,F.X(k),F.Y(y),tok('--accent'),5.5));
+    arrow(ctx,F.X(kk)+6,F.Y(a[kk])-14,F.X(kk+1)-6,F.Y(a[kk])-14,tok('--accent'),2);
+    ctx.fillStyle=tok('--accent');ctx.font='600 12px '+tok('--f-body');ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillText('E',(F.X(kk)+F.X(kk+1))/2,F.Y(a[kk])-18);
+    arrow(ctx,F.X(kk+1),F.Y(a[kk]),F.X(kk+1),F.Y(a[kk+1])+(a[kk+1]>a[kk]?6:-6),tok('--good'),3);
+    ctx.fillStyle=tok('--good');ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('Δf('+kk+') = '+nm(a[kk+1]-a[kk]),F.X(kk+1)+8,(F.Y(a[kk])+F.Y(a[kk+1]))/2);
+  });
+  function leer(){
+    const N=+$('#f8d-n').value;$('#f8d-n-o').textContent=N;
+    const a=valores(N);const sel=+$('#f8d-pre').value;
+    if(a.length<2){$('#f8d-out').innerHTML='<span class="warn">Escribe al menos dos números.</span>';$('#f8d-tab').innerHTML='';return;}
+    const K=$('#f8d-k');K.max=a.length-2;if(+K.value>a.length-2)K.value=a.length-2;const kk=+K.value;$('#f8d-k-o').textContent=kk;
+    const T=diferencias(a);
+    let t='<table><thead><tr><th>k</th>'+a.map((_,k)=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>';
+    T.forEach((row,r)=>{t+='<tr><th>'+(r?'Δ'+(r>1?'<sup>'+r+'</sup>':'')+'f':'f')+'</th>'+a.map((_,k)=>{const c=k<row.length?nm(row[k]):'';const marca=(r===0&&(k===kk||k===kk+1))||(r===1&&k===kk);return '<td'+(marca?' style="background:var(--accent-soft);color:var(--ink)"':'')+'>'+c+'</td>';}).join('')+'</tr>';});
+    t+='</tbody></table>';$('#f8d-tab').innerHTML=t;
+    let grado=-1;for(let r=1;r<T.length;r++){if(T[r].every(x=>Math.abs(x)<1e-9)){grado=r-1;break;}}
+    const ef=a[kk+1],dl=a[kk+1]-a[kk];
+    let h='<span class="big">E f('+kk+') = f('+(kk+1)+') = '+nm(ef)+' · Δf('+kk+') = '+nm(dl)+' · (1 + Δ) f('+kk+') = '+nm(a[kk]+dl)+(Math.abs(a[kk]+dl-ef)<1e-9?', igual a E f('+kk+'): E = 1 + Δ.':'')+'</span>';
+    if(grado>=0)h+='<span class="ok">La diferencia de orden '+(grado+1)+' es cero y la de orden '+grado+' es constante: la sucesión es un polinomio de grado '+grado+'.</span>';
+    else h+='<span>Ninguna diferencia se anula con estos valores: no es un polinomio de grado bajo (una exponencial tiene Δ proporcional a la sucesión).</span>';
+    if(sel===4)h+='<span>Aquí Δf(k)/f(k) = v − 1 = −d = '+nf(1/1.06-1,6)+' en toda la tabla: Δ vᵏ = −d vᵏ.</span>';
+    if(sel===2)h+='<span>Δ 2ᵏ = 2ᵏ: la exponencial de base 2 es su propia diferencia.</span>';
+    const term=[];T.forEach((row,r)=>{if(Math.abs(row[0])>1e-9)term.push(r===0?nm(row[0]):nm(row[0])+'·C(k,'+r+')');});
+    h+='<span>Newton: f(k) = '+term.join(' + ')+' (con las diferencias de la primera columna).</span>';
+    if(a.length>=4){const d3=a[3]-3*a[2]+3*a[1]-a[0];h+='<span>Δ³f(0) = f(3) − 3f(2) + 3f(1) − f(0) = '+nm(d3)+' (la tabla da '+nm(T[3][0])+'): es (E − 1)³ desarrollado con el binomio.</span>';}
+    $('#f8d-out').innerHTML=h;dibujar();
+  }
+  ['#f8d-n','#f8d-k'].forEach(s=>$(s).addEventListener('input',leer));$('#f8d-txt').addEventListener('input',()=>{$('#f8d-pre').value='6';leer();});$('#f8d-pre').addEventListener('change',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const nf=(v,d)=>{const s=Math.abs(v).toFixed(d).replace('.',',');return (v<0?'−':'')+s;};
+  const COL=['--accent','--good','--warm'];
+  function par(){
+    const n=+$('#f8b-n').value,i=+$('#f8b-i').value/100,s=+$('#f8b-s').value,met=$('#f8b-met').value;
+    const v=1/(1+i),d=1-v,an=(1-Math.pow(v,n))/i,adn=an*(1+i);
+    let directa=0;for(let k=1;k<=n;k++)directa+=k*Math.pow(v,k);
+    return {n,i,s,met,v,d,an,adn,directa,cerrada:(adn-n*Math.pow(v,n))/i};
+  }
+  const dibujar=canvasWidget($('#f8b-cv'),w=>w<520?0.8:0.46,(ctx,w,h)=>{
+    const P=par();ctx.clearRect(0,0,w,h);
+    const l=44,r=w-14,top=28,bot=h-28,n=P.n,bw=(r-l)/n;
+    const X=k=>l+(k-1)*bw;
+    let maximo;
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(l-6,bot);ctx.lineTo(r+4,bot);ctx.stroke();
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    for(let k=1;k<=n;k++)ctx.fillText(String(k),X(k)+bw/2,bot+5);
+    const barra=(k,y0,y1,color,alpha)=>{ctx.globalAlpha=alpha||1;ctx.fillStyle=color;ctx.fillRect(X(k)+3,y1,bw-6,y0-y1);ctx.globalAlpha=1;};
+    const titulo=t=>{ctx.fillStyle=tok('--ink');ctx.font='600 12px '+tok('--f-body');ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(t,l,12);};
+    if(P.met==='reb'){
+      if(P.s===0){maximo=n;titulo('Paso 0: los pagos 1, 2, …, n');
+        for(let k=1;k<=n;k++)barra(k,bot,bot-(bot-top)*k/maximo,tok('--accent'),.85);}
+      else if(P.s===1){maximo=n;titulo('Paso 1: el pago k son k bloques; la capa j (color) es una renta de 1 desde el año j');
+        const u=(bot-top)/maximo;
+        for(let k=1;k<=n;k++)for(let j=1;j<=k;j++){ctx.globalAlpha=.8;ctx.fillStyle=tok(COL[(j-1)%3]);ctx.fillRect(X(k)+3,bot-j*u+1,bw-6,u-2);ctx.globalAlpha=1;}}
+      else if(P.s===2){titulo('Paso 2: la capa j vale hoy (v^(j−1) − vⁿ)/i  (barra j)');
+        const vals=[];for(let j=1;j<=n;j++)vals.push((Math.pow(P.v,j-1)-Math.pow(P.v,n))/P.i);maximo=Math.max(...vals);
+        vals.forEach((val,j)=>{const y=bot-(bot-top)*val/maximo;barra(j+1,bot,y,tok(COL[j%3]),.85);ctx.fillStyle=tok('--ink');ctx.font='600 10px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillText(nf(val,2),X(j+1)+bw/2,y-2);});}
+      else{titulo('Paso 3: se suman las n capas (suma acumulada) y llegan a la fórmula');
+        let acum=0;const vals=[];for(let j=1;j<=n;j++){acum+=(Math.pow(P.v,j-1)-Math.pow(P.v,n))/P.i;vals.push(acum);}maximo=acum;
+        vals.forEach((val,j)=>barra(j+1,bot,bot-(bot-top)*val/maximo,tok('--good'),.85));
+        ctx.setLineDash([5,4]);ctx.strokeStyle=tok('--warm');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(l,top);ctx.lineTo(r,top);ctx.stroke();ctx.setLineDash([]);
+        ctx.fillStyle=tok('--warm');ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillText('(äₙ − n vⁿ)/i = '+nf(P.cerrada,6),r,top-2);}
+    }else{
+      if(P.s===0){titulo('Paso 0: los sumandos k·vᵏ de Σ k vᵏ');
+        const vals=[];for(let k=1;k<=n;k++)vals.push(k*Math.pow(P.v,k));maximo=Math.max(...vals);
+        vals.forEach((val,k)=>barra(k+1,bot,bot-(bot-top)*val/maximo,tok('--accent'),.85));}
+      else if(P.s===1){titulo('Paso 1: f(k) = k (azul) y Δg(k) = vᵏ (verde, otra escala); g(k) = −vᵏ/d');
+        const u=(bot-top)/n;
+        for(let k=1;k<=n;k++){ctx.globalAlpha=.8;ctx.fillStyle=tok('--accent');ctx.fillRect(X(k)+3,bot-k*u,(bw-6)/2,k*u);ctx.fillStyle=tok('--good');const hv=Math.pow(P.v,k)*(bot-top);ctx.fillRect(X(k)+3+(bw-6)/2,bot-hv,(bw-6)/2,hv);ctx.globalAlpha=1;}}
+      else if(P.s===2){titulo('Paso 2: la frontera [f g] = (v − (n+1)v^(n+1))/d es negativa');
+        const fr=(P.v-(n+1)*Math.pow(P.v,n+1))/P.d,re=(P.v/P.d)*P.an;const sc=(bot-top-30)/Math.max(Math.abs(fr),re);
+        const z=top+20;ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(l,z);ctx.lineTo(r,z);ctx.stroke();
+        ctx.globalAlpha=.85;ctx.fillStyle=tok('--warm');ctx.fillRect(l+(r-l)*0.3,z,(r-l)*0.4,Math.abs(fr)*sc);ctx.globalAlpha=1;
+        ctx.fillStyle=tok('--ink');ctx.textAlign='center';ctx.textBaseline='bottom';ctx.font='600 12px '+tok('--f-body');ctx.fillText('frontera = '+nf(fr,4)+'   (cero arriba)',l+(r-l)*0.5,z-2);}
+      else{titulo('Paso 3: resto (v/d)·aₙ (verde) menos la frontera (naranja) = (äₙ − n vⁿ)/i');
+        const fr=(P.v-(n+1)*Math.pow(P.v,n+1))/P.d,re=(P.v/P.d)*P.an;const sc=(bot-top-14)/re;
+        ctx.globalAlpha=.85;ctx.fillStyle=tok('--good');ctx.fillRect(l+(r-l)*0.3,bot-re*sc,(r-l)*0.4,re*sc);
+        ctx.fillStyle=tok('--warm');ctx.fillRect(l+(r-l)*0.3,bot-re*sc,(r-l)*0.4,Math.abs(fr)*sc);ctx.globalAlpha=1;
+        ctx.setLineDash([5,4]);ctx.strokeStyle=tok('--ink');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(l,bot-P.cerrada*sc);ctx.lineTo(r,bot-P.cerrada*sc);ctx.stroke();ctx.setLineDash([]);
+        ctx.fillStyle=tok('--ink');ctx.font='600 12px '+tok('--f-body');ctx.textAlign='left';ctx.textBaseline='middle';
+        ctx.fillText('resto '+nf(re,4)+' (toda la barra)',l+(r-l)*0.72,bot-re*sc+Math.abs(fr)*sc+16);ctx.fillText('frontera '+nf(fr,4),l+(r-l)*0.72,bot-re*sc+Math.abs(fr)*sc/2);
+        ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillText('total = (äₙ − n vⁿ)/i = '+nf(P.cerrada,6),r,bot-P.cerrada*sc-3);}
+    }
+  });
+  const T={reb:['El pago k es la suma de k unos. Colócalos como una escalera.','Parte la escalera en n capas horizontales: la capa j es una renta de 1 que empieza en el año j y termina en n.','Cada capa vale v^(j−1)·a_(n−j+1) = (v^(j−1) − vⁿ)/i, porque en el año j − 1 vale a_(n−j+1).','Suma: Σ(v^(j−1) − vⁿ)/i = (äₙ − n vⁿ)/i, pues Σ v^(j−1) = äₙ y se resta n veces vⁿ.'],
+          par:['Se quiere Σ k vᵏ con k de 1 a n.','Se elige f(k) = k y Δg(k) = vᵏ. Como Δ vᵏ = −d vᵏ, resulta g(k) = −vᵏ/d y Δf = 1.','Suma por partes: Σ f Δg = [f g] − Σ g(k+1) Δf. La frontera es (v − (n+1)v^(n+1))/d.','El resto es −Σ g(k+1) = (v/d) Σ vᵏ = (v/d) aₙ, y como d = i v, v/d = 1/i. Todo junto: (äₙ − n vⁿ)/i.']};
+  function leer(){
+    const P=par();
+    $('#f8b-n-o').textContent=P.n;$('#f8b-i-o').textContent=nf(P.i*100,1)+' %';$('#f8b-s-o').textContent=P.s;
+    let h='<span class="big">Paso '+P.s+': '+T[P.met][P.s]+'</span>';
+    h+='<span>Suma directa Σ k vᵏ = '+nf(P.directa,6)+' · fórmula (äₙ − n vⁿ)/i = '+nf(P.cerrada,6)+(Math.abs(P.directa-P.cerrada)<1e-9?' (son iguales).':' (¡distintas!).')+'</span>';
+    if(P.n===10&&Math.abs(P.i-0.06)<1e-9)h+='<span class="ok">Con n = 10 e i = 6 % sale (Ia)₁₀ = 36,962408; con depósitos de 100, 200, …, 1 000, US$ 3 696,24.</span>';
+    $('#f8b-out').innerHTML=h;dibujar();
+  }
+  ['#f8b-n','#f8b-i','#f8b-s'].forEach(s=>$(s).addEventListener('input',leer));$('#f8b-met').addEventListener('change',leer);
+  $('#f8b-sig').addEventListener('click',()=>{const s=$('#f8b-s');s.value=Math.min(3,+s.value+1);leer();});
+  $('#f8b-ant').addEventListener('click',()=>{const s=$('#f8b-s');s.value=Math.max(0,+s.value-1);leer();});
+  leer();
+})();
+</script>
+</body>
+</html>

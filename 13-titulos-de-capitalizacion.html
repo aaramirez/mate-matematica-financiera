@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Títulos de capitalización · Matemática financiera · Matemática financiera</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática del valor del dinero en el tiempo: interés y descuento simple, compuesto y continuo, la fuerza de interés, rentas ciertas constantes, fraccionadas, variables y continuas, amortización, bonos y empréstitos, duración e inmunización, títulos de capitalización y el cálculo de la tasa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="titulos-de-capitalizacion">
+<header class="topbar"><a class="brand" href="index.html">Matemática <b>financiera</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 13 DE 14</span><h1>Títulos de capitalización: primas, reservas y rescate</h1><p class="lede">Un título de capitalización es un ahorro con fecha: tú pagas primas periódicas y la entidad te promete un capital al final del plazo. ¿Cuánto debe cobrar cada año para cumplir? ¿Cuánto dinero debe tener guardado hoy para no fallar mañana, y qué te devuelve si cancelas a la mitad? Las respuestas salen de las rentas del [cap. 6](06-rentas-ciertas.html): la prima pura nace de igualar lo que se paga con lo que se promete, la **reserva matemática** se calcula mirando hacia adelante o hacia atrás, y la demostración de que los dos caminos coinciden es el corazón del capítulo.</p><p class="descargas"><a href="13-titulos-de-capitalizacion.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>En el <a href="09-sistemas-de-amortizacion.html">cap. 9</a>, el saldo de un préstamo se calculaba de dos maneras: mirando lo que falta pagar y mirando lo que ya se pagó. Aquí aparece la misma dualidad en un contrato de ahorro, solo que ahora el deudor es la entidad y lo que debe es un capital futuro. Se usan las rentas anticipadas del <a href="06-rentas-ciertas.html">cap. 6</a>, las fraccionadas del <a href="07-rentas-fraccionadas-y-continuas.html">cap. 7</a> y la tasa de descuento del <a href="05-descuento-compuesto.html">cap. 5</a>. La parte de los seguros donde el plazo depende de quién sigue con vida es de <a href="https://aaramirez.github.io/mate-matematica-actuarial/temario.html" target="_blank" rel="noopener">Matemática actuarial</a>; aquí el plazo es cierto.</p></div></section>
+<section><h2>Qué es un título de capitalización</h2><div class="analogia"><b>Imagínalo así</b><p>Imagina una alcancía con candado y fecha de apertura. Cada año metes la misma cantidad, la entidad guarda el dinero y lo hace rendir, y el día fijado te entrega un capital redondo. Si quieres abrirla antes, te devuelven una parte de lo que hay dentro. La entidad, mientras tanto, tiene una obligación: la alcancía debe contener siempre lo necesario para llegar a la meta sin que nadie ponga más.</p></div><div class="enunciado enunciado-observacion" id="mf13-emilia"><p class="enunciado-t"><b>Observación 13.1</b> <span class="nombre">(Las finanzas de Emilia)</span></p><p>Emilia Tobar quiere tener asegurados 10 000 dólares dentro de 10 años para los estudios de Lara, y no confía en su propia disciplina de ahorro. En Seguros Ejemplo contrata un título de capitalización: <b>capital 10 000, plazo 10 años, primas anuales anticipadas</b> e interés técnico del 4 %. Todo el capítulo calcula ese título.</p></div><div class="enunciado enunciado-definicion" id="mf13-titulo"><p class="enunciado-t"><b>Definición 13.2</b> <span class="nombre">(título de capitalización)</span></p><p>Un <b>título de capitalización</b> (<i>capitalization bond</i>; en otros mercados, <i>ahorro programado</i> o <i>seguro de ahorro a plazo cierto</i>) es un contrato por el que el suscriptor paga a una entidad primas periódicas durante <span class="math">n</span> períodos y la entidad se obliga a pagarle un <b>capital</b> <span class="math">C</span> al final del plazo. La entidad invierte las primas con un <b>interés técnico</b> (<i>technical interest rate</i>) <span class="math">i</span>, la tasa con la que calcula todo el contrato.</p></div><div class="prose"><p>El nombre y las reglas cambian de un país a otro, y algunos productos del mercado agregan sorteos de premios o un seguro de vida. El curso estudia solo el núcleo de ahorro con plazo cierto, que es lo que determina las primas y las reservas. Hay tres cantidades que no se deben confundir:</p><ul><li>la <b>prima</b> (<i>premium</i>), lo que paga el suscriptor en cada fecha;</li><li>la <b>reserva</b> (<i>reserve</i>), lo que la entidad debe tener separado en cada fecha para poder cumplir;</li><li>el <b>rescate</b> (<i>surrender value</i>), lo que la entidad devuelve si el suscriptor cancela antes del plazo.</li></ul></div><figure class="fig fig-esquema" id="13-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Esquema de un título de capitalización: Emilia paga una prima al inicio de cada año a Seguros Ejemplo, la entidad la invierte en una reserva al 4 por ciento, y al final del año 10 le devuelve el capital de 10 000 dólares; si cancela antes, recibe el valor de rescate.">
+<defs><marker id="mf13d1-a-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--accent)"/></marker><marker id="mf13d1-a-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--good)"/></marker><marker id="mf13d1-a-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--warm)"/></marker></defs>
+<rect x="30.0" y="70.0" width="170.0" height="90.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="115.0" y="103.5" class="t t-b" text-anchor="middle">Emilia</text>
+<text x="115.0" y="119.5" class="t t-s" text-anchor="middle">suscriptora</text>
+<text x="115.0" y="135.5" class="t t-s" text-anchor="middle">elige capital y plazo</text>
+<rect x="560.0" y="70.0" width="170.0" height="90.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="645.0" y="103.5" class="t t-b" text-anchor="middle">Emilia</text>
+<text x="645.0" y="119.5" class="t t-s" text-anchor="middle">cobra el capital</text>
+<text x="645.0" y="135.5" class="t t-s" text-anchor="middle">10 000 al año 10</text>
+<rect x="250.0" y="40.0" width="260.0" height="150.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="380.0" y="103.5" class="t t-b" text-anchor="middle">Seguros Ejemplo</text>
+<text x="380.0" y="119.5" class="t t-s" text-anchor="middle">invierte las primas</text>
+<text x="380.0" y="135.5" class="t t-s" text-anchor="middle">al 4 % técnico</text>
+<rect x="280.0" y="125.0" width="200.0" height="48.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="380.0" y="146.0" class="t t-b" text-anchor="middle">Reserva matemática</text>
+<text x="380.0" y="164.0" class="t t-s t-m" text-anchor="middle">lo que debe tener hoy</text>
+<line x1="200.0" y1="105.0" x2="250.0" y2="105.0" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#mf13d1-a-acc)"/>
+<text x="225.0" y="92.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">prima</text>
+<line x1="510.0" y1="105.0" x2="560.0" y2="105.0" style="stroke:var(--good);stroke-width:2.4" marker-end="url(#mf13d1-a-good)"/>
+<text x="535.0" y="92.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">capital</text>
+<text x="115.0" y="188.0" class="t t-s t-m" text-anchor="middle">10 primas anticipadas</text>
+<text x="115.0" y="203.0" class="t t-s t-m" text-anchor="middle">de 800,87 (años 0 a 9)</text>
+<line x1="115.0" y1="215.0" x2="115.0" y2="262.0" style="stroke:var(--warm);stroke-width:1.6;stroke-dasharray:5 4"/>
+<path d="M115 262 L380 262 L380 195" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:5 4" marker-end="url(#mf13d1-a-warm)"/>
+<text x="250.0" y="280.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">si cancela antes: valor de rescate (una parte de la reserva)</text>
+<text x="380.0" y="312.0" class="t t-s t-m" text-anchor="middle">El título es un ahorro obligatorio con fecha: la entidad promete un capital y cobra primas para sostenerlo.</text>
+</svg></div><figcaption><b>El título de capitalización.</b> Emilia paga una prima al comienzo de cada año; Seguros Ejemplo las invierte en la reserva matemática al 4 % técnico y, al final del año 10, le entrega el capital de 10 000. Si Emilia cancela antes, la flecha punteada la lleva al valor de rescate, que es una parte de la reserva.</figcaption></figure><div class="prose"><p>La línea de tiempo del título es la de cualquier renta anticipada: <span class="math">n</span> pagos al comienzo de cada año, en los instantes <span class="math">0,1,\dots,n-1</span>, y un cobro al final del año <span class="math">n</span>.</p></div><figure class="fig fig-esquema" id="13-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Línea de tiempo del título: diez primas de 800,87 dólares pagadas al inicio de los años 0 a 9, flechas hacia abajo, y el capital de 10 000 dólares cobrado al final del año 10, flecha hacia arriba. Las primas suman 8 008,74 y los intereses del 4 por ciento aportan 1 991,26.">
+<defs><marker id="mf13d2-a-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--accent)"/></marker><marker id="mf13d2-a-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--good)"/></marker><marker id="mf13d2-a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--ink)"/></marker></defs>
+<line x1="40.0" y1="170.0" x2="725.0" y2="170.0" style="stroke:var(--ink);stroke-width:1.6" marker-end="url(#mf13d2-a-ink)"/>
+<line x1="70.0" y1="166.0" x2="70.0" y2="174.0" style="stroke:var(--ink);stroke-width:1.2"/>
+<text x="70.0" y="160.0" class="t t-s t-m" text-anchor="middle">0</text>
+<line x1="70.0" y1="174.0" x2="70.0" y2="240.0" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#mf13d2-a-acc)"/>
+<text x="70.0" y="258.0" class="t t-s" text-anchor="middle" style="fill:var(--accent)">800,87</text>
+<line x1="132.0" y1="166.0" x2="132.0" y2="174.0" style="stroke:var(--ink);stroke-width:1.2"/>
+<text x="132.0" y="160.0" class="t t-s t-m" text-anchor="middle">1</text>
+<line x1="132.0" y1="174.0" x2="132.0" y2="240.0" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#mf13d2-a-acc)"/>
+<text x="132.0" y="258.0" class="t t-s" text-anchor="middle" style="fill:var(--accent)">800,87</text>
+<line x1="194.0" y1="166.0" x2="194.0" y2="174.0" style="stroke:var(--ink);stroke-width:1.2"/>
+<text x="194.0" y="160.0" class="t t-s t-m" text-anchor="middle">2</text>
+<line x1="194.0" y1="174.0" x2="194.0" y2="240.0" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#mf13d2-a-acc)"/>
+<text x="194.0" y="258.0" class="t t-s" text-anchor="middle" style="fill:var(--accent)">800,87</text>
+<line x1="256.0" y1="166.0" x2="256.0" y2="174.0" style="stroke:var(--ink);stroke-width:1.2"/>
+<text x="256.0" y="160.0" class="t t-s t-m" text-anchor="middle">3</text>
+<line x1="256.0" y1="174.0" x2="256.0" y2="240.0" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#mf13d2-a-acc)"/>
+<text x="256.0" y="258.0" class="t t-s" text-anchor="middle" style="fill:var(--accent)">800,87</text>
+<line x1="318.0" y1="166.0" x2="318.0" y2="174.0" style="stroke:var(--ink);stroke-width:1.2"/>
+<text x="318.0" y="160.0" class="t t-s t-m" text-anchor="middle">4</text>
+<line x1="318.0" y1="174.0" x2="318.0" y2="240.0" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#mf13d2-a-acc)"/>
+<text x="318.0" y="258.0" class="t t-s" text-anchor="middle" style="fill:var(--accent)">800,87</text>
+<line x1="380.0" y1="166.0" x2="380.0" y2="174.0" style="stroke:var(--ink);stroke-width:1.2"/>
+<text x="380.0" y="160.0" class="t t-s t-m" text-anchor="middle">5</text>
+<line x1="380.0" y1="174.0" x2="380.0" y2="240.0" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#mf13d2-a-acc)"/>
+<text x="380.0" y="258.0" class="t t-s" text-anchor="middle" style="fill:var(--accent)">800,87</text>
+<line x1="442.0" y1="166.0" x2="442.0" y2="174.0" style="stroke:var(--ink);stroke-width:1.2"/>
+<text x="442.0" y="160.0" class="t t-s t-m" text-anchor="middle">6</text>
+<line x1="442.0" y1="174.0" x2="442.0" y2="240.0" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#mf13d2-a-acc)"/>
+<text x="442.0" y="258.0" class="t t-s" text-anchor="middle" style="fill:var(--accent)">800,87</text>
+<line x1="504.0" y1="166.0" x2="504.0" y2="174.0" style="stroke:var(--ink);stroke-width:1.2"/>
+<text x="504.0" y="160.0" class="t t-s t-m" text-anchor="middle">7</text>
+<line x1="504.0" y1="174.0" x2="504.0" y2="240.0" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#mf13d2-a-acc)"/>
+<text x="504.0" y="258.0" class="t t-s" text-anchor="middle" style="fill:var(--accent)">800,87</text>
+<line x1="566.0" y1="166.0" x2="566.0" y2="174.0" style="stroke:var(--ink);stroke-width:1.2"/>
+<text x="566.0" y="160.0" class="t t-s t-m" text-anchor="middle">8</text>
+<line x1="566.0" y1="174.0" x2="566.0" y2="240.0" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#mf13d2-a-acc)"/>
+<text x="566.0" y="258.0" class="t t-s" text-anchor="middle" style="fill:var(--accent)">800,87</text>
+<line x1="628.0" y1="166.0" x2="628.0" y2="174.0" style="stroke:var(--ink);stroke-width:1.2"/>
+<text x="628.0" y="160.0" class="t t-s t-m" text-anchor="middle">9</text>
+<line x1="628.0" y1="174.0" x2="628.0" y2="240.0" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#mf13d2-a-acc)"/>
+<text x="628.0" y="258.0" class="t t-s" text-anchor="middle" style="fill:var(--accent)">800,87</text>
+<line x1="690.0" y1="166.0" x2="690.0" y2="174.0" style="stroke:var(--ink);stroke-width:1.2"/>
+<text x="690.0" y="160.0" class="t t-s t-m" text-anchor="middle">10</text>
+<line x1="690.0" y1="148.0" x2="690.0" y2="60.0" style="stroke:var(--good);stroke-width:3" marker-end="url(#mf13d2-a-good)"/>
+<text x="690.0" y="50.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">capital 10 000</text>
+<text x="725.0" y="190.0" class="t t-s t-m" text-anchor="end">años</text>
+<rect x="70.0" y="262.0" width="620.0" height="46.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="380.0" y="282.0" class="t t-b" text-anchor="middle">Primas: 10 × 800,87 = 8 008,74</text>
+<text x="380.0" y="300.0" class="t t-s t-m" text-anchor="middle">Intereses técnicos: 10 000 − 8 008,74 = 1 991,26</text>
+<text x="74.0" y="80.0" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">Emilia paga</text>
+<text x="74.0" y="96.0" class="t t-s t-m" text-anchor="start">(anticipado)</text>
+</svg></div><figcaption><b>La línea de tiempo del título de Emilia.</b> Diez primas de 800,87 dólares, flechas hacia abajo en los años 0 a 9, y el capital de 10 000, flecha hacia arriba, en el año 10. Las primas suman 8 008,74; los 1 991,26 de diferencia los ponen los intereses técnicos.</figcaption></figure></section>
+<section><h2>Primas anuales y fraccionadas, puras y comerciales</h2><div class="prose"><p>La <b>prima pura</b> (<i>net premium</i>) es la que hace justo el contrato por sí solo: la que, acumulada con el interés técnico, forma exactamente el capital. No incluye gastos ni ganancia de la entidad.</p></div><div class="enunciado enunciado-definicion" id="mf13-pura"><p class="enunciado-t"><b>Definición 13.3</b> <span class="nombre">(prima pura anual)</span></p><p>Con primas anuales anticipadas, la <b>prima pura</b> <span class="math">P</span> cumple la <b>ecuación de equivalencia</b> (<i>equivalence principle</i>): el valor de las <span class="math">n</span> primas en el año <span class="math">n</span> es el capital,</p><div class="math-display" id="eq:mf13-pura">P\,\ddot s_{\overline{n}|}=C,\qquad\text{es decir,}\qquad P=\frac{C}{\ddot s_{\overline n|}}=\frac{C\,d}{(1+i)^n-1}.\tag{13.1}</div><p>Llevada al año 0, la misma igualdad dice <span class="math">P\,\ddot a_{\overline n|}=C\,v^n</span>: el valor actual de las primas es el valor actual del capital.</p></div><div class="prose"><p>En el título de Emilia, <span class="math">\ddot a_{\overline{10}|}=8{,}435332</span> y <span class="math">\ddot s_{\overline{10}|}=\ddot a_{\overline{10}|}(1{,}04)^{10}=12{,}486351</span>, así que</p><div class="math-display">P=\frac{10\,000}{12{,}486351}=800{,}87\ \text{dólares}.</div><p>Emilia paga 10 veces 800,87, o sea 8 008,74, y cobra 10 000: la diferencia, 1 991,26, es el interés que la entidad promete.</p><h3>Primas fraccionadas</h3><p>Muchos suscriptores prefieren pagar cada mes: es la <b>prima fraccionada</b> (<i>premium payable in instalments</i>). Con <span class="math">m</span> cuotas iguales por año, cada una de <span class="math">P^{(m)}/m</span> y anticipadas, la ecuación de equivalencia usa la renta fraccionada del <a href="07-rentas-fraccionadas-y-continuas.html">cap. 7</a>: <span class="math">P^{(m)}\,\ddot s^{(m)}_{\overline n|}=C</span>.</p></div><div class="enunciado enunciado-proposicion" id="mf13-fracc"><p class="enunciado-t"><b>Proposición 13.4</b> <span class="nombre">(prima fraccionada)</span></p><p>La prima anual pagada en <span class="math">m</span> cuotas anticipadas es</p><div class="math-display" id="eq:mf13-fracc">P^{(m)}=\frac{C}{\ddot s^{(m)}_{\overline n|}}=P\,\frac{d^{(m)}}{d},\tag{13.2}</div><p>donde <span class="math">d^{(m)}=m\,(1-v^{1/m})</span> es la tasa nominal de descuento del <a href="05-descuento-compuesto.html">cap. 5</a>. Como <span class="math">d^{(m)}&gt;d</span> cuando <span class="math">m&gt;1</span>, pagar más seguido cuesta, en total, más por año.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf13-fracc">Proposición 13.4</a></summary><p>Por el <a href="07-rentas-fraccionadas-y-continuas.html">cap. 7</a>, <span class="math">\ddot a^{(m)}_{\overline n|}=(1-v^n)/d^{(m)}</span>, mientras que <span class="math">\ddot a_{\overline n|}=(1-v^n)/d</span>. Llevar cada renta al año <span class="math">n</span> multiplica por el mismo factor <span class="math">(1+i)^n</span>, así que <span class="math">\ddot s^{(m)}_{\overline n|}=(1-v^n)(1+i)^n/d^{(m)}</span> y <span class="math">\ddot s_{\overline n|}=(1-v^n)(1+i)^n/d</span>. Dividir <span class="math">C</span> por cada una da</p><div class="math-display">\frac{P^{(m)}}{P}=\frac{\ddot s_{\overline n|}}{\ddot s^{(m)}_{\overline n|}}=\frac{d^{(m)}}{d}.</div><p>La desigualdad <span class="math">d^{(m)}&gt;d</span> es la cadena <span class="math">i&gt;i^{(m)}&gt;\delta&gt;d^{(m)}&gt;d</span> del <a href="05-descuento-compuesto.html">cap. 5</a>, donde <span class="math">d=d^{(1)}</span> es el primer valor de una sucesión que crece con <span class="math">m</span> hacia <span class="math">\delta</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="mf13-ej-fracc"><p class="enunciado-t"><b>Ejemplo 13.5</b> <span class="nombre">(pagar por semestre, trimestre o mes)</span></p><p>Con <span class="math">d=0{,}038462</span>: para <span class="math">m=2</span>, <span class="math">d^{(2)}=0{,}038839</span> y <span class="math">P^{(2)}=808{,}73</span> (dos cuotas de 404,36); para <span class="math">m=4</span>, <span class="math">d^{(4)}=0{,}039029</span> y <span class="math">P^{(4)}=812{,}69</span> (cuotas de 203,17); para <span class="math">m=12</span>, <span class="math">d^{(12)}=0{,}039157</span> y <span class="math">P^{(12)}=815{,}35</span> (cuotas de 67,95). Pagar cada mes cuesta 14,48 dólares más al año que pagar de una vez, un 1,8 %, porque cada cuota llega más tarde en promedio y la entidad necesita compensarlo.</p></div><div class="prose"><h3>Prima pura y prima comercial</h3><p>La entidad no vive de la prima pura: tiene gastos de venderla, de administrarla y de cobrarla, y busca una utilidad. La <b>prima comercial</b> (<i>gross premium</i>) <span class="math">P'</span> agrega esos <b>recargos</b> (<i>loadings</i>). Si el recargo es una fracción <span class="math">r</span> de la prima comercial, la parte que queda para el ahorro es el resto:</p><div class="math-display" id="eq:mf13-comercial">P'(1-r)=P\qquad\Longrightarrow\qquad P'=\frac{P}{1-r}.\tag{13.3}</div></div><div class="enunciado enunciado-ejemplo" id="mf13-ej-comercial"><p class="enunciado-t"><b>Ejemplo 13.6</b> <span class="nombre">(la prima comercial de Emilia)</span></p><p>Con un recargo del 8 % sobre la prima comercial, <span class="math">P'=800{,}8745/0{,}92=870{,}52</span> dólares, de los cuales 69,64 son recargo (los redondeos hacen que la suma salga un centavo distinta). Si el 8 % se aplicara sobre la prima <i>pura</i>, sería <span class="math">P\cdot1{,}08=864{,}94</span>: la base del porcentaje importa, y por eso el contrato debe decir sobre cuál se calcula. Con recargo del 10 % sobre la comercial: <span class="math">P'=889{,}86</span>.</p></div><figure class="fig fig-comparacion" id="13-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Dos paneles. A la izquierda, la prima comercial de 870,52 dólares como barra apilada: la prima pura de 800,87 y el recargo de 69,64, que es el 8 por ciento de la comercial. A la derecha, el total anual de la prima pura según se pague en 1, 2, 4 o 12 cuotas: 800,87, 808,73, 812,69 y 815,35.">
+<text x="120.0" y="30.0" class="t t-b" text-anchor="middle">Prima anual: pura y comercial</text>
+<rect x="70.0" y="94.2" width="100.0" height="195.8" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="70.0" y="77.2" width="100.0" height="17.0" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="120.0" y="196.1" class="t t-s t-b" text-anchor="middle">pura 800,87</text>
+<text x="120.0" y="69.2" class="t t-s t-b" text-anchor="middle">comercial 870,52</text>
+<text x="120.0" y="89.7" class="t t-xs" text-anchor="middle">recargo 69,64</text>
+<line x1="60.0" y1="290.0" x2="330.0" y2="290.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="200.0" y="190.0" class="t t-s t-m" text-anchor="start">recargo = 8 % de la</text>
+<text x="200.0" y="205.0" class="t t-s t-m" text-anchor="start">prima comercial:</text>
+<text x="200.0" y="220.0" class="t t-s t-b" text-anchor="start">P′ = P / (1 − 0,08)</text>
+<text x="560.0" y="30.0" class="t t-b" text-anchor="middle">Total anual de la prima pura según las cuotas</text>
+<rect x="400.0" y="180.9" width="60.0" height="109.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="430.0" y="173.9" class="t t-s t-b" text-anchor="middle">800,87</text>
+<text x="430.0" y="307.0" class="t t-s t-m" text-anchor="middle">1 cuota</text>
+<rect x="485.0" y="143.5" width="60.0" height="146.5" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="515.0" y="136.5" class="t t-s t-b" text-anchor="middle">808,73</text>
+<text x="515.0" y="307.0" class="t t-s t-m" text-anchor="middle">2 cuotas</text>
+<rect x="570.0" y="124.7" width="60.0" height="165.3" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="600.0" y="117.7" class="t t-s t-b" text-anchor="middle">812,69</text>
+<text x="600.0" y="307.0" class="t t-s t-m" text-anchor="middle">4 cuotas</text>
+<rect x="655.0" y="112.1" width="60.0" height="177.9" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="685.0" y="105.1" class="t t-s t-b" text-anchor="middle">815,35</text>
+<text x="685.0" y="307.0" class="t t-s t-m" text-anchor="middle">12 cuotas</text>
+<line x1="390.0" y1="290.0" x2="735.0" y2="290.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="560.0" y="325.0" class="t t-s t-m" text-anchor="middle">El eje no parte de cero: la diferencia es chica (1,8 % con 12 cuotas)</text>
+</svg></div><figcaption><b>Prima pura, comercial y fraccionada.</b> A la izquierda, la prima comercial de 870,52 como barra apilada: 800,87 de prima pura y 69,64 de recargo (el 8 % de la comercial). A la derecha, el total anual de la prima pura según se pague en 1, 2, 4 o 12 cuotas: 800,87, 808,73, 812,69 y 815,35. El eje de la derecha no parte de cero.</figcaption></figure><div class="lab" id="13-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Prima pura y comercial: agrega los recargos y mira la diferencia acumularse en la línea de tiempo</h3></div><p class="hint">Arriba, las diez primas como barras que cuelgan de la línea de tiempo: la parte pura en azul y el recargo en naranja. Abajo, el valor acumulado a cada fecha de las primas puras y de las comerciales, con la diferencia sombreada. Mueve el recargo (de 0 a 20 %) y el plazo, y arrastra la línea vertical, la fecha de valoración, con el ratón o el dedo, o con el deslizador. La lectura da las dos primas, lo acumulado a la fecha y los recargos pagados.</p><style>
+[id="13-lab-2"] canvas{max-width:760px;margin:0 auto;touch-action:pan-y;cursor:ew-resize}
+</style>
+<div class="ctls">
+  <label class="ctl">Recargo sobre la prima comercial = <output id="f13b-r-o"></output><input id="f13b-r" type="range" min="0" max="20" step="0.5" value="8"></label>
+  <label class="ctl">Plazo n = <output id="f13b-n-o"></output><input id="f13b-n" type="range" min="5" max="15" step="1" value="10"></label>
+  <label class="ctl">Fecha de valoración (año) = <output id="f13b-t-o"></output><input id="f13b-t" type="range" min="0" max="10" step="0.1" value="5"></label>
+</div>
+<canvas id="f13b-cv" role="img" aria-label="Línea de tiempo con las primas anuales anticipadas: cada barra hacia abajo tiene la parte pura en azul y el recargo en naranja. Debajo, el valor acumulado de las primas puras y de las comerciales hasta cada fecha, y la diferencia sombreada. Una línea vertical, la fecha de valoración, se arrastra con el ratón o el dedo, o con el deslizador."></canvas>
+<p class="hint">Arrastra la línea vertical o usa el deslizador. A la fecha elegida se llevan, con el 4 % técnico, las primas pagadas antes de esa fecha.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>prima pura</span><span><i style="background:var(--warm)"></i>recargo</span><span><i style="background:var(--good)"></i>capital 10 000</span></div>
+<div class="readout texto" id="f13b-out" aria-live="polite"></div></div><div class="prose"><p>Fíjate en que el recargo no financia el capital: lo que se acumula en la reserva es la prima pura. El recargo paga los costos y la utilidad, de modo que la reserva de la sección siguiente se calcula siempre con <span class="math">P</span> y no con <span class="math">P'</span>.</p></div></section>
+<section><h2>La reserva matemática: método prospectivo</h2><div class="prose"><p>Después de pagar <span class="math">k</span> primas, Emilia está a mitad de camino. ¿Cuánto debe tener Seguros Ejemplo guardado para poder cumplir? La respuesta natural mira hacia adelante: la entidad debe entregar <span class="math">C</span> en el año <span class="math">n</span> y todavía cobrará las primas que faltan. Lo que le falta poner de su bolsillo, llevado al año <span class="math">k</span>, es la reserva.</p></div><div class="enunciado enunciado-definicion" id="mf13-prospectiva"><p class="enunciado-t"><b>Definición 13.7</b> <span class="nombre">(reserva prospectiva)</span></p><p>La <b>reserva matemática prospectiva</b> (<i>prospective reserve</i>) al final del año <span class="math">k</span>, justo antes de que venza la prima siguiente, es el valor actual en <span class="math">k</span> de lo prometido menos el valor actual en <span class="math">k</span> de lo que falta por cobrar:</p><div class="math-display" id="eq:mf13-prospectiva">{}_kV=C\,v^{\,n-k}-P\,\ddot a_{\overline{n-k}|},\qquad k=0,1,\dots,n.\tag{13.4}</div></div><div class="prose"><p>La prima que vence en el instante <span class="math">k</span> cuenta entre las que faltan: por eso aparece <span class="math">\ddot a_{\overline{n-k}|}</span>, que tiene <span class="math">n-k</span> pagos, el primero en <span class="math">k</span>. Dos valores extremos se leen en seguida. Para <span class="math">k=0</span>, la ecuación de equivalencia <a class="ref" href="#mf13-pura">Definición 13.3</a> dice <span class="math">C\,v^n=P\,\ddot a_{\overline n|}</span>, así que <span class="math">{}_0V=0</span>: un título justo empieza sin reserva. Para <span class="math">k=n</span> no faltan primas y <span class="math">{}_nV=C</span>: al final la reserva es el capital que se paga.</p></div><div class="enunciado enunciado-ejemplo" id="mf13-ej-prosp"><p class="enunciado-t"><b>Ejemplo 13.8</b> <span class="nombre">(la reserva de Emilia en el año 3)</span></p><p>Con <span class="math">n-k=7</span>: <span class="math">v^7=0{,}759918</span> y <span class="math">\ddot a_{\overline7|}=6{,}242137</span>. Entonces</p><div class="math-display">{}_3V=10\,000\cdot0{,}759918-800{,}87\cdot6{,}242137=7\,599{,}18-4\,999{,}17=2\,600{,}01.</div><p>Seguros Ejemplo debe tener 2 600,01 dólares apartados por el título de Emilia al final del año 3, aunque ella haya puesto solo <span class="math">3\cdot800{,}87=2\,402{,}62</span>.</p></div><div class="prose"><p>Calculada año tras año, la reserva de Emilia (con <span class="math">P</span> sin redondear) es</p><div class="tbl"><table><thead><tr><th>año <span class="math">k</span></th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody><tr><td><span class="math">{}_kV</span></td><td>0</td><td>832,91</td><td>1 699,14</td><td>2 600,01</td><td>3 536,92</td><td>4 511,31</td><td>5 524,67</td><td>6 578,56</td><td>7 674,62</td><td>8 814,51</td><td>10 000</td></tr></tbody></table></div></div><figure class="fig fig-comparacion" id="13-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Barras apiladas de la reserva al final de cada año del 0 al 10: primas acumuladas y, encima, los intereses ganados. La reserva sube de 0 a 832,91; 1 699,14; 2 600,01; 3 536,92; 4 511,31; 5 524,67; 6 578,56; 7 674,62; 8 814,51 y 10 000 dólares al año 10.">
+<line x1="60.0" y1="290.0" x2="720.0" y2="290.0" style="stroke:var(--grid);stroke-width:1"/>
+<text x="54.0" y="294.0" class="t t-s t-m" text-anchor="end">0</text>
+<line x1="60.0" y1="222.5" x2="720.0" y2="222.5" style="stroke:var(--grid);stroke-width:1"/>
+<text x="54.0" y="226.5" class="t t-s t-m" text-anchor="end">2 500</text>
+<line x1="60.0" y1="155.0" x2="720.0" y2="155.0" style="stroke:var(--grid);stroke-width:1"/>
+<text x="54.0" y="159.0" class="t t-s t-m" text-anchor="end">5 000</text>
+<line x1="60.0" y1="87.5" x2="720.0" y2="87.5" style="stroke:var(--grid);stroke-width:1"/>
+<text x="54.0" y="91.5" class="t t-s t-m" text-anchor="end">7 500</text>
+<line x1="60.0" y1="20.0" x2="720.0" y2="20.0" style="stroke:var(--grid);stroke-width:1"/>
+<text x="54.0" y="24.0" class="t t-s t-m" text-anchor="end">10 000</text>
+<line x1="90.0" y1="290.0" x2="90.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="90.0" y="307.0" class="t t-s t-m" text-anchor="middle">0</text>
+<line x1="150.0" y1="290.0" x2="150.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="150.0" y="307.0" class="t t-s t-m" text-anchor="middle">1</text>
+<line x1="210.0" y1="290.0" x2="210.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="210.0" y="307.0" class="t t-s t-m" text-anchor="middle">2</text>
+<line x1="270.0" y1="290.0" x2="270.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="270.0" y="307.0" class="t t-s t-m" text-anchor="middle">3</text>
+<line x1="330.0" y1="290.0" x2="330.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="330.0" y="307.0" class="t t-s t-m" text-anchor="middle">4</text>
+<line x1="390.0" y1="290.0" x2="390.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="390.0" y="307.0" class="t t-s t-m" text-anchor="middle">5</text>
+<line x1="450.0" y1="290.0" x2="450.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="450.0" y="307.0" class="t t-s t-m" text-anchor="middle">6</text>
+<line x1="510.0" y1="290.0" x2="510.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="510.0" y="307.0" class="t t-s t-m" text-anchor="middle">7</text>
+<line x1="570.0" y1="290.0" x2="570.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="570.0" y="307.0" class="t t-s t-m" text-anchor="middle">8</text>
+<line x1="630.0" y1="290.0" x2="630.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="630.0" y="307.0" class="t t-s t-m" text-anchor="middle">9</text>
+<line x1="690.0" y1="290.0" x2="690.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="690.0" y="307.0" class="t t-s t-m" text-anchor="middle">10</text>
+<line x1="60.0" y1="290.0" x2="720.0" y2="290.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<line x1="60.0" y1="20.0" x2="60.0" y2="290.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="390.0" y="323.0" class="t t-s t-m" text-anchor="middle">año k (final del año)</text>
+<text x="90.0" y="284.0" class="t t-xs" text-anchor="middle">0</text>
+<rect x="130.0" y="268.4" width="40.0" height="21.6" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="130.0" y="267.5" width="40.0" height="0.9" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="150.0" y="261.5" class="t t-xs" text-anchor="middle">833</text>
+<rect x="190.0" y="246.8" width="40.0" height="43.2" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="190.0" y="244.1" width="40.0" height="2.6" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="210.0" y="238.1" class="t t-xs" text-anchor="middle">1 699</text>
+<rect x="250.0" y="225.1" width="40.0" height="64.9" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="250.0" y="219.8" width="40.0" height="5.3" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="270.0" y="213.8" class="t t-xs" text-anchor="middle">2 600</text>
+<rect x="310.0" y="203.5" width="40.0" height="86.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="310.0" y="194.5" width="40.0" height="9.0" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="330.0" y="188.5" class="t t-xs" text-anchor="middle">3 537</text>
+<rect x="370.0" y="181.9" width="40.0" height="108.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="370.0" y="168.2" width="40.0" height="13.7" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="390.0" y="162.2" class="t t-xs" text-anchor="middle">4 511</text>
+<rect x="430.0" y="160.3" width="40.0" height="129.7" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="430.0" y="140.8" width="40.0" height="19.4" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="450.0" y="134.8" class="t t-xs" text-anchor="middle">5 525</text>
+<rect x="490.0" y="138.6" width="40.0" height="151.4" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="490.0" y="112.4" width="40.0" height="26.3" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="510.0" y="106.4" class="t t-xs" text-anchor="middle">6 579</text>
+<rect x="550.0" y="117.0" width="40.0" height="173.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="550.0" y="82.8" width="40.0" height="34.2" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="570.0" y="76.8" class="t t-xs" text-anchor="middle">7 675</text>
+<rect x="610.0" y="95.4" width="40.0" height="194.6" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="610.0" y="52.0" width="40.0" height="43.4" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="630.0" y="46.0" class="t t-xs" text-anchor="middle">8 815</text>
+<rect x="670.0" y="73.8" width="40.0" height="216.2" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="670.0" y="20.0" width="40.0" height="53.8" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="690.0" y="14.0" class="t t-xs" text-anchor="middle">10 000</text>
+<rect x="70.0" y="335.0" width="12.0" height="12.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="88.0" y="345.0" class="t t-s" text-anchor="start">primas acumuladas</text>
+<rect x="250.0" y="335.0" width="12.0" height="12.0" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="268.0" y="345.0" class="t t-s" text-anchor="start">intereses ganados</text>
+<text x="720.0" y="345.0" class="t t-s t-m" text-anchor="end">reserva = alto de la barra</text>
+</svg></div><figcaption><b>La reserva año a año.</b> Barras apiladas de <span class="math">{}_kV</span> de 0 a 10: abajo, las primas acumuladas <span class="math">kP</span>; arriba, los intereses ganados. La altura total es la reserva. Los intereses pesan cada vez más: en el año 10 son 1 991,26 de 10 000, casi el 20 %.</figcaption></figure><div class="prose"><p>La reserva es la distancia entre dos curvas que se mueven en sentido contrario: el valor actual del capital que falta, que crece hacia <span class="math">C</span>, y el valor actual de las primas que faltan, que cae hacia 0.</p></div><figure class="fig fig-esquema" id="13-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Tres curvas del año 0 al 10: el valor actual del capital que falta, que sube de 6 755,64 a 10 000; el valor actual de las primas que faltan, que baja de 6 755,64 a 0; y la reserva, que es la distancia entre las dos y sube de 0 a 10 000 dólares.">
+<line x1="60.0" y1="290.0" x2="720.0" y2="290.0" style="stroke:var(--grid);stroke-width:1"/>
+<text x="54.0" y="294.0" class="t t-s t-m" text-anchor="end">0</text>
+<line x1="60.0" y1="228.6" x2="720.0" y2="228.6" style="stroke:var(--grid);stroke-width:1"/>
+<text x="54.0" y="232.6" class="t t-s t-m" text-anchor="end">2 500</text>
+<line x1="60.0" y1="167.3" x2="720.0" y2="167.3" style="stroke:var(--grid);stroke-width:1"/>
+<text x="54.0" y="171.3" class="t t-s t-m" text-anchor="end">5 000</text>
+<line x1="60.0" y1="105.9" x2="720.0" y2="105.9" style="stroke:var(--grid);stroke-width:1"/>
+<text x="54.0" y="109.9" class="t t-s t-m" text-anchor="end">7 500</text>
+<line x1="60.0" y1="44.5" x2="720.0" y2="44.5" style="stroke:var(--grid);stroke-width:1"/>
+<text x="54.0" y="48.5" class="t t-s t-m" text-anchor="end">10 000</text>
+<line x1="60.0" y1="290.0" x2="60.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="60.0" y="307.0" class="t t-s t-m" text-anchor="middle">0</text>
+<line x1="126.0" y1="290.0" x2="126.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="126.0" y="307.0" class="t t-s t-m" text-anchor="middle">1</text>
+<line x1="192.0" y1="290.0" x2="192.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="192.0" y="307.0" class="t t-s t-m" text-anchor="middle">2</text>
+<line x1="258.0" y1="290.0" x2="258.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="258.0" y="307.0" class="t t-s t-m" text-anchor="middle">3</text>
+<line x1="324.0" y1="290.0" x2="324.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="324.0" y="307.0" class="t t-s t-m" text-anchor="middle">4</text>
+<line x1="390.0" y1="290.0" x2="390.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="390.0" y="307.0" class="t t-s t-m" text-anchor="middle">5</text>
+<line x1="456.0" y1="290.0" x2="456.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="456.0" y="307.0" class="t t-s t-m" text-anchor="middle">6</text>
+<line x1="522.0" y1="290.0" x2="522.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="522.0" y="307.0" class="t t-s t-m" text-anchor="middle">7</text>
+<line x1="588.0" y1="290.0" x2="588.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="588.0" y="307.0" class="t t-s t-m" text-anchor="middle">8</text>
+<line x1="654.0" y1="290.0" x2="654.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="654.0" y="307.0" class="t t-s t-m" text-anchor="middle">9</text>
+<line x1="720.0" y1="290.0" x2="720.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="720.0" y="307.0" class="t t-s t-m" text-anchor="middle">10</text>
+<line x1="60.0" y1="290.0" x2="720.0" y2="290.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<line x1="60.0" y1="20.0" x2="60.0" y2="290.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="390.0" y="323.0" class="t t-s t-m" text-anchor="middle">año k</text>
+<path d="M60.0 124.2 L65.5 123.6 L71.0 123.1 L76.5 122.5 L82.0 122.0 L87.5 121.4 L93.0 120.9 L98.5 120.3 L104.0 119.8 L109.5 119.2 L115.0 118.7 L120.5 118.1 L126.0 117.5 L131.5 117.0 L137.0 116.4 L142.5 115.8 L148.0 115.3 L153.5 114.7 L159.0 114.1 L164.5 113.6 L170.0 113.0 L175.5 112.4 L181.0 111.8 L186.5 111.2 L192.0 110.6 L197.5 110.1 L203.0 109.5 L208.5 108.9 L214.0 108.3 L219.5 107.7 L225.0 107.1 L230.5 106.5 L236.0 105.9 L241.5 105.3 L247.0 104.7 L252.5 104.1 L258.0 103.5 L263.5 102.9 L269.0 102.3 L274.5 101.6 L280.0 101.0 L285.5 100.4 L291.0 99.8 L296.5 99.2 L302.0 98.5 L307.5 97.9 L313.0 97.3 L318.5 96.6 L324.0 96.0 L329.5 95.4 L335.0 94.7 L340.5 94.1 L346.0 93.5 L351.5 92.8 L357.0 92.2 L362.5 91.5 L368.0 90.9 L373.5 90.2 L379.0 89.6 L384.5 88.9 L390.0 88.3 L395.5 87.6 L401.0 86.9 L406.5 86.3 L412.0 85.6 L417.5 84.9 L423.0 84.3 L428.5 83.6 L434.0 82.9 L439.5 82.2 L445.0 81.6 L450.5 80.9 L456.0 80.2 L461.5 79.5 L467.0 78.8 L472.5 78.1 L478.0 77.4 L483.5 76.7 L489.0 76.0 L494.5 75.3 L500.0 74.6 L505.5 73.9 L511.0 73.2 L516.5 72.5 L522.0 71.8 L527.5 71.1 L533.0 70.4 L538.5 69.6 L544.0 68.9 L549.5 68.2 L555.0 67.5 L560.5 66.7 L566.0 66.0 L571.5 65.3 L577.0 64.5 L582.5 63.8 L588.0 63.1 L593.5 62.3 L599.0 61.6 L604.5 60.8 L610.0 60.1 L615.5 59.3 L621.0 58.6 L626.5 57.8 L632.0 57.1 L637.5 56.3 L643.0 55.5 L648.5 54.8 L654.0 54.0 L659.5 53.2 L665.0 52.4 L670.5 51.7 L676.0 50.9 L681.5 50.1 L687.0 49.3 L692.5 48.5 L698.0 47.7 L703.5 46.9 L709.0 46.1 L714.5 45.3 L720.0 44.5" style="stroke:var(--good);stroke-width:2.6;fill:none"/>
+<path d="M60.0 124.2 L65.5 125.3 L71.0 126.4 L76.5 127.6 L82.0 128.7 L87.5 129.9 L93.0 131.0 L98.5 132.2 L104.0 133.3 L109.5 134.5 L115.0 135.7 L120.5 136.8 L126.0 138.0 L131.5 139.2 L137.0 140.3 L142.5 141.5 L148.0 142.7 L153.5 143.9 L159.0 145.1 L164.5 146.3 L170.0 147.5 L175.5 148.7 L181.0 149.9 L186.5 151.1 L192.0 152.4 L197.5 153.6 L203.0 154.8 L208.5 156.0 L214.0 157.3 L219.5 158.5 L225.0 159.8 L230.5 161.0 L236.0 162.2 L241.5 163.5 L247.0 164.8 L252.5 166.0 L258.0 167.3 L263.5 168.6 L269.0 169.8 L274.5 171.1 L280.0 172.4 L285.5 173.7 L291.0 175.0 L296.5 176.3 L302.0 177.6 L307.5 178.9 L313.0 180.2 L318.5 181.5 L324.0 182.8 L329.5 184.2 L335.0 185.5 L340.5 186.8 L346.0 188.1 L351.5 189.5 L357.0 190.8 L362.5 192.2 L368.0 193.5 L373.5 194.9 L379.0 196.2 L384.5 197.6 L390.0 199.0 L395.5 200.4 L401.0 201.7 L406.5 203.1 L412.0 204.5 L417.5 205.9 L423.0 207.3 L428.5 208.7 L434.0 210.1 L439.5 211.5 L445.0 212.9 L450.5 214.4 L456.0 215.8 L461.5 217.2 L467.0 218.7 L472.5 220.1 L478.0 221.5 L483.5 223.0 L489.0 224.4 L494.5 225.9 L500.0 227.4 L505.5 228.8 L511.0 230.3 L516.5 231.8 L522.0 233.3 L527.5 234.8 L533.0 236.2 L538.5 237.7 L544.0 239.2 L549.5 240.8 L555.0 242.3 L560.5 243.8 L566.0 245.3 L571.5 246.8 L577.0 248.4 L582.5 249.9 L588.0 251.4 L593.5 253.0 L599.0 254.5 L604.5 256.1 L610.0 257.7 L615.5 259.2 L621.0 260.8 L626.5 262.4 L632.0 264.0 L637.5 265.5 L643.0 267.1 L648.5 268.7 L654.0 270.3 L659.5 272.0 L665.0 273.6 L670.5 275.2 L676.0 276.8 L681.5 278.4 L687.0 280.1 L692.5 281.7 L698.0 283.4 L703.5 285.0 L709.0 286.7 L714.5 288.3 L720.0 290.0" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M60.0 290.0 L65.5 288.3 L71.0 286.6 L76.5 285.0 L82.0 283.3 L87.5 281.6 L93.0 279.9 L98.5 278.2 L104.0 276.5 L109.5 274.7 L115.0 273.0 L120.5 271.3 L126.0 269.6 L131.5 267.8 L137.0 266.1 L142.5 264.3 L148.0 262.6 L153.5 260.8 L159.0 259.0 L164.5 257.3 L170.0 255.5 L175.5 253.7 L181.0 251.9 L186.5 250.1 L192.0 248.3 L197.5 246.5 L203.0 244.7 L208.5 242.8 L214.0 241.0 L219.5 239.2 L225.0 237.3 L230.5 235.5 L236.0 233.6 L241.5 231.8 L247.0 229.9 L252.5 228.1 L258.0 226.2 L263.5 224.3 L269.0 222.4 L274.5 220.5 L280.0 218.6 L285.5 216.7 L291.0 214.8 L296.5 212.9 L302.0 211.0 L307.5 209.0 L313.0 207.1 L318.5 205.1 L324.0 203.2 L329.5 201.2 L335.0 199.3 L340.5 197.3 L346.0 195.3 L351.5 193.3 L357.0 191.3 L362.5 189.3 L368.0 187.3 L373.5 185.3 L379.0 183.3 L384.5 181.3 L390.0 179.3 L395.5 177.2 L401.0 175.2 L406.5 173.1 L412.0 171.1 L417.5 169.0 L423.0 167.0 L428.5 164.9 L434.0 162.8 L439.5 160.7 L445.0 158.6 L450.5 156.5 L456.0 154.4 L461.5 152.3 L467.0 150.2 L472.5 148.0 L478.0 145.9 L483.5 143.7 L489.0 141.6 L494.5 139.4 L500.0 137.3 L505.5 135.1 L511.0 132.9 L516.5 130.7 L522.0 128.5 L527.5 126.3 L533.0 124.1 L538.5 121.9 L544.0 119.7 L549.5 117.4 L555.0 115.2 L560.5 113.0 L566.0 110.7 L571.5 108.4 L577.0 106.2 L582.5 103.9 L588.0 101.6 L593.5 99.3 L599.0 97.0 L604.5 94.7 L610.0 92.4 L615.5 90.1 L621.0 87.8 L626.5 85.4 L632.0 83.1 L637.5 80.7 L643.0 78.4 L648.5 76.0 L654.0 73.6 L659.5 71.3 L665.0 68.9 L670.5 66.5 L676.0 64.1 L681.5 61.7 L687.0 59.2 L692.5 56.8 L698.0 54.4 L703.5 51.9 L709.0 49.5 L714.5 47.0 L720.0 44.5" style="stroke:var(--warm);stroke-width:3;fill:none"/>
+<line x1="324.0" y1="96.0" x2="324.0" y2="182.8" style="stroke:var(--warm);stroke-width:2.4;stroke-dasharray:5 3"/>
+<text x="332.0" y="143.4" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">reserva = 3 536,92</text>
+<text x="73.2" y="61.7" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">valor actual del capital que falta cobrar</text>
+<text x="403.2" y="192.3" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">valor actual de las primas que faltan</text>
+<text x="548.4" y="154.5" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">reserva (diferencia)</text>
+<text x="380.0" y="345.0" class="t t-s t-m" text-anchor="middle">Al inicio las dos son iguales (reserva 0: el título es justo); al final solo queda el capital.</text>
+</svg></div><figcaption><b>El método prospectivo, visto como una diferencia.</b> En verde, el valor actual del capital que falta cobrar, <span class="math">C\,v^{n-k}</span>, que sube de 6 755,64 a 10 000; en azul, el valor actual de las primas que faltan, <span class="math">P\,\ddot a_{\overline{n-k}|}</span>, que baja de 6 755,64 a 0. La reserva, en naranja, es la distancia entre las dos: en el año 4 es 3 536,92.</figcaption></figure></section>
+<section><h2>Método retrospectivo y su equivalencia con el prospectivo (demostración)</h2><div class="prose"><p>Hay otra manera de contar lo que la entidad tiene en el año <span class="math">k</span>: mirar hacia atrás. Ha cobrado <span class="math">k</span> primas y las ha invertido al interés técnico.</p></div><div class="enunciado enunciado-definicion" id="mf13-retrospectiva"><p class="enunciado-t"><b>Definición 13.9</b> <span class="nombre">(reserva retrospectiva)</span></p><p>La <b>reserva retrospectiva</b> (<i>retrospective reserve</i>) al final del año <span class="math">k</span> es el valor acumulado en <span class="math">k</span> de las primas cobradas hasta entonces:</p><div class="math-display" id="eq:mf13-retro">{}_kV^{\text{retro}}=P\,\ddot s_{\overline{k}|}.\tag{13.5}</div></div><div class="prose"><p>Con <span class="math">k=3</span> para Emilia: <span class="math">\ddot s_{\overline3|}=3{,}246464</span> y <span class="math">800{,}87\cdot3{,}246464=2\,600{,}01</span>, el mismo número del método prospectivo. No es casualidad.</p><p>El <a href="09-sistemas-de-amortizacion.html">cap. 9</a> demuestra esta igualdad para el saldo de un préstamo; aquí es su versión para la reserva con primas anticipadas, y la demostración usa las rentas anticipadas en lugar de las vencidas.</p></div><div class="enunciado enunciado-teorema" id="mf13-equivalencia"><p class="enunciado-t"><b>Teorema 13.10</b> <span class="nombre">(prospectivo = retrospectivo)</span></p><p>Si la prima es la pura, <span class="math">P\,\ddot s_{\overline n|}=C</span>, entonces para todo <span class="math">k=0,1,\dots,n</span></p><div class="math-display" id="eq:mf13-equivalencia">C\,v^{\,n-k}-P\,\ddot a_{\overline{n-k}|}=P\,\ddot s_{\overline k|}.\tag{13.6}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf13-equivalencia">Teorema 13.10</a></summary><p>Hay que comprobar que el lado izquierdo es <span class="math">P\,\ddot s_{\overline k|}</span>. Se usan dos hechos de las rentas anticipadas. El primero es que llevar una renta al final multiplica su valor actual por <span class="math">(1+i)^m</span>: <span class="math">\ddot s_{\overline m|}=\ddot a_{\overline m|}(1+i)^m</span>, es decir, <span class="math">\ddot a_{\overline m|}=v^m\,\ddot s_{\overline m|}</span>. El segundo es que una renta de <span class="math">n</span> pagos se parte en la de los primeros <span class="math">k</span>, llevada <span class="math">n-k</span> años más adelante, y la de los últimos <span class="math">n-k</span> pagos:</p><div class="math-display">\ddot s_{\overline n|}=\ddot s_{\overline k|}\,(1+i)^{n-k}+\ddot s_{\overline{n-k}|},</div><p>porque los primeros <span class="math">k</span> pagos, ya acumulados en <span class="math">k</span>, siguen ganando interés <span class="math">n-k</span> años, y los otros <span class="math">n-k</span> pagos forman una renta anticipada que termina en <span class="math">n</span>.</p><p>Ahora reemplaza <span class="math">C=P\,\ddot s_{\overline n|}</span>, escribe <span class="math">\ddot a_{\overline{n-k}|}=v^{\,n-k}\,\ddot s_{\overline{n-k}|}</span> y saca factor común <span class="math">v^{n-k}</span>:</p><div class="math-display">\begin{aligned}C\,v^{n-k}-P\,\ddot a_{\overline{n-k}|}&amp;=v^{n-k}\Bigl(P\,\ddot s_{\overline n|}-P\,\ddot s_{\overline{n-k}|}\Bigr)\\&amp;=v^{n-k}\,P\,\ddot s_{\overline k|}(1+i)^{n-k}=P\,\ddot s_{\overline k|}.\end{aligned}</div><p>En el segundo paso se sustituyó <span class="math">\ddot s_{\overline n|}-\ddot s_{\overline{n-k}|}=\ddot s_{\overline k|}(1+i)^{n-k}</span>, que es la partición anterior; en el tercero, <span class="math">v^{n-k}(1+i)^{n-k}=1</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="13-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Esquema de la demostración con k igual a 4: a la izquierda del año 4, lo cobrado hasta ahí llevado al año 4 da 3 536,92; a la derecha, el capital prometido traído al año 4, 7 903,15, menos las primas que faltan, 4 366,23, da 3 536,92. Los dos métodos coinciden gracias al principio de equivalencia.">
+<defs><marker id="mf13d5-a-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--accent)"/></marker><marker id="mf13d5-a-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--good)"/></marker><marker id="mf13d5-a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--ink)"/></marker><marker id="mf13d5-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+<line x1="40.0" y1="150.0" x2="725.0" y2="150.0" style="stroke:var(--ink);stroke-width:1.6" marker-end="url(#mf13d5-a-ink)"/>
+<line x1="70.0" y1="146.0" x2="70.0" y2="154.0" style="stroke:var(--ink);stroke-width:1.2"/>
+<text x="70.0" y="140.0" class="t t-s t-m" text-anchor="middle">0</text>
+<line x1="70.0" y1="154.0" x2="70.0" y2="190.0" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#mf13d5-a-acc)"/>
+<line x1="132.0" y1="146.0" x2="132.0" y2="154.0" style="stroke:var(--ink);stroke-width:1.2"/>
+<text x="132.0" y="140.0" class="t t-s t-m" text-anchor="middle">1</text>
+<line x1="132.0" y1="154.0" x2="132.0" y2="190.0" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#mf13d5-a-acc)"/>
+<line x1="194.0" y1="146.0" x2="194.0" y2="154.0" style="stroke:var(--ink);stroke-width:1.2"/>
+<text x="194.0" y="140.0" class="t t-s t-m" text-anchor="middle">2</text>
+<line x1="194.0" y1="154.0" x2="194.0" y2="190.0" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#mf13d5-a-acc)"/>
+<line x1="256.0" y1="146.0" x2="256.0" y2="154.0" style="stroke:var(--ink);stroke-width:1.2"/>
+<text x="256.0" y="140.0" class="t t-s t-m" text-anchor="middle">3</text>
+<line x1="256.0" y1="154.0" x2="256.0" y2="190.0" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#mf13d5-a-acc)"/>
+<line x1="318.0" y1="146.0" x2="318.0" y2="154.0" style="stroke:var(--ink);stroke-width:1.2"/>
+<text x="318.0" y="140.0" class="t t-s t-m" text-anchor="middle">4</text>
+<line x1="318.0" y1="154.0" x2="318.0" y2="190.0" style="stroke:var(--muted);stroke-width:2.2" marker-end="url(#mf13d5-a-muted)"/>
+<line x1="380.0" y1="146.0" x2="380.0" y2="154.0" style="stroke:var(--ink);stroke-width:1.2"/>
+<text x="380.0" y="140.0" class="t t-s t-m" text-anchor="middle">5</text>
+<line x1="380.0" y1="154.0" x2="380.0" y2="190.0" style="stroke:var(--muted);stroke-width:2.2" marker-end="url(#mf13d5-a-muted)"/>
+<line x1="442.0" y1="146.0" x2="442.0" y2="154.0" style="stroke:var(--ink);stroke-width:1.2"/>
+<text x="442.0" y="140.0" class="t t-s t-m" text-anchor="middle">6</text>
+<line x1="442.0" y1="154.0" x2="442.0" y2="190.0" style="stroke:var(--muted);stroke-width:2.2" marker-end="url(#mf13d5-a-muted)"/>
+<line x1="504.0" y1="146.0" x2="504.0" y2="154.0" style="stroke:var(--ink);stroke-width:1.2"/>
+<text x="504.0" y="140.0" class="t t-s t-m" text-anchor="middle">7</text>
+<line x1="504.0" y1="154.0" x2="504.0" y2="190.0" style="stroke:var(--muted);stroke-width:2.2" marker-end="url(#mf13d5-a-muted)"/>
+<line x1="566.0" y1="146.0" x2="566.0" y2="154.0" style="stroke:var(--ink);stroke-width:1.2"/>
+<text x="566.0" y="140.0" class="t t-s t-m" text-anchor="middle">8</text>
+<line x1="566.0" y1="154.0" x2="566.0" y2="190.0" style="stroke:var(--muted);stroke-width:2.2" marker-end="url(#mf13d5-a-muted)"/>
+<line x1="628.0" y1="146.0" x2="628.0" y2="154.0" style="stroke:var(--ink);stroke-width:1.2"/>
+<text x="628.0" y="140.0" class="t t-s t-m" text-anchor="middle">9</text>
+<line x1="628.0" y1="154.0" x2="628.0" y2="190.0" style="stroke:var(--muted);stroke-width:2.2" marker-end="url(#mf13d5-a-muted)"/>
+<line x1="690.0" y1="146.0" x2="690.0" y2="154.0" style="stroke:var(--ink);stroke-width:1.2"/>
+<text x="690.0" y="140.0" class="t t-s t-m" text-anchor="middle">10</text>
+<line x1="690.0" y1="128.0" x2="690.0" y2="90.0" style="stroke:var(--good);stroke-width:2.6" marker-end="url(#mf13d5-a-good)"/>
+<line x1="318.0" y1="80.0" x2="318.0" y2="128.0" style="stroke:var(--warm);stroke-width:2.4;stroke-dasharray:6 4"/>
+<line x1="318.0" y1="156.0" x2="318.0" y2="212.0" style="stroke:var(--warm);stroke-width:2.4;stroke-dasharray:6 4"/>
+<text x="318.0" y="72.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">k = 4</text>
+<text x="160.0" y="56.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">Retrospectivo: lo cobrado</text>
+<text x="160.0" y="72.0" class="t t-s t-m" text-anchor="middle">hasta k, llevado a k</text>
+<text x="560.0" y="56.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">Prospectivo: lo prometido</text>
+<text x="560.0" y="72.0" class="t t-s t-m" text-anchor="middle">menos lo que falta cobrar</text>
+<rect x="40.0" y="230.0" width="300.0" height="70.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="190.0" y="261.5" class="t t-b" text-anchor="middle">reserva = P · s̈(4 años) = 3 536,92</text>
+<text x="190.0" y="277.5" class="t t-s t-m" text-anchor="middle">las 4 primas cobradas, con su interés</text>
+<rect x="380.0" y="230.0" width="340.0" height="70.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="550.0" y="261.5" class="t t-b" text-anchor="middle">reserva = C·v⁶ − P · ä(6 años) = 3 536,92</text>
+<text x="550.0" y="277.5" class="t t-s t-m" text-anchor="middle">7 903,15 − 4 366,23</text>
+<text x="360.0" y="270.0" class="t t-b" text-anchor="middle">=</text>
+<rect x="150.0" y="322.0" width="460.0" height="44.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="380.0" y="348.5" class="t t-b" text-anchor="middle">Se igualan porque P · s̈(n) = C: el principio de equivalencia</text>
+</svg></div><figcaption><b>Por qué coinciden los dos métodos, con <span class="math">k=4</span>.</b> A la izquierda del año 4, lo cobrado hasta ahí llevado al año 4 da 3 536,92 (<span class="math">P\,\ddot s_{\overline4|}</span>). A la derecha, el capital prometido traído al año 4, 7 903,15, menos las primas que faltan, 4 366,23, da el mismo 3 536,92. La igualdad descansa en un solo hecho: <span class="math">P\,\ddot s_{\overline n|}=C</span>.</figcaption></figure><div class="prose"><p>El teorema depende de la hipótesis de que la prima sea la pura. Si no lo es, los dos métodos se separan, y la diferencia tiene nombre.</p></div><div class="enunciado enunciado-proposicion" id="mf13-separacion"><p class="enunciado-t"><b>Proposición 13.11</b> <span class="nombre">(si la prima no es la pura)</span></p><p>Con una prima <span class="math">P'</span> cualquiera, la diferencia entre la reserva prospectiva y la retrospectiva es</p><div class="math-display">\begin{aligned}&amp;\bigl(C\,v^{n-k}-P'\,\ddot a_{\overline{n-k}|}\bigr)-P'\,\ddot s_{\overline k|}\\&amp;\qquad=v^{\,n-k}\bigl(C-P'\,\ddot s_{\overline n|}\bigr),\end{aligned}</div><p>que mide cuánto le falta (o le sobra) a la prima para formar el capital, traído al año <span class="math">k</span>.</p></div><div class="prose"><p>La demostración es el mismo cálculo del teorema sin reemplazar <span class="math">C</span> por <span class="math">P\,\ddot s_{\overline n|}</span>: los demás pasos no usan la hipótesis (el <a class="ref" href="#mf13-ejr-8">Ejercicio 13.8</a> la pide completa). Un caso concreto: una prima de 850 para el capital de 10 000 acumula <span class="math">850\cdot12{,}486351=10\,613{,}40</span>, que sobra por 613,40; en el año 5 la diferencia es <span class="math">v^5(10\,000-10\,613{,}40)=-504{,}17</span>.</p></div><div class="lab" id="13-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mueve la prima y el plazo y mira crecer la reserva año a año por los dos métodos</h3></div><p class="hint">Las curvas son la reserva prospectiva, naranja y punteada, y la retrospectiva, azul. Con la prima pura (100 %), las dos son la misma: el teorema. Cambia la prima, el plazo <span class="math">n</span> o el interés técnico y las curvas se separan; la zona sombreada es la diferencia <span class="math">v^{n-k}(C-P'\,\ddot s_{\overline n|})</span> de la proposición. El deslizador del año marca un <span class="math">k</span> y la lectura da las dos reservas.</p><style>
+[id="13-lab-1"] canvas{max-width:760px;margin:0 auto;touch-action:pan-y}
+</style>
+<div class="ctls">
+  <label class="ctl">Plazo n = <output id="f13a-n-o"></output><input id="f13a-n" type="range" min="3" max="20" step="1" value="10"></label>
+  <label class="ctl">Interés técnico i = <output id="f13a-i-o"></output><input id="f13a-i" type="range" min="1" max="8" step="0.25" value="4"></label>
+  <label class="ctl">Prima = <output id="f13a-p-o"></output><input id="f13a-p" type="range" min="60" max="140" step="1" value="100"></label>
+  <label class="ctl">Año k = <output id="f13a-k-o"></output><input id="f13a-k" type="range" min="0" max="10" step="1" value="4"></label>
+</div>
+<div class="btns"><button type="button" id="f13a-eq">Prima pura (100 %)</button></div>
+<canvas id="f13a-cv" role="img" aria-label="Gráfica de la reserva del título año a año, de 0 a n. Una curva es la reserva por el método prospectivo (capital traído a valor actual menos primas que faltan) y la otra por el retrospectivo (primas pagadas acumuladas con interés). Con la prima pura las dos coinciden; con otra prima se separan y queda sombreada la diferencia. Un punto verde marca el capital de 10 000 dólares en el año n."></canvas>
+<p class="hint">Capital fijo de 10 000 dólares, primas anuales anticipadas. Con la prima pura, las dos curvas son la misma. Si cambias la prima, el título deja de ser justo y los dos métodos dan números distintos.</p>
+<div class="legend"><span><i style="background:var(--warm)"></i>prospectivo: C·v^(n−k) − P·ä(n−k)</span><span><i style="background:var(--accent)"></i>retrospectivo: P·s̈(k)</span><span><i style="background:var(--good)"></i>capital prometido</span></div>
+<div class="readout texto" id="f13a-out" aria-live="polite"></div></div></section>
+<section><h2>Método de recurrencia</h2><div class="prose"><p>Calcular la reserva con una renta cada vez es lento: un sistema de cómputo la necesita para cada título cada fin de mes. Hay una forma mucho más barata, que avanza un año a la vez.</p></div><div class="enunciado enunciado-proposicion" id="mf13-recurrencia"><p class="enunciado-t"><b>Proposición 13.12</b> <span class="nombre">(recurrencia de la reserva)</span></p><p>Con la prima pura, para <span class="math">k=0,1,\dots,n-1</span>,</p><div class="math-display" id="eq:mf13-recurrencia">{}_{k+1}V=\bigl({}_kV+P\bigr)(1+i),\qquad {}_0V=0.\tag{13.7}</div><p>En palabras: la reserva del año siguiente es la actual más la prima que se cobra al empezar el año, y todo gana el interés técnico de un año.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf13-recurrencia">Proposición 13.12</a></summary><p>Por el teorema <a class="ref" href="#mf13-equivalencia">Teorema 13.10</a>, <span class="math">{}_kV=P\,\ddot s_{\overline k|}</span>. Si se saca un factor <span class="math">(1+i)</span> de <span class="math">\ddot s_{\overline{k+1}|}=\sum_{j=1}^{k+1}(1+i)^j</span>, queda</p><div class="math-display">\ddot s_{\overline{k+1}|}=(1+i)\Bigl(1+\sum_{j=1}^{k}(1+i)^{j}\Bigr)=(1+i)\bigl(1+\ddot s_{\overline k|}\bigr).</div><p>Multiplicando por <span class="math">P</span>, <span class="math">{}_{k+1}V=(P+P\,\ddot s_{\overline k|})(1+i)=({}_kV+P)(1+i)</span>. La condición inicial es <span class="math">{}_0V=P\,\ddot s_{\overline 0|}=0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con la recurrencia se obtiene la tabla de reservas de Emilia sin usar una sola fórmula cerrada: <span class="math">(0+800{,}87)\cdot1{,}04=832{,}91</span>; <span class="math">(832{,}91+800{,}87)\cdot1{,}04=1\,699{,}14</span>; <span class="math">(1\,699{,}14+800{,}87)\cdot1{,}04=2\,600{,}01</span>, y así hasta llegar a 10 000 en el año 10. Es la forma en que lo hace el programa de reservas de una aseguradora: una suma y una multiplicación por título y por año.</p></div><figure class="fig fig-flujo" id="13-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Recurrencia de la reserva en tres años: la reserva del año anterior más la prima de 800,87, multiplicadas por 1,04, dan la siguiente. 0 más 800,87 por 1,04 es 832,91; 832,91 más 800,87 por 1,04 es 1 699,14; 1 699,14 más 800,87 por 1,04 es 2 600,01.">
+<defs><marker id="mf13d6-a-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--accent)"/></marker><marker id="mf13d6-a-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--good)"/></marker><marker id="mf13d6-a-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--warm)"/></marker></defs>
+<rect x="40.0" y="40.0" width="190.0" height="52.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="135.0" y="62.5" class="t t-b" text-anchor="middle">reserva 0: 0,00</text>
+<text x="135.0" y="78.5" class="t t-s" text-anchor="middle">al final del año 0</text>
+<line x1="135.0" y1="92.0" x2="135.0" y2="122.0" style="stroke:var(--accent);stroke-width:2" marker-end="url(#mf13d6-a-acc)"/>
+<rect x="40.0" y="124.0" width="190.0" height="44.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="135.0" y="150.5" class="t t-b" text-anchor="middle">+ prima 800,87</text>
+<line x1="135.0" y1="168.0" x2="135.0" y2="198.0" style="stroke:var(--warm);stroke-width:2" marker-end="url(#mf13d6-a-warm)"/>
+<rect x="40.0" y="200.0" width="190.0" height="44.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="135.0" y="226.5" class="t t-b" text-anchor="middle">× 1,04 (interés técnico)</text>
+<line x1="135.0" y1="244.0" x2="135.0" y2="270.0" style="stroke:var(--good);stroke-width:2" marker-end="url(#mf13d6-a-good)"/>
+<rect x="40.0" y="272.0" width="190.0" height="40.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="135.0" y="296.5" class="t t-b" text-anchor="middle">reserva 1: 832,91</text>
+<rect x="285.0" y="40.0" width="190.0" height="52.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="380.0" y="62.5" class="t t-b" text-anchor="middle">reserva 1: 832,91</text>
+<text x="380.0" y="78.5" class="t t-s" text-anchor="middle">al final del año 1</text>
+<line x1="380.0" y1="92.0" x2="380.0" y2="122.0" style="stroke:var(--accent);stroke-width:2" marker-end="url(#mf13d6-a-acc)"/>
+<rect x="285.0" y="124.0" width="190.0" height="44.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="380.0" y="150.5" class="t t-b" text-anchor="middle">+ prima 800,87</text>
+<line x1="380.0" y1="168.0" x2="380.0" y2="198.0" style="stroke:var(--warm);stroke-width:2" marker-end="url(#mf13d6-a-warm)"/>
+<rect x="285.0" y="200.0" width="190.0" height="44.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="380.0" y="226.5" class="t t-b" text-anchor="middle">× 1,04 (interés técnico)</text>
+<line x1="380.0" y1="244.0" x2="380.0" y2="270.0" style="stroke:var(--good);stroke-width:2" marker-end="url(#mf13d6-a-good)"/>
+<rect x="285.0" y="272.0" width="190.0" height="40.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="380.0" y="296.5" class="t t-b" text-anchor="middle">reserva 2: 1 699,14</text>
+<rect x="530.0" y="40.0" width="190.0" height="52.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="625.0" y="62.5" class="t t-b" text-anchor="middle">reserva 2: 1 699,14</text>
+<text x="625.0" y="78.5" class="t t-s" text-anchor="middle">al final del año 2</text>
+<line x1="625.0" y1="92.0" x2="625.0" y2="122.0" style="stroke:var(--accent);stroke-width:2" marker-end="url(#mf13d6-a-acc)"/>
+<rect x="530.0" y="124.0" width="190.0" height="44.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="625.0" y="150.5" class="t t-b" text-anchor="middle">+ prima 800,87</text>
+<line x1="625.0" y1="168.0" x2="625.0" y2="198.0" style="stroke:var(--warm);stroke-width:2" marker-end="url(#mf13d6-a-warm)"/>
+<rect x="530.0" y="200.0" width="190.0" height="44.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="625.0" y="226.5" class="t t-b" text-anchor="middle">× 1,04 (interés técnico)</text>
+<line x1="625.0" y1="244.0" x2="625.0" y2="270.0" style="stroke:var(--good);stroke-width:2" marker-end="url(#mf13d6-a-good)"/>
+<rect x="530.0" y="272.0" width="190.0" height="40.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="625.0" y="296.5" class="t t-b" text-anchor="middle">reserva 3: 2 600,01</text>
+<text x="380.0" y="24.0" class="t t-b" text-anchor="middle">reserva siguiente = (reserva anterior + P) × (1 + i), año tras año hasta llegar a 10 000</text>
+</svg></div><figcaption><b>La recurrencia, tres años.</b> Cada columna parte de la reserva del año anterior, le suma la prima de 800,87, multiplica por 1,04 y obtiene la reserva siguiente: 832,91; 1 699,14; 2 600,01. Se repite hasta llegar a 10 000 en el año 10.</figcaption></figure><div class="prose"><p>Una consecuencia inmediata es que la reserva crece cada año en <span class="math">P(1+i)+i\,{}_kV</span>: la prima capitalizada más el interés de la reserva ya formada. Como <span class="math">{}_kV</span> crece con <span class="math">k</span>, los aumentos son cada vez mayores y la curva es convexa, como se ve en la figura de la reserva año a año (el <a class="ref" href="#mf13-ejr-5">Ejercicio 13.5</a> lo demuestra).</p></div><div class="lab" id="13-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Recurrencia de la reserva: avanza año a año y mira la reserva anterior más la prima, con su interés, dar la reserva siguiente</h3></div><p class="hint">La barra del año <span class="math">k</span> se descompone en tres colores: la reserva anterior (azul), la prima del año (verde) y el interés ganado sobre las dos (naranja). Con «Avanzar un año» o con el deslizador, la barra siguiente se arma sobre la anterior; las que faltan se ven con borde punteado. Cambia el interés técnico y la prima pura se recalcula. La lectura compara la recurrencia con la fórmula cerrada <span class="math">P\,\ddot s_{\overline k|}</span>: la diferencia es 0,00.</p><style>
+[id="13-lab-3"] canvas{max-width:760px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Interés técnico i = <output id="f13c-i-o"></output><input id="f13c-i" type="range" min="1" max="8" step="0.25" value="4"></label>
+  <label class="ctl">Año k = <output id="f13c-k-o"></output><input id="f13c-k" type="range" min="0" max="10" step="1" value="3"></label>
+</div>
+<div class="btns"><button type="button" id="f13c-sig">Avanzar un año</button><button type="button" id="f13c-rei">Reiniciar</button></div>
+<canvas id="f13c-cv" role="img" aria-label="Barras de la reserva del año 0 al 10. Las barras ya calculadas están llenas y las que faltan, con borde. La barra del año k elegido se descompone en tres partes: la reserva anterior, la prima del año y el interés ganado sobre las dos."></canvas>
+<p class="hint">Capital 10 000, plazo 10 años, prima pura. La barra del año k se arma con la reserva anterior, la prima y su interés: reserva(k) = (reserva(k−1) + P)(1 + i).</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>reserva anterior</span><span><i style="background:var(--good)"></i>prima del año</span><span><i style="background:var(--warm)"></i>interés del año</span></div>
+<div class="readout texto" id="f13c-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La reserva de un título por recurrencia y por el método prospectivo</h3></div><p>Vas a calcular con NumPy y <code>numpy_financial</code> la prima pura del título de Emilia, su reserva año a año por recurrencia y por el método prospectivo, y a comparar ambas. Trabaja en la carpeta <code>matematica-financiera</code> del <a href="01-interes-simple.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\matematica-financiera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/matematica-financiera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>titulo_capitalizacion.py</code> dentro de <code>matematica-financiera</code>. <code>numpy_financial</code> usa la convención de signos del flujo de caja: lo que se paga es negativo, por eso la prima se obtiene como <code>-npf.pmt(...)</code>, y <code>when="begin"</code> dice que los pagos son anticipados.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Reserva de un título de capitalización por recurrencia y por el método prospectivo.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python titulo_capitalizacion.py</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import numpy_financial as npf</span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln"></span>
+<span class="ln">C, n, i = 10_000, 10, 0.04          # capital, plazo en años, interés técnico</span>
+<span class="ln">v = 1 / (1 + i)</span>
+<span class="ln"></span>
+<span class="ln"># numpy_financial usa signos de flujo de caja: lo que se paga es negativo.</span>
+<span class="ln"># pmt(..., when="begin") es la prima anticipada que acumula C al final.</span>
+<span class="ln">P = -npf.pmt(i, n, 0, C, when="begin")</span>
+<span class="ln">print(f"Prima pura P = {P:.2f}")</span>
+<span class="ln"></span>
+<span class="ln"># Método de recurrencia: reserva(k+1) = (reserva(k) + P) (1 + i)</span>
+<span class="ln">rec = [0.0]</span>
+<span class="ln">for k in range(n):</span>
+<span class="ln">    rec.append((rec[-1] + P) * (1 + i))</span>
+<span class="ln"></span>
+<span class="ln"># Método prospectivo: C v^(n-k) menos el valor actual de las primas que faltan</span>
+<span class="ln">def a_anticipada(m):</span>
+<span class="ln">    """ä(m): valor actual de m pagos de 1 al comienzo de cada año."""</span>
+<span class="ln">    return npf.pv(i, m, -1, 0, when="begin") if m &gt; 0 else 0.0</span>
+<span class="ln"></span>
+<span class="ln">pro = [C * v ** (n - k) - P * a_anticipada(n - k) for k in range(n + 1)]</span>
+<span class="ln"></span>
+<span class="ln">print(" k   recurrencia   prospectivo   diferencia")</span>
+<span class="ln">for k in range(n + 1):</span>
+<span class="ln">    print(f"{k:2d}  {rec[k]:11.2f}  {pro[k]:11.2f}  {rec[k] - pro[k]:11.2e}")</span>
+<span class="ln">print("Máxima diferencia:", f"{max(abs(a - b) for a, b in zip(rec, pro)):.2e}")</span>
+<span class="ln"></span>
+<span class="ln">ks = np.arange(n + 1)</span>
+<span class="ln">plt.figure(figsize=(7, 4.2))</span>
+<span class="ln">plt.plot(ks, rec, "o-", label="reserva (recurrencia)")</span>
+<span class="ln">plt.plot(ks, pro, "x--", label="reserva (prospectivo)")</span>
+<span class="ln">plt.plot(ks, [P * k for k in range(n + 1)], ":", label="primas pagadas")</span>
+<span class="ln">plt.xlabel("año k")</span>
+<span class="ln">plt.ylabel("dólares")</span>
+<span class="ln">plt.legend()</span>
+<span class="ln">plt.tight_layout()</span>
+<span class="ln">plt.savefig("reserva_titulo.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 44 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Ejecútalo:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python titulo_capitalizacion.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Mira la terminal y el archivo <code>reserva_titulo.png</code>.</span></li></ol><p><b>Qué observar:</b> la prima es 800,87 y las dos columnas de reservas coinciden en cada año (832,91; 1 699,14; 2 600,01; …; 10 000,00), con una diferencia de orden <span class="math">10^{-12}</span>, que es solo el error de redondeo del computador: el método de recurrencia y el prospectivo son el mismo número. En la figura, la reserva (recurrencia) y las <code>x</code> del prospectivo se superponen, y la recta punteada de las primas pagadas queda por debajo de la reserva en todos los años: la diferencia son los intereses. El rescate se agrega en la sección siguiente.</p></div></section>
+<section><h2>Valores de rescate y de rescisión</h2><div class="prose"><p>Emilia puede necesitar el dinero antes de tiempo. Si cancela el título en el año <span class="math">k</span>, la entidad no le devuelve la reserva completa: ese dinero se invirtió para sostener el contrato, y salir antes obliga a la entidad a deshacer inversiones, a perder las primas futuras que contaba cobrar y a cubrir los gastos de emitir el título. Por eso el contrato fija un <b>valor de rescate</b> (<i>surrender value</i>) menor que la reserva.</p></div><div class="enunciado enunciado-definicion" id="mf13-rescate"><p class="enunciado-t"><b>Definición 13.13</b> <span class="nombre">(valor de rescate)</span></p><p>El <b>valor de rescate</b> al final del año <span class="math">k</span> es <span class="math">R_k=\rho_k\,{}_kV</span>, donde <span class="math">\rho_k\in[0,1]</span> es un porcentaje pactado que crece con <span class="math">k</span> y llega a 1 en <span class="math">n</span>. Siempre se cumple <span class="math">R_k\le{}_kV</span>: devolver más que la reserva sería regalar dinero que la entidad necesita para cumplir con los demás suscriptores.</p></div><div class="prose"><p>En el título de Emilia se usa una regla sencilla: <span class="math">\rho_k=50\,\%+5\,\%\cdot k</span>. En el año 1 se devuelve el 55 % de la reserva y en el año 10, el 100 %.</p><div class="tbl"><table><thead><tr><th>año <span class="math">k</span></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody><tr><td>reserva</td><td>832,91</td><td>1 699,14</td><td>2 600,01</td><td>3 536,92</td><td>4 511,31</td><td>5 524,67</td><td>6 578,56</td><td>7 674,62</td><td>8 814,51</td><td>10 000</td></tr><tr><td>rescate</td><td>458,10</td><td>1 019,48</td><td>1 690,01</td><td>2 475,84</td><td>3 383,48</td><td>4 419,73</td><td>5 591,78</td><td>6 907,15</td><td>8 373,78</td><td>10 000</td></tr><tr><td>pagado <span class="math">kP</span></td><td>800,87</td><td>1 601,75</td><td>2 402,62</td><td>3 203,50</td><td>4 004,37</td><td>4 805,25</td><td>5 606,12</td><td>6 407,00</td><td>7 207,87</td><td>8 008,74</td></tr></tbody></table></div><p>La tabla cuenta una historia que los folletos no destacan. Quien cancela en los primeros siete años recibe <b>menos de lo que pagó</b>: en el año 5, Emilia habría puesto 4 004,37 y recibiría 3 383,48, una pérdida de 620,89. Solo desde el año 8 el rescate supera a las primas pagadas. Es el precio de la liquidez, y el motivo de que un título de capitalización sea un ahorro para esperar y no para retirar.</p></div><div class="enunciado enunciado-observacion" id="mf13-segundo-paso"><p class="enunciado-t"><b>Observación 13.14</b> <span class="nombre">(Segundo paso de la práctica)</span></p><p>Para comprobar la tabla en la terminal, agrega esto al final de <code>titulo_capitalizacion.py</code> del apartado anterior y vuelve a ejecutarlo (usa las listas <code>rec</code> y <code>P</code> que ya existen):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Valor de rescate: 50 % de la reserva más 5 puntos por año cumplido</span>
+<span class="ln">resc = [0.0] + [rec[k] * (0.5 + 0.05 * k) for k in range(1, n + 1)]</span>
+<span class="ln">pagado = [P * k for k in range(n + 1)]</span>
+<span class="ln">primer = next(k for k in range(1, n + 1) if resc[k] &gt;= pagado[k])</span>
+<span class="ln">print(f"El rescate supera a lo pagado desde el año {primer}: {resc[primer]:.2f} frente a {pagado[primer]:.2f}")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La última línea de la salida dice que el rescate supera a las primas pagadas desde el año 8, con 6 907,15 frente a 6 407,00, como en la tabla.</p></div><figure class="fig fig-comparacion" id="13-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Reserva y valor de rescate del año 1 al 10. El rescate es el 50 por ciento de la reserva más 5 puntos por año cumplido: en el año 5 la reserva es 4 511,31 y el rescate 3 383,48, con un castigo de 1 127,83; en el año 10 las dos curvas se juntan en 10 000.">
+<line x1="60.0" y1="290.0" x2="720.0" y2="290.0" style="stroke:var(--grid);stroke-width:1"/>
+<text x="54.0" y="294.0" class="t t-s t-m" text-anchor="end">0</text>
+<line x1="60.0" y1="225.7" x2="720.0" y2="225.7" style="stroke:var(--grid);stroke-width:1"/>
+<text x="54.0" y="229.7" class="t t-s t-m" text-anchor="end">2 500</text>
+<line x1="60.0" y1="161.4" x2="720.0" y2="161.4" style="stroke:var(--grid);stroke-width:1"/>
+<text x="54.0" y="165.4" class="t t-s t-m" text-anchor="end">5 000</text>
+<line x1="60.0" y1="97.1" x2="720.0" y2="97.1" style="stroke:var(--grid);stroke-width:1"/>
+<text x="54.0" y="101.1" class="t t-s t-m" text-anchor="end">7 500</text>
+<line x1="60.0" y1="32.9" x2="720.0" y2="32.9" style="stroke:var(--grid);stroke-width:1"/>
+<text x="54.0" y="36.9" class="t t-s t-m" text-anchor="end">10 000</text>
+<line x1="60.0" y1="290.0" x2="60.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="60.0" y="307.0" class="t t-s t-m" text-anchor="middle">0</text>
+<line x1="126.0" y1="290.0" x2="126.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="126.0" y="307.0" class="t t-s t-m" text-anchor="middle">1</text>
+<line x1="192.0" y1="290.0" x2="192.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="192.0" y="307.0" class="t t-s t-m" text-anchor="middle">2</text>
+<line x1="258.0" y1="290.0" x2="258.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="258.0" y="307.0" class="t t-s t-m" text-anchor="middle">3</text>
+<line x1="324.0" y1="290.0" x2="324.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="324.0" y="307.0" class="t t-s t-m" text-anchor="middle">4</text>
+<line x1="390.0" y1="290.0" x2="390.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="390.0" y="307.0" class="t t-s t-m" text-anchor="middle">5</text>
+<line x1="456.0" y1="290.0" x2="456.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="456.0" y="307.0" class="t t-s t-m" text-anchor="middle">6</text>
+<line x1="522.0" y1="290.0" x2="522.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="522.0" y="307.0" class="t t-s t-m" text-anchor="middle">7</text>
+<line x1="588.0" y1="290.0" x2="588.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="588.0" y="307.0" class="t t-s t-m" text-anchor="middle">8</text>
+<line x1="654.0" y1="290.0" x2="654.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="654.0" y="307.0" class="t t-s t-m" text-anchor="middle">9</text>
+<line x1="720.0" y1="290.0" x2="720.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="720.0" y="307.0" class="t t-s t-m" text-anchor="middle">10</text>
+<line x1="60.0" y1="290.0" x2="720.0" y2="290.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<line x1="60.0" y1="20.0" x2="60.0" y2="290.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="390.0" y="323.0" class="t t-s t-m" text-anchor="middle">año k en que cancela</text>
+<path d="M60.0 290.0 L126.0 268.6 L192.0 246.3 L258.0 223.1 L324.0 199.1 L390.0 174.0 L456.0 147.9 L522.0 120.8 L588.0 92.7 L654.0 63.3 L720.0 32.9 L720.0 32.9 L654.0 74.7 L588.0 112.4 L522.0 146.2 L456.0 176.3 L390.0 203.0 L324.0 226.3 L258.0 246.5 L192.0 263.8 L126.0 278.2 Z" style="stroke:none;stroke-width:0;fill:var(--warm-soft)"/>
+<path d="M60.0 290.0 L126.0 268.6 L192.0 246.3 L258.0 223.1 L324.0 199.1 L390.0 174.0 L456.0 147.9 L522.0 120.8 L588.0 92.7 L654.0 63.3 L720.0 32.9" style="stroke:var(--accent);stroke-width:2.8;fill:none"/>
+<path d="M126.0 278.2 L192.0 263.8 L258.0 246.5 L324.0 226.3 L390.0 203.0 L456.0 176.3 L522.0 146.2 L588.0 112.4 L654.0 74.7 L720.0 32.9" style="stroke:var(--warm);stroke-width:2.8;fill:none"/>
+<circle cx="126.0" cy="268.6" r="3.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.2"/>
+<circle cx="126.0" cy="278.2" r="3.5" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.2"/>
+<circle cx="192.0" cy="246.3" r="3.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.2"/>
+<circle cx="192.0" cy="263.8" r="3.5" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.2"/>
+<circle cx="258.0" cy="223.1" r="3.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.2"/>
+<circle cx="258.0" cy="246.5" r="3.5" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.2"/>
+<circle cx="324.0" cy="199.1" r="3.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.2"/>
+<circle cx="324.0" cy="226.3" r="3.5" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.2"/>
+<circle cx="390.0" cy="174.0" r="3.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.2"/>
+<circle cx="390.0" cy="203.0" r="3.5" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.2"/>
+<circle cx="456.0" cy="147.9" r="3.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.2"/>
+<circle cx="456.0" cy="176.3" r="3.5" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.2"/>
+<circle cx="522.0" cy="120.8" r="3.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.2"/>
+<circle cx="522.0" cy="146.2" r="3.5" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.2"/>
+<circle cx="588.0" cy="92.7" r="3.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.2"/>
+<circle cx="588.0" cy="112.4" r="3.5" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.2"/>
+<circle cx="654.0" cy="63.3" r="3.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.2"/>
+<circle cx="654.0" cy="74.7" r="3.5" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.2"/>
+<circle cx="720.0" cy="32.9" r="3.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.2"/>
+<circle cx="720.0" cy="32.9" r="3.5" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.2"/>
+<line x1="390.0" y1="174.0" x2="390.0" y2="203.0" style="stroke:var(--ink);stroke-width:1.4;stroke-dasharray:3 3"/>
+<text x="79.8" y="38.0" class="t t-s t-b" text-anchor="start">Al cancelar en el año 5:</text>
+<text x="79.8" y="58.6" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">reserva 4 511,31</text>
+<text x="79.8" y="76.6" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">rescate 3 383,48</text>
+<text x="79.8" y="94.6" class="t t-s t-b" text-anchor="start">castigo 1 127,83</text>
+<text x="380.0" y="345.0" class="t t-s t-m" text-anchor="middle">La zona naranja es lo que la entidad retiene por la cancelación anticipada y cubre sus costos.</text>
+</svg></div><figcaption><b>Reserva y valor de rescate.</b> Las dos curvas del año 1 al 10: la reserva, en azul, y el rescate, en naranja. En el año 5, la reserva es 4 511,31 y el rescate 3 383,48; la zona entre las dos, 1 127,83 en ese año, es lo que la entidad retiene. En el año 10 se juntan en 10 000.</figcaption></figure><div class="prose"><p>El rescate no es la única salida. Emilia puede dejar de pagar y mantener el título con un capital menor, sin cobrar nada ahora.</p></div><div class="enunciado enunciado-definicion" id="mf13-reducido"><p class="enunciado-t"><b>Definición 13.15</b> <span class="nombre">(valor reducido)</span></p><p>Si el suscriptor deja de pagar primas al final del año <span class="math">k</span> y mantiene el título, el <b>capital reducido</b> (<i>paid-up value</i>) <span class="math">C_k</span> es el que la reserva <span class="math">{}_kV</span>, sin primas futuras, forma al final del plazo. Como ya no hay primas que falten, el método prospectivo da <span class="math">C_k\,v^{\,n-k}={}_kV</span>, es decir,</p><div class="math-display" id="eq:mf13-reducido">C_k={}_kV\,(1+i)^{\,n-k}.\tag{13.8}</div></div><div class="prose"><p>La reserva simplemente se deja crecer. Para Emilia en el año 5, <span class="math">C_5=4\,511{,}31\cdot1{,}04^5=5\,488{,}69</span>, y en el año 7, <span class="math">C_7=6\,578{,}56\cdot1{,}04^3=7\,399{,}99</span>.</p><p>Con el rescate y la reducción se llega a la terminología de la rescisión. Los nombres cambian según el país y el contrato: en este curso, el <b>rescate</b> es la cancelación voluntaria con devolución inmediata, y la <b>rescisión</b> (<i>lapse</i>) es la terminación del contrato por falta de pago, en cuyo caso el contrato dice si se devuelve el valor de rescate o se deja el título con el capital reducido. Lo que importa es la regla de fondo: lo que se devuelve nunca supera la reserva, y el contrato lo anuncia en una tabla de <b>valores garantizados</b> (<i>guaranteed values</i>).</p></div><figure class="fig fig-flujo" id="13-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Diagrama de decisión al final del año 5, cuando Emilia ya no puede pagar la prima: puede rescatar y cobrar 3 383,48 dólares hoy, dejar el título reducido y cobrar 5 488,69 dólares en el año 10, o seguir pagando y cobrar 10 000 en el año 10.">
+<defs><marker id="mf13d9-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+<rect x="250.0" y="20.0" width="260.0" height="54.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="380.0" y="43.5" class="t t-b" text-anchor="middle">Fin del año 5, la reserva es 4 511,31</text>
+<text x="380.0" y="59.5" class="t t-s" text-anchor="middle">¿qué hace Emilia con el título?</text>
+<line x1="380.0" y1="74.0" x2="130.0" y2="128.0" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#mf13d9-a-muted)"/>
+<rect x="40.0" y="130.0" width="180.0" height="150.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="130.0" y="170.5" class="t t-b" text-anchor="middle">Rescatar</text>
+<text x="130.0" y="196.5" class="t t-s" text-anchor="middle">cancela y cobra hoy</text>
+<text x="130.0" y="222.5" class="t t-s" text-anchor="middle">3 383,48</text>
+<text x="130.0" y="248.5" class="t t-s" text-anchor="middle">pierde 1 127,83 de la reserva</text>
+<line x1="380.0" y1="74.0" x2="380.0" y2="128.0" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#mf13d9-a-muted)"/>
+<rect x="290.0" y="130.0" width="180.0" height="150.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="380.0" y="170.5" class="t t-b" text-anchor="middle">Reducir</text>
+<text x="380.0" y="196.5" class="t t-s" text-anchor="middle">deja de pagar y conserva el título</text>
+<text x="380.0" y="222.5" class="t t-s" text-anchor="middle">5 488,69 en el año 10</text>
+<text x="380.0" y="248.5" class="t t-s" text-anchor="middle">la reserva llevada al año 10</text>
+<line x1="380.0" y1="74.0" x2="630.0" y2="128.0" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#mf13d9-a-muted)"/>
+<rect x="540.0" y="130.0" width="180.0" height="150.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="630.0" y="170.5" class="t t-b" text-anchor="middle">Seguir pagando</text>
+<text x="630.0" y="196.5" class="t t-s" text-anchor="middle">otras 5 primas de 800,87</text>
+<text x="630.0" y="222.5" class="t t-s" text-anchor="middle">10 000 en el año 10</text>
+<text x="630.0" y="248.5" class="t t-s" text-anchor="middle">el capital completo</text>
+<text x="380.0" y="312.0" class="t t-s t-m" text-anchor="middle">Rescate: dinero ahora, con castigo. Reducción: sin castigo directo, pero menos capital al final.</text>
+<text x="380.0" y="332.0" class="t t-s t-m" text-anchor="middle">Seguir: el capital prometido, a cambio de seguir pagando la prima.</text>
+</svg></div><figcaption><b>Tres caminos al final del año 5.</b> Si Emilia ya no puede pagar la prima, puede rescatar y cobrar 3 383,48 hoy, dejar el título reducido y cobrar 5 488,69 en el año 10, o seguir pagando las otras 5 primas y cobrar 10 000 en el año 10.</figcaption></figure><div class="lab" id="13-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Rescate: cancela el título en el año que elijas y compara el valor de rescate con la reserva</h3></div><p class="hint">Elige el año <span class="math">k</span> en que Emilia cancela y mueve la regla del rescate: el porcentaje de la reserva que se devuelve al empezar y los puntos que sube cada año. La gráfica muestra la reserva, el rescate, la zona de castigo y lo que Emilia ha pagado en primas. La lectura da el castigo, si recibe más o menos de lo que puso, el capital reducido que tendría en el año 10 y el primer año en que el rescate supera lo pagado.</p><style>
+[id="13-lab-4"] canvas{max-width:760px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Año en que cancela k = <output id="f13d-k-o"></output><input id="f13d-k" type="range" min="1" max="10" step="1" value="5"></label>
+  <label class="ctl">Rescate base = <output id="f13d-b-o"></output><input id="f13d-b" type="range" min="0" max="100" step="5" value="50"></label>
+  <label class="ctl">Sube cada año = <output id="f13d-s-o"></output><input id="f13d-s" type="range" min="0" max="10" step="0.5" value="5"></label>
+</div>
+<canvas id="f13d-cv" role="img" aria-label="Curvas del año 0 al 10: la reserva del título, el valor de rescate y lo que Emilia ha pagado en primas. Un punto marca el año elegido y la zona entre reserva y rescate está sombreada. El rescate empieza por debajo de lo pagado y lo supera al cabo de varios años."></canvas>
+<p class="hint">Valor de rescate = reserva × (porcentaje base + puntos por año cumplido), con tope del 100 %. Capital 10 000, prima pura 800,87, interés técnico 4 %.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>reserva</span><span><i style="background:var(--warm)"></i>valor de rescate</span><span><i style="background:var(--muted)"></i>primas pagadas (sin interés)</span></div>
+<div class="readout texto" id="f13d-out" aria-live="polite"></div></div><div class="ml"><b>En la práctica</b><p><b>Dónde vive esto hoy.</b> En una hoja de cálculo, la prima pura del título de Emilia es <code>=PAGO(4%;10;0;10000;1)</code> (el 1 final indica pagos al comienzo y el resultado sale negativo por la convención de signos), y la reserva al final del año <span class="math">k</span> es <code>=VF(4%;k;PAGO(4%;10;0;10000;1);0;1)</code>. En el sistema de una aseguradora, el módulo de reservas aplica la recurrencia a millones de contratos al cierre de cada mes y compara el total con los activos que respaldan esas obligaciones; la normativa de cada país exige que la reserva esté respaldada por inversiones y la supervisa, con reglas propias sobre la tasa técnica máxima. La tabla de valores garantizados de rescate que se entrega al contratar sale del mismo cálculo.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="mf13-ejr-1"><p class="enunciado-t"><b>Ejercicio 13.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula la prima pura anual anticipada de un título de capital 20 000 a 5 años con interés técnico del 4 %.</p></div><details class="pista"><summary>Pista</summary><p>Usa <span class="math">P=C/\ddot s_{\overline n|}</span> con <span class="math">\ddot s_{\overline5|}=\ddot a_{\overline5|}(1{,}04)^5</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\ddot s_{\overline5|}=5{,}632975</span>, así que <span class="math">P=20\,000/5{,}632975=3\,550{,}52</span> dólares al año. Las cinco primas suman 17 752,61.</p></details><div class="ejercicio" id="mf13-ejr-2"><p class="enunciado-t"><b>Ejercicio 13.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula la reserva del título de Emilia al final del año 3 por los dos métodos y comprueba que coinciden.</p></div><details class="pista"><summary>Pista</summary><p>Prospectivo: <span class="math">C v^7-P\,\ddot a_{\overline7|}</span>, con <span class="math">\ddot a_{\overline7|}=6{,}242137</span>. Retrospectivo: <span class="math">P\,\ddot s_{\overline3|}</span>, con <span class="math">\ddot s_{\overline3|}=3{,}246464</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">10\,000\cdot0{,}759918-800{,}87\cdot6{,}242137=7\,599{,}18-4\,999{,}17=2\,600{,}01</span>, y <span class="math">800{,}87\cdot3{,}246464=2\,600{,}01</span>. Coinciden, como dice el <a class="ref" href="#mf13-equivalencia">Teorema 13.10</a>.</p></details><div class="ejercicio" id="mf13-ejr-3"><p class="enunciado-t"><b>Ejercicio 13.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>La aseguradora de Emilia sube el recargo al 10 % sobre la prima comercial. ¿Cuánto es ahora la prima comercial y cuánto de ella es recargo?</p></div><details class="pista"><summary>Pista</summary><p><span class="math">P'=P/(1-r)</span>, y el recargo es <span class="math">rP'</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">P'=800{,}8745/0{,}90=889{,}86</span> dólares; el recargo es <span class="math">0{,}10\cdot889{,}86=88{,}99</span>. Emilia paga 19,34 dólares más al año que con el 8 %.</p></details><div class="ejercicio" id="mf13-ejr-4"><p class="enunciado-t"><b>Ejercicio 13.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra <span class="math">P^{(m)}=P\,d^{(m)}/d</span> y calcula la prima anual de Emilia pagada por trimestres, y la cuota de cada trimestre.</p></div><details class="pista"><summary>Pista</summary><p>La demostración es la del <a class="ref" href="#mf13-fracc">Proposición 13.4</a>. Para el número, <span class="math">d^{(4)}=4(1-1{,}04^{-1/4})</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">d^{(4)}=0{,}039029</span> y <span class="math">d=0{,}038462</span>, así que <span class="math">P^{(4)}=800{,}87\cdot1{,}014746=812{,}69</span> al año, en cuatro cuotas de 203,17 dólares. El suscriptor paga 11,82 dólares más al año que con prima anual.</p></details><div class="ejercicio" id="mf13-ejr-5"><p class="enunciado-t"><b>Ejercicio 13.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que la reserva del título crece cada año y que lo hace cada vez más rápido (que la sucesión <span class="math">{}_kV</span> es creciente y convexa).</p></div><details class="pista"><summary>Pista</summary><p>Con la recurrencia, <span class="math">{}_{k+1}V-{}_kV=P(1+i)+i\,{}_kV</span>. Si <span class="math">{}_kV</span> crece, ¿qué pasa con esa diferencia?</p></details><details class="solucion"><summary>Solución</summary><p>De la recurrencia, <span class="math">{}_{k+1}V-{}_kV=P(1+i)+i\,{}_kV</span>. Como <span class="math">{}_0V=0</span> y todos los términos son positivos, por inducción <span class="math">{}_kV\ge0</span> y la diferencia es positiva: la sucesión crece. La diferencia <span class="math">P(1+i)+i\,{}_kV</span> crece con <span class="math">{}_kV</span>, así que la segunda diferencia <span class="math">{}_{k+2}V-2\,{}_{k+1}V+{}_kV=i\,({}_{k+1}V-{}_kV)&gt;0</span> y la sucesión es convexa. Con Emilia, los aumentos anuales son 832,91; 866,23; 900,87; …; 1 185,49 (de 8 814,51 a 10 000 en el último año).</p></details><div class="ejercicio" id="mf13-ejr-6"><p class="enunciado-t"><b>Ejercicio 13.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Emilia deja de pagar el título al final del año 7 y lo mantiene reducido. ¿Qué capital cobra en el año 10? Compáralo con el rescate de ese momento llevado al año 10 al 4 %.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">C_7={}_7V\,(1+i)^3</span>; el rescate es <span class="math">\rho_7\,{}_7V</span> con <span class="math">\rho_7=0{,}85</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">{}_7V=6\,578{,}56</span> y <span class="math">C_7=6\,578{,}56\cdot1{,}124864=7\,399{,}99</span> dólares en el año 10. El rescate de hoy es <span class="math">0{,}85\cdot6\,578{,}56=5\,591{,}78</span>, que invertido al 4 % durante tres años llega a <span class="math">5\,591{,}78\cdot1{,}124864=6\,289{,}99</span>. Reducir da 1 110,00 dólares más en el año 10, porque el rescate descuenta un 15 % de la reserva que el título reducido sigue aprovechando.</p></details><div class="ejercicio" id="mf13-ejr-7"><p class="enunciado-t"><b>Ejercicio 13.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con la regla <span class="math">\rho_k=50\,\%+5\,\%\cdot k</span>, ¿desde qué año el rescate supera a las primas pagadas, <span class="math">kP</span>? Verifícalo con los años 7 y 8.</p></div><details class="pista"><summary>Pista</summary><p>Compara <span class="math">\rho_k\,P\,\ddot s_{\overline k|}</span> con <span class="math">kP</span> año por año; <span class="math">P</span> se cancela.</p></details><details class="solucion"><summary>Solución</summary><p>La condición es <span class="math">\rho_k\,\ddot s_{\overline k|}\ge k</span>. Para <span class="math">k=7</span>: <span class="math">0{,}85\cdot8{,}214226=6{,}98&lt;7</span>, no alcanza (5 591,78 contra 5 606,12). Para <span class="math">k=8</span>: <span class="math">0{,}90\cdot9{,}582795=8{,}62\ge8</span>, sí (6 907,15 contra 6 407,00). El primer año es el 8.</p></details><div class="ejercicio" id="mf13-ejr-8"><p class="enunciado-t"><b>Ejercicio 13.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra la <a class="ref" href="#mf13-separacion">Proposición 13.11</a> y calcula, para una prima de 850 con capital 10 000 a 10 años al 4 %, la diferencia entre las reservas prospectiva y retrospectiva en el año 5.</p></div><details class="pista"><summary>Pista</summary><p>Repite la demostración del <a class="ref" href="#mf13-equivalencia">Teorema 13.10</a> sin reemplazar <span class="math">C</span>; al final queda <span class="math">v^{n-k}(C-P'\ddot s_{\overline n|})</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Sin reemplazar <span class="math">C</span>: <span class="math">C\,v^{n-k}-P'\,\ddot a_{\overline{n-k}|}-P'\,\ddot s_{\overline k|}=v^{n-k}\bigl(C-P'\,\ddot s_{\overline{n-k}|}-P'\,\ddot s_{\overline k|}(1+i)^{n-k}\bigr)=v^{n-k}\bigl(C-P'\,\ddot s_{\overline n|}\bigr)</span>, por la partición de <span class="math">\ddot s_{\overline n|}</span>. Con <span class="math">P'=850</span>: <span class="math">850\cdot12{,}486351=10\,613{,}40</span> y <span class="math">v^5(10\,000-10\,613{,}40)=0{,}821927\cdot(-613{,}40)=-504{,}17</span>. La reserva prospectiva (4 283,86) queda 504,17 por debajo de la retrospectiva (4 788,03).</p></details><div class="ejercicio" id="mf13-ejr-9"><p class="enunciado-t"><b>Ejercicio 13.9</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Seguros Ejemplo promete el 4 % técnico y cobra las primas puras de Emilia, pero invierte solo al 3 % efectivo anual. ¿Cuánto tiene en el año 10 y cuánto le falta para pagar los 10 000?</p></div><details class="pista"><summary>Pista</summary><p>Acumula las diez primas de 800,87 con <span class="math">\ddot s_{\overline{10}|}</span> calculada al 3 %.</p></details><details class="solucion"><summary>Solución</summary><p>Al 3 %, <span class="math">d=0{,}029126</span> y <span class="math">\ddot s_{\overline{10}|}=(1{,}03^{10}-1)/d=11{,}807796</span>. Las primas valen <span class="math">800{,}87\cdot11{,}807796=9\,456{,}56</span> en el año 10 y le faltan <span class="math">10\,000-9\,456{,}56=543{,}44</span> dólares. El interés técnico es una promesa: si el mercado rinde menos, la diferencia sale del capital de la entidad. Por eso los reguladores limitan la tasa técnica que se puede usar para calcular las reservas.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi tabla de reservas</h3></div><div class="code-copia"><pre><code>Te voy a pasar el cuadro de reservas de un título de capitalización: capital, plazo, interés técnico, prima y la reserva de cada año. Comprueba que la recurrencia ${}_{k+1}V=({}_kV+P)(1+i)$ se cumple en cada fila, que la reserva del año 0 es 0 y la del año $n$ es el capital, y que la prima es la pura. Señala la primera fila donde algo no cuadra sin darme el resultado correcto.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Explícame el rescate como si fuera un cliente</h3></div><div class="code-copia"><pre><code>Soy el cliente de un título de capitalización y quiero cancelar en el año 5. Pídeme el capital, el plazo, la prima y la regla del rescate, y luego dime con números cuánto recibiría, cuánto pagué, cuánto perdí y qué pasaría si en vez de rescatar dejara el título reducido. Si olvido una condición del contrato, avísame qué dato falta.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un título de capitalización se calcula con una sola ecuación de equivalencia, <span class="math">P\,\ddot s_{\overline n|}=C</span>, que fija la prima pura. La reserva es lo que la entidad debe tener en cada fecha: lo prometido menos lo que falta cobrar si se mira hacia adelante, o lo cobrado y acumulado si se mira hacia atrás; las dos coinciden cuando la prima es la pura, y la recurrencia <span class="math">{}_{k+1}V=({}_kV+P)(1+i)</span> la calcula año a año. Las primas comerciales agregan recargos y las fraccionadas cuestan algo más. El rescate devuelve una parte de la reserva, y el título reducido deja crecer la reserva sin más primas. <b>La reserva es lo que la entidad debe tener hoy para cumplir mañana: lo prometido menos lo que falta cobrar.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué dice la ecuación de equivalencia para la prima pura?</summary><p>Que el valor de las primas en el año <span class="math">n</span> es el capital: <span class="math">P\,\ddot s_{\overline n|}=C</span>, o, en el año 0, <span class="math">P\,\ddot a_{\overline n|}=C\,v^n</span>.</p></details><details><summary>¿Cuánto es la prima pura del título de Emilia y cuánto cobra la entidad en total?</summary><p>800,87 al año; 8 008,74 en primas, y los intereses completan los 10 000.</p></details><details><summary>¿Qué cuenta el método prospectivo y qué el retrospectivo?</summary><p>El prospectivo, el valor actual de lo prometido menos lo que falta cobrar; el retrospectivo, el valor acumulado de lo cobrado hasta hoy.</p></details><details><summary>¿Cuándo coinciden los dos métodos y cuánto se separan si no?</summary><p>Coinciden si la prima es la pura; si no, la diferencia es <span class="math">v^{n-k}(C-P'\,\ddot s_{\overline n|})</span>.</p></details><details><summary>¿Cómo se pasa de la reserva de un año a la del siguiente?</summary><p>Con la recurrencia: se suma la prima y se multiplica por <span class="math">1+i</span>.</p></details><details><summary>¿Por qué el rescate es menor que la reserva, y hasta qué año devuelve menos de lo pagado en el título de Emilia?</summary><p>Porque la entidad retiene el costo de cancelar antes; devuelve menos de lo pagado hasta el año 7.</p></details><details><summary>¿Qué es el capital reducido y cuánto vale en el año 5?</summary><p>El capital que la reserva forma sin más primas, <span class="math">{}_kV(1+i)^{n-k}</span>; 5 488,69 en el año 10.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la prima nivelada y por qué los seguros de vida usan reservas aun cuando el riesgo de morir es bajo al principio?<small>Pista: busca «net level premium reserve life insurance».</small></li><li>¿Qué pasó con las aseguradoras que habían prometido una tasa técnica alta cuando las tasas de mercado cayeron muy por debajo, y qué hicieron los reguladores?<small>Pista: busca «guaranteed interest rate insurers low interest rates Solvency II».</small></li><li>¿Por qué los contratos suelen permitir rescatar solo después de cierto plazo, y qué regla de rescate usan los productos de ahorro del mercado, donde no es una escala lineal?<small>Pista: busca «surrender charge schedule savings policy».</small></li><li>¿Cómo se valora el derecho a rescatar como una opción, y por qué los rescates en masa son un riesgo para una aseguradora?<small>Pista: busca «surrender option policyholder lapse risk life insurers».</small></li><li>¿Qué diferencia hay entre un título de capitalización, un depósito a plazo y un fondo de inversión con aportes periódicos?<small>Pista: busca «capitalization bond vs term deposit vs savings plan».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Time_value_of_money" target="_blank" rel="noopener">Time value of money <small>el valor del dinero en el tiempo, base de todo el capítulo, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Actuarial_present_value" target="_blank" rel="noopener">Actuarial present value <small>el valor actual de pagos futuros, con rentas y reservas, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Actuarial_reserve" target="_blank" rel="noopener">Actuarial reserve <small>qué son las reservas de una aseguradora y cómo se calculan, en inglés</small></a><a class="vid" href="https://numpy.org/numpy-financial/latest/" target="_blank" rel="noopener">numpy-financial <small><code>pmt</code>, <code>pv</code> y <code>fv</code> con la convención de signos del flujo de caja, en inglés</small></a><a class="vid" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html" target="_blank" rel="noopener">pandas: DataFrame <small>para armar el cuadro de reservas con una columna por método, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const fx=(v,d=2)=>{const s=Math.abs(v).toFixed(d);let p=s.split('.');const a=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+s!==0?'−':'')+a+(p[1]?','+p[1]:'');};
+  const usd=v=>'US$ '+fx(v,2);
+  const pct=(v,d=2)=>fx(v*100,d)+' %';
+  function mkF(ctx,w,h,o){
+    const l=o.l||46,r=o.r||12,t=o.t||14,b=o.b||26,pw=w-l-r,ph=h-t-b;
+    const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+(o.y1-y)/(o.y1-o.y0)*ph;
+    ctx.clearRect(0,0,w,h);
+    ctx.font='11px '+tok('--f-mono');ctx.lineWidth=1;
+    (o.yt||[]).forEach(v=>{ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();
+      ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText((o.yf||fx)(v),l-5,Y(v));});
+    (o.xt||[]).forEach(v=>{ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();
+      ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText((o.xf||fx)(v),X(v),t+ph+5);});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;
+    if(o.y0<=0&&o.y1>=0){ctx.beginPath();ctx.moveTo(l,Y(0));ctx.lineTo(l+pw,Y(0));ctx.stroke();}
+    ctx.beginPath();ctx.moveTo(l,t);ctx.lineTo(l,t+ph);ctx.lineTo(l+pw,t+ph);ctx.stroke();
+    return {X,Y,IX:px=>o.x0+(px-l)/pw*(o.x1-o.x0),IY:py=>o.y1-(py-t)/ph*(o.y1-o.y0),l,t,pw,ph,r:l+pw,b:t+ph};
+  }
+  const clipF=(ctx,F)=>{ctx.save();ctx.beginPath();ctx.rect(F.l,F.t,F.pw,F.ph);ctx.clip();};
+  function poly(ctx,pts,color,lw,dash){ctx.strokeStyle=color;ctx.lineWidth=lw||2.4;ctx.setLineDash(dash||[]);ctx.beginPath();let pen=false;pts.forEach(([x,y])=>{if(!isFinite(y)){pen=false;return;}pen?ctx.lineTo(x,y):ctx.moveTo(x,y);pen=true;});ctx.stroke();ctx.setLineDash([]);}
+  function dotc(ctx,x,y,color,r){ctx.beginPath();ctx.arc(x,y,r||4.5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();}
+  function txt(ctx,s,x,y,color,align,font){ctx.font=font||('600 12px '+tok('--f-body'));ctx.fillStyle=color;ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(s,x,y);}
+  function arrowV(ctx,x,y0,y1,color,lw){const d=y1>y0?1:-1;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=lw||2.4;ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1-d*6);ctx.stroke();ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x-4.5,y1-d*9);ctx.lineTo(x+4.5,y1-d*9);ctx.closePath();ctx.fill();}
+
+  const C=10000,I=0.04;let FL=null;
+  function modelo(){
+    const n=+$('#f13b-n').value,r=+$('#f13b-r').value/100,v=1/(1+I),d=I*v,sd=(1-Math.pow(v,n))/d*Math.pow(1+I,n);
+    const P=C/sd,Pc=P/(1-r);return {n,r,P,Pc};
+  }
+  const acum=(P,n,t)=>{let s=0;for(let k=0;k<n&&k<t-1e-9;k++)s+=P*Math.pow(1+I,t-k);return s;};
+  const dib=canvasWidget($('#f13b-cv'),w=>w<520?1.1:0.62,(ctx,w,h)=>{
+    const m=modelo(),t=+$('#f13b-t').value,l=56,rr=16,pw=w-l-rr;
+    const h1=Math.round(h*0.42);
+    const X=x=>l+x/m.n*pw;
+    const ya=Math.round(h1*0.42),esc=(h1*0.52)/ (m.Pc*1.0);
+    ctx.clearRect(0,0,w,h);
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(l,ya);ctx.lineTo(l+pw,ya);ctx.stroke();
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='bottom';
+    const st=m.n>10?2:1;for(let k=0;k<=m.n;k+=st)ctx.fillText(k,X(k),ya-4);
+    for(let k=0;k<m.n;k++){const x=X(k),bw=Math.max(8,Math.min(26,pw/m.n*0.5));
+      ctx.fillStyle=tok('--accent');ctx.fillRect(x-bw/2,ya+2,bw,m.P*esc);
+      ctx.fillStyle=tok('--warm');ctx.fillRect(x-bw/2,ya+2+m.P*esc,bw,(m.Pc-m.P)*esc);}
+    arrowV(ctx,X(m.n),ya-18,ya-h1*0.40,tok('--good'),3);
+    // panel de acumulación
+    const hh=h-h1-4;ctx.save();ctx.translate(0,h1+4);
+    const hi=Math.ceil(acum(m.Pc,m.n,m.n)/2500)*2500+2500,yt=[];for(let y=0;y<=hi;y+=2500)yt.push(y);
+    const F=mkF(ctx,w,hh,{l:56,r:rr,t:8,b:22,x0:0,x1:m.n,y0:0,y1:hi,xt:[],yt,xf:v=>fx(v,0),yf:v=>fx(v,0)});
+    const N=Math.round(m.n*40),A=[],B=[];for(let q=0;q<=N;q++){const x=m.n*q/N;A.push([F.X(x),F.Y(acum(m.P,m.n,x))]);B.push([F.X(x),F.Y(acum(m.Pc,m.n,x))]);}
+    ctx.beginPath();B.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));A.slice().reverse().forEach(([x,y])=>ctx.lineTo(x,y));ctx.closePath();ctx.globalAlpha=0.5;ctx.fillStyle=tok('--warm-soft');ctx.fill();ctx.globalAlpha=1;
+    poly(ctx,A,tok('--accent'),2.4);poly(ctx,B,tok('--warm'),2.4);
+    dotc(ctx,F.X(t),F.Y(acum(m.P,m.n,t)),tok('--accent'),5);dotc(ctx,F.X(t),F.Y(acum(m.Pc,m.n,t)),tok('--warm'),5);
+    FL=F;
+    ctx.restore();
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.6;ctx.setLineDash([5,3]);ctx.beginPath();ctx.moveTo(X(t),4);ctx.lineTo(X(t),h-26);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=tok('--ink');ctx.beginPath();ctx.moveTo(X(t)-6,4);ctx.lineTo(X(t)+6,4);ctx.lineTo(X(t),13);ctx.closePath();ctx.fill();
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    for(let k=0;k<=m.n;k+=st)ctx.fillText(k,X(k),h-18);
+    txt(ctx,'acumulado a la fecha de valoración',l+10,h1+16,tok('--muted'),'left','11px '+tok('--f-body'));
+  });
+  function leer(){
+    const m=modelo(),tEl=$('#f13b-t');tEl.max=m.n;if(+tEl.value>m.n)tEl.value=m.n;const t=+tEl.value;
+    $('#f13b-r-o').textContent=fx(m.r*100,1)+' %';$('#f13b-n-o').textContent=m.n+' años';$('#f13b-t-o').textContent=fx(t,1);
+    const a=acum(m.P,m.n,t),b=acum(m.Pc,m.n,t),pag=Math.min(m.n,Math.ceil(t-1e-9));
+    let h='<span class="big">Prima pura '+usd(m.P)+' · comercial '+usd(m.Pc)+' · recargo por año '+usd(m.Pc-m.P)+'</span>';
+    h+='<span>En el año '+fx(t,1)+' se han pagado '+pag+' primas: puras acumuladas '+usd(a)+', comerciales acumuladas '+usd(b)+', diferencia '+usd(b-a)+'.</span>';
+    h+='<span>Recargos pagados sin interés: '+usd(pag*(m.Pc-m.P))+'. Con el 4 % técnico, a los '+m.n+' años serían '+usd(acum(m.Pc,m.n,m.n)-acum(m.P,m.n,m.n))+' (la entidad los usa para sus gastos, no para el capital).</span>';
+    if(m.r===0)h+='<span class="ok">Sin recargo, la prima comercial es la prima pura.</span>';
+    $('#f13b-out').innerHTML=h;dib();
+  }
+  ['r','n','t'].forEach(s=>$('#f13b-'+s).addEventListener('input',leer));
+  const cv=$('#f13b-cv');let arr=false;
+  const mover=ev=>{const rc=cv.getBoundingClientRect(),m=modelo(),x=(ev.clientX-rc.left)/rc.width*cv.clientWidth,l=56,pw=cv.clientWidth-l-16;
+    let t=(x-l)/pw*m.n;t=Math.max(0,Math.min(m.n,Math.round(t*10)/10));$('#f13b-t').value=t;leer();};
+  cv.addEventListener('pointerdown',ev=>{arr=true;cv.setPointerCapture(ev.pointerId);mover(ev);});
+  cv.addEventListener('pointermove',ev=>{if(arr)mover(ev);});
+  ['pointerup','pointercancel'].forEach(e=>cv.addEventListener(e,()=>{arr=false;}));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const fx=(v,d=2)=>{const s=Math.abs(v).toFixed(d);let p=s.split('.');const a=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+s!==0?'−':'')+a+(p[1]?','+p[1]:'');};
+  const usd=v=>'US$ '+fx(v,2);
+  const pct=(v,d=2)=>fx(v*100,d)+' %';
+  function mkF(ctx,w,h,o){
+    const l=o.l||46,r=o.r||12,t=o.t||14,b=o.b||26,pw=w-l-r,ph=h-t-b;
+    const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+(o.y1-y)/(o.y1-o.y0)*ph;
+    ctx.clearRect(0,0,w,h);
+    ctx.font='11px '+tok('--f-mono');ctx.lineWidth=1;
+    (o.yt||[]).forEach(v=>{ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();
+      ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText((o.yf||fx)(v),l-5,Y(v));});
+    (o.xt||[]).forEach(v=>{ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();
+      ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText((o.xf||fx)(v),X(v),t+ph+5);});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;
+    if(o.y0<=0&&o.y1>=0){ctx.beginPath();ctx.moveTo(l,Y(0));ctx.lineTo(l+pw,Y(0));ctx.stroke();}
+    ctx.beginPath();ctx.moveTo(l,t);ctx.lineTo(l,t+ph);ctx.lineTo(l+pw,t+ph);ctx.stroke();
+    return {X,Y,IX:px=>o.x0+(px-l)/pw*(o.x1-o.x0),IY:py=>o.y1-(py-t)/ph*(o.y1-o.y0),l,t,pw,ph,r:l+pw,b:t+ph};
+  }
+  const clipF=(ctx,F)=>{ctx.save();ctx.beginPath();ctx.rect(F.l,F.t,F.pw,F.ph);ctx.clip();};
+  function poly(ctx,pts,color,lw,dash){ctx.strokeStyle=color;ctx.lineWidth=lw||2.4;ctx.setLineDash(dash||[]);ctx.beginPath();let pen=false;pts.forEach(([x,y])=>{if(!isFinite(y)){pen=false;return;}pen?ctx.lineTo(x,y):ctx.moveTo(x,y);pen=true;});ctx.stroke();ctx.setLineDash([]);}
+  function dotc(ctx,x,y,color,r){ctx.beginPath();ctx.arc(x,y,r||4.5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();}
+  function txt(ctx,s,x,y,color,align,font){ctx.font=font||('600 12px '+tok('--f-body'));ctx.fillStyle=color;ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(s,x,y);}
+  function arrowV(ctx,x,y0,y1,color,lw){const d=y1>y0?1:-1;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=lw||2.4;ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1-d*6);ctx.stroke();ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x-4.5,y1-d*9);ctx.lineTo(x+4.5,y1-d*9);ctx.closePath();ctx.fill();}
+
+  const C=10000;
+  function modelo(){
+    const n=+$('#f13a-n').value,i=+$('#f13a-i').value/100,pp=+$('#f13a-p').value/100;
+    const v=1/(1+i),d=i*v,ad=m=>(1-Math.pow(v,m))/d,sd=m=>ad(m)*Math.pow(1+i,m);
+    const P0=C/sd(n),P=P0*pp;
+    const pro=k=>C*Math.pow(v,n-k)-P*ad(n-k),retro=k=>P*sd(k);
+    return {n,i,pp,v,ad,sd,P0,P,pro,retro};
+  }
+  const dib=canvasWidget($('#f13a-cv'),w=>w<520?0.95:0.5,(ctx,w,h)=>{
+    const m=modelo(),k=+$('#f13a-k').value;
+    let lo=0,hi=C;for(let t=0;t<=m.n;t++){lo=Math.min(lo,m.pro(t),m.retro(t));hi=Math.max(hi,m.pro(t),m.retro(t));}
+    const step=(hi-lo)>14000?5000:2500;if(lo>-1)lo=0;lo=Math.floor(lo/step)*step;hi=Math.ceil(hi*1.04/step)*step;
+    const yt=[];for(let y=lo;y<=hi+1e-6;y+=step)yt.push(y);
+    const xs=m.n<=10?1:(m.n<=15?1:2),xt=[];for(let x=0;x<=m.n;x+=xs)xt.push(x);
+    const F=mkF(ctx,w,h,{l:56,x0:0,x1:m.n,y0:lo,y1:hi,xt,yt,xf:v=>fx(v,0),yf:v=>fx(v,0)});
+    const A=[],B=[];for(let t=0;t<=m.n;t++){A.push([F.X(t),F.Y(m.pro(t))]);B.push([F.X(t),F.Y(m.retro(t))]);}
+    ctx.beginPath();A.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));B.slice().reverse().forEach(([x,y])=>ctx.lineTo(x,y));ctx.closePath();
+    ctx.globalAlpha=0.35;ctx.fillStyle=tok('--warm-soft');ctx.fill();ctx.globalAlpha=1;
+    poly(ctx,B,tok('--accent'),2.8);poly(ctx,A,tok('--warm'),2.8,[7,4]);
+    for(let t=0;t<=m.n;t++){dotc(ctx,B[t][0],B[t][1],tok('--accent'),3.2);}
+    dotc(ctx,F.X(m.n),F.Y(C),tok('--good'),6);txt(ctx,'capital 10 000',F.X(m.n)-8,F.Y(C)-12,tok('--good'),'right');
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.3;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(F.X(k),F.t);ctx.lineTo(F.X(k),F.b);ctx.stroke();ctx.setLineDash([]);
+    dotc(ctx,F.X(k),F.Y(m.retro(k)),tok('--accent'),6);dotc(ctx,F.X(k),F.Y(m.pro(k)),tok('--warm'),5);
+    txt(ctx,'k = '+k,F.X(k)+6,F.t+8,tok('--ink'));
+    txt(ctx,'valores en US$',F.l+6,F.t+8,tok('--muted'),'left','11px '+tok('--f-body'));
+  });
+  function leer(){
+    const m=modelo();const kEl=$('#f13a-k');kEl.max=m.n;if(+kEl.value>m.n)kEl.value=m.n;const k=+kEl.value;
+    $('#f13a-n-o').textContent=m.n+' años';$('#f13a-i-o').textContent=pct(m.i);$('#f13a-p-o').textContent=fx(m.pp*100,0)+' % de la pura';$('#f13a-k-o').textContent=k;
+    const a=m.pro(k),b=m.retro(k),gap=a-b,teor=Math.pow(m.v,m.n-k)*(C-m.P*m.sd(m.n));
+    let h='<span class="big">Año '+k+': prospectivo '+usd(a)+' · retrospectivo '+usd(b)+'</span>';
+    h+='<span>Prima pura '+usd(m.P0)+' · prima que pagas '+usd(m.P)+' · capital que acumulan las '+m.n+' primas '+usd(m.P*m.sd(m.n))+'</span>';
+    if(Math.abs(gap)<0.005)h+='<span class="ok">Coinciden: con la prima pura, P s̈(n) = C y la reserva es la misma por los dos caminos.</span>';
+    else h+='<span class="warn">Diferencia '+usd(gap)+' = v^(n−k) (C − P s̈(n)) = '+usd(teor)+': la prima no cumple el principio de equivalencia.</span>';
+    $('#f13a-out').innerHTML=h;dib();
+  }
+  ['n','i','p','k'].forEach(s=>$('#f13a-'+s).addEventListener('input',leer));
+  $('#f13a-eq').addEventListener('click',()=>{$('#f13a-p').value=100;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const fx=(v,d=2)=>{const s=Math.abs(v).toFixed(d);let p=s.split('.');const a=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+s!==0?'−':'')+a+(p[1]?','+p[1]:'');};
+  const usd=v=>'US$ '+fx(v,2);
+  const pct=(v,d=2)=>fx(v*100,d)+' %';
+  function mkF(ctx,w,h,o){
+    const l=o.l||46,r=o.r||12,t=o.t||14,b=o.b||26,pw=w-l-r,ph=h-t-b;
+    const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+(o.y1-y)/(o.y1-o.y0)*ph;
+    ctx.clearRect(0,0,w,h);
+    ctx.font='11px '+tok('--f-mono');ctx.lineWidth=1;
+    (o.yt||[]).forEach(v=>{ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();
+      ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText((o.yf||fx)(v),l-5,Y(v));});
+    (o.xt||[]).forEach(v=>{ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();
+      ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText((o.xf||fx)(v),X(v),t+ph+5);});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;
+    if(o.y0<=0&&o.y1>=0){ctx.beginPath();ctx.moveTo(l,Y(0));ctx.lineTo(l+pw,Y(0));ctx.stroke();}
+    ctx.beginPath();ctx.moveTo(l,t);ctx.lineTo(l,t+ph);ctx.lineTo(l+pw,t+ph);ctx.stroke();
+    return {X,Y,IX:px=>o.x0+(px-l)/pw*(o.x1-o.x0),IY:py=>o.y1-(py-t)/ph*(o.y1-o.y0),l,t,pw,ph,r:l+pw,b:t+ph};
+  }
+  const clipF=(ctx,F)=>{ctx.save();ctx.beginPath();ctx.rect(F.l,F.t,F.pw,F.ph);ctx.clip();};
+  function poly(ctx,pts,color,lw,dash){ctx.strokeStyle=color;ctx.lineWidth=lw||2.4;ctx.setLineDash(dash||[]);ctx.beginPath();let pen=false;pts.forEach(([x,y])=>{if(!isFinite(y)){pen=false;return;}pen?ctx.lineTo(x,y):ctx.moveTo(x,y);pen=true;});ctx.stroke();ctx.setLineDash([]);}
+  function dotc(ctx,x,y,color,r){ctx.beginPath();ctx.arc(x,y,r||4.5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();}
+  function txt(ctx,s,x,y,color,align,font){ctx.font=font||('600 12px '+tok('--f-body'));ctx.fillStyle=color;ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(s,x,y);}
+  function arrowV(ctx,x,y0,y1,color,lw){const d=y1>y0?1:-1;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=lw||2.4;ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1-d*6);ctx.stroke();ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x-4.5,y1-d*9);ctx.lineTo(x+4.5,y1-d*9);ctx.closePath();ctx.fill();}
+
+  const C=10000,n=10;
+  function modelo(){
+    const i=+$('#f13c-i').value/100,v=1/(1+i),d=i*v,sd=(1-Math.pow(v,n))/d*Math.pow(1+i,n),P=C/sd;
+    const V=[0];for(let k=1;k<=n;k++)V.push((V[k-1]+P)*(1+i));
+    return {i,P,V,sdk:k=>(1-Math.pow(v,k))/d*Math.pow(1+i,k)};
+  }
+  const dib=canvasWidget($('#f13c-cv'),w=>w<520?0.95:0.5,(ctx,w,h)=>{
+    const m=modelo(),k=+$('#f13c-k').value;
+    const F=mkF(ctx,w,h,{l:56,x0:-0.6,x1:n+0.6,y0:0,y1:10500,xt:[0,1,2,3,4,5,6,7,8,9,10],yt:[0,2500,5000,7500,10000],xf:v=>fx(v,0),yf:v=>fx(v,0)});
+    for(let t=0;t<=n;t++){
+      const x=F.X(t),bw=Math.min(34,F.pw/(n+1)*0.7);
+      if(t>k){ctx.strokeStyle=tok('--muted');ctx.lineWidth=1;ctx.setLineDash([3,3]);ctx.strokeRect(x-bw/2,F.Y(m.V[t]),bw,F.Y(0)-F.Y(m.V[t]));ctx.setLineDash([]);continue;}
+      if(t===k&&k>0){const a=m.V[t-1],b=m.P,c=(a+b)*m.i;
+        ctx.fillStyle=tok('--accent');ctx.fillRect(x-bw/2,F.Y(a),bw,F.Y(0)-F.Y(a));
+        ctx.fillStyle=tok('--good');ctx.fillRect(x-bw/2,F.Y(a+b),bw,F.Y(a)-F.Y(a+b));
+        ctx.fillStyle=tok('--warm');ctx.fillRect(x-bw/2,F.Y(a+b+c),bw,F.Y(a+b)-F.Y(a+b+c));}
+      else{ctx.fillStyle=tok('--accent');ctx.globalAlpha=0.35;ctx.fillRect(x-bw/2,F.Y(m.V[t]),bw,F.Y(0)-F.Y(m.V[t]));ctx.globalAlpha=1;}
+      txt(ctx,fx(m.V[t],0),x,F.Y(m.V[t])-9,tok('--ink'),'center','600 11px '+tok('--f-mono'));
+    }
+  });
+  function leer(){
+    const m=modelo(),k=+$('#f13c-k').value;
+    $('#f13c-i-o').textContent=pct(m.i);$('#f13c-k-o').textContent=k;
+    let h='<span class="big">Prima pura '+usd(m.P)+'</span>';
+    for(let t=Math.max(1,k-2);t<=k;t++){const a=m.V[t-1];h+='<span>Año '+t+': ('+fx(a)+' + '+fx(m.P)+') × '+fx(1+m.i,4)+' = '+fx(m.V[t])+'</span>';}
+    if(k===0)h+='<span>Año 0: se empieza con reserva 0 y se paga la primera prima al comenzar el año 1.</span>';
+    else h+='<span>Fórmula cerrada P s̈(k) = '+usd(m.P*m.sdk(k))+'; diferencia con la recurrencia '+fx(m.V[k]-m.P*m.sdk(k),2)+'.</span>';
+    if(k===n)h+='<span class="ok">Al año 10 la reserva llega a '+usd(m.V[n])+': el capital prometido.</span>';
+    $('#f13c-out').innerHTML=h;dib();
+  }
+  $('#f13c-i').addEventListener('input',leer);$('#f13c-k').addEventListener('input',leer);
+  $('#f13c-sig').addEventListener('click',()=>{const e=$('#f13c-k');e.value=Math.min(n,+e.value+1);leer();});
+  $('#f13c-rei').addEventListener('click',()=>{$('#f13c-k').value=0;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const fx=(v,d=2)=>{const s=Math.abs(v).toFixed(d);let p=s.split('.');const a=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+s!==0?'−':'')+a+(p[1]?','+p[1]:'');};
+  const usd=v=>'US$ '+fx(v,2);
+  const pct=(v,d=2)=>fx(v*100,d)+' %';
+  function mkF(ctx,w,h,o){
+    const l=o.l||46,r=o.r||12,t=o.t||14,b=o.b||26,pw=w-l-r,ph=h-t-b;
+    const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+(o.y1-y)/(o.y1-o.y0)*ph;
+    ctx.clearRect(0,0,w,h);
+    ctx.font='11px '+tok('--f-mono');ctx.lineWidth=1;
+    (o.yt||[]).forEach(v=>{ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();
+      ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText((o.yf||fx)(v),l-5,Y(v));});
+    (o.xt||[]).forEach(v=>{ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();
+      ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText((o.xf||fx)(v),X(v),t+ph+5);});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;
+    if(o.y0<=0&&o.y1>=0){ctx.beginPath();ctx.moveTo(l,Y(0));ctx.lineTo(l+pw,Y(0));ctx.stroke();}
+    ctx.beginPath();ctx.moveTo(l,t);ctx.lineTo(l,t+ph);ctx.lineTo(l+pw,t+ph);ctx.stroke();
+    return {X,Y,IX:px=>o.x0+(px-l)/pw*(o.x1-o.x0),IY:py=>o.y1-(py-t)/ph*(o.y1-o.y0),l,t,pw,ph,r:l+pw,b:t+ph};
+  }
+  const clipF=(ctx,F)=>{ctx.save();ctx.beginPath();ctx.rect(F.l,F.t,F.pw,F.ph);ctx.clip();};
+  function poly(ctx,pts,color,lw,dash){ctx.strokeStyle=color;ctx.lineWidth=lw||2.4;ctx.setLineDash(dash||[]);ctx.beginPath();let pen=false;pts.forEach(([x,y])=>{if(!isFinite(y)){pen=false;return;}pen?ctx.lineTo(x,y):ctx.moveTo(x,y);pen=true;});ctx.stroke();ctx.setLineDash([]);}
+  function dotc(ctx,x,y,color,r){ctx.beginPath();ctx.arc(x,y,r||4.5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();}
+  function txt(ctx,s,x,y,color,align,font){ctx.font=font||('600 12px '+tok('--f-body'));ctx.fillStyle=color;ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(s,x,y);}
+  function arrowV(ctx,x,y0,y1,color,lw){const d=y1>y0?1:-1;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=lw||2.4;ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1-d*6);ctx.stroke();ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x-4.5,y1-d*9);ctx.lineTo(x+4.5,y1-d*9);ctx.closePath();ctx.fill();}
+
+  const C=10000,n=10,I=0.04,v=1/(1+I),d=I*v,P=C/((1-Math.pow(v,n))/d*Math.pow(1+I,n));
+  const R=k=>P*(1-Math.pow(v,k))/d*Math.pow(1+I,k);
+  const pc_=(k,b,s)=>Math.min(1,(b+s*k)/100);
+  const resc=(k,b,s)=>R(k)*pc_(k,b,s);
+  const dib=canvasWidget($('#f13d-cv'),w=>w<520?0.95:0.5,(ctx,w,h)=>{
+    const k=+$('#f13d-k').value,b=+$('#f13d-b').value,s=+$('#f13d-s').value;
+    const F=mkF(ctx,w,h,{l:56,x0:0,x1:n,y0:0,y1:10500,xt:[0,1,2,3,4,5,6,7,8,9,10],yt:[0,2500,5000,7500,10000],xf:v=>fx(v,0),yf:v=>fx(v,0)});
+    const A=[],B=[];for(let t=0;t<=n;t++){A.push([F.X(t),F.Y(R(t))]);B.push([F.X(t),F.Y(t===0?0:resc(t,b,s))]);}
+    ctx.beginPath();A.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));B.slice().reverse().forEach(([x,y])=>ctx.lineTo(x,y));ctx.closePath();ctx.globalAlpha=0.5;ctx.fillStyle=tok('--warm-soft');ctx.fill();ctx.globalAlpha=1;
+    poly(ctx,[[F.X(0),F.Y(0)],[F.X(n),F.Y(n*P)]],tok('--muted'),1.8,[4,4]);
+    poly(ctx,A,tok('--accent'),2.8);poly(ctx,B,tok('--warm'),2.8);
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.3;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(F.X(k),F.t);ctx.lineTo(F.X(k),F.b);ctx.stroke();ctx.setLineDash([]);
+    dotc(ctx,F.X(k),F.Y(R(k)),tok('--accent'),6);dotc(ctx,F.X(k),F.Y(resc(k,b,s)),tok('--warm'),6);dotc(ctx,F.X(k),F.Y(k*P),tok('--muted'),5);
+  });
+  function leer(){
+    const k=+$('#f13d-k').value,b=+$('#f13d-b').value,s=+$('#f13d-s').value;
+    $('#f13d-k-o').textContent=k;$('#f13d-b-o').textContent=fx(b,0)+' % de la reserva';$('#f13d-s-o').textContent=fx(s,1)+' puntos';
+    const r=R(k),x=resc(k,b,s),paid=k*P,red=r*Math.pow(1+I,n-k);
+    let be=null;for(let t=1;t<=n;t++){if(resc(t,b,s)>=t*P-1e-9){be=t;break;}}
+    let h='<span class="big">Año '+k+': reserva '+usd(r)+' · rescate '+usd(x)+' ('+fx(pc_(k,b,s)*100,1)+' % de la reserva)</span>';
+    h+='<span>Castigo '+usd(r-x)+' · Emilia ha pagado '+usd(paid)+' y '+(x>=paid?'<b class="ok">recibe '+usd(x-paid)+' más</b>':'<b class="warn">recibe '+usd(paid-x)+' menos</b>')+' de lo que puso.</span>';
+    h+='<span>Si en vez de rescatar deja el título reducido: cobra '+usd(red)+' en el año 10 (la reserva llevada al 4 % por '+(n-k)+' años).</span>';
+    h+=be?'<span>El rescate supera a las primas pagadas desde el año '+be+'.</span>':'<span class="warn">Con estos porcentajes el rescate nunca supera lo pagado antes del vencimiento.</span>';
+    $('#f13d-out').innerHTML=h;dib();
+  }
+  ['k','b','s'].forEach(q=>$('#f13d-'+q).addEventListener('input',leer));
+  leer();
+})();
+</script>
+</body>
+</html>

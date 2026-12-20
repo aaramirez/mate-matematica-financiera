@@ -4,7 +4,7 @@ La matemática del valor del dinero en el tiempo: interés y descuento simple, c
 
 **Ver en línea:** https://aaramirez.github.io/mate-matematica-financiera/
 
-Este repositorio solo tiene el sitio generado. El curso está en preparación: la tabla de contenido ya está publicada para revisión.
+Este repositorio solo tiene el sitio generado. Curso completo: 14 capítulos con laboratorios interactivos, diagramas y prácticas.
 
 | # | Capítulo |
 |---|---|

@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Descuento simple · Matemática financiera · Matemática financiera</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática del valor del dinero en el tiempo: interés y descuento simple, compuesto y continuo, la fuerza de interés, rentas ciertas constantes, fraccionadas, variables y continuas, amortización, bonos y empréstitos, duración e inmunización, títulos de capitalización y el cálculo de la tasa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="descuento-simple">
+<header class="topbar"><a class="brand" href="index.html">Matemática <b>financiera</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 02 DE 14</span><h1>Descuento simple y equivalencia de capitales</h1><p class="lede">Una factura que se cobra dentro de tres meses se puede vender hoy a un banco por menos de lo que vale: la diferencia es el descuento. Hay dos maneras de calcularlo. El **descuento racional** es el interés simple sobre lo que se recibe hoy, y el **descuento comercial**, el que usan los bancos, es un porcentaje del valor que aparece escrito en el documento. Este capítulo las compara con las facturas de Emilia, demuestra que una tasa de descuento solo equivale a una tasa de interés para un plazo dado, y descubre por qué el descuento comercial deja de tener sentido cuando el plazo es largo: a la tasa del 18 % el documento llega a valer cero a los 2 000 días. Después se sustituyen varios pagarés por uno solo, con el vencimiento común y con el vencimiento medio, que resulta ser un promedio ponderado exacto.</p><p class="descargas"><a href="02-descuento-simple.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>En el <a href="01-interes-simple.html">cap. 1</a> se llevó dinero hacia el futuro con <span class="math">a(t)=1+it</span> y de vuelta con <span class="math">1/(1+it)</span>. Esta vez la pregunta nace del lado de quien tiene un cobro pendiente y necesita el dinero antes. Cobrar hoy un documento que vence después es descontarlo, y los bancos tienen una regla propia para calcular cuánto se queda cada uno.</p></div><div class="enunciado enunciado-observacion" id="mf02-emilia"><p class="enunciado-t"><b>Observación 2.1</b> <span class="nombre">(Las finanzas de Emilia)</span></p><p>Emilia Tobar, la diseñadora independiente del <a href="01-interes-simple.html">cap. 1</a>, ya devolvió su crédito puente. Un cliente le debe <b>4 000 dólares</b> por un proyecto, en una factura que vence en <b>90 días</b>, pero ella necesita el dinero hoy. <b>Banco Ejemplo</b> se la descuenta al <b>18 %</b> anual, con año de 360 días. Más adelante, el mismo cliente le entrega tres <b>pagarés</b> (<i>promissory notes</i>, promesas escritas de pagar una suma en una fecha) que ella quiere cambiar por uno solo. Las cifras y los personajes son ficticios.</p></div></section>
+<section><h2>Descontar: cobrar hoy un capital que vence después</h2><div class="analogia"><b>Imagínalo así</b><p>Es como vender un boleto de concierto de la semana próxima: quien lo compra te paga menos de lo que vale, porque se queda esperando hasta el día del concierto, y esa espera la cobra. Tú recibes dinero ahora; él recibe el valor completo después.</p></div><div class="prose"><p>Descontar un documento es cambiarlo antes de su fecha de <b>vencimiento</b> (<i>maturity</i>, el día en que se cobra) por una suma menor, que el comprador cobra a cambio de esperar. Los términos son estos. El <b>valor nominal</b> (<i>face value</i>), <span class="math">N</span>, es la cantidad escrita en el documento, la que se cobrará al vencimiento. El <b>valor descontado</b> o <b>valor efectivo</b> (<i>discounted value</i>), <span class="math">V</span>, es lo que se paga hoy por él. El <b>descuento</b> (<i>discount</i>) es la diferencia, <span class="math">D=N-V</span>. Y el <b>plazo</b> <span class="math">t</span> es el tiempo, en años, entre hoy y el vencimiento.</p><p>La diferencia con el interés del capítulo anterior es de punto de vista: en el interés se conoce el capital de hoy y se calcula el monto futuro; en el descuento se conoce lo futuro y se calcula lo de hoy.</p></div><figure class="fig fig-linea-de-tiempo" id="02-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="La factura de un cliente por 4 000 dólares es un cobro prometido a Emilia a los 90 días (barra punteada hacia arriba). Banco Ejemplo se la descuenta hoy al 18 % y le entrega 3 820 dólares (barra hacia arriba: lo que ella recibe); los 180 dólares de diferencia son el descuento. A los 90 días el banco cobra los 4 000 al cliente.">
+<defs><marker id="m02d1-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--muted)"/></marker></defs>
+<text x="380.0" y="28.0" class="t t-b" text-anchor="middle">Descontar: cambiar hoy un cobro futuro por menos dinero</text>
+<path d="M60.0 270.0 L700.0 270.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#m02d1-a-muted)"/>
+<text x="700.0" y="292.0" class="t t-s t-m" text-anchor="end">tiempo</text>
+<rect x="95.0" y="107.6" width="50.0" height="162.4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="120.0" y="86.0" class="t t-s t-b" text-anchor="middle">Valor descontado V</text>
+<text x="120.0" y="192.8" class="t t-b" text-anchor="middle">3 820</text>
+<rect x="575.0" y="100.0" width="50.0" height="170.0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;stroke-dasharray:5 3"/>
+<text x="600.0" y="88.0" class="t t-s t-b" text-anchor="middle">Valor nominal N = 4 000</text>
+<rect x="575.0" y="100.0" width="50.0" height="7.7" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="600.0" y="70.0" class="t t-s t-m" text-anchor="middle">cobro prometido a Emilia</text>
+<text x="660.0" y="110.0" class="t t-b" text-anchor="start" style="fill:var(--warm);">D = 180</text>
+<text x="660.0" y="126.0" class="t t-s" text-anchor="start" style="fill:var(--warm);">(descuento)</text>
+<path d="M150.0 100.0 L570.0 100.0" style="stroke:var(--accent);stroke-width:1.2;fill:none;stroke-dasharray:5 4"/>
+<path d="M150.0 107.6 L570.0 107.6" style="stroke:var(--good);stroke-width:1.2;fill:none;stroke-dasharray:5 4"/>
+<path d="M120.0 266.0 L120.0 274.0" style="stroke:var(--muted);stroke-width:1.6;fill:none"/>
+<text x="120.0" y="290.0" class="t t-s t-b" text-anchor="middle">1-3-2027</text>
+<text x="120.0" y="306.0" class="t t-s t-m" text-anchor="middle">hoy: recibe V</text>
+<path d="M600.0 266.0 L600.0 274.0" style="stroke:var(--muted);stroke-width:1.6;fill:none"/>
+<text x="600.0" y="290.0" class="t t-s t-b" text-anchor="middle">30-5-2027</text>
+<text x="600.0" y="306.0" class="t t-s t-m" text-anchor="middle">vence la factura</text>
+<rect x="190.0" y="170.0" width="340.0" height="54.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="360.0" y="193.5" class="t t-s t-b" text-anchor="middle">Plazo t = 90 días, tasa d = 18 % (año de 360)</text>
+<text x="360.0" y="208.5" class="t t-s" text-anchor="middle">D = N·d·t = 4 000 · 0,18 · 0,25 = 180</text>
+<text x="380.0" y="328.0" class="t t-s t-m" text-anchor="middle">D = N − V. Hacia arriba, lo que Emilia recibe; la barra punteada es el cobro que cambia por V</text>
+</svg></div><figcaption><b>Descontar es cambiar un cobro futuro por menos dinero hoy.</b> Lo que Emilia recibe va hacia arriba. La factura de 4 000 dólares es un cobro prometido a Emilia para dentro de 90 días (barra punteada). Hoy Banco Ejemplo le paga <span class="math">V=3\,820</span> (barra sólida) y, a los 90 días, es el banco quien cobra los 4 000 al cliente. La diferencia, <span class="math">D=180</span>, es el descuento.</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>Dónde vive el descuento hoy.</b> El descuento de facturas y pagarés es el corazón del <b>factoring</b> (<i>factoring</i>, la compra de facturas) y del «financiamiento de <b>cuentas por cobrar</b>» (<i>accounts receivable</i>, lo que los clientes deben a la empresa). Las plataformas de factoring en línea y los sistemas de facturación electrónica permiten que una empresa suba una factura y reciba una oferta con la <b>tasa de descuento</b> (<i>discount rate</i>, el porcentaje que se descuenta por año) y el plazo. Un banco carga en su sistema de tesorería el valor nominal, la fecha de vencimiento y la tasa, y el módulo calcula el valor descontado y el descuento exactamente como en este capítulo. Una hoja de cálculo trae <code>TASA.DESC</code> (<i>DISC</i>) y <code>CANTIDAD.RECIBIDA</code> (<i>RECEIVED</i>) para los títulos que se descuentan así.</p></div></section>
+<section><h2>Descuento racional y descuento comercial</h2><div class="prose"><p>Hay dos formas de decidir cuánto vale hoy el documento, y las dos se llaman «descuento simple».</p></div><div class="enunciado enunciado-definicion" id="mf02-racional"><p class="enunciado-t"><b>Definición 2.2</b> <span class="nombre">(descuento racional)</span></p><p>En el <b>descuento racional</b> (<i>true discount</i>, o matemático) el valor descontado es el capital que, invertido hoy a interés simple con la tasa <span class="math">i</span>, produce <span class="math">N</span> en el plazo <span class="math">t</span>:</p><div class="math-display" id="eq:mf02-racional">V_r=\frac{N}{1+i\,t},\qquad D_r=N-V_r=\frac{N\,i\,t}{1+i\,t}=V_r\,i\,t.\tag{2.1}</div><p>El descuento es el interés simple de <span class="math">V_r</span> durante el plazo.</p></div><div class="prose"><p>Es el valor actual del <a href="01-interes-simple.html">cap. 1</a>: el interés se calcula sobre lo que se recibe.</p></div><div class="enunciado enunciado-definicion" id="mf02-comercial"><p class="enunciado-t"><b>Definición 2.3</b> <span class="nombre">(descuento comercial)</span></p><p>En el <b>descuento comercial</b> o <b>bancario</b> (<i>bank discount</i>) se aplica una <b>tasa de descuento</b> <span class="math">d</span> sobre el valor nominal <span class="math">N</span> durante el plazo <span class="math">t</span>:</p><div class="math-display" id="eq:mf02-comercial">D_c=N\,d\,t,\qquad V_c=N-D_c=N\,(1-d\,t).\tag{2.2}</div><p>El factor <span class="math">1-dt</span> lleva un dólar que vence en <span class="math">t</span> al presente y se escribe <span class="math">a^{-1}(t)=1-dt</span>.</p></div><div class="prose"><p>Aquí el porcentaje se cobra sobre el nominal, y en el momento de la operación (por adelantado). Es lo que hacen los bancos con facturas, pagarés y letras.</p></div><div class="enunciado enunciado-ejemplo" id="mf02-ej-emilia"><p class="enunciado-t"><b>Ejemplo 2.4</b> <span class="nombre">(la factura de Emilia)</span></p><p><span class="math">N=4\,000</span>, <span class="math">t=90/360=0{,}25</span> años, tasa del 18 %.</p><p><i>Comercial.</i> <span class="math">D_c=4\,000\cdot0{,}18\cdot0{,}25=180{,}00</span> y <span class="math">V_c=3\,820{,}00</span>. Emilia recibe <span class="math">3\,820</span>.</p><p><i>Racional.</i> <span class="math">V_r=\dfrac{4\,000}{1+0{,}18\cdot0{,}25}=\dfrac{4\,000}{1{,}045}=3\,827{,}75</span> y <span class="math">D_r=172{,}25</span>. Emilia recibiría <span class="math">3\,827{,}75</span>.</p><p>Con la misma tasa del 18 % y el mismo plazo, el descuento comercial cobra 7,75 dólares más.</p></div><figure class="fig fig-comparacion" id="02-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 350" role="img" aria-label="Dos formas de descontar los mismos 4 000 dólares a 90 días. Descuento comercial al 18 %: se calcula sobre el valor nominal, D igual a 180, y Emilia recibe 3 820. Descuento racional al 18 %: se calcula sobre lo que se recibe, D igual a 172,25, y Emilia recibe 3 827,75.">
+<text x="190.0" y="28.0" class="t t-b" text-anchor="middle">Comercial: el 18 % se cobra sobre N</text>
+<text x="570.0" y="28.0" class="t t-b" text-anchor="middle">Racional: el 18 % se cobra sobre V</text>
+<rect x="40.0" y="60.0" width="286.5" height="56.0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.3"/>
+<rect x="326.5" y="60.0" width="13.5" height="56.0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.3"/>
+<text x="183.2" y="83.0" class="t t-b" text-anchor="middle">V = 3 820,00</text>
+<text x="183.2" y="101.0" class="t t-s t-m" text-anchor="middle">Emilia recibe</text>
+<text x="190.0" y="140.0" class="t t-s t-b" text-anchor="middle">N = 4 000</text>
+<path d="M40.0 148.0 L340.0 148.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M40.0 144.0 L40.0 152.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M340.0 144.0 L340.0 152.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="310.0" y="170.0" class="t t-b" text-anchor="middle" style="fill:var(--warm);">D</text>
+<rect x="420.0" y="60.0" width="287.1" height="56.0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.3"/>
+<rect x="707.1" y="60.0" width="12.9" height="56.0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.3"/>
+<text x="563.5" y="83.0" class="t t-b" text-anchor="middle">V = 3 827,75</text>
+<text x="563.5" y="101.0" class="t t-s t-m" text-anchor="middle">Emilia recibe</text>
+<text x="570.0" y="140.0" class="t t-s t-b" text-anchor="middle">N = 4 000</text>
+<path d="M420.0 148.0 L720.0 148.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M420.0 144.0 L420.0 152.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M720.0 144.0 L720.0 152.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="690.0" y="170.0" class="t t-b" text-anchor="middle" style="fill:var(--warm);">D</text>
+<rect x="40.0" y="190.0" width="300.0" height="112.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="190.0" y="227.5" class="t t-s t-b" text-anchor="middle">Descuento comercial (bancario)</text>
+<text x="190.0" y="242.5" class="t t-s" text-anchor="middle">D_c = N·d·t</text>
+<text x="190.0" y="257.5" class="t t-s" text-anchor="middle">V = N(1 − d·t) = 4 000 (1 − 0,045)</text>
+<text x="190.0" y="272.5" class="t t-s" text-anchor="middle">interés sobre el nominal, cobrado por adelantado</text>
+<rect x="420.0" y="190.0" width="300.0" height="112.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="570.0" y="227.5" class="t t-s t-b" text-anchor="middle">Descuento racional (matemático)</text>
+<text x="570.0" y="242.5" class="t t-s" text-anchor="middle">D_r = N·i·t / (1 + i·t)</text>
+<text x="570.0" y="257.5" class="t t-s" text-anchor="middle">V = N / (1 + i·t) = 4 000 / 1,045</text>
+<text x="570.0" y="272.5" class="t t-s" text-anchor="middle">es el interés simple de V durante t</text>
+<text x="380.0" y="330.0" class="t t-s t-m" text-anchor="middle">A la misma tasa, D_c &gt; D_r: el banco cobra el 18 % sobre una base más grande</text>
+</svg></div><figcaption><b>Dos maneras de aplicar el 18 %.</b> Izquierda: el comercial cobra el 18 % sobre el nominal, <span class="math">D_c=N\,d\,t=180</span>. Derecha: el racional lo cobra sobre lo que Emilia recibe, <span class="math">D_r=V\,i\,t=172{,}25</span>. Una base más grande da un descuento más grande.</figcaption></figure><div class="prose"><p>La brecha entre los dos tiene una forma exacta.</p></div><div class="enunciado enunciado-proposicion" id="mf02-comparacion"><p class="enunciado-t"><b>Proposición 2.5</b> <span class="nombre">(comercial frente a racional)</span></p><p>Con la misma tasa <span class="math">r</span> (<span class="math">d=i=r</span>) y el mismo plazo, (a) <span class="math">D_c=D_r(1+rt)</span>, así que <span class="math">D_c&gt;D_r</span> y <span class="math">V_c&lt;V_r</span>; (b) <span class="math">D_c-D_r=\dfrac{D_c\,D_r}{N}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf02-comparacion">Proposición 2.5</a></summary><p>(a) <span class="math">D_c=Nrt</span> y <span class="math">D_r=\dfrac{Nrt}{1+rt}</span>, de donde <span class="math">D_c=D_r(1+rt)</span>. Como <span class="math">rt&gt;0</span>, <span class="math">D_c&gt;D_r</span>, y como <span class="math">V=N-D</span>, <span class="math">V_c&lt;V_r</span>. (b) <span class="math">D_c-D_r=D_r\,rt</span> por (a), y <span class="math">D_c\,D_r/N=Nrt\cdot D_r/N=D_r\,rt</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con los datos de Emilia, <span class="math">D_c-D_r=7{,}75=180\cdot172{,}25/4\,000</span>. Para un plazo corto casi no se nota; la diferencia crece con el plazo, como muestra la figura, y la sección 4 explica a dónde conduce.</p></div><figure class="fig fig-grafica" id="02-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 366" role="img" aria-label="Descuento sobre 4 000 dólares al 18 % en función del plazo en días. El comercial es una recta que llega a 720 a los 360 días. El racional es una curva que se queda por debajo: 172,25 a los 90 días frente a 180, y 610,17 a los 360 frente a 720.">
+<path d="M90.0 295.0 L670.0 295.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="299.0" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M90.0 232.5 L670.0 232.5" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="236.5" class="t t-s t-m" text-anchor="end">200</text>
+<path d="M90.0 170.0 L670.0 170.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="174.0" class="t t-s t-m" text-anchor="end">400</text>
+<path d="M90.0 107.5 L670.0 107.5" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="111.5" class="t t-s t-m" text-anchor="end">600</text>
+<path d="M90.0 45.0 L670.0 45.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="49.0" class="t t-s t-m" text-anchor="end">800</text>
+<path d="M90.0 295.0 L90.0 299.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="90.0" y="312.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M235.0 295.0 L235.0 299.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="235.0" y="312.0" class="t t-s t-m" text-anchor="middle">90</text>
+<path d="M380.0 295.0 L380.0 299.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="380.0" y="312.0" class="t t-s t-m" text-anchor="middle">180</text>
+<path d="M525.0 295.0 L525.0 299.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="525.0" y="312.0" class="t t-s t-m" text-anchor="middle">270</text>
+<path d="M670.0 295.0 L670.0 299.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="670.0" y="312.0" class="t t-s t-m" text-anchor="middle">360</text>
+<path d="M90.0 295.0 L670.0 295.0" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<path d="M90.0 45.0 L90.0 295.0" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<text x="380.0" y="329.0" class="t t-s t-m" text-anchor="middle">plazo (días)</text>
+<text x="84.0" y="37.0" class="t t-s t-m" text-anchor="start">descuento D en dólares</text>
+<path d="M90.0 295.0 L94.8 293.1 L99.7 291.2 L104.5 289.4 L109.3 287.5 L114.2 285.6 L119.0 283.8 L123.8 281.9 L128.7 280.0 L133.5 278.1 L138.3 276.2 L143.2 274.4 L148.0 272.5 L152.8 270.6 L157.7 268.8 L162.5 266.9 L167.3 265.0 L172.2 263.1 L177.0 261.2 L181.8 259.4 L186.7 257.5 L191.5 255.6 L196.3 253.8 L201.2 251.9 L206.0 250.0 L210.8 248.1 L215.7 246.2 L220.5 244.4 L225.3 242.5 L230.2 240.6 L235.0 238.8 L239.8 236.9 L244.7 235.0 L249.5 233.1 L254.3 231.2 L259.2 229.4 L264.0 227.5 L268.8 225.6 L273.7 223.8 L278.5 221.9 L283.3 220.0 L288.2 218.1 L293.0 216.2 L297.8 214.4 L302.7 212.5 L307.5 210.6 L312.3 208.8 L317.2 206.9 L322.0 205.0 L326.8 203.1 L331.7 201.2 L336.5 199.4 L341.3 197.5 L346.2 195.6 L351.0 193.8 L355.8 191.9 L360.7 190.0 L365.5 188.1 L370.3 186.2 L375.2 184.4 L380.0 182.5 L384.8 180.6 L389.7 178.8 L394.5 176.9 L399.3 175.0 L404.2 173.1 L409.0 171.2 L413.8 169.4 L418.7 167.5 L423.5 165.6 L428.3 163.8 L433.2 161.9 L438.0 160.0 L442.8 158.1 L447.7 156.2 L452.5 154.4 L457.3 152.5 L462.2 150.6 L467.0 148.8 L471.8 146.9 L476.7 145.0 L481.5 143.1 L486.3 141.2 L491.2 139.4 L496.0 137.5 L500.8 135.6 L505.7 133.8 L510.5 131.9 L515.3 130.0 L520.2 128.1 L525.0 126.2 L529.8 124.4 L534.7 122.5 L539.5 120.6 L544.3 118.8 L549.2 116.9 L554.0 115.0 L558.8 113.1 L563.7 111.2 L568.5 109.4 L573.3 107.5 L578.2 105.6 L583.0 103.8 L587.8 101.9 L592.7 100.0 L597.5 98.1 L602.3 96.2 L607.2 94.4 L612.0 92.5 L616.8 90.6 L621.7 88.8 L626.5 86.9 L631.3 85.0 L636.2 83.1 L641.0 81.2 L645.8 79.4 L650.7 77.5 L655.5 75.6 L660.3 73.8 L665.2 71.9 L670.0 70.0" style="stroke:var(--warm);stroke-width:2.6;fill:none"/>
+<path d="M90.0 295.0 L94.8 293.1 L99.7 291.3 L104.5 289.4 L109.3 287.5 L114.2 285.7 L119.0 283.9 L123.8 282.0 L128.7 280.2 L133.5 278.3 L138.3 276.5 L143.2 274.7 L148.0 272.9 L152.8 271.1 L157.7 269.3 L162.5 267.5 L167.3 265.7 L172.2 263.9 L177.0 262.1 L181.8 260.4 L186.7 258.6 L191.5 256.8 L196.3 255.1 L201.2 253.3 L206.0 251.6 L210.8 249.8 L215.7 248.1 L220.5 246.3 L225.3 244.6 L230.2 242.9 L235.0 241.2 L239.8 239.5 L244.7 237.7 L249.5 236.0 L254.3 234.3 L259.2 232.6 L264.0 231.0 L268.8 229.3 L273.7 227.6 L278.5 225.9 L283.3 224.2 L288.2 222.6 L293.0 220.9 L297.8 219.3 L302.7 217.6 L307.5 216.0 L312.3 214.3 L317.2 212.7 L322.0 211.0 L326.8 209.4 L331.7 207.8 L336.5 206.2 L341.3 204.6 L346.2 202.9 L351.0 201.3 L355.8 199.7 L360.7 198.1 L365.5 196.5 L370.3 195.0 L375.2 193.4 L380.0 191.8 L384.8 190.2 L389.7 188.6 L394.5 187.1 L399.3 185.5 L404.2 184.0 L409.0 182.4 L413.8 180.8 L418.7 179.3 L423.5 177.8 L428.3 176.2 L433.2 174.7 L438.0 173.2 L442.8 171.6 L447.7 170.1 L452.5 168.6 L457.3 167.1 L462.2 165.6 L467.0 164.1 L471.8 162.6 L476.7 161.1 L481.5 159.6 L486.3 158.1 L491.2 156.6 L496.0 155.1 L500.8 153.6 L505.7 152.2 L510.5 150.7 L515.3 149.2 L520.2 147.8 L525.0 146.3 L529.8 144.9 L534.7 143.4 L539.5 142.0 L544.3 140.5 L549.2 139.1 L554.0 137.7 L558.8 136.2 L563.7 134.8 L568.5 133.4 L573.3 132.0 L578.2 130.5 L583.0 129.1 L587.8 127.7 L592.7 126.3 L597.5 124.9 L602.3 123.5 L607.2 122.1 L612.0 120.7 L616.8 119.3 L621.7 118.0 L626.5 116.6 L631.3 115.2 L636.2 113.8 L641.0 112.5 L645.8 111.1 L650.7 109.7 L655.5 108.4 L660.3 107.0 L665.2 105.7 L670.0 104.3" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<text x="436.4" y="144.6" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm);">comercial: D = N·d·t</text>
+<text x="436.4" y="201.7" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent);">racional: D = N·i·t/(1 + i·t)</text>
+<circle cx="235.0" cy="238.8" r="5" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="235.0" cy="241.2" r="5" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="670.0" cy="70.0" r="5" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="670.0" cy="104.3" r="5" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<text x="243.0" y="226.8" class="t t-s t-b" text-anchor="start" style="fill:var(--warm);">180,00</text>
+<text x="243.0" y="261.2" class="t t-s t-b" text-anchor="start" style="fill:var(--accent);">172,25</text>
+<text x="662.0" y="60.0" class="t t-s t-b" text-anchor="end" style="fill:var(--warm);">720,00</text>
+<text x="662.0" y="124.3" class="t t-s t-b" text-anchor="end" style="fill:var(--accent);">610,17</text>
+<text x="380.0" y="358.0" class="t t-s t-m" text-anchor="middle">La brecha entre las dos crece con el plazo: D_c − D_r = D_c·D_r / N</text>
+</svg></div><figcaption><b>El descuento frente al plazo.</b> Sobre 4 000 al 18 %, el comercial es una recta, <span class="math">D_c=Ndt</span>, y el racional una curva <b>cóncava</b> (<i>concave</i>, se curva hacia abajo) que queda por debajo: <span class="math">180</span> contra <span class="math">172{,}25</span> a los 90 días, <span class="math">720</span> contra <span class="math">610{,}17</span> a los 360.</figcaption></figure><div class="lab" id="02-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mueve el plazo y la tasa y compara el descuento racional con el comercial hasta ver el valor descontado comercial volverse negativo</h3></div><p class="hint">Valor nominal, tasa y plazo en días. La gráfica muestra el valor descontado comercial (recta naranja) y el racional (curva azul) en función del plazo, con la zona negativa sombreada. Con los datos de Emilia (4 000, 18 %, 90 días) la lectura da <span class="math">D_c=180{,}00</span>, <span class="math">V_c=3\,820{,}00</span>, <span class="math">D_r=172{,}25</span> y <span class="math">V_r=3\,827{,}75</span>. Lleva el plazo a la derecha: la recta cruza el cero y la lectura avisa.</p><style>
+[id="02-lab-1"] canvas{max-width:780px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Valor nominal US$ <output id="f2a-n-o"></output><input id="f2a-n" type="range" min="500" max="10000" step="100" value="4000"></label>
+  <label class="ctl">Tasa d = i (% anual) = <output id="f2a-d-o"></output><input id="f2a-d" type="range" min="1" max="40" step="0.5" value="18"></label>
+  <label class="ctl">Plazo (días): <output id="f2a-t-o"></output><input id="f2a-t" type="range" min="1" max="3600" step="1" value="90"></label>
+</div>
+<canvas id="f2a-cv" role="img" aria-label="Valor descontado en función del plazo en días. El comercial es una recta que baja hasta cero a los 1 sobre d años y después se vuelve negativo, con la zona negativa sombreada. El racional es una curva que baja sin llegar a cero. Un punto en cada curva marca el plazo elegido."></canvas>
+<p class="hint">Año comercial de 360 días. Lleva el plazo hacia la derecha hasta que la recta cruce el cero; sube la tasa y mira acercarse ese cruce.</p>
+<div class="legend"><span><i style="background:var(--warm)"></i>comercial N(1 − d·t)</span><span><i style="background:var(--accent)"></i>racional N/(1 + i·t)</span></div>
+<div class="readout texto" id="f2a-out" aria-live="polite"></div></div></section>
+<section><h2>Equivalencia entre la tasa de interés y la tasa de descuento simple</h2><div class="prose"><p>Dos tasas son equivalentes si, para el mismo plazo, dan el mismo valor descontado. Eso permite comparar la oferta de un banco que habla de «tasa de descuento» con la de otro que habla de «tasa de interés».</p></div><div class="enunciado enunciado-definicion" id="mf02-equiv"><p class="enunciado-t"><b>Definición 2.6</b> <span class="nombre">(tasas equivalentes)</span></p><p>Una tasa de descuento comercial <span class="math">d</span> y una tasa de interés simple <span class="math">i</span> son <b>equivalentes para el plazo</b> <span class="math">t</span> (<i>equivalent rates</i>) si <span class="math">N(1-dt)=\dfrac{N}{1+it}</span>, es decir, si la operación de descontar <span class="math">N</span> con <span class="math">d</span> deja la misma cantidad que la de descontarlo racionalmente con <span class="math">i</span>.</p></div><div class="enunciado enunciado-teorema" id="mf02-equiv-formula"><p class="enunciado-t"><b>Teorema 2.7</b> <span class="nombre">(equivalencia entre d e i)</span></p><p>Si <span class="math">dt&lt;1</span>, las tasas <span class="math">d</span> e <span class="math">i</span> son equivalentes para el plazo <span class="math">t</span> si y solo si</p><div class="math-display" id="eq:mf02-equiv">i=\frac{d}{1-d\,t}\qquad\Longleftrightarrow\qquad d=\frac{i}{1+i\,t}.\tag{2.3}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf02-equiv-formula">Teorema 2.7</a></summary><p>La igualdad <span class="math">N(1-dt)=N/(1+it)</span> equivale a <span class="math">(1-dt)(1+it)=1</span>. Se desarrolla: <span class="math">1+it-dt-d\,i\,t^2=1</span>, o sea <span class="math">t\,(i-d-d\,i\,t)=0</span>. Como <span class="math">t&gt;0</span>, <span class="math">i-d-d\,i\,t=0</span>, es decir, <span class="math">i(1-dt)=d</span>, y de ahí <span class="math">i=d/(1-dt)</span> (posible porque <span class="math">1-dt&gt;0</span>). Despejando <span class="math">d</span> de la misma ecuación, <span class="math">d(1+it)=i</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="mf02-ej-equiv"><p class="enunciado-t"><b>Ejemplo 2.8</b> <span class="nombre">(la tasa de interés equivalente al 18 %)</span></p><p>Con <span class="math">d=0{,}18</span>: a 90 días, <span class="math">t=0{,}25</span> y <span class="math">i=\dfrac{0{,}18}{1-0{,}045}=18{,}8482</span> %; a 360 días, <span class="math">t=1</span> y <span class="math">i=\dfrac{0{,}18}{0{,}82}=21{,}9512</span> %. Comprobación para la factura de Emilia: con <span class="math">i=18{,}8482</span> %, <span class="math">V=4\,000/(1+0{,}188482\cdot0{,}25)=3\,820</span>, igual que <span class="math">4\,000\cdot(1-0{,}045)</span>. Es decir: cuando Banco Ejemplo dice «18 % de descuento a 90 días», le cobra a Emilia, en términos de interés, el <span class="math">18{,}85</span> %.</p></div><figure class="fig fig-esquema" id="02-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Equivalencia entre la tasa de descuento comercial d y la tasa de interés simple i para un mismo plazo t: de d a i se usa i igual a d dividido entre 1 menos d por t; de i a d se usa d igual a i dividido entre 1 más i por t. Con d igual a 18 %: a 90 días i vale 18,8482 % y a 360 días 21,9512 %.">
+<defs><marker id="m02d4-a-acc" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--accent)"/></marker><marker id="m02d4-a-good" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--good)"/></marker></defs>
+<text x="380.0" y="26.0" class="t t-b" text-anchor="middle">Dos tasas son equivalentes si, al mismo plazo, dan el mismo valor descontado</text>
+<rect x="40.0" y="70.0" width="200.0" height="78.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="140.0" y="98.0" class="t t-s t-b" text-anchor="middle">Tasa de descuento d</text>
+<text x="140.0" y="113.0" class="t t-s" text-anchor="middle">V = N(1 − d·t)</text>
+<text x="140.0" y="128.0" class="t t-s" text-anchor="middle">d = 18 %, t = 90 días</text>
+<rect x="520.0" y="70.0" width="200.0" height="78.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="620.0" y="98.0" class="t t-s t-b" text-anchor="middle">Tasa de interés i</text>
+<text x="620.0" y="113.0" class="t t-s" text-anchor="middle">N = V(1 + i·t)</text>
+<text x="620.0" y="128.0" class="t t-s" text-anchor="middle">i = 18,8482 %</text>
+<rect x="290.0" y="56.0" width="180.0" height="48.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="380.0" y="76.5" class="t t-s t-b" text-anchor="middle">Mismo V y mismo N</text>
+<text x="380.0" y="91.5" class="t t-s" text-anchor="middle">mismo plazo t</text>
+<path d="M244.0 98.0 L516.0 98.0" style="stroke:var(--accent);stroke-width:2;fill:none" marker-end="url(#m02d4-a-acc)"/>
+<text x="380.0" y="130.0" class="t t-b" text-anchor="middle" style="fill:var(--accent);">i = d / (1 − d·t)</text>
+<path d="M516 150 L244 150" style="stroke:var(--good);stroke-width:2;fill:none" marker-end="url(#m02d4-a-good)"/>
+<text x="380.0" y="172.0" class="t t-b" text-anchor="middle" style="fill:var(--good);">d = i / (1 + i·t)</text>
+<text x="380.0" y="214.0" class="t t-b" text-anchor="middle">Tasa de interés simple equivalente a d = 18 % (año de 360)</text>
+<rect x="60.0" y="230.0" width="116.0" height="66.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="118.0" y="252.0" class="t t-s t-m" text-anchor="middle">30 días</text>
+<text x="118.0" y="280.0" class="t t-b" text-anchor="middle">18,2741 %</text>
+<rect x="188.0" y="230.0" width="116.0" height="66.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3"/>
+<text x="246.0" y="252.0" class="t t-s t-m" text-anchor="middle">90 días</text>
+<text x="246.0" y="280.0" class="t t-b" text-anchor="middle">18,8482 %</text>
+<rect x="316.0" y="230.0" width="116.0" height="66.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="374.0" y="252.0" class="t t-s t-m" text-anchor="middle">180 días</text>
+<text x="374.0" y="280.0" class="t t-b" text-anchor="middle">19,7802 %</text>
+<rect x="444.0" y="230.0" width="116.0" height="66.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.3"/>
+<text x="502.0" y="252.0" class="t t-s t-m" text-anchor="middle">360 días</text>
+<text x="502.0" y="280.0" class="t t-b" text-anchor="middle">21,9512 %</text>
+<rect x="572.0" y="230.0" width="116.0" height="66.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="630.0" y="252.0" class="t t-s t-m" text-anchor="middle">720 días</text>
+<text x="630.0" y="280.0" class="t t-b" text-anchor="middle">28,1250 %</text>
+<text x="380.0" y="330.0" class="t t-s t-m" text-anchor="middle">La tasa equivalente no es única: depende del plazo</text>
+<text x="380.0" y="348.0" class="t t-s t-m" text-anchor="middle">(d fija; cada plazo pide su propia i)</text>
+</svg></div><figcaption><b>De la tasa de descuento a la de interés, y de vuelta.</b> Con el mismo plazo y el mismo valor descontado, <span class="math">i=d/(1-dt)</span> y <span class="math">d=i/(1+it)</span>. Abajo, la tasa de interés simple equivalente al 18 % de descuento para cinco plazos: no es un número, es una función del plazo.</figcaption></figure><div class="lab" id="02-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Tasa de interés equivalente: mueve el plazo y mira subir la tasa de interés que equivale a una misma tasa de descuento comercial</h3></div><p class="hint">Elige la tasa de descuento (18 % al abrir) y mueve el plazo. La curva es <span class="math">i(t)=d/(1-dt)</span>: con 90 días da <span class="math">18{,}8482</span> %; con 360, <span class="math">21{,}9512</span> %. Los botones llevan el plazo a 90, 360 y 1 000 días. Mira cómo la curva se va hacia arriba al acercarse a <span class="math">1/d</span> y qué dice la lectura si se pasa.</p><style>
+[id="02-lab-3"] canvas{max-width:780px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Tasa de descuento d (% anual) = <output id="f2c-d-o"></output><input id="f2c-d" type="range" min="1" max="40" step="0.5" value="18"></label>
+  <label class="ctl">Plazo (días): <output id="f2c-t-o"></output><input id="f2c-t" type="range" min="1" max="3000" step="1" value="90"></label>
+</div>
+<div class="btns"><button type="button" id="f2c-p90">90 días</button><button type="button" id="f2c-p360">360 días</button><button type="button" id="f2c-p1000">1 000 días</button></div>
+<canvas id="f2c-cv" role="img" aria-label="Tasa de interés simple equivalente a una tasa de descuento comercial fija, en función del plazo en días: una curva que sube despacio y luego se dispara al acercarse a 1 sobre d años, con una línea horizontal en la tasa de descuento y un punto en el plazo elegido."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>tasa de interés equivalente i(t)</span><span><i style="background:var(--muted)"></i>tasa de descuento d</span></div>
+<div class="readout texto" id="f2c-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La tasa de interés equivalente a una tasa de descuento, para varios plazos</h3></div><p>Vas a programar la fórmula <span class="math">i=d/(1-dt)</span> del <a class="ref" href="#mf02-equiv-formula">Teorema 2.7</a> y a graficarla. Trabaja en la carpeta <code>matematica-financiera</code> del <a href="01-interes-simple.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\matematica-financiera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/matematica-financiera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>descuento_equivalente.py</code> dentro de <code>matematica-financiera</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Tasa de interés simple equivalente a una tasa de descuento comercial, según el plazo.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python descuento_equivalente.py</span>
+<span class="ln">"""</span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln">import numpy as np</span>
+<span class="ln"></span>
+<span class="ln">d = 0.18           # tasa de descuento comercial anual (año de 360 días)</span>
+<span class="ln">N = 4000.0         # valor nominal de la factura de Emilia</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def i_equivalente(d, dias):</span>
+<span class="ln">    """Interés simple i con N / (1 + i t) = N (1 - d t); no existe si d t &gt;= 1."""</span>
+<span class="ln">    t = dias / 360</span>
+<span class="ln">    return d / (1 - d * t) if d * t &lt; 1 - 1e-9 else np.nan</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">for dias in (30, 90, 180, 360, 720, 1000, 1900, 2000):</span>
+<span class="ln">    t = dias / 360</span>
+<span class="ln">    i = i_equivalente(d, dias)</span>
+<span class="ln">    v_com = N * (1 - d * t)</span>
+<span class="ln">    print(f"{dias:5d} días: i = {100 * i:9.4f} %   V comercial = {v_com:9.2f}   V racional con ese i = {N / (1 + i * t):9.2f}")</span>
+<span class="ln"></span>
+<span class="ln">dias = np.arange(1, 2000, 5)</span>
+<span class="ln">i = np.array([i_equivalente(d, x) for x in dias])</span>
+<span class="ln">plt.figure(figsize=(7, 4.2))</span>
+<span class="ln">plt.plot(dias, 100 * i, label="i equivalente")</span>
+<span class="ln">plt.axhline(100 * d, color="gray", linestyle="--", label="d = 18 %")</span>
+<span class="ln">plt.axvline(360 / d, color="tab:red", linestyle=":", label="1/d = 2 000 días")</span>
+<span class="ln">plt.ylim(0, 100)</span>
+<span class="ln">plt.xlabel("plazo en días")</span>
+<span class="ln">plt.ylabel("tasa de interés simple equivalente (%)")</span>
+<span class="ln">plt.legend()</span>
+<span class="ln">plt.tight_layout()</span>
+<span class="ln">plt.savefig("descuento_equivalente.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 36 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Ejecútalo:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python descuento_equivalente.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Mira la terminal y la figura <code>descuento_equivalente.png</code>.</span></li></ol><p><b>Qué observar:</b> la tasa equivalente depende del plazo: <span class="math">18{,}2741</span> % a 30 días, <span class="math">18{,}8482</span> % a 90, <span class="math">21{,}9512</span> % a 360, <span class="math">36</span> % a 1 000 y <span class="math">360</span> % a 1 900. Las dos columnas de valores coinciden en cada fila (el valor comercial con <span class="math">d</span> y el racional con esa <span class="math">i</span>): esa es la definición de equivalencia. A los 2 000 días el programa imprime <code>nan</code>: ya no existe tasa de interés equivalente, y la curva de la figura sube hasta salirse del dibujo. La sección siguiente explica por qué.</p></div></section>
+<section><h2>Por qué el descuento comercial no es consistente para plazos largos</h2><div class="prose"><p>La fórmula <span class="math">V_c=N(1-dt)</span> es lineal en <span class="math">t</span>, y una recta que baja termina cruzando el cero. Eso tiene consecuencias.</p></div><div class="enunciado enunciado-proposicion" id="mf02-inconsistente"><p class="enunciado-t"><b>Proposición 2.9</b> <span class="nombre">(los defectos del descuento comercial)</span></p><p>Sea <span class="math">d&gt;0</span>. (a) <span class="math">V_c(t)=N(1-dt)</span> se anula en <span class="math">t=1/d</span> y es negativo para <span class="math">t&gt;1/d</span>. (b) La tasa de interés equivalente <span class="math">i(t)=d/(1-dt)</span> es estrictamente creciente en <span class="math">(0,1/d)</span> y <span class="math">i(t)\to\infty</span> cuando <span class="math">t\to1/d</span>. (c) Descontar en dos pasos no es descontar en uno: <span class="math">N(1-dt_1)(1-dt_2)-N\bigl(1-d(t_1+t_2)\bigr)=N\,d^2t_1t_2&gt;0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf02-inconsistente">Proposición 2.9</a></summary><p>(a) <span class="math">1-dt=0</span> si y solo si <span class="math">t=1/d</span>, y es negativo después. (b) La derivada es <span class="math">i'(t)=\dfrac{d^2}{(1-dt)^2}&gt;0</span>, y el denominador <span class="math">1-dt</span> tiende a 0 desde arriba, así que <span class="math">i(t)\to+\infty</span>. (c) Se desarrolla el producto: <span class="math">(1-dt_1)(1-dt_2)=1-d(t_1+t_2)+d^2t_1t_2</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La parte (a) tiene una lectura clara. A la tasa del 18 % el valor descontado de cualquier documento es cero a los <span class="math">1/0{,}18=5{,}56</span> años, es decir, 2 000 días de 360. Un banco descontando una factura a seis años «pagaría» un valor negativo: tendría que ser el vendedor quien le pague por llevársela. Ningún documento real se descuenta así, y esa es la razón de fondo para que el descuento comercial se use solo para plazos cortos, de pocos meses.</p></div><figure class="fig fig-grafica" id="02-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Valor descontado de 4 000 dólares al 18 % según el plazo en días. El comercial es la recta N(1 menos d t): vale 3 820 a los 90 días, se anula a los 2 000 días y después es negativo. El racional, N dividido entre 1 más i t, baja sin llegar nunca a cero: 3 827,75 a los 90 días.">
+<path d="M90.0 305.4 L670.0 305.4" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="309.4" class="t t-s t-m" text-anchor="end">−1 000</text>
+<path d="M90.0 257.1 L670.0 257.1" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="261.1" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M90.0 208.9 L670.0 208.9" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="212.9" class="t t-s t-m" text-anchor="end">1 000</text>
+<path d="M90.0 160.7 L670.0 160.7" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="164.7" class="t t-s t-m" text-anchor="end">2 000</text>
+<path d="M90.0 112.5 L670.0 112.5" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="116.5" class="t t-s t-m" text-anchor="end">3 000</text>
+<path d="M90.0 64.3 L670.0 64.3" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="68.3" class="t t-s t-m" text-anchor="end">4 000</text>
+<path d="M90.0 315.0 L90.0 319.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="90.0" y="332.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M201.5 315.0 L201.5 319.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="201.5" y="332.0" class="t t-s t-m" text-anchor="middle">500</text>
+<path d="M313.1 315.0 L313.1 319.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="313.1" y="332.0" class="t t-s t-m" text-anchor="middle">1 000</text>
+<path d="M424.6 315.0 L424.6 319.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="424.6" y="332.0" class="t t-s t-m" text-anchor="middle">1 500</text>
+<path d="M536.2 315.0 L536.2 319.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="536.2" y="332.0" class="t t-s t-m" text-anchor="middle">2 000</text>
+<path d="M647.7 315.0 L647.7 319.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="647.7" y="332.0" class="t t-s t-m" text-anchor="middle">2 500</text>
+<path d="M90.0 315.0 L670.0 315.0" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<path d="M90.0 45.0 L90.0 315.0" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<text x="380.0" y="349.0" class="t t-s t-m" text-anchor="middle">plazo (días)</text>
+<text x="84.0" y="37.0" class="t t-s t-m" text-anchor="start">valor descontado V</text>
+<rect x="90.0" y="257.1" width="580.0" height="57.9" style="fill:var(--warm-soft);stroke:none;stroke-width:0"/>
+<path d="M90.0 257.1 L670.0 257.1" style="stroke:var(--ink);stroke-width:1.5;fill:none"/>
+<path d="M90.0 64.3 L94.8 66.4 L99.7 68.5 L104.5 70.6 L109.3 72.6 L114.2 74.7 L119.0 76.8 L123.8 78.9 L128.7 81.0 L133.5 83.1 L138.3 85.2 L143.2 87.3 L148.0 89.4 L152.8 91.4 L157.7 93.5 L162.5 95.6 L167.3 97.7 L172.2 99.8 L177.0 101.9 L181.8 104.0 L186.7 106.1 L191.5 108.2 L196.3 110.2 L201.2 112.3 L206.0 114.4 L210.8 116.5 L215.7 118.6 L220.5 120.7 L225.3 122.8 L230.2 124.9 L235.0 127.0 L239.8 129.1 L244.7 131.1 L249.5 133.2 L254.3 135.3 L259.2 137.4 L264.0 139.5 L268.8 141.6 L273.7 143.7 L278.5 145.8 L283.3 147.9 L288.2 149.9 L293.0 152.0 L297.8 154.1 L302.7 156.2 L307.5 158.3 L312.3 160.4 L317.2 162.5 L322.0 164.6 L326.8 166.7 L331.7 168.7 L336.5 170.8 L341.3 172.9 L346.2 175.0 L351.0 177.1 L355.8 179.2 L360.7 181.3 L365.5 183.4 L370.3 185.5 L375.2 187.6 L380.0 189.6 L384.8 191.7 L389.7 193.8 L394.5 195.9 L399.3 198.0 L404.2 200.1 L409.0 202.2 L413.8 204.3 L418.7 206.4 L423.5 208.4 L428.3 210.5 L433.2 212.6 L438.0 214.7 L442.8 216.8 L447.7 218.9 L452.5 221.0 L457.3 223.1 L462.2 225.2 L467.0 227.2 L471.8 229.3 L476.7 231.4 L481.5 233.5 L486.3 235.6 L491.2 237.7 L496.0 239.8 L500.8 241.9 L505.7 244.0 L510.5 246.1 L515.3 248.1 L520.2 250.2 L525.0 252.3 L529.8 254.4 L534.7 256.5 L539.5 258.6 L544.3 260.7 L549.2 262.8 L554.0 264.9 L558.8 266.9 L563.7 269.0 L568.5 271.1 L573.3 273.2 L578.2 275.3 L583.0 277.4 L587.8 279.5 L592.7 281.6 L597.5 283.7 L602.3 285.8 L607.2 287.8 L612.0 289.9 L616.8 292.0 L621.7 294.1 L626.5 296.2 L631.3 298.3 L636.2 300.4 L641.0 302.5 L645.8 304.6 L650.7 306.6 L655.5 308.7 L660.3 310.8 L665.2 312.9" style="stroke:var(--warm);stroke-width:2.6;fill:none"/>
+<path d="M90.0 64.3 L94.8 66.4 L99.7 68.4 L104.5 70.4 L109.3 72.3 L114.2 74.2 L119.0 76.1 L123.8 77.9 L128.7 79.7 L133.5 81.4 L138.3 83.1 L143.2 84.8 L148.0 86.5 L152.8 88.1 L157.7 89.7 L162.5 91.2 L167.3 92.8 L172.2 94.3 L177.0 95.8 L181.8 97.2 L186.7 98.6 L191.5 100.0 L196.3 101.4 L201.2 102.8 L206.0 104.1 L210.8 105.4 L215.7 106.7 L220.5 107.9 L225.3 109.2 L230.2 110.4 L235.0 111.6 L239.8 112.8 L244.7 113.9 L249.5 115.1 L254.3 116.2 L259.2 117.3 L264.0 118.4 L268.8 119.5 L273.7 120.5 L278.5 121.6 L283.3 122.6 L288.2 123.6 L293.0 124.6 L297.8 125.6 L302.7 126.5 L307.5 127.5 L312.3 128.4 L317.2 129.4 L322.0 130.3 L326.8 131.2 L331.7 132.0 L336.5 132.9 L341.3 133.8 L346.2 134.6 L351.0 135.5 L355.8 136.3 L360.7 137.1 L365.5 137.9 L370.3 138.7 L375.2 139.5 L380.0 140.3 L384.8 141.0 L389.7 141.8 L394.5 142.5 L399.3 143.3 L404.2 144.0 L409.0 144.7 L413.8 145.4 L418.7 146.1 L423.5 146.8 L428.3 147.5 L433.2 148.1 L438.0 148.8 L442.8 149.5 L447.7 150.1 L452.5 150.7 L457.3 151.4 L462.2 152.0 L467.0 152.6 L471.8 153.2 L476.7 153.8 L481.5 154.4 L486.3 155.0 L491.2 155.6 L496.0 156.2 L500.8 156.7 L505.7 157.3 L510.5 157.9 L515.3 158.4 L520.2 159.0 L525.0 159.5 L529.8 160.0 L534.7 160.6 L539.5 161.1 L544.3 161.6 L549.2 162.1 L554.0 162.6 L558.8 163.1 L563.7 163.6 L568.5 164.1 L573.3 164.6 L578.2 165.1 L583.0 165.5 L587.8 166.0 L592.7 166.5 L597.5 166.9 L602.3 167.4 L607.2 167.8 L612.0 168.3 L616.8 168.7 L621.7 169.1 L626.5 169.6 L631.3 170.0 L636.2 170.4 L641.0 170.9 L645.8 171.3 L650.7 171.7 L655.5 172.1 L660.3 172.5 L665.2 172.9 L670.0 173.3" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="536.2" cy="257.1" r="6" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<text x="528.2" y="245.1" class="t t-s t-b" text-anchor="end" style="fill:var(--warm);">V = 0 a los 2 000 días</text>
+<text x="424.6" y="280.1" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm);">V negativo: el banco</text>
+<text x="424.6" y="296.1" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm);">«pagaría» por llevarse la factura</text>
+<text x="357.7" y="170.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm);">comercial: N(1 − d·t)</text>
+<text x="380.0" y="130.3" class="t t-s t-b" text-anchor="start" style="fill:var(--accent);">racional: N / (1 + i·t)</text>
+<text x="380.0" y="372.0" class="t t-s t-m" text-anchor="middle">A 90 días las dos valen casi lo mismo; a plazos largos, una se vuelve absurda</text>
+</svg></div><figcaption><b>Dos maneras de bajar hacia cero.</b> El valor descontado de 4 000 al 18 %: la recta comercial llega a 0 a los 2 000 días y después es negativa; la curva racional baja siempre y nunca toca el cero (a los 2 600 días vale todavía <span class="math">1\,739{,}13</span>).</figcaption></figure><div class="prose"><p>La parte (b) dice que la tasa de interés equivalente se dispara. A los 1 000 días, un 18 % de descuento equivale a un 36 % de interés; a los 1 900, a un 360 %. Si el plazo es largo, «18 %» deja de ser un precio razonable del dinero.</p></div><figure class="fig fig-grafica" id="02-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 366" role="img" aria-label="Tasa de interés simple equivalente a un descuento comercial del 18 % en función del plazo en días. Sube de 18,27 % a los 30 días a 21,95 % a los 360 días, 36 % a los 1 000 días y crece sin límite al acercarse a los 2 000 días, que es 1 dividido entre d.">
+<path d="M90.0 295.0 L670.0 295.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="299.0" class="t t-s t-m" text-anchor="end">0 %</text>
+<path d="M90.0 245.0 L670.0 245.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="249.0" class="t t-s t-m" text-anchor="end">20 %</text>
+<path d="M90.0 195.0 L670.0 195.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="199.0" class="t t-s t-m" text-anchor="end">40 %</text>
+<path d="M90.0 145.0 L670.0 145.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="149.0" class="t t-s t-m" text-anchor="end">60 %</text>
+<path d="M90.0 95.0 L670.0 95.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="99.0" class="t t-s t-m" text-anchor="end">80 %</text>
+<path d="M90.0 45.0 L670.0 45.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="49.0" class="t t-s t-m" text-anchor="end">100 %</text>
+<path d="M90.0 295.0 L90.0 299.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="90.0" y="312.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M228.1 295.0 L228.1 299.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="228.1" y="312.0" class="t t-s t-m" text-anchor="middle">500</text>
+<path d="M366.2 295.0 L366.2 299.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="366.2" y="312.0" class="t t-s t-m" text-anchor="middle">1 000</text>
+<path d="M504.3 295.0 L504.3 299.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="504.3" y="312.0" class="t t-s t-m" text-anchor="middle">1 500</text>
+<path d="M642.4 295.0 L642.4 299.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="642.4" y="312.0" class="t t-s t-m" text-anchor="middle">2 000</text>
+<path d="M90.0 295.0 L670.0 295.0" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<path d="M90.0 45.0 L90.0 295.0" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<text x="380.0" y="329.0" class="t t-s t-m" text-anchor="middle">plazo (días)</text>
+<text x="84.0" y="37.0" class="t t-s t-m" text-anchor="start">tasa de interés equivalente</text>
+<path d="M90.0 250.0 L670.0 250.0" style="stroke:var(--muted);stroke-width:1.3;fill:none;stroke-dasharray:5 4"/>
+<text x="666.0" y="266.0" class="t t-s t-m" text-anchor="end">d = 18 %</text>
+<path d="M642.4 45.0 L642.4 295.0" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:6 4"/>
+<text x="636.4" y="59.0" class="t t-s t-b" text-anchor="end" style="fill:var(--warm);">1/d = 2 000 días</text>
+<path d="M90.0 250.0 L94.6 249.6 L99.2 249.2 L103.7 248.9 L108.3 248.5 L112.9 248.1 L117.5 247.6 L122.1 247.2 L126.6 246.8 L131.2 246.4 L135.8 245.9 L140.4 245.5 L145.0 245.0 L149.5 244.6 L154.1 244.1 L158.7 243.6 L163.3 243.1 L167.9 242.6 L172.4 242.1 L177.0 241.6 L181.6 241.1 L186.2 240.5 L190.8 240.0 L195.3 239.4 L199.9 238.8 L204.5 238.2 L209.1 237.6 L213.7 237.0 L218.2 236.4 L222.8 235.8 L227.4 235.1 L232.0 234.4 L236.6 233.7 L241.1 233.0 L245.7 232.3 L250.3 231.6 L254.9 230.9 L259.5 230.1 L264.0 229.3 L268.6 228.5 L273.2 227.7 L277.8 226.8 L282.4 226.0 L286.9 225.1 L291.5 224.2 L296.1 223.2 L300.7 222.3 L305.3 221.3 L309.8 220.2 L314.4 219.2 L319.0 218.1 L323.6 217.0 L328.2 215.9 L332.7 214.7 L337.3 213.5 L341.9 212.3 L346.5 211.0 L351.1 209.7 L355.6 208.3 L360.2 206.9 L364.8 205.4 L369.4 203.9 L374.0 202.4 L378.6 200.8 L383.1 199.1 L387.7 197.4 L392.3 195.6 L396.9 193.8 L401.5 191.8 L406.0 189.8 L410.6 187.8 L415.2 185.6 L419.8 183.3 L424.4 181.0 L428.9 178.5 L433.5 176.0 L438.1 173.3 L442.7 170.5 L447.3 167.6 L451.8 164.5 L456.4 161.3 L461.0 158.0 L465.6 154.4 L470.2 150.7 L474.7 146.7 L479.3 142.6 L483.9 138.2 L488.5 133.5 L493.1 128.5 L497.6 123.3 L502.2 117.7 L506.8 111.7 L511.4 105.3 L516.0 98.4 L520.5 91.0 L525.1 83.0 L529.7 74.4 L534.3 65.1 L538.9 54.9" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="114.9" cy="247.9" r="5" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<text x="122.9" y="265.9" class="t t-s t-b" text-anchor="start">90 d: 18,85 %</text>
+<circle cx="189.4" cy="240.1" r="5" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<text x="197.4" y="258.1" class="t t-s t-b" text-anchor="start">360 d: 21,95 %</text>
+<circle cx="288.9" cy="224.7" r="5" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<text x="296.9" y="242.7" class="t t-s t-b" text-anchor="start">720 d: 28,13 %</text>
+<circle cx="366.2" cy="205.0" r="5" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<text x="374.2" y="223.0" class="t t-s t-b" text-anchor="start">1000 d: 36,00 %</text>
+<text x="380.0" y="358.0" class="t t-s t-m" text-anchor="middle">i = d / (1 − d·t) crece sin tope cuando d·t se acerca a 1</text>
+</svg></div><figcaption><b>La tasa de interés equivalente a un 18 % de descuento.</b> Sube de <span class="math">18{,}27</span> % a los 30 días a <span class="math">21{,}95</span> % a los 360, <span class="math">36</span> % a los 1 000 y sin límite al acercarse a los 2 000 días, el plazo <span class="math">1/d</span>.</figcaption></figure><div class="prose"><p>La parte (c) es un defecto de coherencia. Una factura de 4 000 a 180 días vale 3 640 hoy si se descuenta de una sola vez, pero si el banco la descuenta 90 días y la recompra, y vuelve a descontarla otros 90, resulta 3 648,10. El descuento racional se equivoca en sentido contrario: 3 669,72 en un paso y 3 662,92 en dos. Con el interés compuesto del <a href="03-interes-compuesto.html">cap. 3</a>, las dos maneras darán lo mismo.</p></div><figure class="fig fig-comparacion" id="02-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 490" role="img" aria-label="Descontar en dos pasos no es descontar en uno. Una factura de 4 000 a 180 días con descuento comercial del 18 % vale 3 640 hoy si se descuenta de una vez; si se descuenta 90 días y luego otros 90, vale 3 648,10. Con descuento racional, 3 669,72 en un paso y 3 662,92 en dos.">
+<defs><marker id="m02d7-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--muted)"/></marker><marker id="m02d7-a-warm" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--warm)"/></marker><marker id="m02d7-a-acc" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--accent)"/></marker></defs>
+<text x="380.0" y="26.0" class="t t-b" text-anchor="middle">Un paso de 180 días frente a dos pasos de 90 días</text>
+<text x="40.0" y="56.0" class="t t-s t-b" text-anchor="start">Descuento comercial, d = 18 %</text>
+<path d="M70.0 146.0 L700.0 146.0" style="stroke:var(--muted);stroke-width:1.5;fill:none" marker-end="url(#m02d7-a-muted)"/>
+<path d="M110.0 142.0 L110.0 150.0" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<text x="110.0" y="166.0" class="t t-s t-m" text-anchor="middle">hoy</text>
+<text x="110.0" y="184.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--ink);">3 648,10</text>
+<path d="M390.0 142.0 L390.0 150.0" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<text x="390.0" y="166.0" class="t t-s t-m" text-anchor="middle">90 días</text>
+<text x="390.0" y="184.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--ink);">3 820,00</text>
+<path d="M670.0 142.0 L670.0 150.0" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<text x="670.0" y="166.0" class="t t-s t-m" text-anchor="middle">180 días</text>
+<text x="670.0" y="184.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--ink);">4 000,00</text>
+<path d="M664 136 Q530 76 396 136" style="stroke:var(--warm);stroke-width:2;fill:none" marker-end="url(#m02d7-a-warm)"/>
+<text x="530.0" y="94.0" class="t t-s" text-anchor="middle" style="fill:var(--warm);">paso 1</text>
+<path d="M384 136 Q250 76 116 136" style="stroke:var(--warm);stroke-width:2;fill:none" marker-end="url(#m02d7-a-warm)"/>
+<text x="250.0" y="94.0" class="t t-s" text-anchor="middle" style="fill:var(--warm);">paso 2</text>
+<path d="M670 202 Q390 250 110 202" style="stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:5 4" marker-end="url(#m02d7-a-muted)"/>
+<text x="390.0" y="246.0" class="t t-s t-b" text-anchor="middle">un solo paso: 3 640,00</text>
+<text x="40.0" y="270.0" class="t t-s t-b" text-anchor="start">Descuento racional, i = 18 %</text>
+<path d="M70.0 360.0 L700.0 360.0" style="stroke:var(--muted);stroke-width:1.5;fill:none" marker-end="url(#m02d7-a-muted)"/>
+<path d="M110.0 356.0 L110.0 364.0" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<text x="110.0" y="380.0" class="t t-s t-m" text-anchor="middle">hoy</text>
+<text x="110.0" y="398.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--ink);">3 662,92</text>
+<path d="M390.0 356.0 L390.0 364.0" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<text x="390.0" y="380.0" class="t t-s t-m" text-anchor="middle">90 días</text>
+<text x="390.0" y="398.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--ink);">3 827,75</text>
+<path d="M670.0 356.0 L670.0 364.0" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<text x="670.0" y="380.0" class="t t-s t-m" text-anchor="middle">180 días</text>
+<text x="670.0" y="398.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--ink);">4 000,00</text>
+<path d="M664 350 Q530 290 396 350" style="stroke:var(--accent);stroke-width:2;fill:none" marker-end="url(#m02d7-a-acc)"/>
+<text x="530.0" y="308.0" class="t t-s" text-anchor="middle" style="fill:var(--accent);">paso 1</text>
+<path d="M384 350 Q250 290 116 350" style="stroke:var(--accent);stroke-width:2;fill:none" marker-end="url(#m02d7-a-acc)"/>
+<text x="250.0" y="308.0" class="t t-s" text-anchor="middle" style="fill:var(--accent);">paso 2</text>
+<path d="M670 416 Q390 464 110 416" style="stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:5 4" marker-end="url(#m02d7-a-muted)"/>
+<text x="390.0" y="460.0" class="t t-s t-b" text-anchor="middle">un solo paso: 3 669,72</text>
+<text x="380.0" y="478.0" class="t t-s t-m" text-anchor="middle">En ninguno de los dos el resultado coincide: la ley del descuento simple no se compone</text>
+</svg></div><figcaption><b>Un paso de 180 días frente a dos de 90.</b> Arriba, con descuento comercial al 18 %: <span class="math">3\,640{,}00</span> en un paso y <span class="math">3\,648{,}10</span> en dos. Abajo, con racional: <span class="math">3\,669{,}72</span> y <span class="math">3\,662{,}92</span>. Ningún descuento simple se «compone».</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>Plazos cortos y tasas de interés.</b> Por eso los descuentos comerciales reales son de plazos de 30 a 180 días, y los bancos, y en muchos países las normas de protección al consumidor, suelen exigir informar un costo anualizado equivalente, para que el cliente compare un descuento de facturas con un préstamo de interés. En un simulador de factoring, el campo «tasa de descuento» y el campo «costo financiero anualizado» son d e i del teorema <a class="ref" href="#mf02-equiv-formula">Teorema 2.7</a>.</p></div></section>
+<section><h2>Sustituir varios capitales por uno: vencimiento común</h2><div class="prose"><p>Cuando hay varios documentos, a menudo se quiere cambiarlos por uno solo, con una fecha que conviene a las dos partes. Es el mismo trabajo de la ecuación de valor del <a href="01-interes-simple.html">cap. 1</a>, con una regla de descuento en lugar del interés.</p></div><div class="enunciado enunciado-definicion" id="mf02-comun"><p class="enunciado-t"><b>Definición 2.10</b> <span class="nombre">(vencimiento común)</span></p><p>Dados los capitales <span class="math">N_1,\dots,N_n</span> con vencimientos <span class="math">t_1,\dots,t_n</span> (en años desde hoy), el <b>vencimiento común</b> (<i>common due date</i>) es el vencimiento <span class="math">t</span> de un único capital <span class="math">N</span> que, descontado hoy con la misma regla, vale lo mismo que los <span class="math">n</span> juntos. A descuento comercial con tasa <span class="math">d</span>, la fecha focal es hoy y</p><div class="math-display" id="eq:mf02-comun">N\,(1-dt)=\sum_kN_k\,(1-dt_k)\qquad\Longrightarrow\qquad N=\frac{\sum_kN_k\,(1-dt_k)}{1-dt}.\tag{2.4}</div></div><div class="prose"><p>La fecha focal es hoy, que es cuando el banco paga. El <a href="01-interes-simple.html">teorema del cap. 1</a> advierte que con otra fecha focal la respuesta cambiaría; aquí la fecha de comparación es la del descuento.</p></div><div class="enunciado enunciado-ejemplo" id="mf02-ej-comun"><p class="enunciado-t"><b>Ejemplo 2.11</b> <span class="nombre">(los tres pagarés)</span></p><p>El cliente de Emilia le entrega tres pagarés: 1 000 a 30 días, 2 000 a 60 y 3 000 a 90. Ella los quiere cambiar por uno solo con vencimiento a los 75 días, descontados con el 18 % comercial (año de 360 días).</p><p><i>Valor descontado hoy de cada uno.</i> <span class="math">1\,000(1-0{,}18\cdot\frac{30}{360})=985{,}00</span>; <span class="math">2\,000(1-0{,}18\cdot\frac{60}{360})=1\,940{,}00</span>; <span class="math">3\,000(1-0{,}18\cdot\frac{90}{360})=2\,865{,}00</span>. En total, <span class="math">5\,790{,}00</span>.</p><p><i>Nominal único.</i> A los 75 días el factor es <span class="math">1-0{,}18\cdot\frac{75}{360}=0{,}9625</span>, y <span class="math">N=5\,790/0{,}9625=6\,015{,}58</span>.</p><p>Con descuento racional (al 18 %) los tres valen <span class="math">5\,797{,}78</span> y el nominal a 75 días es <span class="math">5\,797{,}78\cdot1{,}0375=6\,015{,}20</span>.</p></div><div class="prose"><p>El nominal único, <span class="math">6\,015{,}58</span>, supera la suma de los tres, <span class="math">6\,000</span>, porque vence más tarde que el promedio de los otros.</p></div><figure class="fig fig-linea-de-tiempo" id="02-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Tres pagarés de 1 000, 2 000 y 3 000 dólares con vencimientos a 30, 60 y 90 días se descuentan hoy al 18 % comercial: valen 985, 1 940 y 2 865, en total 5 790 dólares. Un único pagaré a 75 días con ese mismo valor descontado hoy tiene un nominal de 6 015,58 dólares.">
+<defs><marker id="m02d8-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--muted)"/></marker><marker id="m02d8-a-acc" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--accent)"/></marker><marker id="m02d8-a-warm" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--warm)"/></marker></defs>
+<text x="380.0" y="26.0" class="t t-b" text-anchor="middle">Tres pagarés se sustituyen por uno que vence a los 75 días</text>
+<path d="M50.0 250.0 L710.0 250.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#m02d8-a-muted)"/>
+<path d="M90.0 246.0 L90.0 254.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="90.0" y="270.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M180.0 246.0 L180.0 254.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="180.0" y="270.0" class="t t-s t-m" text-anchor="middle">15</text>
+<path d="M270.0 246.0 L270.0 254.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="270.0" y="270.0" class="t t-s t-m" text-anchor="middle">30</text>
+<path d="M360.0 246.0 L360.0 254.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="360.0" y="270.0" class="t t-s t-m" text-anchor="middle">45</text>
+<path d="M450.0 246.0 L450.0 254.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="450.0" y="270.0" class="t t-s t-m" text-anchor="middle">60</text>
+<path d="M540.0 246.0 L540.0 254.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="540.0" y="270.0" class="t t-s t-m" text-anchor="middle">75</text>
+<path d="M630.0 246.0 L630.0 254.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="630.0" y="270.0" class="t t-s t-m" text-anchor="middle">90</text>
+<text x="710.0" y="270.0" class="t t-s t-m" text-anchor="end">días</text>
+<path d="M270.0 244.0 L270.0 185.0" style="stroke:var(--accent);stroke-width:3;fill:none" marker-end="url(#m02d8-a-acc)"/>
+<text x="270.0" y="175.0" class="t t-b" text-anchor="middle" style="fill:var(--accent);">1 000</text>
+<text x="270.0" y="294.0" class="t t-s t-m" text-anchor="middle">hoy vale</text>
+<text x="270.0" y="310.0" class="t t-s t-b" text-anchor="middle">985,00</text>
+<path d="M450.0 244.0 L450.0 160.0" style="stroke:var(--accent);stroke-width:3;fill:none" marker-end="url(#m02d8-a-acc)"/>
+<text x="450.0" y="150.0" class="t t-b" text-anchor="middle" style="fill:var(--accent);">2 000</text>
+<text x="450.0" y="294.0" class="t t-s t-m" text-anchor="middle">hoy vale</text>
+<text x="450.0" y="310.0" class="t t-s t-b" text-anchor="middle">1 940,00</text>
+<path d="M630.0 244.0 L630.0 135.0" style="stroke:var(--accent);stroke-width:3;fill:none" marker-end="url(#m02d8-a-acc)"/>
+<text x="630.0" y="125.0" class="t t-b" text-anchor="middle" style="fill:var(--accent);">3 000</text>
+<text x="630.0" y="294.0" class="t t-s t-m" text-anchor="middle">hoy vale</text>
+<text x="630.0" y="310.0" class="t t-s t-b" text-anchor="middle">2 865,00</text>
+<path d="M540.0 244.0 L540.0 59.6" style="stroke:var(--warm);stroke-width:3.2;fill:none;stroke-dasharray:6 4" marker-end="url(#m02d8-a-warm)"/>
+<text x="540.0" y="49.6" class="t t-b" text-anchor="middle" style="fill:var(--warm);">x = 6 015,58</text>
+<rect x="40.0" y="50.0" width="190.0" height="74.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="135.0" y="72.0" class="t t-s t-b" text-anchor="middle">Valor descontado hoy</text>
+<text x="135.0" y="92.0" class="t t-s" text-anchor="middle">985 + 1 940 + 2 865</text>
+<text x="135.0" y="112.0" class="t t-b" text-anchor="middle">= 5 790,00</text>
+<text x="380.0" y="364.0" class="t t-s t-m" text-anchor="middle">x (1 − 0,18 · 75/360) = 5 790  ⇒  x = 5 790 / 0,9625 = 6 015,58</text>
+</svg></div><figcaption><b>Tres pagarés por uno.</b> Los tres pagarés (azul) valen hoy <span class="math">985</span>; <span class="math">1\,940</span> y <span class="math">2\,865</span>, en total <span class="math">5\,790</span>. El pagaré único a los 75 días (naranja) tiene el mismo valor descontado hoy cuando su nominal es <span class="math">6\,015{,}58</span>.</figcaption></figure><div class="lab" id="02-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Reemplaza tres pagarés por uno solo: arrastra la fecha y mira el monto equivalente</h3></div><p class="hint">Los tres pagarés de 1 000, 2 000 y 3 000 a 30, 60 y 90 días son fijos. Arrastra la flecha verde por la línea de tiempo (o usa el deslizador) y la página calcula el nominal del pagaré único con la regla que elijas. A los 75 días, con descuento comercial al 18 %, la lectura da <span class="math">6\,015{,}58</span>. La marca naranja es el vencimiento medio, el tema de la última sección.</p><style>
+[id="02-lab-2"] canvas{max-width:780px;margin:0 auto;touch-action:none;cursor:ew-resize}
+[id="02-lab-2"] select{max-width:100%}
+</style>
+<div class="ctls">
+  <label class="ctl">Fecha del pagaré único: día <output id="f2b-t-o"></output><input id="f2b-t" type="range" min="1" max="180" step="1" value="75"></label>
+  <label class="ctl">Tasa (% anual) = <output id="f2b-d-o"></output><input id="f2b-d" type="range" min="1" max="40" step="0.5" value="18"></label>
+  <label class="ctl" style="grid-template-columns:1fr">Regla de descuento <select id="f2b-m"><option value="c">Comercial</option><option value="r">Racional</option></select></label>
+</div>
+<canvas id="f2b-cv" role="img" aria-label="Arriba, la curva del nominal equivalente de un pagaré único en función de su fecha de vencimiento; abajo, una línea de tiempo con los tres pagarés de 1 000, 2 000 y 3 000 dólares a 30, 60 y 90 días como flechas azules y el pagaré único como flecha verde."></canvas>
+<p class="hint">Arrastra el pagaré único (flecha verde) por la línea de tiempo, o usa el deslizador. La marca naranja es el vencimiento medio: ahí el pagaré único vale lo mismo que la suma, 6 000.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>pagarés originales</span><span><i style="background:var(--good)"></i>pagaré único</span><span><i style="background:var(--warm)"></i>vencimiento medio</span></div>
+<div class="readout texto" id="f2b-out" aria-live="polite"></div></div></section>
+<section><h2>Vencimiento medio</h2><div class="prose"><p>Si en vez de elegir el vencimiento se elige el nominal, el problema es otro: ¿en qué fecha puede pagarse, de una sola vez, la suma de todos los capitales?</p></div><div class="enunciado enunciado-definicion" id="mf02-medio"><p class="enunciado-t"><b>Definición 2.12</b> <span class="nombre">(vencimiento medio)</span></p><p>El <b>vencimiento medio</b> (<i>equated time</i>) de los capitales <span class="math">N_1,\dots,N_n</span> con vencimientos <span class="math">t_1,\dots,t_n</span> es la fecha <span class="math">\bar t</span> en que un único capital igual a la suma <span class="math">\sum N_k</span> vale hoy lo mismo que los <span class="math">n</span> capitales.</p></div><div class="enunciado enunciado-teorema" id="mf02-medio-teo"><p class="enunciado-t"><b>Teorema 2.13</b> <span class="nombre">(el vencimiento medio comercial es el promedio ponderado)</span></p><p>Con descuento comercial a cualquier tasa <span class="math">d&gt;0</span>, el vencimiento medio es</p><div class="math-display" id="eq:mf02-medio">\bar t=\frac{\sum_kN_k\,t_k}{\sum_kN_k},\tag{2.5}</div><p>el promedio de los vencimientos ponderado por los nominales, y no depende de <span class="math">d</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf02-medio-teo">Teorema 2.13</a></summary><p>Sea <span class="math">S=\sum N_k</span>. La condición es <span class="math">S\,(1-d\bar t)=\sum_kN_k(1-dt_k)</span>. El lado derecho vale <span class="math">S-d\sum N_kt_k</span> y el izquierdo, <span class="math">S-dS\bar t</span>. Cancelando <span class="math">S</span> y dividiendo por <span class="math">-d\ne0</span> queda <span class="math">S\bar t=\sum N_kt_k</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La demostración muestra por qué no depende de <span class="math">d</span>: la tasa se cancela porque el descuento comercial es lineal en <span class="math">t</span>.</p></div><div class="enunciado enunciado-ejemplo" id="mf02-ej-medio"><p class="enunciado-t"><b>Ejemplo 2.14</b> <span class="nombre">(el vencimiento medio de los tres pagarés)</span></p><p><span class="math">\bar t=\dfrac{1\,000\cdot30+2\,000\cdot60+3\,000\cdot90}{6\,000}=\dfrac{420\,000}{6\,000}=70</span> días. Comprobación al 18 %: <span class="math">6\,000\,(1-0{,}18\cdot\frac{70}{360})=5\,790=985+1\,940+2\,865</span>.</p></div><div class="prose"><p>Este promedio ponderado es el mismo que apareció en el <a href="01-interes-simple.html">teorema del cap. 1</a>: allí era la fecha del pago único para que la ecuación a interés simple diera lo mismo en cualquier fecha focal. Es también el <b>centro de masa</b> (<i>center of mass</i>, el punto de equilibrio) de los pagos, como la esperanza de una variable aleatoria con probabilidades proporcionales a los nominales (<a href="https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html" target="_blank" rel="noopener">Probabilidad, cap. 7</a>).</p></div><figure class="fig fig-esquema" id="02-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 366" role="img" aria-label="El vencimiento medio como centro de masa. Tres pesos de 1 000, 2 000 y 3 000 dólares en los días 30, 60 y 90 de una regla. El punto de equilibrio está en 70 días, que es la suma de nominal por día dividida entre la suma de nominales: 420 000 entre 6 000.">
+<text x="380.0" y="26.0" class="t t-b" text-anchor="middle">El vencimiento medio: el punto donde se equilibra la regla</text>
+<rect x="70.0" y="200.0" width="630.0" height="6.0" style="fill:var(--ink);stroke:none;stroke-width:0"/>
+<path d="M70.0 206.0 L70.0 212.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="70.0" y="228.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M133.0 206.0 L133.0 212.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="133.0" y="228.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M196.0 206.0 L196.0 212.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="196.0" y="228.0" class="t t-s t-m" text-anchor="middle">20</text>
+<path d="M259.0 206.0 L259.0 212.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="259.0" y="228.0" class="t t-s t-m" text-anchor="middle">30</text>
+<path d="M322.0 206.0 L322.0 212.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="322.0" y="228.0" class="t t-s t-m" text-anchor="middle">40</text>
+<path d="M385.0 206.0 L385.0 212.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="385.0" y="228.0" class="t t-s t-m" text-anchor="middle">50</text>
+<path d="M448.0 206.0 L448.0 212.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="448.0" y="228.0" class="t t-s t-m" text-anchor="middle">60</text>
+<path d="M511.0 206.0 L511.0 212.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="511.0" y="228.0" class="t t-s t-m" text-anchor="middle">70</text>
+<path d="M574.0 206.0 L574.0 212.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="574.0" y="228.0" class="t t-s t-m" text-anchor="middle">80</text>
+<path d="M637.0 206.0 L637.0 212.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="637.0" y="228.0" class="t t-s t-m" text-anchor="middle">90</text>
+<path d="M700.0 206.0 L700.0 212.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="700.0" y="228.0" class="t t-s t-m" text-anchor="middle">100</text>
+<text x="718.0" y="228.0" class="t t-s t-m" text-anchor="start">días</text>
+<rect x="237.0" y="160.0" width="44.0" height="40.0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3"/>
+<text x="259.0" y="184.0" class="t t-b" text-anchor="middle">1 000</text>
+<text x="259.0" y="152.0" class="t t-s t-m" text-anchor="middle">30 d</text>
+<rect x="426.0" y="120.0" width="44.0" height="80.0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3"/>
+<text x="448.0" y="164.0" class="t t-b" text-anchor="middle">2 000</text>
+<text x="448.0" y="112.0" class="t t-s t-m" text-anchor="middle">60 d</text>
+<rect x="615.0" y="80.0" width="44.0" height="120.0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3"/>
+<text x="637.0" y="144.0" class="t t-b" text-anchor="middle">3 000</text>
+<text x="637.0" y="72.0" class="t t-s t-m" text-anchor="middle">90 d</text>
+<path d="M511.0 208 L496.0 244 L526.0 244 Z" style="stroke:var(--warm);stroke-width:1.5;fill:var(--warm-soft)"/>
+<text x="511.0" y="266.0" class="t t-b" text-anchor="middle" style="fill:var(--warm);">t̄ = 70 días</text>
+<text x="380.0" y="292.0" class="t t-s t-b" text-anchor="middle">t̄ = (1 000·30 + 2 000·60 + 3 000·90) / (1 000 + 2 000 + 3 000) = 420 000 / 6 000 = 70</text>
+<text x="380.0" y="322.0" class="t t-s t-m" text-anchor="middle">Un pagaré de 6 000 a los 70 días vale hoy lo mismo, a descuento comercial, que los tres juntos</text>
+<text x="380.0" y="344.0" class="t t-s t-m" text-anchor="middle">(6 000 · (1 − 0,18 · 70/360) = 5 790 = 985 + 1 940 + 2 865)</text>
+</svg></div><figcaption><b>El vencimiento medio como punto de equilibrio.</b> Tres pesos de 1 000, 2 000 y 3 000 en los días 30, 60 y 90 de una regla: se equilibra en 70 días, el cociente 420 000 / 6 000.</figcaption></figure><div class="prose"><p>Con el descuento racional el promedio ya no es exacto.</p></div><div class="enunciado enunciado-proposicion" id="mf02-medio-racional"><p class="enunciado-t"><b>Proposición 2.15</b> <span class="nombre">(vencimiento medio racional)</span></p><p>Con descuento racional a la tasa <span class="math">i</span>, el vencimiento medio <span class="math">\bar t_r</span> cumple <span class="math">\dfrac{S}{1+i\bar t_r}=\sum_k\dfrac{N_k}{1+it_k}</span>, y <span class="math">\bar t_r\le\bar t</span>: es menor o igual que el promedio ponderado, con igualdad si y solo si todos los vencimientos coinciden.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf02-medio-racional">Proposición 2.15</a></summary><p>La función <span class="math">\varphi(t)=1/(1+it)</span> es continua, estrictamente decreciente y estrictamente <b>convexa</b> (<i>convex</i>, se curva hacia arriba) para <span class="math">t\ge0</span>, porque <span class="math">\varphi''(t)=2i^2/(1+it)^3&gt;0</span>; además <span class="math">\varphi</span> lleva <span class="math">[0,\infty)</span> sobre <span class="math">(0,1]</span>, de modo que es una biyección. Con los pesos <span class="math">w_k=N_k/S</span>, el número <span class="math">\sum_kw_k\varphi(t_k)</span> es un promedio de valores de <span class="math">(0,1]</span>, así que está en <span class="math">(0,1]</span> y existe un único <span class="math">\bar t_r\ge0</span> con <span class="math">\varphi(\bar t_r)=\sum_kw_k\varphi(t_k)</span>: el vencimiento medio racional existe. Ahora, la <b>desigualdad de Jensen</b> (<i>Jensen's inequality</i>; <a href="https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html" target="_blank" rel="noopener">Probabilidad, cap. 7</a>) da <span class="math">\sum_kw_k\,\varphi(t_k)\ge\varphi(\sum_kw_kt_k)=\varphi(\bar t)</span>, con igualdad solo si todos los <span class="math">t_k</span> coinciden. El lado izquierdo es <span class="math">\varphi(\bar t_r)</span> por definición, así que <span class="math">\varphi(\bar t_r)\ge\varphi(\bar t)</span>, y como <span class="math">\varphi</span> es decreciente, <span class="math">\bar t_r\le\bar t</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con los tres pagarés al 18 %, <span class="math">\bar t_r=69{,}76</span> días contra el promedio exacto de 70: una diferencia de un cuarto de día. Por eso en la práctica se usa el promedio ponderado como aproximación, y se calcula la fecha exacta solo cuando el contrato lo pide.</p></div><figure class="fig fig-flujo" id="02-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Diagrama de decisión para el descuento simple. Un solo capital: si el banco descuenta por adelantado se usa el descuento comercial V igual a N por 1 menos d t; si se quiere el valor actual puro se usa el racional V igual a N dividido entre 1 más i t. Varios capitales: si se fija la fecha se usa el vencimiento común y se calcula el nominal; si se pide un nominal igual a la suma se usa el vencimiento medio, un promedio ponderado de las fechas. Siempre se comprueba que d por t sea menor que 1.">
+<defs><marker id="m02d10-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--muted)"/></marker></defs>
+<rect x="250.0" y="20.0" width="260.0" height="44.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="380.0" y="38.5" class="t t-s t-b" text-anchor="middle">Tengo capitales con vencimiento</text>
+<text x="380.0" y="53.5" class="t t-s" text-anchor="middle">y quiero llevarlos a otra fecha</text>
+<rect x="60.0" y="110.0" width="260.0" height="50.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="190.0" y="131.5" class="t t-s t-b" text-anchor="middle">Un solo capital: descontarlo</text>
+<text x="190.0" y="146.5" class="t t-s" text-anchor="middle">(¿qué regla cobra quién lo compra?)</text>
+<rect x="440.0" y="110.0" width="260.0" height="50.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="570.0" y="131.5" class="t t-s t-b" text-anchor="middle">Varios capitales: sustituirlos</text>
+<text x="570.0" y="146.5" class="t t-s" text-anchor="middle">por uno solo (¿qué fijas tú?)</text>
+<path d="M380.0 66.0 L190.0 106.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#m02d10-a-muted)"/>
+<path d="M380.0 66.0 L570.0 106.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#m02d10-a-muted)"/>
+<rect x="20.0" y="220.0" width="180.0" height="78.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="110.0" y="240.5" class="t t-s t-b" text-anchor="middle">Comercial (bancario)</text>
+<text x="110.0" y="255.5" class="t t-s" text-anchor="middle">V = N(1 − d·t)</text>
+<text x="110.0" y="270.5" class="t t-s" text-anchor="middle">D = N·d·t</text>
+<text x="110.0" y="285.5" class="t t-s" text-anchor="middle">cobro por adelantado</text>
+<rect x="220.0" y="220.0" width="180.0" height="78.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="310.0" y="240.5" class="t t-s t-b" text-anchor="middle">Racional (valor actual)</text>
+<text x="310.0" y="255.5" class="t t-s" text-anchor="middle">V = N / (1 + i·t)</text>
+<text x="310.0" y="270.5" class="t t-s" text-anchor="middle">D = V·i·t</text>
+<text x="310.0" y="285.5" class="t t-s" text-anchor="middle">interés sobre lo recibido</text>
+<path d="M190.0 162.0 L110.0 216.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#m02d10-a-muted)"/>
+<path d="M190.0 162.0 L310.0 216.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#m02d10-a-muted)"/>
+<rect x="420.0" y="220.0" width="160.0" height="78.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="500.0" y="240.5" class="t t-s t-b" text-anchor="middle">Vencimiento común</text>
+<text x="500.0" y="255.5" class="t t-s" text-anchor="middle">fijas la fecha t</text>
+<text x="500.0" y="270.5" class="t t-s" text-anchor="middle">x = ΣNₖ(1 − d·tₖ)</text>
+<text x="500.0" y="285.5" class="t t-s" text-anchor="middle">/ (1 − d·t)</text>
+<rect x="600.0" y="220.0" width="150.0" height="78.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="675.0" y="240.5" class="t t-s t-b" text-anchor="middle">Vencimiento medio</text>
+<text x="675.0" y="255.5" class="t t-s" text-anchor="middle">fijas x = ΣNₖ</text>
+<text x="675.0" y="270.5" class="t t-s" text-anchor="middle">t̄ = ΣNₖtₖ / ΣNₖ</text>
+<text x="675.0" y="285.5" class="t t-s" text-anchor="middle">(promedio ponderado)</text>
+<path d="M570.0 162.0 L500.0 216.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#m02d10-a-muted)"/>
+<path d="M570.0 162.0 L675.0 216.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#m02d10-a-muted)"/>
+<rect x="60.0" y="340.0" width="640.0" height="54.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="380.0" y="363.5" class="t t-s t-b" text-anchor="middle">Antes de usar el resultado</text>
+<text x="380.0" y="378.5" class="t t-s" text-anchor="middle">comprueba d·t &lt; 1 (el valor descontado comercial no puede ser ≤ 0) y que las fechas estén en la misma unidad</text>
+<text x="380.0" y="322.0" class="t t-s t-m" text-anchor="middle">Emilia: 180,00 · 172,25 · 6 015,58 a 75 días · 70 días</text>
+</svg></div><figcaption><b>Qué regla usar según lo que se pregunta.</b> Un solo capital se descuenta con la regla comercial (la del banco) o con la racional (el valor actual puro). Varios capitales se sustituyen por uno: si fijas la fecha, el vencimiento común da el nominal; si fijas el nominal igual a la suma, el vencimiento medio da la fecha. En todos los casos conviene comprobar que <span class="math">dt&lt;1</span>.</figcaption></figure><div class="lab" id="02-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Vencimiento medio paso a paso: pondera cada fecha por su monto y mira dónde cae la fecha única</h3></div><p class="hint">Tres pagarés con nominales y fechas que puedes cambiar. «Siguiente paso» pondera cada fecha por su nominal, suma y divide. La regla muestra el punto de equilibrio. La lectura comprueba que con descuento comercial los tres pagarés valen lo mismo que uno de la suma en <span class="math">\bar t</span>, y calcula también el vencimiento medio racional exacto. Con los valores iniciales sale 70 días y, con descuento racional, <span class="math">69{,}7568</span>.</p><style>
+[id="02-lab-4"] canvas{max-width:780px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Pagaré 1: nominal US$ <output id="f2d-n1-o"></output><input id="f2d-n1" type="range" min="500" max="5000" step="100" value="1000"></label>
+  <label class="ctl">Pagaré 1: vence a los (días) <output id="f2d-t1-o"></output><input id="f2d-t1" type="range" min="1" max="180" step="1" value="30"></label>
+  <label class="ctl">Pagaré 2: nominal US$ <output id="f2d-n2-o"></output><input id="f2d-n2" type="range" min="500" max="5000" step="100" value="2000"></label>
+  <label class="ctl">Pagaré 2: vence a los (días) <output id="f2d-t2-o"></output><input id="f2d-t2" type="range" min="1" max="180" step="1" value="60"></label>
+  <label class="ctl">Pagaré 3: nominal US$ <output id="f2d-n3-o"></output><input id="f2d-n3" type="range" min="500" max="5000" step="100" value="3000"></label>
+  <label class="ctl">Pagaré 3: vence a los (días) <output id="f2d-t3-o"></output><input id="f2d-t3" type="range" min="1" max="180" step="1" value="90"></label>
+  <label class="ctl">Tasa d (% anual) = <output id="f2d-d-o"></output><input id="f2d-d" type="range" min="1" max="40" step="0.5" value="18"></label>
+</div>
+<div class="btns"><button type="button" class="primary" id="f2d-sig">Siguiente paso</button><button type="button" id="f2d-rs">Reiniciar</button></div>
+<canvas id="f2d-cv" role="img" aria-label="Una regla horizontal con tres pesos, cuya altura es el nominal de cada pagaré, colocados en sus días de vencimiento. Un triángulo naranja marca el punto de equilibrio, que es el vencimiento medio."></canvas>
+<div class="readout texto" id="f2d-out" aria-live="polite"></div></div><div class="ml"><b>En la práctica</b><p><b>Un vencimiento medio en la tesorería.</b> Una empresa con varias cuentas por pagar, o un banco con muchas facturas descontadas de un mismo cliente, resume la cartera con su vencimiento medio, el promedio de plazos ponderado por los montos: es un indicador del plazo medio de cobro. En una hoja de cálculo basta <code>SUMAPRODUCTO</code> de montos por días, dividido entre <code>SUMA</code> de montos; en NumPy, <code>numpy.average(dias, weights=montos)</code>. Un banco compara ese plazo con el de sus depósitos para calzar activos y pasivos, una idea que el <a href="12-duracion-e-inmunizacion.html">cap. 12</a> llevará a la duración.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="mf02-ejr-1"><p class="enunciado-t"><b>Ejercicio 2.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Un documento de 6 000 dólares vence en 120 días. Calcula el descuento y el valor descontado con descuento comercial al 15 % y con descuento racional al 15 % (año de 360).</p></div><details class="pista"><summary>Pista</summary><p>Comercial: <span class="math">D=Ndt</span>. Racional: <span class="math">V=N/(1+it)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Comercial: <span class="math">D_c=6\,000\cdot0{,}15\cdot\frac13=300{,}00</span>, <span class="math">V_c=5\,700{,}00</span>. Racional: <span class="math">V_r=6\,000/1{,}05=5\,714{,}29</span>, <span class="math">D_r=285{,}71</span>. La diferencia <span class="math">14{,}29=300\cdot285{,}71/6\,000</span>.</p></details><div class="ejercicio" id="mf02-ejr-2"><p class="enunciado-t"><b>Ejercicio 2.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Emilia descuenta una factura de 2 500 dólares a 60 días con el 21 % comercial (año de 360). ¿Cuánto recibe y cuánto cobra el banco?</p></div><details class="pista"><summary>Pista</summary><p><span class="math">D=Ndt</span> con <span class="math">t=60/360</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">D=2\,500\cdot0{,}21/6=87{,}50</span> y recibe <span class="math">2\,412{,}50</span>.</p></details><div class="ejercicio" id="mf02-ejr-3"><p class="enunciado-t"><b>Ejercicio 2.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>¿Qué tasa de interés simple es equivalente a un descuento comercial del 12 % a 270 días (año de 360)?</p></div><details class="pista"><summary>Pista</summary><p><span class="math">t=0{,}75</span> y <span class="math">i=d/(1-dt)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">i=\dfrac{0{,}12}{1-0{,}09}=\dfrac{0{,}12}{0{,}91}=13{,}1868</span> %. Comprobación: <span class="math">N(1-0{,}09)=0{,}91N</span> y <span class="math">N/(1+0{,}131868\cdot0{,}75)=N/1{,}0989=0{,}91N</span>.</p></details><div class="ejercicio" id="mf02-ejr-4"><p class="enunciado-t"><b>Ejercicio 2.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Un banco descuenta al 24 %. ¿A qué plazo el valor descontado comercial es el 20 % del nominal? ¿Qué tasa de interés equivale ahí?</p></div><details class="pista"><summary>Pista</summary><p>Resuelve <span class="math">1-0{,}24\,t=0{,}2</span> y usa <span class="math">i=d/(1-dt)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">t=0{,}8/0{,}24=3{,}33</span> años, 1 200 días. <span class="math">i=0{,}24/0{,}2=120</span> %. Un 24 % de descuento a ese plazo es un 120 % de interés.</p></details><div class="ejercicio" id="mf02-ejr-5"><p class="enunciado-t"><b>Ejercicio 2.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Cambia dos pagarés, 1 500 a 45 días y 2 500 a 75 días, por uno solo con vencimiento a los 60 días, con descuento comercial del 20 % (año de 360). Calcula el nominal.</p></div><details class="pista"><summary>Pista</summary><p>Usa <a class="ref" href="#eq:mf02-comun">(2.4)</a>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">1\,500(1-0{,}2\cdot\frac{45}{360})+2\,500(1-0{,}2\cdot\frac{75}{360})=1\,462{,}50+2\,395{,}83=3\,858{,}33</span>. El factor a los 60 días es <span class="math">1-0{,}2/6=0{,}96667</span>, y <span class="math">N=3\,858{,}33/0{,}96667=3\,991{,}38</span>.</p></details><div class="ejercicio" id="mf02-ejr-6"><p class="enunciado-t"><b>Ejercicio 2.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que con descuento racional descontar en dos pasos, <span class="math">t_1</span> y luego <span class="math">t_2</span>, da menos que descontar en un paso de <span class="math">t_1+t_2</span>.</p></div><details class="pista"><summary>Pista</summary><p>Compara <span class="math">(1+it_1)(1+it_2)</span> con <span class="math">1+i(t_1+t_2)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>En dos pasos el valor es <span class="math">N/((1+it_1)(1+it_2))</span> y en uno, <span class="math">N/(1+i(t_1+t_2))</span>. Como <span class="math">(1+it_1)(1+it_2)=1+i(t_1+t_2)+i^2t_1t_2&gt;1+i(t_1+t_2)</span>, el denominador de dos pasos es mayor y el valor es menor. Con 4 000 a 180 días al 18 %: <span class="math">3\,662{,}92&lt;3\,669{,}72</span>.</p></details><div class="ejercicio" id="mf02-ejr-7"><p class="enunciado-t"><b>Ejercicio 2.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que no existen una tasa de descuento comercial <span class="math">d&gt;0</span> y una tasa de interés simple <span class="math">i</span> equivalentes para todos los plazos.</p></div><details class="pista"><summary>Pista</summary><p>Mira cuánto vale <span class="math">i</span> equivalente a <span class="math">d</span> en <span class="math">t</span> y en <span class="math">2t</span>, con la <a class="ref" href="#mf02-inconsistente">Proposición 2.9</a>.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">i</span> fuera equivalente para todo <span class="math">t</span> con <span class="math">dt&lt;1</span>, <span class="math">i=d/(1-dt)</span> sería constante en <span class="math">t</span>. Pero esa función es estrictamente creciente (derivada <span class="math">d^2/(1-dt)^2&gt;0</span>): a 90 días vale 18,85 % y a 360, 21,95 %. Una sola <span class="math">i</span> no sirve para dos plazos distintos.</p></details><div class="ejercicio" id="mf02-ejr-8"><p class="enunciado-t"><b>Ejercicio 2.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que si el único capital <span class="math">N=\sum N_k</span> se sitúa en el vencimiento medio <span class="math">\bar t</span>, la fórmula de vencimiento común <a class="ref" href="#eq:mf02-comun">(2.4)</a> devuelve exactamente <span class="math">N=\sum N_k</span>, y que en cualquier otra fecha da una cantidad distinta. ¿Más grande o más pequeña si la fecha es posterior?</p></div><details class="pista"><summary>Pista</summary><p>Sustituye <span class="math">t=\bar t</span> y usa <span class="math">\sum N_k t_k=S\bar t</span>.</p></details><details class="solucion"><summary>Solución</summary><p>El numerador de <a class="ref" href="#eq:mf02-comun">(2.4)</a> es <span class="math">S-d\sum N_kt_k=S(1-d\bar t)</span>, así que con <span class="math">t=\bar t</span>, <span class="math">N=S(1-d\bar t)/(1-d\bar t)=S</span>. Para <span class="math">t\ne\bar t</span> el denominador cambia y el numerador no, así que <span class="math">N\ne S</span>: si <span class="math">t&gt;\bar t</span>, <span class="math">1-dt</span> es menor y <span class="math">N=S(1-d\bar t)/(1-dt)&gt;S</span> (con los tres pagarés, 6 015,58 contra 6 000 a los 75 días).</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Mi tasa de descuento</h3></div><div class="code-copia"><pre><code>Te voy a dar el valor nominal, el plazo y la tasa de descuento de una factura. Calcula el descuento y el valor descontado comercial y racional, y la tasa de interés equivalente. Si el plazo es largo, dime desde qué plazo el valor comercial deja de tener sentido y qué tasa de interés equivalente corresponde. No me des los números hasta que yo diga mi respuesta.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi vencimiento medio</h3></div><div class="code-copia"><pre><code>Te voy a escribir tres o cuatro pagarés con sus nominales y días. Calcula el vencimiento medio con el promedio ponderado y con descuento racional exacto, y explícame por qué no coinciden. Señala si confundí vencimiento común con vencimiento medio.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Descontar es cobrar hoy lo que vence después, y hay dos reglas: el descuento racional, que es el interés simple sobre lo que se recibe, y el comercial, que cobra la tasa <span class="math">d</span> sobre el nominal, <span class="math">V=N(1-dt)</span>. A igual tasa, el comercial descuenta más: <span class="math">D_c=D_r(1+rt)</span>. Una tasa de descuento equivale a una de interés solo para un plazo, <span class="math">i=d/(1-dt)</span>, y esa equivalencia se dispara cuando el plazo se acerca a <span class="math">1/d</span>, donde el valor comercial se anula; por eso se usa en plazos cortos. Varios capitales se sustituyen por uno con vencimiento común, y el vencimiento medio comercial es el promedio de las fechas ponderado por los nominales. <b>Dos tasas son equivalentes si producen el mismo valor, y a interés simple esa equivalencia depende del plazo.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuánto recibe Emilia con descuento comercial y con racional del 18 % por una factura de 4 000 a 90 días?</summary><p><span class="math">3\,820{,}00</span> con el comercial (<span class="math">D=180</span>) y <span class="math">3\,827{,}75</span> con el racional (<span class="math">D=172{,}25</span>).</p></details><details><summary>¿Cuál descuenta más a igual tasa y por qué?</summary><p>El comercial, porque aplica la tasa sobre el valor nominal, que es mayor que el valor descontado: <span class="math">D_c=D_r(1+rt)</span>.</p></details><details><summary>¿Qué tasa de interés equivale a un descuento del 18 % a 90 días y a 360 días?</summary><p><span class="math">18{,}8482</span> % y <span class="math">21{,}9512</span> %: depende del plazo.</p></details><details><summary>¿A qué plazo se anula el valor descontado comercial al 18 %?</summary><p>A <span class="math">1/d=5{,}56</span> años, 2 000 días, y después es negativo.</p></details><details><summary>¿Por qué el descuento comercial no se «compone»?</summary><p>Porque <span class="math">(1-dt_1)(1-dt_2)=1-d(t_1+t_2)+d^2t_1t_2</span>: descontar en dos pasos da un valor distinto del de un paso.</p></details><details><summary>¿Cuál es el vencimiento medio de 1 000, 2 000 y 3 000 a 30, 60 y 90 días?</summary><p>70 días, el promedio ponderado <span class="math">420\,000/6\,000</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué diferencia hay entre descontar una letra de cambio con recurso y sin recurso?<small>Pista: busca «factoring with recourse and without recourse».</small></li><li>¿Qué es una tasa de descuento «a la par» (<i>discount basis</i>) en las letras del tesoro y cómo se convierte a rendimiento?<small>Pista: busca «Treasury bill bank discount yield bond equivalent yield».</small></li><li>¿Qué es la deducción por pronto pago «2/10 neto 30» y cuál es su tasa de interés anual equivalente?<small>Pista: busca «2/10 net 30 early payment discount annualized cost».</small></li><li>¿Qué es la vida media ponderada (<i>weighted average life</i>, WAL) de un préstamo y en qué se parece y en qué se diferencia del vencimiento medio de varios pagarés?<small>Pista: busca «weighted average life WAL of a loan».</small></li><li>¿Por qué se llama «matemático» al descuento racional y «bancario» al comercial en distintos países?<small>Pista: busca «descuento matemático descuento comercial bancario».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Discounting" target="_blank" rel="noopener">Discounting <small>el descuento como operación inversa del interés, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Bank_discount" target="_blank" rel="noopener">Bank discount <small>el descuento bancario y su tasa, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Factoring_(finance)" target="_blank" rel="noopener">Factoring (finance) <small>el negocio de comprar facturas con descuento, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Promissory_note" target="_blank" rel="noopener">Promissory note <small>el pagaré como documento, en inglés</small></a><a class="vid" href="https://numpy.org/doc/stable/reference/generated/numpy.average.html" target="_blank" rel="noopener">numpy.average <small>el promedio ponderado, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const fx=(v,d)=>{const s=Math.abs(v).toFixed(d);const p=s.split('.');const a=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+s!==0?'−':'')+a+(p[1]?','+p[1]:'');};
+  const usd=v=>'US$ '+fx(v,2);
+  function plot(ctx,w,h,o){
+    const p=Object.assign({l:52,r:14,t:12,b:30},o.pad||{});
+    const pw=w-p.l-p.r,ph=h-p.t-p.b;
+    const X=x=>p.l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>p.t+(o.y1-y)/(o.y1-o.y0)*ph;
+    const IX=px=>o.x0+(px-p.l)/pw*(o.x1-o.x0);
+    ctx.font='11px '+tok('--f-mono');
+    ctx.lineWidth=1;ctx.strokeStyle=tok('--grid');ctx.fillStyle=tok('--muted');
+    ctx.textAlign='right';ctx.textBaseline='middle';
+    (o.yt||[]).forEach(v=>{ctx.beginPath();ctx.moveTo(p.l,Y(v));ctx.lineTo(p.l+pw,Y(v));ctx.stroke();ctx.fillText((o.fy||(q=>fx(q,0)))(v),p.l-6,Y(v));});
+    ctx.textAlign='center';ctx.textBaseline='top';
+    (o.xt||[]).forEach(v=>{ctx.beginPath();ctx.moveTo(X(v),p.t);ctx.lineTo(X(v),p.t+ph);ctx.stroke();ctx.fillText((o.fxx||(q=>fx(q,0)))(v),X(v),p.t+ph+6);});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.3;
+    ctx.beginPath();ctx.moveTo(p.l,p.t+ph);ctx.lineTo(p.l+pw,p.t+ph);ctx.moveTo(p.l,p.t);ctx.lineTo(p.l,p.t+ph);ctx.stroke();
+    if(o.y0<0&&o.y1>0){ctx.strokeStyle=tok('--ink');ctx.beginPath();ctx.moveTo(p.l,Y(0));ctx.lineTo(p.l+pw,Y(0));ctx.stroke();}
+    return {X,Y,IX,p,pw,ph,clip(){ctx.save();ctx.beginPath();ctx.rect(p.l,p.t,pw,ph);ctx.clip();}};
+  }
+  function line(ctx,F,fn,a,b,color,lw,dash){
+    F.clip();ctx.strokeStyle=color;ctx.lineWidth=lw||2.4;ctx.setLineDash(dash||[]);ctx.beginPath();let pen=false;
+    for(let k=0;k<=240;k++){const x=a+(b-a)*k/240,y=fn(x);if(!isFinite(y)){pen=false;continue;}const px=F.X(x),py=F.Y(y);pen?ctx.lineTo(px,py):ctx.moveTo(px,py);pen=true;}
+    ctx.stroke();ctx.setLineDash([]);ctx.restore();
+  }
+  function arrowV(ctx,x,y0,y1,color,lw){
+    const dir=y1<y0?-1:1;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=lw||2.6;ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1-dir*7);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x-5,y1-dir*10);ctx.lineTo(x+5,y1-dir*10);ctx.closePath();ctx.fill();
+  }
+  function dot(ctx,x,y,color,r){ctx.beginPath();ctx.arc(x,y,r||5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=tok('--card');ctx.stroke();}
+  function txt(ctx,s,x,y,color,align,font){ctx.font=font||('600 12px '+tok('--f-body'));ctx.fillStyle=color;ctx.textAlign=align||'center';ctx.textBaseline='alphabetic';ctx.fillText(s,x,y);}
+
+  const val=()=>({N:+$('#f2a-n').value,d:+$('#f2a-d').value/100,t:+$('#f2a-t').value});
+  const dibujar=canvasWidget($('#f2a-cv'),w=>w<520?0.85:0.52,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const S=val();
+    const xm=Math.max(720,1.3*360/S.d,S.t*1.05);const xm2=Math.min(xm,36000);
+    const ymin=-0.35*S.N,ymax=S.N*1.08;const st=S.N>6000?2000:(S.N>2500?1000:500);const yt=[];for(let v=Math.ceil(ymin/st)*st;v<=ymax;v+=st)yt.push(v);
+    const nx=xm2>5000?2000:(xm2>2400?500:(xm2>1000?200:100));const xt=[];for(let v=0;v<=xm2;v+=nx*(w<520?2:1))xt.push(v);
+    const F=plot(ctx,w,h,{x0:0,x1:xm2,y0:ymin,y1:ymax,xt,yt,pad:{l:58}});
+    ctx.fillStyle=tok('--warm-soft');ctx.fillRect(F.p.l,F.Y(0),F.pw,F.Y(ymin)-F.Y(0));
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(F.p.l,F.Y(0));ctx.lineTo(F.p.l+F.pw,F.Y(0));ctx.stroke();
+    line(ctx,F,t=>S.N*(1-S.d*t/360),0,xm2,tok('--warm'),2.5);line(ctx,F,t=>S.N/(1+S.d*t/360),0,xm2,tok('--accent'),2.5);
+    const t0=360/S.d;ctx.strokeStyle=tok('--muted');ctx.lineWidth=1;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(F.X(t0),F.p.t);ctx.lineTo(F.X(t0),F.p.t+F.ph);ctx.stroke();ctx.setLineDash([]);
+    txt(ctx,'1/d = '+fx(t0,0)+' d',F.X(t0)-4,F.p.t+12,tok('--muted'),'end','11px '+tok('--f-mono'));
+    dot(ctx,F.X(S.t),F.Y(S.N*(1-S.d*S.t/360)),tok('--warm'),5.5);dot(ctx,F.X(S.t),F.Y(S.N/(1+S.d*S.t/360)),tok('--accent'),5.5);
+    txt(ctx,'plazo en días',w-14,h-3,tok('--muted'),'end','11px '+tok('--f-mono'));
+  });
+  function leer(){
+    const S=val();$('#f2a-n-o').textContent=fx(S.N,0);$('#f2a-d-o').textContent=fx(S.d*100,1);$('#f2a-t-o').textContent=S.t;
+    const dc=S.N*S.d*S.t/360,vc=S.N-dc,vr=S.N/(1+S.d*S.t/360),dr=S.N-vr;
+    let h='<span class="big">Comercial: D = '+usd(dc)+' → recibe '+usd(vc)+'</span>';
+    h+='<span class="big">Racional: D = '+usd(dr)+' → recibe '+usd(vr)+'</span>';
+    h+='<span>El comercial descuenta '+usd(dc-dr)+' más ('+fx((dc/dr-1)*100,2)+' %). Se cumple D_c − D_r = D_c·D_r/N = '+fx(dc*dr/S.N,2)+'.</span>';
+    if(vc<=0)h+='<span class="warn">El valor descontado comercial es '+(vc===0?'cero':'negativo')+': a '+S.t+' días con d = '+fx(S.d*100,1)+' % el descuento supera al documento. El racional sigue valiendo '+usd(vr)+'.</span>';
+    else h+='<span>El comercial se anula a los '+fx(360/S.d,0)+' días ('+fx(1/S.d,2)+' años); ahora d·t = '+fx(S.d*S.t/360,4)+'.</span>';
+    $('#f2a-out').innerHTML=h;dibujar();
+  }
+  ['n','d','t'].forEach(k=>$('#f2a-'+k).addEventListener('input',leer));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const fx=(v,d)=>{const s=Math.abs(v).toFixed(d);const p=s.split('.');const a=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+s!==0?'−':'')+a+(p[1]?','+p[1]:'');};
+  const usd=v=>'US$ '+fx(v,2);
+  function plot(ctx,w,h,o){
+    const p=Object.assign({l:52,r:14,t:12,b:30},o.pad||{});
+    const pw=w-p.l-p.r,ph=h-p.t-p.b;
+    const X=x=>p.l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>p.t+(o.y1-y)/(o.y1-o.y0)*ph;
+    const IX=px=>o.x0+(px-p.l)/pw*(o.x1-o.x0);
+    ctx.font='11px '+tok('--f-mono');
+    ctx.lineWidth=1;ctx.strokeStyle=tok('--grid');ctx.fillStyle=tok('--muted');
+    ctx.textAlign='right';ctx.textBaseline='middle';
+    (o.yt||[]).forEach(v=>{ctx.beginPath();ctx.moveTo(p.l,Y(v));ctx.lineTo(p.l+pw,Y(v));ctx.stroke();ctx.fillText((o.fy||(q=>fx(q,0)))(v),p.l-6,Y(v));});
+    ctx.textAlign='center';ctx.textBaseline='top';
+    (o.xt||[]).forEach(v=>{ctx.beginPath();ctx.moveTo(X(v),p.t);ctx.lineTo(X(v),p.t+ph);ctx.stroke();ctx.fillText((o.fxx||(q=>fx(q,0)))(v),X(v),p.t+ph+6);});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.3;
+    ctx.beginPath();ctx.moveTo(p.l,p.t+ph);ctx.lineTo(p.l+pw,p.t+ph);ctx.moveTo(p.l,p.t);ctx.lineTo(p.l,p.t+ph);ctx.stroke();
+    if(o.y0<0&&o.y1>0){ctx.strokeStyle=tok('--ink');ctx.beginPath();ctx.moveTo(p.l,Y(0));ctx.lineTo(p.l+pw,Y(0));ctx.stroke();}
+    return {X,Y,IX,p,pw,ph,clip(){ctx.save();ctx.beginPath();ctx.rect(p.l,p.t,pw,ph);ctx.clip();}};
+  }
+  function line(ctx,F,fn,a,b,color,lw,dash){
+    F.clip();ctx.strokeStyle=color;ctx.lineWidth=lw||2.4;ctx.setLineDash(dash||[]);ctx.beginPath();let pen=false;
+    for(let k=0;k<=240;k++){const x=a+(b-a)*k/240,y=fn(x);if(!isFinite(y)){pen=false;continue;}const px=F.X(x),py=F.Y(y);pen?ctx.lineTo(px,py):ctx.moveTo(px,py);pen=true;}
+    ctx.stroke();ctx.setLineDash([]);ctx.restore();
+  }
+  function arrowV(ctx,x,y0,y1,color,lw){
+    const dir=y1<y0?-1:1;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=lw||2.6;ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1-dir*7);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x-5,y1-dir*10);ctx.lineTo(x+5,y1-dir*10);ctx.closePath();ctx.fill();
+  }
+  function dot(ctx,x,y,color,r){ctx.beginPath();ctx.arc(x,y,r||5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=tok('--card');ctx.stroke();}
+  function txt(ctx,s,x,y,color,align,font){ctx.font=font||('600 12px '+tok('--f-body'));ctx.fillStyle=color;ctx.textAlign=align||'center';ctx.textBaseline='alphabetic';ctx.fillText(s,x,y);}
+
+  const val=()=>({d:+$('#f2c-d').value/100,t:+$('#f2c-t').value});
+  const ieq=(d,t)=>d/(1-d*t/360);
+  const dibujar=canvasWidget($('#f2c-cv'),w=>w<520?0.85:0.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const S=val();const tz=360/S.d;
+    const xm=Math.min(3000,Math.max(720,tz*1.12,S.t*1.05));const ymax=Math.max(100,S.d*100*3);
+    const yt=[];for(let v=0;v<=ymax;v+=(ymax>200?50:20))yt.push(v);
+    const nx=xm>2000?500:(xm>1000?250:100);const xt=[];for(let v=0;v<=xm;v+=nx*(w<520?2:1))xt.push(v);
+    const F=plot(ctx,w,h,{x0:0,x1:xm,y0:0,y1:ymax,xt,yt,fy:v=>fx(v,0)+' %',pad:{l:58}});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.3;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(F.p.l,F.Y(S.d*100));ctx.lineTo(F.p.l+F.pw,F.Y(S.d*100));ctx.stroke();ctx.setLineDash([]);
+    if(tz<xm){ctx.strokeStyle=tok('--warm');ctx.beginPath();ctx.moveTo(F.X(tz),F.p.t);ctx.lineTo(F.X(tz),F.p.t+F.ph);ctx.setLineDash([6,4]);ctx.stroke();ctx.setLineDash([]);txt(ctx,'1/d',F.X(tz)-4,F.p.t+12,tok('--warm'),'end','11px '+tok('--f-mono'));}
+    line(ctx,F,t=>t<tz?100*ieq(S.d,t):NaN,0,xm,tok('--accent'),2.6);
+    if(S.t<tz){dot(ctx,F.X(S.t),F.Y(Math.min(ymax,100*ieq(S.d,S.t))),tok('--accent'),6);}
+    txt(ctx,'plazo en días',w-14,h-3,tok('--muted'),'end','11px '+tok('--f-mono'));
+  });
+  function leer(){
+    const S=val();$('#f2c-d-o').textContent=fx(S.d*100,1);$('#f2c-t-o').textContent=S.t;
+    const tz=360/S.d;let h;
+    if(S.t>=tz){h='<span class="warn">A '+S.t+' días, d·t = '+fx(S.d*S.t/360,3)+' ≥ 1: el valor descontado comercial es cero o negativo y no existe una tasa de interés equivalente.</span><span>El plazo límite es 1/d = '+fx(tz,0)+' días.</span>';}
+    else{const i=ieq(S.d,S.t);
+      h='<span class="big">d = '+fx(S.d*100,1)+' % a '+S.t+' días ⇔ i = '+fx(i*100,4)+' %</span>';
+      h+='<span>Comprobación: N(1 − d·t) con N = 4 000 da '+usd(4000*(1-S.d*S.t/360))+'; y 4 000 / (1 + i·t) da '+usd(4000/(1+i*S.t/360))+'.</span>';
+      h+='<span>De vuelta: i / (1 + i·t) = '+fx(i/(1+i*S.t/360)*100,4)+' % = d. La tasa de interés supera a la de descuento en '+fx((i-S.d)*100,4)+' puntos.</span>';
+      h+='<span>Plazo límite: 1/d = '+fx(tz,0)+' días. A los 90 días: '+fx(ieq(S.d,90)*100,4)+' %; a los 360: '+fx(ieq(S.d,360)*100,4)+' %.</span>';}
+    $('#f2c-out').innerHTML=h;dibujar();
+  }
+  ['d','t'].forEach(k=>$('#f2c-'+k).addEventListener('input',leer));
+  [['p90',90],['p360',360],['p1000',1000]].forEach(([b,v])=>$('#f2c-'+b).addEventListener('click',()=>{$('#f2c-t').value=v;leer();}));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const fx=(v,d)=>{const s=Math.abs(v).toFixed(d);const p=s.split('.');const a=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+s!==0?'−':'')+a+(p[1]?','+p[1]:'');};
+  const usd=v=>'US$ '+fx(v,2);
+  function plot(ctx,w,h,o){
+    const p=Object.assign({l:52,r:14,t:12,b:30},o.pad||{});
+    const pw=w-p.l-p.r,ph=h-p.t-p.b;
+    const X=x=>p.l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>p.t+(o.y1-y)/(o.y1-o.y0)*ph;
+    const IX=px=>o.x0+(px-p.l)/pw*(o.x1-o.x0);
+    ctx.font='11px '+tok('--f-mono');
+    ctx.lineWidth=1;ctx.strokeStyle=tok('--grid');ctx.fillStyle=tok('--muted');
+    ctx.textAlign='right';ctx.textBaseline='middle';
+    (o.yt||[]).forEach(v=>{ctx.beginPath();ctx.moveTo(p.l,Y(v));ctx.lineTo(p.l+pw,Y(v));ctx.stroke();ctx.fillText((o.fy||(q=>fx(q,0)))(v),p.l-6,Y(v));});
+    ctx.textAlign='center';ctx.textBaseline='top';
+    (o.xt||[]).forEach(v=>{ctx.beginPath();ctx.moveTo(X(v),p.t);ctx.lineTo(X(v),p.t+ph);ctx.stroke();ctx.fillText((o.fxx||(q=>fx(q,0)))(v),X(v),p.t+ph+6);});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.3;
+    ctx.beginPath();ctx.moveTo(p.l,p.t+ph);ctx.lineTo(p.l+pw,p.t+ph);ctx.moveTo(p.l,p.t);ctx.lineTo(p.l,p.t+ph);ctx.stroke();
+    if(o.y0<0&&o.y1>0){ctx.strokeStyle=tok('--ink');ctx.beginPath();ctx.moveTo(p.l,Y(0));ctx.lineTo(p.l+pw,Y(0));ctx.stroke();}
+    return {X,Y,IX,p,pw,ph,clip(){ctx.save();ctx.beginPath();ctx.rect(p.l,p.t,pw,ph);ctx.clip();}};
+  }
+  function line(ctx,F,fn,a,b,color,lw,dash){
+    F.clip();ctx.strokeStyle=color;ctx.lineWidth=lw||2.4;ctx.setLineDash(dash||[]);ctx.beginPath();let pen=false;
+    for(let k=0;k<=240;k++){const x=a+(b-a)*k/240,y=fn(x);if(!isFinite(y)){pen=false;continue;}const px=F.X(x),py=F.Y(y);pen?ctx.lineTo(px,py):ctx.moveTo(px,py);pen=true;}
+    ctx.stroke();ctx.setLineDash([]);ctx.restore();
+  }
+  function arrowV(ctx,x,y0,y1,color,lw){
+    const dir=y1<y0?-1:1;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=lw||2.6;ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1-dir*7);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x-5,y1-dir*10);ctx.lineTo(x+5,y1-dir*10);ctx.closePath();ctx.fill();
+  }
+  function dot(ctx,x,y,color,r){ctx.beginPath();ctx.arc(x,y,r||5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=tok('--card');ctx.stroke();}
+  function txt(ctx,s,x,y,color,align,font){ctx.font=font||('600 12px '+tok('--f-body'));ctx.fillStyle=color;ctx.textAlign=align||'center';ctx.textBaseline='alphabetic';ctx.fillText(s,x,y);}
+
+  const P=[[1000,30],[2000,60],[3000,90]];
+  const val=()=>({t:+$('#f2b-t').value,d:+$('#f2b-d').value/100,m:$('#f2b-m').value});
+  const vh=(S,n,t)=>S.m==='c'?n*(1-S.d*t/360):n/(1+S.d*t/360);
+  const total=S=>P.reduce((a,p)=>a+vh(S,p[0],p[1]),0);
+  const nominal=(S,t)=>S.m==='c'?total(S)/(1-S.d*t/360):total(S)*(1+S.d*t/360);
+  const tmedio=S=>S.m==='c'?420000/6000:(360/S.d)*(6000/total(S)-1);
+  let FR=null,drag=false;
+  const dibujar=canvasWidget($('#f2b-cv'),w=>w<520?1.0:0.62,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const S=val();const h1=Math.round(h*0.6),h2=h-h1;
+    const ys=[];for(let t=1;t<=180;t+=3)ys.push(nominal(S,t));
+    const lo=Math.min(...ys),hi=Math.max(...ys,6000);const y0=Math.floor((lo*0.97)/200)*200,y1=Math.ceil((hi*1.04)/200)*200;
+    const st=(y1-y0)>2400?1000:500;const yt=[];for(let v=Math.ceil(y0/st)*st;v<=y1;v+=st)yt.push(v);
+    FR=plot(ctx,w,h1,{x0:0,x1:180,y0,y1,xt:[0,30,60,90,120,150,180],yt,pad:{b:6,l:58}});
+    const tm=tmedio(S);
+    ctx.strokeStyle=tok('--warm');ctx.lineWidth=1.3;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(FR.X(tm),FR.p.t);ctx.lineTo(FR.X(tm),FR.p.t+FR.ph);ctx.moveTo(FR.p.l,FR.Y(6000));ctx.lineTo(FR.X(tm),FR.Y(6000));ctx.stroke();ctx.setLineDash([]);
+    line(ctx,FR,t=>nominal(S,t),1,180,tok('--good'),2.5);
+    dot(ctx,FR.X(tm),FR.Y(6000),tok('--warm'),5);txt(ctx,'t̄ = '+fx(tm,1)+' d',FR.X(tm)+6,FR.Y(6000)+16,tok('--warm'),'start');
+    const x=nominal(S,S.t);dot(ctx,FR.X(S.t),FR.Y(x),tok('--good'),6.5);txt(ctx,usd(x),FR.X(S.t)+(S.t>130?-10:10),FR.Y(x)-10,tok('--good'),S.t>130?'end':'start');
+    txt(ctx,'nominal equivalente (US$)',FR.p.l+4,FR.p.t+11,tok('--muted'),'start','11px '+tok('--f-mono'));
+    ctx.save();ctx.translate(0,h1);
+    const ay=h2*0.6,mx=Math.max(x,3000);
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(FR.p.l,ay);ctx.lineTo(FR.p.l+FR.pw,ay);ctx.stroke();
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    [0,30,60,90,120,150,180].forEach(v=>{ctx.fillText(String(v),FR.X(v),ay+6);});
+    ctx.textAlign='right';ctx.fillText('días',w-8,ay+20);
+    P.forEach(p=>{const l=Math.max(12,p[0]/mx*(ay-22));arrowV(ctx,FR.X(p[1]),ay,ay-l,tok('--accent'),3);txt(ctx,fx(p[0],0),FR.X(p[1]),ay-l-6,tok('--accent'));});
+    const lx=Math.max(12,x/mx*(ay-22));arrowV(ctx,FR.X(S.t),ay,ay-lx,tok('--good'),3.6);
+    ctx.restore();
+  });
+  function leer(){
+    const S=val();$('#f2b-t-o').textContent=S.t;$('#f2b-d-o').textContent=fx(S.d*100,1);
+    const x=nominal(S,S.t),tm=tmedio(S);const nm=S.m==='c'?'comercial':'racional';
+    let h='<span class="big">Pagaré único a los '+S.t+' días ('+nm+' al '+fx(S.d*100,1)+' %): x = '+usd(x)+'</span>';
+    P.forEach(p=>{h+='<span>'+fx(p[0],0)+' a '+p[1]+' días vale hoy '+usd(vh(S,p[0],p[1]))+'</span>';});
+    h+='<span>Suma de valores descontados hoy: '+usd(total(S))+'. Se cumple x · '+(S.m==='c'?fx(1-S.d*S.t/360,6):'1/'+fx(1+S.d*S.t/360,6))+' = '+fx(total(S),2)+'.</span>';
+    h+='<span>Vencimiento medio ('+nm+'): '+fx(tm,4)+' días'+(S.m==='c'?', exactamente el promedio ponderado.':', cerca del promedio 70 pero no igual.')+' Un pagaré de 6 000 allí vale lo mismo que los tres.</span>';
+    $('#f2b-out').innerHTML=h;dibujar();
+  }
+  ['t','d'].forEach(k=>$('#f2b-'+k).addEventListener('input',leer));$('#f2b-m').addEventListener('change',leer);
+  const cv=$('#f2b-cv');
+  const mover=e=>{if(!FR)return;const r=cv.getBoundingClientRect();const t=Math.round(Math.max(1,Math.min(180,FR.IX(e.clientX-r.left))));$('#f2b-t').value=t;leer();};
+  cv.addEventListener('pointerdown',e=>{drag=true;cv.setPointerCapture(e.pointerId);e.preventDefault();mover(e);});
+  cv.addEventListener('pointermove',e=>{if(drag)mover(e);});
+  const fin=()=>{drag=false;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const fx=(v,d)=>{const s=Math.abs(v).toFixed(d);const p=s.split('.');const a=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+s!==0?'−':'')+a+(p[1]?','+p[1]:'');};
+  const usd=v=>'US$ '+fx(v,2);
+  function plot(ctx,w,h,o){
+    const p=Object.assign({l:52,r:14,t:12,b:30},o.pad||{});
+    const pw=w-p.l-p.r,ph=h-p.t-p.b;
+    const X=x=>p.l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>p.t+(o.y1-y)/(o.y1-o.y0)*ph;
+    const IX=px=>o.x0+(px-p.l)/pw*(o.x1-o.x0);
+    ctx.font='11px '+tok('--f-mono');
+    ctx.lineWidth=1;ctx.strokeStyle=tok('--grid');ctx.fillStyle=tok('--muted');
+    ctx.textAlign='right';ctx.textBaseline='middle';
+    (o.yt||[]).forEach(v=>{ctx.beginPath();ctx.moveTo(p.l,Y(v));ctx.lineTo(p.l+pw,Y(v));ctx.stroke();ctx.fillText((o.fy||(q=>fx(q,0)))(v),p.l-6,Y(v));});
+    ctx.textAlign='center';ctx.textBaseline='top';
+    (o.xt||[]).forEach(v=>{ctx.beginPath();ctx.moveTo(X(v),p.t);ctx.lineTo(X(v),p.t+ph);ctx.stroke();ctx.fillText((o.fxx||(q=>fx(q,0)))(v),X(v),p.t+ph+6);});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.3;
+    ctx.beginPath();ctx.moveTo(p.l,p.t+ph);ctx.lineTo(p.l+pw,p.t+ph);ctx.moveTo(p.l,p.t);ctx.lineTo(p.l,p.t+ph);ctx.stroke();
+    if(o.y0<0&&o.y1>0){ctx.strokeStyle=tok('--ink');ctx.beginPath();ctx.moveTo(p.l,Y(0));ctx.lineTo(p.l+pw,Y(0));ctx.stroke();}
+    return {X,Y,IX,p,pw,ph,clip(){ctx.save();ctx.beginPath();ctx.rect(p.l,p.t,pw,ph);ctx.clip();}};
+  }
+  function line(ctx,F,fn,a,b,color,lw,dash){
+    F.clip();ctx.strokeStyle=color;ctx.lineWidth=lw||2.4;ctx.setLineDash(dash||[]);ctx.beginPath();let pen=false;
+    for(let k=0;k<=240;k++){const x=a+(b-a)*k/240,y=fn(x);if(!isFinite(y)){pen=false;continue;}const px=F.X(x),py=F.Y(y);pen?ctx.lineTo(px,py):ctx.moveTo(px,py);pen=true;}
+    ctx.stroke();ctx.setLineDash([]);ctx.restore();
+  }
+  function arrowV(ctx,x,y0,y1,color,lw){
+    const dir=y1<y0?-1:1;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=lw||2.6;ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1-dir*7);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x-5,y1-dir*10);ctx.lineTo(x+5,y1-dir*10);ctx.closePath();ctx.fill();
+  }
+  function dot(ctx,x,y,color,r){ctx.beginPath();ctx.arc(x,y,r||5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=tok('--card');ctx.stroke();}
+  function txt(ctx,s,x,y,color,align,font){ctx.font=font||('600 12px '+tok('--f-body'));ctx.fillStyle=color;ctx.textAlign=align||'center';ctx.textBaseline='alphabetic';ctx.fillText(s,x,y);}
+
+  let paso=3;
+  const val=()=>{const P=[1,2,3].map(k=>[+$('#f2d-n'+k).value,+$('#f2d-t'+k).value]);return {P,d:+$('#f2d-d').value/100};};
+  const dibujar=canvasWidget($('#f2d-cv'),w=>w<520?0.7:0.36,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const S=val();const N=S.P.reduce((a,p)=>a+p[0],0),tm=S.P.reduce((a,p)=>a+p[0]*p[1],0)/N;
+    const L=30,R=w-20,X=t=>L+t/180*(R-L),ay=h*0.72;
+    ctx.fillStyle=tok('--ink');ctx.fillRect(L-6,ay,R-L+12,5);
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    for(let t=0;t<=180;t+=(w<520?60:30))ctx.fillText(String(t),X(t),ay+14);ctx.textAlign='right';ctx.fillText('días',w-4,ay+28);
+    const mx=Math.max(...S.P.map(p=>p[0]));
+    S.P.forEach((p,k)=>{const bh=p[0]/mx*(ay-30)*0.8,bw=Math.max(14,(R-L)/16);
+      ctx.fillStyle=tok('--accent-soft');ctx.strokeStyle=tok('--accent');ctx.lineWidth=1.5;ctx.fillRect(X(p[1])-bw/2,ay-bh,bw,bh);ctx.strokeRect(X(p[1])-bw/2,ay-bh,bw,bh);
+      txt(ctx,fx(p[0],0),X(p[1]),ay-bh-6,tok('--accent'));});
+    if(paso>=3){ctx.fillStyle=tok('--warm-soft');ctx.strokeStyle=tok('--warm');ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(X(tm),ay+6);ctx.lineTo(X(tm)-11,ay+30);ctx.lineTo(X(tm)+11,ay+30);ctx.closePath();ctx.fill();ctx.stroke();
+      txt(ctx,'t̄ = '+fx(tm,2)+' d',X(tm),ay+46,tok('--warm'),'middle');}
+  });
+  function leer(){
+    const S=val();['n1','t1','n2','t2','n3','t3'].forEach(k=>$('#f2d-'+k+'-o').textContent=fx(+$('#f2d-'+k).value,0));$('#f2d-d-o').textContent=fx(S.d*100,1);
+    const N=S.P.reduce((a,p)=>a+p[0],0),sp=S.P.reduce((a,p)=>a+p[0]*p[1],0),tm=sp/N;
+    let h='<span class="big">Paso '+paso+' de 3</span>';
+    if(paso<1)h='<span class="big">Pulsa «Siguiente paso» para ponderar cada fecha por su nominal.</span>';
+    if(paso>=1)h+='<span>1. Pondera: '+S.P.map(p=>fx(p[0],0)+' × '+p[1]+' = '+fx(p[0]*p[1],0)).join('   +   ')+'</span>';
+    if(paso>=2)h+='<span>2. Suma: nominales '+fx(N,0)+'; nominal × días = '+fx(sp,0)+'.</span>';
+    if(paso>=3){
+      h+='<span class="big">3. Divide: t̄ = '+fx(sp,0)+' / '+fx(N,0)+' = '+fx(tm,4)+' días</span>';
+      const vc=S.P.reduce((a,p)=>a+p[0]*(1-S.d*p[1]/360),0),vu=N*(1-S.d*tm/360);
+      h+='<span>Comprobación comercial al '+fx(S.d*100,1)+' %: los tres valen hoy '+usd(vc)+'; un pagaré de '+usd(N)+' a '+fx(tm,2)+' días vale '+usd(vu)+'. '+(Math.abs(vc-vu)<0.005?'Coinciden exactamente.':'')+'</span>';
+      const vr=S.P.reduce((a,p)=>a+p[0]/(1+S.d*p[1]/360),0),tr=(360/S.d)*(N/vr-1);
+      h+='<span>Con descuento racional el vencimiento medio exacto es '+fx(tr,4)+' días ('+fx(tr-tm,4)+' de diferencia con el promedio ponderado).</span>';}
+    $('#f2d-out').innerHTML=h;dibujar();
+  }
+  ['n1','t1','n2','t2','n3','t3','d'].forEach(k=>$('#f2d-'+k).addEventListener('input',leer));
+  $('#f2d-sig').addEventListener('click',()=>{paso=paso>=3?1:paso+1;leer();});
+  $('#f2d-rs').addEventListener('click',()=>{paso=0;leer();});
+  leer();
+})();
+</script>
+</body>
+</html>

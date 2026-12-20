@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Empréstitos por sorteo · Matemática financiera · Matemática financiera</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática del valor del dinero en el tiempo: interés y descuento simple, compuesto y continuo, la fuerza de interés, rentas ciertas constantes, fraccionadas, variables y continuas, amortización, bonos y empréstitos, duración e inmunización, títulos de capitalización y el cálculo de la tasa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="emprestitos-por-sorteo">
+<header class="topbar"><a class="brand" href="index.html">Matemática <b>financiera</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 11 DE 14</span><h1>Empréstitos seriados y con sorteo: cuadros de amortización y vida de un bono</h1><p class="lede">Un banco no pide prestado a una sola persona: emite 10 000 títulos de 1 000 dólares y los reparte entre miles de ahorradores, y devuelve el dinero poco a poco, sorteando cada año qué títulos se reembolsan. ¿Cuántos títulos salen en cada sorteo? ¿Cuándo, en promedio, recuperará su dinero quien compró uno? Este capítulo construye el cuadro de amortización de un empréstito con anualidad constante y demuestra que los títulos reembolsados crecen un $i$ % cada año; calcula la probabilidad de que un título salga en cada sorteo, que es la fracción $a_k/N$; y define las tres vidas de un título, la probable, la media y la matemática, con la fórmula cerrada de la media y la sorpresa de que la matemática no depende de la tasa.</p><p class="descargas"><a href="11-emprestitos-por-sorteo.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>En el <a href="09-sistemas-de-amortizacion.html">cap. 9</a> el prestamista era uno solo: el banco prestaba a Emilia y la cuota amortizaba una deuda con un nombre y apellido. En el <a href="10-bonos-y-emprestitos.html">cap. 10</a> apareció el otro lado, el del banco que se endeuda emitiendo bonos. Este capítulo mira esa emisión desde adentro cuando no es un bono sino miles de títulos iguales que se devuelven en tramos: cuántos se reembolsan cada año, cómo se eligen y cuánto vive, en promedio, uno de ellos. La matemática es la del préstamo, con una novedad: la deuda es una cantidad de títulos que baja, y cuál título sale cada año lo decide el azar.</p></div></section>
+<section><h2>Empréstitos seriados y con lotes</h2><div class="enunciado enunciado-observacion" id="mf11-emilia"><p class="enunciado-t"><b>Observación 11.1</b> <span class="nombre">(Las finanzas de Emilia)</span></p><p>Emilia Tobar, la diseñadora independiente que recorre el curso, tiene ahorros que no quiere dejar en una cuenta. <b>Banco Ejemplo</b> anuncia un empréstito: emite <b>10 000 títulos de 1 000 dólares</b> a 10 años, con un <b>cupón del 6 % anual</b> y devolución por sorteo. Emilia suscribe <b>10 títulos</b>, o sea 10 000 dólares. El banco recibe 10 millones de dólares hoy y se compromete a pagar una <b>anualidad constante</b> cada año; Emilia no sabe en qué año le devolverán cada título, y ese «no sabe» es el tema del capítulo. Es otra emisión de Banco Ejemplo, distinta del bono 2032 y de la emisión de 20 000 bonos del <a href="10-bonos-y-emprestitos.html">cap. 10</a>.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una rifa al revés. Diez mil personas prestaron mil dólares cada una a la misma deuda; cada diciembre se sacan unas cuantas papeletas de una urna y a esas se les devuelve el dinero. Las demás siguen cobrando su cupón. Nadie sabe cuál es la suya hasta el sorteo, pero todos saben cuántas papeletas salen cada año y cuántas tuvo la urna.</p></div><div class="prose"><p>Un <b>empréstito</b> (<i>bond issue</i>, <i>loan issue</i>) es una deuda que un emisor divide en muchos <b>títulos</b> (<i>bonds</i>, <i>certificates</i>) iguales, cada uno con su valor nominal <span class="math">F</span>, y coloca entre muchos prestamistas. Quien compra un título cobra el <b>cupón</b> (<i>coupon</i>), un interés de <span class="math">iF</span> por año mientras el título está vivo, y recibe el reembolso de <span class="math">F</span> cuando el título se <b>amortiza</b> (<i>is redeemed</i>). Con <span class="math">N</span> títulos emitidos, la deuda es <span class="math">NF</span> y el emisor la devuelve en <span class="math">n</span> años.</p></div><figure class="fig fig-esquema" id="11-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Línea de tiempo del empréstito de Banco Ejemplo. En el año 0 el banco recibe 10 000 000 de dólares de los suscriptores, una flecha hacia arriba. En cada uno de los años 1 a 10 paga una anualidad constante de 1 358 679,58 dólares, flechas hacia abajo de igual altura, que reúnen los cupones del 6 % y el reembolso de los títulos sorteados ese año.">
+<defs><marker id="c11a-f-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--good)"/></marker><marker id="c11a-f-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--warm)"/></marker></defs>
+<line x1="40.0" y1="170.0" x2="730.0" y2="170.0" style="stroke:var(--muted);stroke-width:1.6"/>
+<line x1="70.0" y1="166.0" x2="70.0" y2="174.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="77.0" y="186.0" class="t t-s t-m" text-anchor="start">0</text>
+<line x1="132.0" y1="166.0" x2="132.0" y2="174.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="139.0" y="186.0" class="t t-s t-m" text-anchor="start">1</text>
+<line x1="194.0" y1="166.0" x2="194.0" y2="174.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="201.0" y="186.0" class="t t-s t-m" text-anchor="start">2</text>
+<line x1="256.0" y1="166.0" x2="256.0" y2="174.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="263.0" y="186.0" class="t t-s t-m" text-anchor="start">3</text>
+<line x1="318.0" y1="166.0" x2="318.0" y2="174.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="325.0" y="186.0" class="t t-s t-m" text-anchor="start">4</text>
+<line x1="380.0" y1="166.0" x2="380.0" y2="174.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="387.0" y="186.0" class="t t-s t-m" text-anchor="start">5</text>
+<line x1="442.0" y1="166.0" x2="442.0" y2="174.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="449.0" y="186.0" class="t t-s t-m" text-anchor="start">6</text>
+<line x1="504.0" y1="166.0" x2="504.0" y2="174.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="511.0" y="186.0" class="t t-s t-m" text-anchor="start">7</text>
+<line x1="566.0" y1="166.0" x2="566.0" y2="174.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="573.0" y="186.0" class="t t-s t-m" text-anchor="start">8</text>
+<line x1="628.0" y1="166.0" x2="628.0" y2="174.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="635.0" y="186.0" class="t t-s t-m" text-anchor="start">9</text>
+<line x1="690.0" y1="166.0" x2="690.0" y2="174.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="697.0" y="186.0" class="t t-s t-m" text-anchor="start">10</text>
+<text x="730.0" y="206.0" class="t t-s t-m" text-anchor="end">años</text>
+<line x1="70.0" y1="168.0" x2="70.0" y2="70.0" style="stroke:var(--good);stroke-width:4" marker-end="url(#c11a-f-good)"/>
+<text x="82.0" y="84.0" class="t t-b" text-anchor="start" style="fill:var(--good)">recibe 10 000 000</text>
+<text x="82.0" y="100.0" class="t t-s t-m" text-anchor="start">10 000 títulos de 1 000</text>
+<line x1="132.0" y1="172.0" x2="132.0" y2="262.0" style="stroke:var(--warm);stroke-width:3.2" marker-end="url(#c11a-f-warm)"/>
+<text x="132.0" y="282.0" class="t t-xs t-m" text-anchor="middle">sorteo</text>
+<line x1="194.0" y1="172.0" x2="194.0" y2="262.0" style="stroke:var(--warm);stroke-width:3.2" marker-end="url(#c11a-f-warm)"/>
+<text x="194.0" y="282.0" class="t t-xs t-m" text-anchor="middle">sorteo</text>
+<line x1="256.0" y1="172.0" x2="256.0" y2="262.0" style="stroke:var(--warm);stroke-width:3.2" marker-end="url(#c11a-f-warm)"/>
+<text x="256.0" y="282.0" class="t t-xs t-m" text-anchor="middle">sorteo</text>
+<line x1="318.0" y1="172.0" x2="318.0" y2="262.0" style="stroke:var(--warm);stroke-width:3.2" marker-end="url(#c11a-f-warm)"/>
+<text x="318.0" y="282.0" class="t t-xs t-m" text-anchor="middle">sorteo</text>
+<line x1="380.0" y1="172.0" x2="380.0" y2="262.0" style="stroke:var(--warm);stroke-width:3.2" marker-end="url(#c11a-f-warm)"/>
+<text x="380.0" y="282.0" class="t t-xs t-m" text-anchor="middle">sorteo</text>
+<line x1="442.0" y1="172.0" x2="442.0" y2="262.0" style="stroke:var(--warm);stroke-width:3.2" marker-end="url(#c11a-f-warm)"/>
+<text x="442.0" y="282.0" class="t t-xs t-m" text-anchor="middle">sorteo</text>
+<line x1="504.0" y1="172.0" x2="504.0" y2="262.0" style="stroke:var(--warm);stroke-width:3.2" marker-end="url(#c11a-f-warm)"/>
+<text x="504.0" y="282.0" class="t t-xs t-m" text-anchor="middle">sorteo</text>
+<line x1="566.0" y1="172.0" x2="566.0" y2="262.0" style="stroke:var(--warm);stroke-width:3.2" marker-end="url(#c11a-f-warm)"/>
+<text x="566.0" y="282.0" class="t t-xs t-m" text-anchor="middle">sorteo</text>
+<line x1="628.0" y1="172.0" x2="628.0" y2="262.0" style="stroke:var(--warm);stroke-width:3.2" marker-end="url(#c11a-f-warm)"/>
+<text x="628.0" y="282.0" class="t t-xs t-m" text-anchor="middle">sorteo</text>
+<line x1="690.0" y1="172.0" x2="690.0" y2="262.0" style="stroke:var(--warm);stroke-width:3.2" marker-end="url(#c11a-f-warm)"/>
+<text x="690.0" y="282.0" class="t t-xs t-m" text-anchor="middle">último</text>
+<text x="411.0" y="306.0" class="t t-s t-m" text-anchor="middle">cada año paga 1 358 679,58: cupón del 6 % sobre los títulos vivos más el reembolso de los sorteados</text>
+<text x="40.0" y="22.0" class="t t-s t-m" text-anchor="start">Hacia arriba lo que se recibe; hacia abajo lo que se paga</text>
+</svg></div><figcaption><b>La emisión en la línea de tiempo.</b> En el año 0 Banco Ejemplo recibe 10 000 000 de dólares (flecha hacia arriba); en cada uno de los años 1 a 10 paga una anualidad constante de <span class="math">1\,358\,679{,}58</span> dólares (flechas hacia abajo, todas iguales). Cada anualidad reúne el cupón del 6 % de los títulos que siguen vivos y el reembolso de los que salen en el sorteo de ese año.</figcaption></figure><div class="prose"><p>La forma del reembolso distingue varios tipos de empréstito. En el <b>sorteo de títulos</b> se extraen números individuales: cada título es una bola. En el empréstito <b>seriado</b> (<i>serial issue</i>) los títulos se agrupan en <b>series</b> (<i>series</i>) y cada año se reembolsa una serie completa, en un orden fijado de antemano o sorteado entre las series; no hay que sacar un número por título, sino uno por serie, y la administración es más simple. En el empréstito <b>con lotes</b> (<i>lottery bond</i>, <i>prize bond</i>), además del reembolso, cada sorteo reparte <b>premios</b>, los lotes, entre los títulos vivos; a cambio, el cupón es más bajo, porque parte del interés se paga como posibilidad de ganar.</p></div><figure class="fig fig-comparacion" id="11-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Tres formas de reembolsar un empréstito. A la izquierda, sorteo de títulos sueltos: se extraen números individuales de entre todos los títulos vivos. En el centro, empréstito seriado: los títulos se agrupan en series y cada año se reembolsa una serie completa, en un orden fijado de antemano o sorteado. A la derecha, empréstito con lotes: además del reembolso se sortean premios entre los títulos vivos.">
+
+<rect x="40.0" y="20.0" width="200.0" height="320.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="140.0" y="46.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">Sorteo de títulos</text>
+<text x="140.0" y="64.0" class="t t-s t-m" text-anchor="middle">cada año salen a_k números</text>
+<rect x="280.0" y="20.0" width="200.0" height="320.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="380.0" y="46.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">Empréstito seriado</text>
+<text x="380.0" y="64.0" class="t t-s t-m" text-anchor="middle">cada año sale una serie entera</text>
+<rect x="520.0" y="20.0" width="200.0" height="320.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="620.0" y="46.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">Con lotes</text>
+<text x="620.0" y="64.0" class="t t-s t-m" text-anchor="middle">el sorteo reparte premios</text>
+<circle cx="57.0" cy="100.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="81.0" cy="100.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="105.0" cy="100.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="129.0" cy="100.0" r="8" style="fill:var(--warm);stroke:none"/>
+<circle cx="153.0" cy="100.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="177.0" cy="100.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="201.0" cy="100.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="225.0" cy="100.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="57.0" cy="124.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="81.0" cy="124.0" r="8" style="fill:var(--warm);stroke:none"/>
+<circle cx="105.0" cy="124.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="129.0" cy="124.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="153.0" cy="124.0" r="8" style="fill:var(--warm);stroke:none"/>
+<circle cx="177.0" cy="124.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="201.0" cy="124.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="225.0" cy="124.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="57.0" cy="148.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="81.0" cy="148.0" r="8" style="fill:var(--warm);stroke:none"/>
+<circle cx="105.0" cy="148.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="129.0" cy="148.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="153.0" cy="148.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="177.0" cy="148.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="201.0" cy="148.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="225.0" cy="148.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="57.0" cy="172.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="81.0" cy="172.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="105.0" cy="172.0" r="8" style="fill:var(--warm);stroke:none"/>
+<circle cx="129.0" cy="172.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="153.0" cy="172.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="177.0" cy="172.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="201.0" cy="172.0" r="8" style="fill:var(--warm);stroke:none"/>
+<circle cx="225.0" cy="172.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="57.0" cy="196.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="81.0" cy="196.0" r="8" style="fill:var(--warm);stroke:none"/>
+<circle cx="105.0" cy="196.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="129.0" cy="196.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="153.0" cy="196.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="177.0" cy="196.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="201.0" cy="196.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="225.0" cy="196.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="57.0" cy="220.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="81.0" cy="220.0" r="8" style="fill:var(--warm);stroke:none"/>
+<circle cx="105.0" cy="220.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="129.0" cy="220.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="153.0" cy="220.0" r="8" style="fill:var(--warm);stroke:none"/>
+<circle cx="177.0" cy="220.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="201.0" cy="220.0" r="8" style="fill:var(--warm);stroke:none"/>
+<circle cx="225.0" cy="220.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="143.0" y="260.0" class="t t-s" text-anchor="middle">10 títulos al azar</text>
+<text x="143.0" y="276.0" class="t t-s t-m" text-anchor="middle">cada título es una bola</text>
+<rect x="288.0" y="82.0" width="88.0" height="68.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="302.0" cy="100.0" r="7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="323.0" cy="100.0" r="7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="344.0" cy="100.0" r="7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="365.0" cy="100.0" r="7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="302.0" cy="124.0" r="7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="323.0" cy="124.0" r="7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="344.0" cy="124.0" r="7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="365.0" cy="124.0" r="7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="332.0" y="162.0" class="t t-xs t-m" text-anchor="middle">serie 1</text>
+<rect x="380.0" y="82.0" width="88.0" height="68.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<circle cx="394.0" cy="100.0" r="7" style="fill:var(--good);stroke:var(--good);stroke-width:1.5"/>
+<circle cx="415.0" cy="100.0" r="7" style="fill:var(--good);stroke:var(--good);stroke-width:1.5"/>
+<circle cx="436.0" cy="100.0" r="7" style="fill:var(--good);stroke:var(--good);stroke-width:1.5"/>
+<circle cx="457.0" cy="100.0" r="7" style="fill:var(--good);stroke:var(--good);stroke-width:1.5"/>
+<circle cx="394.0" cy="124.0" r="7" style="fill:var(--good);stroke:var(--good);stroke-width:1.5"/>
+<circle cx="415.0" cy="124.0" r="7" style="fill:var(--good);stroke:var(--good);stroke-width:1.5"/>
+<circle cx="436.0" cy="124.0" r="7" style="fill:var(--good);stroke:var(--good);stroke-width:1.5"/>
+<circle cx="457.0" cy="124.0" r="7" style="fill:var(--good);stroke:var(--good);stroke-width:1.5"/>
+<text x="424.0" y="162.0" class="t t-xs t-m" text-anchor="middle">serie 2</text>
+<rect x="288.0" y="166.0" width="88.0" height="68.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="302.0" cy="184.0" r="7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="323.0" cy="184.0" r="7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="344.0" cy="184.0" r="7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="365.0" cy="184.0" r="7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="302.0" cy="208.0" r="7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="323.0" cy="208.0" r="7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="344.0" cy="208.0" r="7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="365.0" cy="208.0" r="7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="332.0" y="246.0" class="t t-xs t-m" text-anchor="middle">serie 3</text>
+<rect x="380.0" y="166.0" width="88.0" height="68.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="394.0" cy="184.0" r="7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="415.0" cy="184.0" r="7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="436.0" cy="184.0" r="7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="457.0" cy="184.0" r="7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="394.0" cy="208.0" r="7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="415.0" cy="208.0" r="7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="436.0" cy="208.0" r="7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="457.0" cy="208.0" r="7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="424.0" y="246.0" class="t t-xs t-m" text-anchor="middle">serie 4</text>
+<text x="380.0" y="276.0" class="t t-s" text-anchor="middle">sale la serie 2 completa</text>
+<text x="380.0" y="292.0" class="t t-s t-m" text-anchor="middle">el orden puede estar fijado</text>
+<circle cx="537.0" cy="100.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="561.0" cy="100.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="585.0" cy="100.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="585.0" y="104.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">★</text>
+<circle cx="609.0" cy="100.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="633.0" cy="100.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="657.0" cy="100.0" r="8" style="fill:var(--warm);stroke:none"/>
+<circle cx="681.0" cy="100.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="705.0" cy="100.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="537.0" cy="124.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="561.0" cy="124.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="585.0" cy="124.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="609.0" cy="124.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="633.0" cy="124.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="657.0" cy="124.0" r="8" style="fill:var(--warm);stroke:none"/>
+<circle cx="681.0" cy="124.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="705.0" cy="124.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="537.0" cy="148.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="561.0" cy="148.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="585.0" cy="148.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="609.0" cy="148.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="633.0" cy="148.0" r="8" style="fill:var(--warm);stroke:none"/>
+<circle cx="657.0" cy="148.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="681.0" cy="148.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="681.0" y="152.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">★</text>
+<circle cx="705.0" cy="148.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="537.0" cy="172.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="561.0" cy="172.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="585.0" cy="172.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="609.0" cy="172.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="633.0" cy="172.0" r="8" style="fill:var(--warm);stroke:none"/>
+<circle cx="657.0" cy="172.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="681.0" cy="172.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="705.0" cy="172.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="537.0" cy="196.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="561.0" cy="196.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="585.0" cy="196.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="609.0" cy="196.0" r="8" style="fill:var(--warm);stroke:none"/>
+<circle cx="633.0" cy="196.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="657.0" cy="196.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="657.0" y="200.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">★</text>
+<circle cx="681.0" cy="196.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="705.0" cy="196.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="537.0" cy="220.0" r="8" style="fill:var(--warm);stroke:none"/>
+<circle cx="561.0" cy="220.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="585.0" cy="220.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="609.0" cy="220.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="633.0" cy="220.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="657.0" cy="220.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="681.0" cy="220.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="705.0" cy="220.0" r="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="623.0" y="260.0" class="t t-s" text-anchor="middle">6 títulos amortizados</text>
+<text x="623.0" y="276.0" class="t t-s t-m" text-anchor="middle">y 3 premios (★) entre todos</text>
+<text x="143.0" y="320.0" class="t t-s t-m" text-anchor="middle">a_k sale de la anualidad</text>
+<text x="380.0" y="320.0" class="t t-s t-m" text-anchor="middle">más simple de administrar</text>
+<text x="623.0" y="320.0" class="t t-s t-m" text-anchor="middle">baja el cupón, atrae suscriptores</text>
+</svg></div><figcaption><b>Tres formas de reembolsar.</b> A la izquierda, sorteo de títulos sueltos: cada título es una bola y cada año se extrae una cantidad <span class="math">a_k</span>. En el centro, empréstito seriado: se agrupan en series y sale una completa. A la derecha, con lotes: sorteo de amortización y, aparte, un sorteo de premios entre los títulos vivos (las estrellas).</figcaption></figure><div class="prose"><p>Los tres comparten el mecanismo financiero: la deuda baja por tramos y la anualidad paga interés más capital. Lo que cambia es <b>qué se sortea</b>. En todos, desde el punto de vista del dueño de un título, el año en que le devuelven su dinero es una variable aleatoria, y entenderla es el objetivo del capítulo.</p></div></section>
+<section><h2>Formas de reembolso y sorteos</h2><div class="prose"><p>El cuadro de amortización de un empréstito se parece al de un préstamo (<a href="09-sistemas-de-amortizacion.html">cap. 9</a>): cada año hay un interés, una amortización y un saldo, solo que el saldo se cuenta en títulos. Las tres formas básicas de reembolsar son las del préstamo con otro nombre.</p><ul><li><b>Anualidad constante</b> (<i>level payments</i>): cupón más reembolso suman lo mismo cada año. Es el sistema francés aplicado a títulos, y el del empréstito de Banco Ejemplo.</li><li><b>Amortización constante</b> (<i>equal redemptions</i>): sale la misma cantidad de títulos cada año, <span class="math">N/n</span>; la anualidad baja con el interés.</li><li><b>Reembolso único</b> (<i>bullet</i>): todos los títulos salen en el último año.</li></ul><p>El sorteo se hace ante un notario o un funcionario público, con las bolas numeradas del 1 al <span class="math">N</span> o con un programa que recibe una <b>semilla</b> pública (<i>seed</i>, el número inicial que fija toda la secuencia de azar). Cada año se repiten siete pasos, que el diagrama de flujo detalla: contar los títulos vivos, calcular el interés, restarlo de la anualidad, convertir lo que queda en un número entero de títulos, sortear, publicar y pagar, y actualizar.</p></div><figure class="fig fig-flujo" id="11-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Diagrama de flujo del sorteo de cada año. Uno: contar los títulos vivos al comenzar el año. Dos: calcular el interés del año sobre esos títulos. Tres: restar el interés de la anualidad para saber cuánto dinero queda para reembolsar. Cuatro: dividir entre el valor del título y redondear, para saber cuántos títulos se sortean. Cinco: sorteo ante notario de ese número de entre los títulos vivos. Seis: publicar la lista y pagar. Siete: actualizar los títulos vivos y pasar al año siguiente.">
+<defs><marker id="c11c-f-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+<rect x="30.0" y="40.0" width="200.0" height="74.0" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<circle cx="50.0" cy="60.0" r="11" style="fill:var(--accent);stroke:none"/>
+<text x="50.0" y="64.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">1</text>
+<text x="68.0" y="64.0" class="t t-b" text-anchor="start">Títulos vivos</text>
+<text x="44.0" y="92.0" class="t t-s t-m" text-anchor="start">N(k−1) al empezar el año</text>
+<rect x="280.0" y="40.0" width="200.0" height="74.0" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<circle cx="300.0" cy="60.0" r="11" style="fill:var(--accent);stroke:none"/>
+<text x="300.0" y="64.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">2</text>
+<text x="318.0" y="64.0" class="t t-b" text-anchor="start">Interés del año</text>
+<text x="294.0" y="92.0" class="t t-s t-m" text-anchor="start">I = F·i·N(k−1)</text>
+<rect x="530.0" y="40.0" width="200.0" height="74.0" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<circle cx="550.0" cy="60.0" r="11" style="fill:var(--accent);stroke:none"/>
+<text x="550.0" y="64.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">3</text>
+<text x="568.0" y="64.0" class="t t-b" text-anchor="start">Queda para reembolsar</text>
+<text x="544.0" y="92.0" class="t t-s t-m" text-anchor="start">A − I</text>
+<rect x="530.0" y="150.0" width="200.0" height="74.0" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<circle cx="550.0" cy="170.0" r="11" style="fill:var(--accent);stroke:none"/>
+<text x="550.0" y="174.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">4</text>
+<text x="568.0" y="174.0" class="t t-b" text-anchor="start">Títulos a sortear</text>
+<text x="544.0" y="202.0" class="t t-s t-m" text-anchor="start">a_k = (A − I) / F, entero</text>
+<rect x="280.0" y="150.0" width="200.0" height="74.0" rx="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<circle cx="300.0" cy="170.0" r="11" style="fill:var(--warm);stroke:none"/>
+<text x="300.0" y="174.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">5</text>
+<text x="318.0" y="174.0" class="t t-b" text-anchor="start">Sorteo ante notario</text>
+<text x="294.0" y="202.0" class="t t-s t-m" text-anchor="start">a_k números entre los vivos</text>
+<rect x="30.0" y="150.0" width="200.0" height="74.0" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<circle cx="50.0" cy="170.0" r="11" style="fill:var(--accent);stroke:none"/>
+<text x="50.0" y="174.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">6</text>
+<text x="68.0" y="174.0" class="t t-b" text-anchor="start">Publicar y pagar</text>
+<text x="44.0" y="202.0" class="t t-s t-m" text-anchor="start">F a cada sorteado, cupón a todos</text>
+<rect x="30.0" y="260.0" width="200.0" height="74.0" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<circle cx="50.0" cy="280.0" r="11" style="fill:var(--accent);stroke:none"/>
+<text x="50.0" y="284.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">7</text>
+<text x="68.0" y="284.0" class="t t-b" text-anchor="start">Actualizar</text>
+<text x="44.0" y="312.0" class="t t-s t-m" text-anchor="start">N_k = N(k−1) − a_k</text>
+<line x1="230.0" y1="77.0" x2="280.0" y2="77.0" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#c11c-f-muted)"/>
+<line x1="480.0" y1="77.0" x2="530.0" y2="77.0" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#c11c-f-muted)"/>
+<line x1="630.0" y1="114.0" x2="630.0" y2="150.0" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#c11c-f-muted)"/>
+<line x1="530.0" y1="187.0" x2="480.0" y2="187.0" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#c11c-f-muted)"/>
+<line x1="280.0" y1="187.0" x2="230.0" y2="187.0" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#c11c-f-muted)"/>
+<line x1="130.0" y1="224.0" x2="130.0" y2="260.0" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#c11c-f-muted)"/>
+<path d="M30 297 L12 297 L12 77 L30 77" style="stroke:var(--muted);stroke-width:1.8;fill:none" stroke-dasharray="5 4" marker-end="url(#c11c-f-muted)"/>
+<text x="250.0" y="300.0" class="t t-s t-m" text-anchor="start">si quedan títulos vivos, vuelve al paso 1 el año siguiente</text>
+<text x="250.0" y="324.0" class="t t-s t-m" text-anchor="start">el último año se reembolsa todo lo que quede</text>
+</svg></div><figcaption><b>El sorteo de cada año.</b> Uno: contar los títulos vivos <span class="math">N_{k-1}</span>. Dos: calcular el interés <span class="math">I=Fi\,N_{k-1}</span>. Tres: restarlo de la anualidad <span class="math">A</span>. Cuatro: dividir lo que queda entre <span class="math">F</span> y redondear a un entero, <span class="math">a_k</span>. Cinco: extraer <span class="math">a_k</span> números entre los vivos. Seis: publicar la lista y pagar. Siete: actualizar <span class="math">N_k=N_{k-1}-a_k</span> y repetir al año siguiente. El último año se reembolsa lo que quede.</figcaption></figure><div class="prose"><p>Los títulos de un empréstito se anotan hoy en un registro electrónico de valores (un <b>depósito central de valores</b>, <i>central securities depository</i>) y no en papel, y el sorteo lo hace un programa auditable; el principio es el mismo que hace más de un siglo, y la mezcla de los números es una <b>permutación aleatoria</b> (<i>random shuffle</i>) de los <span class="math">N</span> títulos, que NumPy da con <code>rng.permutation(N)</code>.</p><h3>Los lotes y el premio esperado</h3><p>En un empréstito con lotes hay un segundo sorteo. Supón que el emisor reparte cada año <span class="math">p</span> premios iguales, que suman un <b>fondo de lotes</b> <span class="math">L</span>, entre los títulos vivos al empezar el año. Cada premio cae en un título elegido al azar. El valor de un lote para quien tiene un título es aleatorio, pero su esperanza es muy simple.</p></div><div class="enunciado enunciado-proposicion" id="mf11-premio"><p class="enunciado-t"><b>Proposición 11.2</b> <span class="nombre">(premio esperado por título)</span></p><p>Sea <span class="math">N_{k-1}</span> la cantidad de títulos vivos al empezar el año <span class="math">k</span> y <span class="math">L</span> el fondo de lotes que se reparte ese año entre ellos, un premio por título como máximo. Para un título cualquiera de los <span class="math">N</span> emitidos, el premio esperado del año <span class="math">k</span> es <span class="math">L/N</span>, para todo <span class="math">k=1,\dots,n</span>, aunque la cantidad de vivos baje con los años.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf11-premio">Proposición 11.2</a></summary><p>El título participa del sorteo de lotes del año <span class="math">k</span> si estaba vivo al empezar el año, y eso ocurre con probabilidad <span class="math">N_{k-1}/N</span> (lo demuestra la <a class="ref" href="#mf11-prob-sale">Proposición 11.6</a> más adelante: es la probabilidad de no haber salido antes). Si participa, gana en promedio <span class="math">L/N_{k-1}</span>, porque el fondo <span class="math">L</span> se reparte entre <span class="math">N_{k-1}</span> títulos con la misma probabilidad. El premio esperado es el producto,</p><div class="math-display">\frac{N_{k-1}}{N}\cdot\frac{L}{N_{k-1}}=\frac LN.\qquad\blacksquare</div><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con ese resultado, el precio de un título con lotes se calcula descontando el flujo esperado. Sea <span class="math">j</span> el rendimiento anual que exige quien compra. Un título entrega, en el año <span class="math">k</span>, el cupón <span class="math">iF</span> si estaba vivo al empezar el año (probabilidad <span class="math">N_{k-1}/N</span>), el reembolso <span class="math">F</span> si sale en ese sorteo (probabilidad <span class="math">a_k/N</span>) y el premio esperado <span class="math">L/N</span>. Por linealidad de la esperanza, el precio es</p><div class="math-display" id="eq:mf11-precio-lotes">P(j)=\sum_{k=1}^{n}\Bigl(iF\,\frac{N_{k-1}}{N}+F\,\frac{a_k}{N}+\frac LN\Bigr)(1+j)^{-k}.\tag{11.1}</div><p>Los dos primeros términos son el valor de un empréstito sin lotes; el tercero suma el valor actual de una renta de <span class="math">L/N</span> por año, <span class="math">\dfrac LN\,a_{\overline{n}|j}</span>.</p></div><div class="enunciado enunciado-ejemplo" id="mf11-ej-lotes"><p class="enunciado-t"><b>Ejemplo 11.3</b> <span class="nombre">(un empréstito con lotes de Banco Ejemplo)</span></p><p>Banco Ejemplo estudia una segunda emisión de 10 000 títulos de 1 000 dólares a 10 años, pero con <b>cupón del 4 %</b> y un fondo de <b>50 000 dólares por año</b>, repartido en 10 premios de 5 000 dólares. Cada título espera <span class="math">L/N=5</span> dólares de premio por año. La anualidad se calcula con el cupón del 4 %. Para un comprador que exige el 6 %, el empréstito sin lotes valdría <span class="math">907{,}43</span> dólares por título, y los lotes aportan <span class="math">5\,a_{\overline{10}|0{,}06}=5\cdot7{,}360087=36{,}80</span>, así que</p><div class="math-display">P(0{,}06)=907{,}43+36{,}80=944{,}23\ \text{dólares}.</div><p>Quien compra a la par, 1 000 dólares, gana un rendimiento esperado de <span class="math">4{,}8066\,\%</span>, la tasa <span class="math">j</span> que hace <span class="math">P(j)=1\,000</span>. Como el precio queda bajo la par para el comprador que pide 6 %, el banco tendría que subir el cupón o el fondo para colocar la emisión a 1 000.</p></div><figure class="fig fig-flujo" id="11-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Flujo de dinero de un empréstito con lotes. Cada año el banco paga el cupón a los títulos vivos, reembolsa los títulos del sorteo de amortización y reparte un fondo de premios de 50 000 dólares en un segundo sorteo entre los títulos vivos. En promedio, cada título espera cobrar 5 dólares de premio por año, el fondo dividido entre los 10 000 títulos.">
+<defs><marker id="c11j-f-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+<rect x="300.0" y="20.0" width="160.0" height="64.0" rx="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="380.0" y="48.0" class="t t-b" text-anchor="middle">Banco Ejemplo</text>
+<text x="380.0" y="68.0" class="t t-s t-m" text-anchor="middle">emisor</text>
+<rect x="40.0" y="150.0" width="190.0" height="80.0" rx="10" style="fill:var(--card);stroke:var(--warm);stroke-width:1.6"/>
+<text x="135.0" y="176.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">Sorteo de amortización</text>
+<text x="135.0" y="196.0" class="t t-s t-m" text-anchor="middle">a_k títulos reciben 1 000</text>
+<text x="135.0" y="214.0" class="t t-s t-m" text-anchor="middle">y dejan el empréstito</text>
+<rect x="285.0" y="150.0" width="190.0" height="80.0" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<text x="380.0" y="176.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">Cupón del año</text>
+<text x="380.0" y="196.0" class="t t-s t-m" text-anchor="middle">i · 1 000 a cada título</text>
+<text x="380.0" y="214.0" class="t t-s t-m" text-anchor="middle">vivo al empezar el año</text>
+<rect x="530.0" y="150.0" width="190.0" height="80.0" rx="10" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+<text x="625.0" y="176.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">Sorteo de lotes</text>
+<text x="625.0" y="196.0" class="t t-s t-m" text-anchor="middle">fondo L = 50 000</text>
+<text x="625.0" y="214.0" class="t t-s t-m" text-anchor="middle">p premios entre los vivos</text>
+<line x1="340.0" y1="84.0" x2="135.0" y2="150.0" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#c11j-f-muted)"/>
+<line x1="380.0" y1="84.0" x2="380.0" y2="150.0" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#c11j-f-muted)"/>
+<line x1="420.0" y1="84.0" x2="625.0" y2="150.0" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#c11j-f-muted)"/>
+<rect x="120.0" y="290.0" width="520.0" height="54.0" rx="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="380.0" y="314.0" class="t t-s t-b" text-anchor="middle">Flujo esperado de un título en el año k</text>
+<text x="380.0" y="334.0" class="t t-s" text-anchor="middle">cupón · (vivos/N) + 1 000 · a_k/N + L/N      con L/N = 5 dólares cada año</text>
+<line x1="135.0" y1="230.0" x2="257.5" y2="290.0" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#c11j-f-muted)"/>
+<line x1="380.0" y1="230.0" x2="380.0" y2="290.0" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#c11j-f-muted)"/>
+<line x1="625.0" y1="230.0" x2="502.5" y2="290.0" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#c11j-f-muted)"/>
+</svg></div><figcaption><b>El dinero de un empréstito con lotes.</b> Banco Ejemplo paga tres cosas cada año: el cupón del 4 % a todos los títulos vivos, el reembolso de los <span class="math">a_k</span> títulos del sorteo de amortización y un fondo de lotes de 50 000 dólares en un sorteo aparte. El recuadro de abajo resume el flujo esperado de un título: cupón por la probabilidad de estar vivo, más 1 000 por la probabilidad de salir, más <span class="math">L/N=5</span> dólares.</figcaption></figure><div class="lab" id="11-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Empréstito con lotes: agrega premios a los sorteos y mira cambiar el precio de emisión y el rendimiento</h3></div><p class="hint">Mueve el cupón <span class="math">i</span>, el fondo anual de lotes <span class="math">L</span> y el rendimiento <span class="math">j</span> que exige quien compra. La curva azul es el precio de un título de 1 000 dólares en función del rendimiento exigido; la punteada gris es la del mismo empréstito sin lotes, y la línea naranja es la par. La lectura da el precio, lo que aportan los lotes y el rendimiento de quien compra a la par. Con cupón 4 %, fondo 50 000 y rendimiento 6 %, el precio es 944,23 y el rendimiento a la par 4,8066 %.</p><style>
+[id="11-lab-4"] canvas{max-width:720px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Cupón i = <output id="f11d-c-o"></output><input id="f11d-c" type="range" min="0" max="8" step="0.5" value="4"></label>
+  <label class="ctl">Fondo anual de lotes L = <output id="f11d-l-o"></output><input id="f11d-l" type="range" min="0" max="150000" step="5000" value="50000"></label>
+  <label class="ctl">Rendimiento exigido j = <output id="f11d-r-o"></output><input id="f11d-r" type="range" min="2" max="10" step="0.1" value="6"></label>
+</div>
+<canvas id="f11d-cv" role="img" aria-label="Precio de emisión de un título de 1 000 dólares en función del rendimiento exigido de 2 % a 10 %, con la curva del empréstito con lotes elegido y, en línea punteada, la del mismo empréstito sin lotes. Una línea horizontal marca el precio de 1 000, la par, y un punto marca el rendimiento elegido."></canvas>
+<p class="hint">Empréstito de 10 000 títulos de 1 000 a 10 años, con anualidad constante al cupón c. Cada título espera cobrar cada año L / 10 000 de premios, haya o no sido amortizado ese año antes.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>con lotes</span><span><i style="background:var(--muted)"></i>sin lotes</span><span><i style="background:var(--warm)"></i>a la par (1 000)</span></div>
+<div class="readout texto" id="f11d-out" aria-live="polite"></div></div><div class="prose"><p>El motivo económico del lote es el de una apuesta con valor esperado: quien compra paga un cupón menor a cambio de un premio que, para el conjunto de los suscriptores, vale lo mismo en promedio. Para el emisor, el costo esperado es el mismo que el de un cupón mayor; para el suscriptor, la incertidumbre es mayor. Una versión famosa y todavía vigente es la de los bonos del Estado de algunos países, que no pagan intereses y reparten un fondo de premios por sorteo mensual, y que se describen entre los enlaces del final.</p></div></section>
+<section><h2>Construcción del cuadro de amortización de títulos</h2><div class="prose"><p>Con anualidad constante, el cuadro se construye con una sola idea, la que se vio en el <a href="09-sistemas-de-amortizacion.html">cap. 9</a> para el sistema francés: el interés es un porcentaje de lo que se debe, y lo que sobra de la anualidad amortiza. Solo hay que escribirlo en títulos.</p><p>Sea <span class="math">N</span> la cantidad de títulos, <span class="math">F</span> su valor nominal (reembolsable a la par), <span class="math">i</span> el cupón anual, <span class="math">n</span> los años y <span class="math">A</span> la anualidad. Llama <span class="math">N_k</span> a los títulos vivos tras el sorteo del año <span class="math">k</span> (con <span class="math">N_0=N</span>) y <span class="math">a_k=N_{k-1}-N_k</span> a los que salen en ese sorteo. Aquí <span class="math">A</span> es la anualidad del empréstito, no la función de monto del <a href="01-interes-simple.html">cap. 1</a>. El año <span class="math">k</span> el banco paga el cupón de los vivos al empezar el año, <span class="math">iF\,N_{k-1}</span>, más el reembolso de los que salen, <span class="math">F\,a_k</span>.</p></div><div class="enunciado enunciado-teorema" id="mf11-cuadro"><p class="enunciado-t"><b>Teorema 11.4</b> <span class="nombre">(cuadro de títulos con anualidad constante)</span></p><p>En un empréstito de <span class="math">N</span> títulos de valor <span class="math">F</span> reembolsables a la par en <span class="math">n</span> años, con cupón <span class="math">i&gt;0</span> y anualidad constante <span class="math">A</span>, los títulos que salen en el sorteo del año <span class="math">k</span> son</p><div class="math-display" id="eq:mf11-ak">a_k=a_1\,(1+i)^{k-1},\qquad a_1=\frac{N}{s_{\overline{n}|}},\qquad A=\frac{NF}{a_{\overline{n}|}},\tag{11.2}</div><p>con <span class="math">s_{\overline{n}|}</span> y <span class="math">a_{\overline{n}|}</span> calculados a la tasa <span class="math">i</span>. Los títulos vivos tras el sorteo <span class="math">k</span> son <span class="math">N_k=N\,a_{\overline{n-k}|}/a_{\overline{n}|}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf11-cuadro">Teorema 11.4</a></summary><p>El año <span class="math">k</span> la anualidad es <span class="math">A=iF\,N_{k-1}+F\,a_k</span>, y el año <span class="math">k+1</span> es <span class="math">A=iF\,N_k+F\,a_{k+1}</span>. Restando, <span class="math">0=iF(N_k-N_{k-1})+F(a_{k+1}-a_k)</span>. Como <span class="math">N_k-N_{k-1}=-a_k</span>, queda <span class="math">a_{k+1}-a_k=i\,a_k</span>, es decir <span class="math">a_{k+1}=(1+i)a_k</span> y por inducción <span class="math">a_k=a_1(1+i)^{k-1}</span>.</p><p>Todos los títulos se reembolsan, así que <span class="math">\sum_{k=1}^na_k=N</span>, y la suma geométrica del <a href="06-rentas-ciertas.html">cap. 6</a> da <span class="math">a_1\sum_{k=1}^n(1+i)^{k-1}=a_1\,s_{\overline{n}|}=N</span>, de donde <span class="math">a_1=N/s_{\overline{n}|}</span>. En el año 1, <span class="math">A=iFN+Fa_1=FN\bigl(i+1/s_{\overline{n}|}\bigr)</span>. La identidad <span class="math">\dfrac1{a_{\overline{n}|}}=\dfrac1{s_{\overline{n}|}}+i</span> (se comprueba con <span class="math">s_{\overline{n}|}=(1+i)^na_{\overline{n}|}</span> y <span class="math">i\,s_{\overline{n}|}=(1+i)^n-1</span>, o con la cuota de una renta) da <span class="math">A=NF/a_{\overline{n}|}</span>.</p><p>Los vivos tras <span class="math">k</span> sorteos son <span class="math">N_k=N-a_1s_{\overline{k}|}=N\bigl(1-s_{\overline{k}|}/s_{\overline{n}|}\bigr)</span>. Como <span class="math">s_{\overline{n}|}-s_{\overline{k}|}=(1+i)^k s_{\overline{n-k}|}</span> y <span class="math">s_{\overline{m}|}=(1+i)^ma_{\overline{m}|}</span>,</p><div class="math-display">N_k=N\,\frac{(1+i)^ks_{\overline{n-k}|}}{s_{\overline{n}|}}=N\,\frac{(1+i)^{n}a_{\overline{n-k}|}}{(1+i)^na_{\overline{n}|}}=N\,\frac{a_{\overline{n-k}|}}{a_{\overline{n}|}}.\qquad\blacksquare</div><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El resultado dice algo de sentido común: como cada año el interés baja (hay menos títulos vivos) y la anualidad no cambia, lo que sobra para amortizar sube, y sube exactamente al ritmo del cupón. Además, <span class="math">F\,N_k=A\,a_{\overline{n-k}|}</span>: el saldo de la deuda es el valor actual de las anualidades que faltan, el <b>saldo prospectivo</b> del <a href="09-sistemas-de-amortizacion.html">cap. 9</a>.</p></div><div class="enunciado enunciado-ejemplo" id="mf11-ej-cuadro"><p class="enunciado-t"><b>Ejemplo 11.5</b> <span class="nombre">(el cuadro de Banco Ejemplo)</span></p><p>Con <span class="math">N=10\,000</span>, <span class="math">F=1\,000</span>, <span class="math">i=6\,\%</span> y <span class="math">n=10</span>: <span class="math">a_{\overline{10}|}=7{,}360087</span> y <span class="math">s_{\overline{10}|}=13{,}180795</span>, así que la anualidad es <span class="math">A=10\,000\,000/7{,}360087=1\,358\,679{,}58</span> dólares y el primer sorteo reembolsa <span class="math">a_1=10\,000/13{,}180795=758{,}68</span> títulos. Los siguientes crecen un 6 %:</p><div class="math-display">758{,}68;\ 804{,}20;\ 852{,}45;\ 903{,}60;\ 957{,}82;\ 1\,015{,}28;\ 1\,076{,}20;\ 1\,140{,}77;\ 1\,209{,}22;\ 1\,281{,}77,</div><p>que suman <span class="math">10\,000</span>. Los vivos al empezar el año 6 son <span class="math">N_5=10\,000\cdot a_{\overline{5}|}/a_{\overline{10}|}=5\,723{,}25</span>.</p></div><figure class="fig fig-comparacion" id="11-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Barras apiladas de la anualidad constante de 1 358 679,58 dólares en cada uno de los 10 años. La parte de interés baja de 600 000 en el año 1 a 76 906,39 en el año 10, y la parte de capital reembolsado sube de 758 679,58 a 1 281 773,19.">
+
+<line x1="90.0" y1="290.0" x2="730.0" y2="290.0" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="86.0" y1="290.0" x2="90.0" y2="290.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="83.0" y="294.0" class="t t-s t-m" text-anchor="end">0</text>
+<line x1="90.0" y1="210.0" x2="730.0" y2="210.0" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="86.0" y1="210.0" x2="90.0" y2="210.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="83.0" y="214.0" class="t t-s t-m" text-anchor="end">500 000</text>
+<line x1="90.0" y1="130.0" x2="730.0" y2="130.0" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="86.0" y1="130.0" x2="90.0" y2="130.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="83.0" y="134.0" class="t t-s t-m" text-anchor="end">1 000 000</text>
+<line x1="90.0" y1="50.0" x2="730.0" y2="50.0" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="86.0" y1="50.0" x2="90.0" y2="50.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="83.0" y="54.0" class="t t-s t-m" text-anchor="end">1 500 000</text>
+<line x1="90.0" y1="290.0" x2="730.0" y2="290.0" style="stroke:var(--muted);stroke-width:1.4"/>
+<line x1="90.0" y1="50.0" x2="90.0" y2="290.0" style="stroke:var(--muted);stroke-width:1.4"/>
+<rect x="99.6" y="194.0" width="40.0" height="96.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<rect x="99.6" y="72.6" width="40.0" height="121.4" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="119.6" y="307.0" class="t t-s t-m" text-anchor="middle">1</text>
+<rect x="158.9" y="201.3" width="40.0" height="88.7" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<rect x="158.9" y="72.6" width="40.0" height="128.7" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="178.9" y="307.0" class="t t-s t-m" text-anchor="middle">2</text>
+<rect x="218.1" y="209.0" width="40.0" height="81.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<rect x="218.1" y="72.6" width="40.0" height="136.4" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="238.1" y="307.0" class="t t-s t-m" text-anchor="middle">3</text>
+<rect x="277.4" y="217.2" width="40.0" height="72.8" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<rect x="277.4" y="72.6" width="40.0" height="144.6" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="297.4" y="307.0" class="t t-s t-m" text-anchor="middle">4</text>
+<rect x="336.7" y="225.9" width="40.0" height="64.1" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<rect x="336.7" y="72.6" width="40.0" height="153.3" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="356.7" y="307.0" class="t t-s t-m" text-anchor="middle">5</text>
+<rect x="395.9" y="235.1" width="40.0" height="54.9" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<rect x="395.9" y="72.6" width="40.0" height="162.4" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="415.9" y="307.0" class="t t-s t-m" text-anchor="middle">6</text>
+<rect x="455.2" y="244.8" width="40.0" height="45.2" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<rect x="455.2" y="72.6" width="40.0" height="172.2" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="475.2" y="307.0" class="t t-s t-m" text-anchor="middle">7</text>
+<rect x="514.4" y="255.1" width="40.0" height="34.9" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<rect x="514.4" y="72.6" width="40.0" height="182.5" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="534.4" y="307.0" class="t t-s t-m" text-anchor="middle">8</text>
+<rect x="573.7" y="266.1" width="40.0" height="23.9" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<rect x="573.7" y="72.6" width="40.0" height="193.5" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="593.7" y="307.0" class="t t-s t-m" text-anchor="middle">9</text>
+<rect x="633.0" y="277.7" width="40.0" height="12.3" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<rect x="633.0" y="72.6" width="40.0" height="205.1" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="653.0" y="307.0" class="t t-s t-m" text-anchor="middle">10</text>
+<text x="730.0" y="324.0" class="t t-s t-m" text-anchor="end">año</text>
+<text x="119.6" y="242.0" class="t t-xs" text-anchor="middle">600 000</text>
+<text x="119.6" y="120.4" class="t t-xs" text-anchor="middle">758 680</text>
+<text x="653.0" y="278.9" class="t t-xs" text-anchor="middle">76 906</text>
+<text x="653.0" y="175.3" class="t t-xs" text-anchor="middle">1 281 773</text>
+<rect x="130.0" y="12.0" width="12.0" height="12.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="148.0" y="23.0" class="t t-s" text-anchor="start">interés del año (6 % de los títulos vivos)</text>
+<rect x="420.0" y="12.0" width="12.0" height="12.0" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="438.0" y="23.0" class="t t-s" text-anchor="start">capital: títulos reembolsados</text>
+</svg></div><figcaption><b>Interés y capital en cada anualidad.</b> Cada barra mide <span class="math">1\,358\,679{,}58</span> dólares. La parte azul, el interés, baja de <span class="math">600\,000</span> en el año 1 a <span class="math">76\,906{,}39</span> en el año 10 porque hay menos títulos vivos; la verde, el capital que se reembolsa, sube de <span class="math">758\,679{,}58</span> a <span class="math">1\,281\,773{,}19</span>.</figcaption></figure><figure class="fig fig-comparacion" id="11-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Títulos amortizados teóricos en cada año, de 758,68 en el año 1 a 1 281,77 en el año 10, crecientes un 6 % cada año, con la curva de títulos acumulados que cruza la mitad de la emisión, 5 000 títulos, durante el año 6: la vida probable es 6 años.">
+
+<line x1="70.0" y1="290.0" x2="650.0" y2="290.0" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="66.0" y1="290.0" x2="70.0" y2="290.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="63.0" y="294.0" class="t t-s t-m" text-anchor="end">0</text>
+<line x1="70.0" y1="210.0" x2="650.0" y2="210.0" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="66.0" y1="210.0" x2="70.0" y2="210.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="63.0" y="214.0" class="t t-s t-m" text-anchor="end">500</text>
+<line x1="70.0" y1="130.0" x2="650.0" y2="130.0" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="66.0" y1="130.0" x2="70.0" y2="130.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="63.0" y="134.0" class="t t-s t-m" text-anchor="end">1 000</text>
+<line x1="70.0" y1="50.0" x2="650.0" y2="50.0" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="66.0" y1="50.0" x2="70.0" y2="50.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="63.0" y="54.0" class="t t-s t-m" text-anchor="end">1 500</text>
+<line x1="70.0" y1="290.0" x2="650.0" y2="290.0" style="stroke:var(--muted);stroke-width:1.4"/>
+<line x1="70.0" y1="50.0" x2="70.0" y2="290.0" style="stroke:var(--muted);stroke-width:1.4"/>
+<rect x="74.9" y="168.6" width="44.0" height="121.4" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="96.9" y="163.6" class="t t-xs" text-anchor="middle">758,68</text>
+<text x="96.9" y="307.0" class="t t-s t-m" text-anchor="middle">1</text>
+<rect x="128.6" y="161.3" width="44.0" height="128.7" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="150.6" y="156.3" class="t t-xs" text-anchor="middle">804,20</text>
+<text x="150.6" y="307.0" class="t t-s t-m" text-anchor="middle">2</text>
+<rect x="182.3" y="153.6" width="44.0" height="136.4" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="204.3" y="148.6" class="t t-xs" text-anchor="middle">852,45</text>
+<text x="204.3" y="307.0" class="t t-s t-m" text-anchor="middle">3</text>
+<rect x="236.0" y="145.4" width="44.0" height="144.6" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="258.0" y="140.4" class="t t-xs" text-anchor="middle">903,60</text>
+<text x="258.0" y="307.0" class="t t-s t-m" text-anchor="middle">4</text>
+<rect x="289.7" y="136.7" width="44.0" height="153.3" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="311.7" y="131.7" class="t t-xs" text-anchor="middle">957,82</text>
+<text x="311.7" y="307.0" class="t t-s t-m" text-anchor="middle">5</text>
+<rect x="343.4" y="127.6" width="44.0" height="162.4" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="365.4" y="122.6" class="t t-xs" text-anchor="middle">1 015,28</text>
+<text x="365.4" y="307.0" class="t t-s t-m" text-anchor="middle">6</text>
+<rect x="397.1" y="117.8" width="44.0" height="172.2" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="419.1" y="112.8" class="t t-xs" text-anchor="middle">1 076,20</text>
+<text x="419.1" y="307.0" class="t t-s t-m" text-anchor="middle">7</text>
+<rect x="450.8" y="107.5" width="44.0" height="182.5" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="472.8" y="102.5" class="t t-xs" text-anchor="middle">1 140,77</text>
+<text x="472.8" y="307.0" class="t t-s t-m" text-anchor="middle">8</text>
+<rect x="504.5" y="96.5" width="44.0" height="193.5" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="526.5" y="91.5" class="t t-xs" text-anchor="middle">1 209,22</text>
+<text x="526.5" y="307.0" class="t t-s t-m" text-anchor="middle">9</text>
+<rect x="558.2" y="84.9" width="44.0" height="205.1" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="580.2" y="79.9" class="t t-xs" text-anchor="middle">1 281,77</text>
+<text x="580.2" y="307.0" class="t t-s t-m" text-anchor="middle">10</text>
+<text x="650.0" y="324.0" class="t t-s t-m" text-anchor="end">año</text>
+<path d="M70.0 290.0 L123.7 271.8 L177.4 252.5 L231.1 232.0 L284.8 210.3 L338.5 187.4 L392.2 163.0 L445.9 137.2 L499.6 109.8 L553.3 80.8 L607.0 50.0" style="stroke:var(--accent);stroke-width:2.4;fill:none"/>
+<circle cx="123.7" cy="271.8" r="3.5" style="fill:var(--accent);stroke:none"/>
+<circle cx="177.4" cy="252.5" r="3.5" style="fill:var(--accent);stroke:none"/>
+<circle cx="231.1" cy="232.0" r="3.5" style="fill:var(--accent);stroke:none"/>
+<circle cx="284.8" cy="210.3" r="3.5" style="fill:var(--accent);stroke:none"/>
+<circle cx="338.5" cy="187.4" r="3.5" style="fill:var(--accent);stroke:none"/>
+<circle cx="392.2" cy="163.0" r="3.5" style="fill:var(--accent);stroke:none"/>
+<circle cx="445.9" cy="137.2" r="3.5" style="fill:var(--accent);stroke:none"/>
+<circle cx="499.6" cy="109.8" r="3.5" style="fill:var(--accent);stroke:none"/>
+<circle cx="553.3" cy="80.8" r="3.5" style="fill:var(--accent);stroke:none"/>
+<circle cx="607.0" cy="50.0" r="3.5" style="fill:var(--accent);stroke:none"/>
+<line x1="70.0" y1="170.0" x2="650.0" y2="170.0" style="stroke:var(--warm);stroke-width:1.4" stroke-dasharray="5 4"/>
+<line x1="650.0" y1="290.0" x2="654.0" y2="290.0" style="stroke:var(--accent);stroke-width:1"/>
+<text x="658.0" y="294.0" class="t t-s" text-anchor="start" style="fill:var(--accent)">0</text>
+<line x1="650.0" y1="230.0" x2="654.0" y2="230.0" style="stroke:var(--accent);stroke-width:1"/>
+<text x="658.0" y="234.0" class="t t-s" text-anchor="start" style="fill:var(--accent)">2 500</text>
+<line x1="650.0" y1="170.0" x2="654.0" y2="170.0" style="stroke:var(--accent);stroke-width:1"/>
+<text x="658.0" y="174.0" class="t t-s" text-anchor="start" style="fill:var(--accent)">5 000</text>
+<line x1="650.0" y1="110.0" x2="654.0" y2="110.0" style="stroke:var(--accent);stroke-width:1"/>
+<text x="658.0" y="114.0" class="t t-s" text-anchor="start" style="fill:var(--accent)">7 500</text>
+<line x1="650.0" y1="50.0" x2="654.0" y2="50.0" style="stroke:var(--accent);stroke-width:1"/>
+<text x="658.0" y="54.0" class="t t-s" text-anchor="start" style="fill:var(--accent)">10 000</text>
+<text x="658.0" y="158.0" class="t t-xs" text-anchor="start" style="fill:var(--warm)">mitad</text>
+<line x1="650.0" y1="50.0" x2="650.0" y2="290.0" style="stroke:var(--accent);stroke-width:1.4"/>
+<text x="650.0" y="38.0" class="t t-s" text-anchor="middle" style="fill:var(--accent)">acumulados</text>
+<text x="387.2" y="180.0" class="t t-xs t-b" text-anchor="end" style="fill:var(--accent)">5 292</text>
+<rect x="100.0" y="12.0" width="12.0" height="12.0" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="118.0" y="23.0" class="t t-s" text-anchor="start">títulos del año (escala izquierda)</text>
+<line x1="360.0" y1="18.0" x2="384.0" y2="18.0" style="stroke:var(--accent);stroke-width:2.4"/>
+<text x="390.0" y="23.0" class="t t-s" text-anchor="start">títulos acumulados (escala derecha)</text>
+</svg></div><figcaption><b>Títulos amortizados por año y su acumulado.</b> Las barras verdes son los <span class="math">a_k</span> teóricos, que crecen un 6 % al año de <span class="math">758{,}68</span> a <span class="math">1\,281{,}77</span>. La curva azul es lo reembolsado hasta cada año; cruza la mitad de la emisión, <span class="math">5\,000</span> títulos, durante el año 6, que cierra con <span class="math">5\,292{,}03</span>: ese año es la vida probable.</figcaption></figure><div class="prose"><h3>El redondeo: un título no se parte</h3><p>Los <span class="math">a_k</span> del teorema tienen decimales, y un título no se parte. El cuadro real <b>redondea</b> a enteros, y eso obliga a decidir cómo. Hay varios procedimientos y el prospecto de la emisión dice cuál se usa.</p><ol class="steps"><li><span><b>Redondear el acumulado teórico</b>: con <span class="math">S_k=a_1+\dots+a_k</span>, los títulos enteros del año <span class="math">k</span> son <span class="math">\operatorname{red}(S_k)-\operatorname{red}(S_{k-1})</span>. Garantiza que el total sea <span class="math">N</span> y que ningún año se aparte más de un título del valor teórico. Es el procedimiento de la figura.</span></li><li><span><b>Redondear cada año por separado</b>, y que el último año se lleve lo que quede.</span></li><li><span><b>Parte entera con remanente</b>: se sortean tantos títulos como alcance el dinero (<span class="math">\lfloor\cdot\rfloor</span>), y lo que sobra, menos de <span class="math">F</span>, pasa al año siguiente.</span></li></ol><p>En el empréstito de Banco Ejemplo, con el procedimiento 1, salen 759, 804, 852, 904, 958, 1 015, 1 076, 1 141, 1 209 y 1 282 títulos, que suman 10 000. Pero ahora el interés de cada año se calcula sobre los títulos vivos de verdad, no sobre los teóricos, y la anualidad ya no es exactamente constante: oscila entre <span class="math">1\,358\,220</span> y <span class="math">1\,359\,100</span> dólares, menos del <span class="math">0{,}07\,\%</span> de diferencia. Hay emisiones que corrigen la diferencia con un <b>fondo de regulación</b> (<i>equalization fund</i>) que guarda lo que sobra y cubre lo que falta; otras la dejan como está.</p></div><figure class="fig fig-comparacion" id="11-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 424" role="img" aria-label="Tabla visual del cuadro de amortización de títulos con y sin redondeo. Para cada año del 1 al 10: títulos vivos al empezar, títulos teóricos con dos decimales, títulos enteros que se sortean y anualidad real pagada, que oscila entre 1 358 220 y 1 359 100 dólares en lugar de ser exactamente 1 358 679,58.">
+
+<rect x="20.0" y="14.0" width="720.0" height="34.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="50.0" y="36.0" class="t t-s t-b" text-anchor="middle">Año</text>
+<text x="170.0" y="36.0" class="t t-s t-b" text-anchor="end">Vivos al empezar</text>
+<text x="290.0" y="36.0" class="t t-s t-b" text-anchor="end">Teóricos</text>
+<text x="400.0" y="36.0" class="t t-s t-b" text-anchor="end">Sorteados</text>
+<text x="540.0" y="36.0" class="t t-s t-b" text-anchor="end">Anualidad real</text>
+<text x="700.0" y="36.0" class="t t-s t-b" text-anchor="end">Real − teórica</text>
+<rect x="20.0" y="58.0" width="720.0" height="26.0" rx="4" style="fill:var(--paper);stroke:var(--paper);stroke-width:0"/>
+<text x="50.0" y="76.0" class="t t-s" text-anchor="middle">1</text>
+<text x="170.0" y="76.0" class="t t-s" text-anchor="end">10 000</text>
+<text x="290.0" y="76.0" class="t t-s" text-anchor="end">758,68</text>
+<text x="400.0" y="76.0" class="t t-s" text-anchor="end">759</text>
+<text x="540.0" y="76.0" class="t t-s" text-anchor="end">1 359 000</text>
+<text x="700.0" y="76.0" class="t t-s" text-anchor="end">+320,42</text>
+<text x="50.0" y="106.0" class="t t-s" text-anchor="middle">2</text>
+<text x="170.0" y="106.0" class="t t-s" text-anchor="end">9 241</text>
+<text x="290.0" y="106.0" class="t t-s" text-anchor="end">804,20</text>
+<text x="400.0" y="106.0" class="t t-s" text-anchor="end">804</text>
+<text x="540.0" y="106.0" class="t t-s" text-anchor="end">1 358 460</text>
+<text x="700.0" y="106.0" class="t t-s" text-anchor="end">−219,58</text>
+<rect x="20.0" y="118.0" width="720.0" height="26.0" rx="4" style="fill:var(--paper);stroke:var(--paper);stroke-width:0"/>
+<text x="50.0" y="136.0" class="t t-s" text-anchor="middle">3</text>
+<text x="170.0" y="136.0" class="t t-s" text-anchor="end">8 437</text>
+<text x="290.0" y="136.0" class="t t-s" text-anchor="end">852,45</text>
+<text x="400.0" y="136.0" class="t t-s" text-anchor="end">852</text>
+<text x="540.0" y="136.0" class="t t-s" text-anchor="end">1 358 220</text>
+<text x="700.0" y="136.0" class="t t-s" text-anchor="end">−459,58</text>
+<text x="50.0" y="166.0" class="t t-s" text-anchor="middle">4</text>
+<text x="170.0" y="166.0" class="t t-s" text-anchor="end">7 585</text>
+<text x="290.0" y="166.0" class="t t-s" text-anchor="end">903,60</text>
+<text x="400.0" y="166.0" class="t t-s" text-anchor="end">904</text>
+<text x="540.0" y="166.0" class="t t-s" text-anchor="end">1 359 100</text>
+<text x="700.0" y="166.0" class="t t-s" text-anchor="end">+420,42</text>
+<rect x="20.0" y="178.0" width="720.0" height="26.0" rx="4" style="fill:var(--paper);stroke:var(--paper);stroke-width:0"/>
+<text x="50.0" y="196.0" class="t t-s" text-anchor="middle">5</text>
+<text x="170.0" y="196.0" class="t t-s" text-anchor="end">6 681</text>
+<text x="290.0" y="196.0" class="t t-s" text-anchor="end">957,82</text>
+<text x="400.0" y="196.0" class="t t-s" text-anchor="end">958</text>
+<text x="540.0" y="196.0" class="t t-s" text-anchor="end">1 358 860</text>
+<text x="700.0" y="196.0" class="t t-s" text-anchor="end">+180,42</text>
+<text x="50.0" y="226.0" class="t t-s" text-anchor="middle">6</text>
+<text x="170.0" y="226.0" class="t t-s" text-anchor="end">5 723</text>
+<text x="290.0" y="226.0" class="t t-s" text-anchor="end">1 015,28</text>
+<text x="400.0" y="226.0" class="t t-s" text-anchor="end">1 015</text>
+<text x="540.0" y="226.0" class="t t-s" text-anchor="end">1 358 380</text>
+<text x="700.0" y="226.0" class="t t-s" text-anchor="end">−299,58</text>
+<rect x="20.0" y="238.0" width="720.0" height="26.0" rx="4" style="fill:var(--paper);stroke:var(--paper);stroke-width:0"/>
+<text x="50.0" y="256.0" class="t t-s" text-anchor="middle">7</text>
+<text x="170.0" y="256.0" class="t t-s" text-anchor="end">4 708</text>
+<text x="290.0" y="256.0" class="t t-s" text-anchor="end">1 076,20</text>
+<text x="400.0" y="256.0" class="t t-s" text-anchor="end">1 076</text>
+<text x="540.0" y="256.0" class="t t-s" text-anchor="end">1 358 480</text>
+<text x="700.0" y="256.0" class="t t-s" text-anchor="end">−199,58</text>
+<text x="50.0" y="286.0" class="t t-s" text-anchor="middle">8</text>
+<text x="170.0" y="286.0" class="t t-s" text-anchor="end">3 632</text>
+<text x="290.0" y="286.0" class="t t-s" text-anchor="end">1 140,77</text>
+<text x="400.0" y="286.0" class="t t-s" text-anchor="end">1 141</text>
+<text x="540.0" y="286.0" class="t t-s" text-anchor="end">1 358 920</text>
+<text x="700.0" y="286.0" class="t t-s" text-anchor="end">+240,42</text>
+<rect x="20.0" y="298.0" width="720.0" height="26.0" rx="4" style="fill:var(--paper);stroke:var(--paper);stroke-width:0"/>
+<text x="50.0" y="316.0" class="t t-s" text-anchor="middle">9</text>
+<text x="170.0" y="316.0" class="t t-s" text-anchor="end">2 491</text>
+<text x="290.0" y="316.0" class="t t-s" text-anchor="end">1 209,22</text>
+<text x="400.0" y="316.0" class="t t-s" text-anchor="end">1 209</text>
+<text x="540.0" y="316.0" class="t t-s" text-anchor="end">1 358 460</text>
+<text x="700.0" y="316.0" class="t t-s" text-anchor="end">−219,58</text>
+<text x="50.0" y="346.0" class="t t-s" text-anchor="middle">10</text>
+<text x="170.0" y="346.0" class="t t-s" text-anchor="end">1 282</text>
+<text x="290.0" y="346.0" class="t t-s" text-anchor="end">1 281,77</text>
+<text x="400.0" y="346.0" class="t t-s" text-anchor="end">1 282</text>
+<text x="540.0" y="346.0" class="t t-s" text-anchor="end">1 358 920</text>
+<text x="700.0" y="346.0" class="t t-s" text-anchor="end">+240,42</text>
+<line x1="20.0" y1="366.0" x2="740.0" y2="366.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="50.0" y="386.0" class="t t-s t-b" text-anchor="middle">Suma</text>
+<text x="290.0" y="386.0" class="t t-s t-b" text-anchor="end">10 000,00</text>
+<text x="400.0" y="386.0" class="t t-s t-b" text-anchor="end">10 000</text>
+<text x="380.0" y="412.0" class="t t-s t-m" text-anchor="middle">la anualidad real nunca es exactamente la teórica: oscila por el redondeo</text>
+</svg></div><figcaption><b>El cuadro real.</b> Para cada año: títulos vivos al empezar, títulos teóricos con dos decimales, títulos enteros que se sortean, la anualidad real que se paga y su diferencia con la teórica. La anualidad oscila alrededor de <span class="math">1\,358\,679{,}58</span> por el redondeo, de <span class="math">-459{,}58</span> a <span class="math">+420{,}42</span> dólares.</figcaption></figure><div class="lab" id="11-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cuadro de amortización de títulos: cambia el número de títulos y la anualidad y mira cuántos se sortean cada año con el redondeo</h3></div><p class="hint">Cambia el número de títulos <span class="math">N</span> y la anualidad <span class="math">A</span> (o elige la anualidad exacta para un plazo de 8, 10, 12 o 15 años) y el procedimiento de redondeo. La gráfica compara, para cada año, los títulos teóricos (contorno) con los enteros que se sortean (relleno), y abajo muestra cuánto se aparta la anualidad real de <span class="math">A</span>. La tabla da el cuadro completo. Con 10 000 títulos y <span class="math">1\,358\,679{,}58</span> dólares sale el cuadro de Banco Ejemplo.</p><style>
+[id="11-lab-2"] canvas{max-width:720px;margin:0 auto}
+[id="11-lab-2"] .f11b-tab{overflow-x:auto}
+[id="11-lab-2"] .f11b-tab table{border-collapse:collapse;font:500 .82rem var(--f-mono);min-width:520px;width:100%;font-variant-numeric:tabular-nums}
+[id="11-lab-2"] .f11b-tab th,[id="11-lab-2"] .f11b-tab td{padding:4px 8px;text-align:right;border-bottom:1px solid var(--line)}
+[id="11-lab-2"] .f11b-tab th{color:var(--muted);font-weight:600}
+[id="11-lab-2"] .f11b-tab td.dif{color:var(--warm)}
+</style>
+<div class="ctls">
+  <label class="ctl">Títulos emitidos N = <output id="f11b-n-o"></output><input id="f11b-n" type="range" min="1000" max="50000" step="1000" value="10000"></label>
+  <label class="ctl">Anualidad A = <output id="f11b-a-o"></output><input id="f11b-a" type="range" min="618000" max="3000000" step="0.01" value="1358679.58"></label>
+</div>
+<div class="opciones">
+  <label>Anualidad exacta para un plazo de
+    <select id="f11b-p"><option value="0">(elige un plazo)</option><option value="8">8 años</option><option value="10">10 años</option><option value="12">12 años</option><option value="15">15 años</option></select></label>
+  <label>Redondeo de títulos
+    <select id="f11b-r">
+      <option value="acum" selected>Del acumulado teórico</option>
+      <option value="anio">De cada año por separado</option>
+      <option value="resto">Parte entera, con remanente que pasa al año siguiente</option>
+    </select></label>
+</div>
+<canvas id="f11b-cv" role="img" aria-label="Barras por año con los títulos amortizados teóricos, en contorno, y los títulos enteros que se sortean, rellenos. Debajo, la diferencia en dólares entre la anualidad realmente pagada y la anualidad teórica."></canvas>
+<div class="legend"><span><i style="background:var(--muted)"></i>títulos teóricos (con decimales)</span><span><i style="background:var(--accent)"></i>títulos sorteados (enteros)</span><span><i style="background:var(--warm)"></i>anualidad real − teórica</span></div>
+<div class="f11b-tab" id="f11b-tab"></div>
+<div class="readout texto" id="f11b-out" aria-live="polite"></div></div></section>
+<section><h2>Probabilidad de que un título se amortice en cada sorteo</h2><div class="prose"><p>Falta lo más importante para quien tiene un título: ¿qué probabilidad tiene de que le toque en cada sorteo? Sea <span class="math">K</span> el año en que se reembolsa un título dado (por ejemplo, el número 7 349). Es una variable aleatoria con valores <span class="math">1,\dots,n</span>.</p></div><div class="enunciado enunciado-proposicion" id="mf11-prob-sale"><p class="enunciado-t"><b>Proposición 11.6</b> <span class="nombre">(la probabilidad de salir en el sorteo k)</span></p><p>En un sorteo en que cada año se extraen <span class="math">a_k</span> títulos al azar entre los vivos, un título cualquiera sale en el año <span class="math">k</span> con probabilidad</p><div class="math-display" id="eq:mf11-pk">P(K=k)=\frac{a_k}{N},\tag{11.3}</div><p>y la probabilidad de salir en el sorteo <span class="math">k</span> sabiendo que vivía al empezar el año es <span class="math">a_k/N_{k-1}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf11-prob-sale">Proposición 11.6</a></summary><p><b>Por simetría.</b> El conjunto de los sorteos equivale a una permutación aleatoria de los <span class="math">N</span> títulos: los primeros <span class="math">a_1</span> de la lista salen en el año 1, los siguientes <span class="math">a_2</span> en el año 2, y así. Una permutación uniforme pone a cada título en cada posición con la misma probabilidad <span class="math">1/N</span>, y el año <span class="math">k</span> ocupa <span class="math">a_k</span> posiciones, así que <span class="math">P(K=k)=a_k/N</span>.</p><p><b>Por probabilidades condicionales.</b> Dado que el título vive al empezar el año <span class="math">k</span>, salir en ese sorteo es una elección de <span class="math">a_k</span> entre <span class="math">N_{k-1}</span> vivos, con probabilidad <span class="math">a_k/N_{k-1}</span>. Sobrevivir a los sorteos <span class="math">1,\dots,k-1</span> tiene probabilidad</p><div class="math-display">\Bigl(1-\frac{a_1}{N_0}\Bigr)\Bigl(1-\frac{a_2}{N_1}\Bigr)\cdots\Bigl(1-\frac{a_{k-1}}{N_{k-2}}\Bigr)=\frac{N_1}{N_0}\cdot\frac{N_2}{N_1}\cdots\frac{N_{k-1}}{N_{k-2}}=\frac{N_{k-1}}{N},</div><p>porque cada factor <span class="math">1-a_j/N_{j-1}</span> es <span class="math">N_j/N_{j-1}</span> y el producto se cancela en cadena. Multiplicando por la probabilidad condicional de salir en <span class="math">k</span>, <span class="math">\dfrac{N_{k-1}}{N}\cdot\dfrac{a_k}{N_{k-1}}=\dfrac{a_k}{N}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La proposición tiene una consecuencia práctica llamativa: aunque la probabilidad de salir <b>sabiendo que sigues vivo</b> crece con los años (de <span class="math">7{,}59\,\%</span> en el primer sorteo a <span class="math">100\,\%</span> en el último), la probabilidad <b>vista desde el principio</b> es la fracción <span class="math">a_k/N</span>, que crece mucho más despacio, de <span class="math">7{,}59\,\%</span> a <span class="math">12{,}82\,\%</span>. Un título del último año no es «más probable» que uno del primero por la lotería, sino porque el cuadro pone más títulos en los años tardíos.</p></div><figure class="fig fig-esquema" id="11-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 300" role="img" aria-label="Tira de probabilidad del año en que sale un título. La tira de longitud uno se reparte en diez tramos cuyo ancho es la probabilidad a_k sobre N de que el título salga en el sorteo k, de 7,59 % en el año 1 a 12,82 % en el año 10. Debajo, la probabilidad condicional de salir en el sorteo k habiendo sobrevivido a los anteriores, a_k sobre N(k−1), que crece de 7,59 % a 100 %.">
+<defs><marker id="c11g-f-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--warm)"/></marker></defs>
+<rect x="40.0" y="60.0" width="51.6" height="50.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="65.8" y="90.0" class="t t-xs" text-anchor="middle">7,59 %</text>
+<text x="65.8" y="50.0" class="t t-xs t-m" text-anchor="middle">sorteo 1</text>
+<text x="65.8" y="148.0" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">7,59 %</text>
+<line x1="65.8" y1="114.0" x2="65.8" y2="134.0" style="stroke:var(--warm);stroke-width:1.2" marker-end="url(#c11g-f-warm)"/>
+<rect x="91.6" y="60.0" width="54.7" height="50.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="118.9" y="90.0" class="t t-xs" text-anchor="middle">8,04 %</text>
+<text x="118.9" y="50.0" class="t t-xs t-m" text-anchor="middle">sorteo 2</text>
+<text x="118.9" y="148.0" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">8,70 %</text>
+<line x1="118.9" y1="114.0" x2="118.9" y2="134.0" style="stroke:var(--warm);stroke-width:1.2" marker-end="url(#c11g-f-warm)"/>
+<rect x="146.3" y="60.0" width="58.0" height="50.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="175.3" y="90.0" class="t t-xs" text-anchor="middle">8,52 %</text>
+<text x="175.3" y="50.0" class="t t-xs t-m" text-anchor="middle">sorteo 3</text>
+<text x="175.3" y="148.0" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">10,10 %</text>
+<line x1="175.3" y1="114.0" x2="175.3" y2="134.0" style="stroke:var(--warm);stroke-width:1.2" marker-end="url(#c11g-f-warm)"/>
+<rect x="204.2" y="60.0" width="61.4" height="50.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="235.0" y="90.0" class="t t-xs" text-anchor="middle">9,04 %</text>
+<text x="235.0" y="50.0" class="t t-xs t-m" text-anchor="middle">sorteo 4</text>
+<text x="235.0" y="148.0" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">11,91 %</text>
+<line x1="235.0" y1="114.0" x2="235.0" y2="134.0" style="stroke:var(--warm);stroke-width:1.2" marker-end="url(#c11g-f-warm)"/>
+<rect x="265.7" y="60.0" width="65.1" height="50.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="298.3" y="90.0" class="t t-xs" text-anchor="middle">9,58 %</text>
+<text x="298.3" y="50.0" class="t t-xs t-m" text-anchor="middle">sorteo 5</text>
+<text x="298.3" y="148.0" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">14,34 %</text>
+<line x1="298.3" y1="114.0" x2="298.3" y2="134.0" style="stroke:var(--warm);stroke-width:1.2" marker-end="url(#c11g-f-warm)"/>
+<rect x="330.8" y="60.0" width="69.0" height="50.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="365.3" y="90.0" class="t t-xs" text-anchor="middle">10,15 %</text>
+<text x="365.3" y="50.0" class="t t-xs t-m" text-anchor="middle">sorteo 6</text>
+<text x="365.3" y="148.0" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">17,74 %</text>
+<line x1="365.3" y1="114.0" x2="365.3" y2="134.0" style="stroke:var(--warm);stroke-width:1.2" marker-end="url(#c11g-f-warm)"/>
+<rect x="399.9" y="60.0" width="73.2" height="50.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="436.4" y="90.0" class="t t-xs" text-anchor="middle">10,76 %</text>
+<text x="436.4" y="50.0" class="t t-xs t-m" text-anchor="middle">sorteo 7</text>
+<text x="436.4" y="148.0" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">22,86 %</text>
+<line x1="436.4" y1="114.0" x2="436.4" y2="134.0" style="stroke:var(--warm);stroke-width:1.2" marker-end="url(#c11g-f-warm)"/>
+<rect x="473.0" y="60.0" width="77.6" height="50.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="511.8" y="90.0" class="t t-xs" text-anchor="middle">11,41 %</text>
+<text x="511.8" y="50.0" class="t t-xs t-m" text-anchor="middle">sorteo 8</text>
+<text x="511.8" y="148.0" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">31,41 %</text>
+<line x1="511.8" y1="114.0" x2="511.8" y2="134.0" style="stroke:var(--warm);stroke-width:1.2" marker-end="url(#c11g-f-warm)"/>
+<rect x="550.6" y="60.0" width="82.2" height="50.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="591.7" y="90.0" class="t t-xs" text-anchor="middle">12,09 %</text>
+<text x="591.7" y="50.0" class="t t-xs t-m" text-anchor="middle">sorteo 9</text>
+<text x="591.7" y="148.0" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">48,54 %</text>
+<line x1="591.7" y1="114.0" x2="591.7" y2="134.0" style="stroke:var(--warm);stroke-width:1.2" marker-end="url(#c11g-f-warm)"/>
+<rect x="632.8" y="60.0" width="87.2" height="50.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="676.4" y="90.0" class="t t-xs" text-anchor="middle">12,82 %</text>
+<text x="676.4" y="50.0" class="t t-xs t-m" text-anchor="middle">sorteo 10</text>
+<text x="676.4" y="148.0" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">100,00 %</text>
+<line x1="676.4" y1="114.0" x2="676.4" y2="134.0" style="stroke:var(--warm);stroke-width:1.2" marker-end="url(#c11g-f-warm)"/>
+<text x="40.0" y="36.0" class="t t-s t-b" text-anchor="start">P(sale en el sorteo k) = a_k / N  (ancho del tramo)</text>
+<text x="40.0" y="174.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">P(sale en k | vivo antes) = a_k / N(k−1)  (condicional)</text>
+<rect x="40.0" y="198.0" width="680.0" height="80.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="60.0" y="222.0" class="t t-s" text-anchor="start">Sobrevivir a los k−1 primeros sorteos: (1 − a_1/N(0)) (1 − a_2/N(1)) ··· (1 − a_(k−1)/N(k−2)) = N(k−1) / N(0)</text>
+<text x="60.0" y="246.0" class="t t-s t-b" text-anchor="start">y salir en el k: N(k−1)/N(0) · a_k/N(k−1) = a_k / N</text>
+<text x="60.0" y="268.0" class="t t-s t-m" text-anchor="start">Cada factor se cancela con el siguiente: lo que queda es el ancho del tramo. N(j) = títulos vivos tras el sorteo j.</text>
+</svg></div><figcaption><b>La tira de probabilidad.</b> La tira de longitud uno se reparte en diez tramos cuyo ancho es <span class="math">a_k/N</span>, la probabilidad de salir en el sorteo <span class="math">k</span> (<span class="math">7{,}59\,\%</span> en el año 1, <span class="math">12{,}82\,\%</span> en el año 10). Debajo de cada tramo, la probabilidad condicional de salir en ese sorteo habiendo sobrevivido a los anteriores, <span class="math">a_k/N_{k-1}</span>: de <span class="math">7{,}59\,\%</span> a <span class="math">100\,\%</span>. El producto de las condicionales se cancela en cadena y deja el ancho del tramo.</figcaption></figure><div class="lab" id="11-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Simula los sorteos de una emisión y mira la distribución del año de reembolso de un título</h3></div><p class="hint">Cada emisión se simula sorteo a sorteo, con semilla 2026 y el generador <code>mulberry32</code> (un generador de números pseudoaleatorios muy pequeño: dada la semilla, produce siempre la misma lista de números entre 0 y 1): en el sorteo <span class="math">k</span>, el título, si vive, sale con probabilidad <span class="math">a_k/N_{k-1}</span>. Las barras son la frecuencia de salir cada año entre las emisiones simuladas; los puntos naranjas son la teoría <span class="math">a_k/N</span>. Cambia la tasa, el plazo y el número de emisiones, y usa «Otra semilla». La lectura compara la vida media simulada con la teórica y lista los años en que salió tu título en las primeras diez emisiones.</p><style>
+[id="11-lab-1"] canvas{max-width:720px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Tasa del cupón i = <output id="f11a-i-o"></output><input id="f11a-i" type="range" min="0" max="12" step="0.5" value="6"></label>
+  <label class="ctl">Plazo n = <output id="f11a-n-o"></output><input id="f11a-n" type="range" min="3" max="15" step="1" value="10"></label>
+  <label class="ctl">Emisiones simuladas = <output id="f11a-m-o"></output><input id="f11a-m" type="range" min="100" max="20000" step="100" value="5000"></label>
+</div>
+<div class="btns"><button type="button" id="f11a-sem">Otra semilla</button></div>
+<canvas id="f11a-cv" role="img" aria-label="Barras del año de reembolso de un título del empréstito de 10 000 títulos. Las barras rellenas son la frecuencia simulada y los puntos son la probabilidad teórica, que crece con el año porque la anualidad es constante. Una línea vertical marca la vida media."></canvas>
+<p class="hint">Cada emisión se simula sorteo a sorteo: en el sorteo k, el título, si sigue vivo, sale con probabilidad a_k dividido entre los títulos vivos. Todo con el generador mulberry32 y semilla 2026.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>simulación</span><span><i style="background:var(--warm)"></i>teoría a_k / N</span><span><i style="background:var(--good)"></i>vida media</span></div>
+<div class="readout texto" id="f11a-out" aria-live="polite"></div></div><div class="prose"><p>Con esto se responde la pregunta de varios títulos a la vez. Si Emilia tiene <span class="math">m</span> títulos y el sorteo del año <span class="math">k</span> extrae <span class="math">a_k</span> de los <span class="math">N</span>, la cantidad <span class="math">X_k</span> de sus títulos que salen es una <b>hipergeométrica</b> (<i>hypergeometric</i>): <span class="math">P(X_k=x)=\binom{a_k}{x}\binom{N-a_k}{m-x}\big/\binom Nm</span>, con esperanza <span class="math">m\,a_k/N</span> (el <a href="https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html" target="_blank" rel="noopener">cap. 8 de Probabilidad</a> la demuestra).</p></div><div class="enunciado enunciado-ejemplo" id="mf11-ej-emilia"><p class="enunciado-t"><b>Ejemplo 11.7</b> <span class="nombre">(los 10 títulos de Emilia)</span></p><p>Con <span class="math">m=10</span> y <span class="math">a_1=759</span> títulos enteros del primer sorteo, Emilia espera recuperar <span class="math">10\cdot759/10\,000=0{,}759</span> títulos en el año 1. La probabilidad de que al menos uno de sus diez títulos salga ya en el primer sorteo es</p><div class="math-display">1-\frac{\binom{9\,241}{10}}{\binom{10\,000}{10}}=0{,}5460.</div><p>Más de la mitad de las veces, Emilia recupera al menos un título el primer año aunque cada uno tenga solo <span class="math">7{,}59\,\%</span>: con diez boletos, la probabilidad de algún premio se acerca a <span class="math">1-(1-0{,}0759)^{10}=0{,}5459</span>, y la hipergeométrica casi la iguala porque <span class="math">10\ll N</span>.</p></div></section>
+<section><h2>Vida probable, vida media y vida matemática de un bono</h2><div class="prose"><p>El año en que sale un título es aleatorio, y se resume de tres maneras. Con <span class="math">p_k=a_k/N</span> la masa de <span class="math">K</span> y <span class="math">v=(1+i)^{-1}</span>:</p></div><div class="enunciado enunciado-definicion" id="mf11-def-vidas"><p class="enunciado-t"><b>Definición 11.8</b> <span class="nombre">(las tres vidas de un título)</span></p><p>La <b>vida probable</b> (<i>probable life</i>) es el menor año <span class="math">k</span> en que lo reembolsado alcanza la mitad de la emisión, <span class="math">\sum_{j\le k}a_j\ge N/2</span>: la mediana de <span class="math">K</span>. La <b>vida media</b> (<i>average life</i>, <i>expected life</i>) es la esperanza de <span class="math">K</span>,</p><div class="math-display">\bar k=E(K)=\sum_{k=1}^nk\,\frac{a_k}{N}.</div><p>La <b>vida matemática</b> (<i>mathematical life</i>) es la vida media con cada año ponderado por su valor actual,</p><div class="math-display">\tilde k=\frac{\sum_k k\,a_kv^k}{\sum_ka_kv^k},</div><p>el plazo medio de lo que se reembolsa visto desde hoy: la duración de Macaulay del capital que se devuelve (el <a href="12-duracion-e-inmunizacion.html">cap. 12</a> la define para cualquier flujo).</p></div><div class="prose"><p>Estas tres palabras no son universales: los textos de habla hispana las usan con matices distintos, y aquí se fijan con estas definiciones. En el empréstito de Banco Ejemplo, al acumular <span class="math">758{,}68+804{,}20+\dots</span> se ve que el año 5 cierra con <span class="math">4\,276{,}75</span> títulos y el año 6 con <span class="math">5\,292{,}03</span>: la <b>vida probable es 6 años</b>.</p></div><div class="enunciado enunciado-proposicion" id="mf11-vidas"><p class="enunciado-t"><b>Proposición 11.9</b> <span class="nombre">(la vida media y la vida matemática con anualidad constante)</span></p><p>Con anualidad constante,</p><div class="math-display" id="eq:mf11-vidas">\bar k=\frac1i\Bigl(\frac{n}{a_{\overline{n}|}}-1\Bigr),\qquad \tilde k=\frac{n+1}2.\tag{11.4}</div><p>La primera vale para <span class="math">i&gt;0</span> y no depende de <span class="math">F</span> ni de <span class="math">N</span>; la segunda no depende de la tasa de cupón <span class="math">i</span> siempre que se descuente a esa misma tasa, la del cupón.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf11-vidas">Proposición 11.9</a></summary><p><b>La vida media.</b> Con <span class="math">a_k/N=(1+i)^{k-1}/s_{\overline{n}|}</span>, <span class="math">\bar k=\dfrac1{s_{\overline{n}|}}\sum_{k=1}^nk\,q^{k-1}</span> con <span class="math">q=1+i</span>. Derivando la suma geométrica <span class="math">\sum_{k=0}^{n-1}q^k=(q^n-1)/(q-1)</span> respecto de <span class="math">q</span> y sumando el término <span class="math">k=n</span>:</p><div class="math-display">\sum_{k=1}^nk\,q^{k-1}=\frac{nq^{n-1}}{q-1}-\frac{q^n-1}{(q-1)^2}+nq^{n-1}=\frac{nq^n-s_{\overline{n}|}}{i},</div><p>porque <span class="math">\dfrac{nq^{n-1}}{i}+nq^{n-1}=\dfrac{nq^{n-1}(1+i)}{i}</span> y <span class="math">\dfrac{q^n-1}{i^2}=\dfrac{s_{\overline{n}|}}i</span>. Entonces</p><div class="math-display">\bar k=\frac{nq^n-s_{\overline{n}|}}{i\,s_{\overline{n}|}}=\frac1i\Bigl(\frac{n\,q^n}{s_{\overline{n}|}}-1\Bigr)=\frac1i\Bigl(\frac n{a_{\overline{n}|}}-1\Bigr),</div><p>usando <span class="math">q^n/s_{\overline{n}|}=1/a_{\overline{n}|}</span>.</p><p><b>La vida matemática.</b> Aquí se descuenta a la misma tasa <span class="math">i</span> del cupón, con <span class="math">v=(1+i)^{-1}</span>. Por <a class="ref" href="#eq:mf11-ak">(11.2)</a>, <span class="math">a_kv^k=a_1(1+i)^{k-1}(1+i)^{-k}=a_1v</span> no depende de <span class="math">k</span>. Los pesos de la ponderación por valor actual son todos iguales y <span class="math">\tilde k</span> es el promedio simple de <span class="math">1,\dots,n</span>, <span class="math">(n+1)/2</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="mf11-ej-vidas"><p class="enunciado-t"><b>Ejemplo 11.10</b> <span class="nombre">(las vidas de Banco Ejemplo)</span></p><p>Con <span class="math">n=10</span> e <span class="math">i=6\,\%</span>: <span class="math">\bar k=\dfrac1{0{,}06}\Bigl(\dfrac{10}{7{,}360087}-1\Bigr)=\dfrac{0{,}358680}{0{,}06}=5{,}978</span> años; <span class="math">\tilde k=5{,}5</span> años; la probable es 6. Las tres son parecidas pero distintas, y la matemática es la menor, como explica la proposición siguiente.</p></div><div class="prose"><p>Es una propiedad curiosa que la vida matemática, con anualidad constante, valga siempre <span class="math">(n+1)/2</span>, sin importar el valor de la tasa, mientras se descuente a la misma tasa del cupón: el cuadro está construido para que <span class="math">a_kv^k</span> sea constante. En cambio, la vida media <b>sí</b> depende de la tasa: cuanto más alto es el cupón, más se carga el reembolso hacia los últimos años. En el límite <span class="math">i\to0</span>, la vida media tiende también a <span class="math">(n+1)/2</span>, porque con tasa cero el reparto es parejo, <span class="math">a_k=N/n</span>.</p></div><div class="enunciado enunciado-proposicion" id="mf11-orden"><p class="enunciado-t"><b>Proposición 11.11</b> <span class="nombre">(la vida matemática no supera la media)</span></p><p>Para cualquier reparto <span class="math">\{a_k\}</span> y cualquier tasa <span class="math">i\ge0</span>, <span class="math">\tilde k\le\bar k</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf11-orden">Proposición 11.11</a></summary><p>Sea <span class="math">K'</span> una copia independiente de <span class="math">K</span> con la misma ley. Entonces <span class="math">\tilde k=E(Kv^K)/E(v^K)</span> y la afirmación <span class="math">\tilde k\le\bar k=E(K)</span> equivale a <span class="math">E(Kv^K)\le E(K)E(v^K)</span>, es decir, a <span class="math">\operatorname{Cov}(K,v^K)\le0</span>. Pero</p><div class="math-display">2\operatorname{Cov}(K,v^K)=E\bigl[(K-K')(v^K-v^{K'})\bigr]\le0,</div><p>porque <span class="math">K\mapsto K</span> crece y <span class="math">K\mapsto v^K</span> decrece (si <span class="math">i\ge0</span> y <span class="math">v\le1</span>), así que los dos factores tienen signos opuestos o son cero. La igualdad sale de desarrollar el producto y usar que <span class="math">K</span> y <span class="math">K'</span> son independientes. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="11-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Distribución del año de reembolso de un título del empréstito, con tres marcas verticales: la vida media de 5,978 años, la vida matemática de 5,5 años y la vida probable de 6 años, que es el primer año en que lo amortizado acumulado supera la mitad de la emisión.">
+
+<line x1="70.0" y1="290.0" x2="700.0" y2="290.0" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="66.0" y1="290.0" x2="70.0" y2="290.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="63.0" y="294.0" class="t t-s t-m" text-anchor="end">0 %</text>
+<line x1="70.0" y1="213.3" x2="700.0" y2="213.3" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="66.0" y1="213.3" x2="70.0" y2="213.3" style="stroke:var(--muted);stroke-width:1"/>
+<text x="63.0" y="217.3" class="t t-s t-m" text-anchor="end">5 %</text>
+<line x1="70.0" y1="136.7" x2="700.0" y2="136.7" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="66.0" y1="136.7" x2="70.0" y2="136.7" style="stroke:var(--muted);stroke-width:1"/>
+<text x="63.0" y="140.7" class="t t-s t-m" text-anchor="end">10 %</text>
+<line x1="70.0" y1="60.0" x2="700.0" y2="60.0" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="66.0" y1="60.0" x2="70.0" y2="60.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="63.0" y="64.0" class="t t-s t-m" text-anchor="end">15 %</text>
+<line x1="70.0" y1="290.0" x2="700.0" y2="290.0" style="stroke:var(--muted);stroke-width:1.4"/>
+<line x1="70.0" y1="60.0" x2="70.0" y2="290.0" style="stroke:var(--muted);stroke-width:1.4"/>
+<rect x="77.2" y="173.7" width="44.0" height="116.3" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="99.2" y="307.0" class="t t-s t-m" text-anchor="middle">1</text>
+<rect x="135.5" y="166.7" width="44.0" height="123.3" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="157.5" y="307.0" class="t t-s t-m" text-anchor="middle">2</text>
+<rect x="193.8" y="159.3" width="44.0" height="130.7" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="215.8" y="307.0" class="t t-s t-m" text-anchor="middle">3</text>
+<rect x="252.2" y="151.4" width="44.0" height="138.6" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="274.2" y="307.0" class="t t-s t-m" text-anchor="middle">4</text>
+<rect x="310.5" y="143.1" width="44.0" height="146.9" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="332.5" y="307.0" class="t t-s t-m" text-anchor="middle">5</text>
+<rect x="368.8" y="134.3" width="44.0" height="155.7" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="390.8" y="307.0" class="t t-s t-m" text-anchor="middle">6</text>
+<rect x="427.2" y="125.0" width="44.0" height="165.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="449.2" y="307.0" class="t t-s t-m" text-anchor="middle">7</text>
+<rect x="485.5" y="115.1" width="44.0" height="174.9" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="507.5" y="307.0" class="t t-s t-m" text-anchor="middle">8</text>
+<rect x="543.8" y="104.6" width="44.0" height="185.4" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="565.8" y="307.0" class="t t-s t-m" text-anchor="middle">9</text>
+<rect x="602.2" y="93.5" width="44.0" height="196.5" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="624.2" y="307.0" class="t t-s t-m" text-anchor="middle">10</text>
+<text x="700.0" y="324.0" class="t t-s t-m" text-anchor="end">año del reembolso k</text>
+<line x1="361.7" y1="46.0" x2="361.7" y2="290.0" style="stroke:var(--good);stroke-width:2" stroke-dasharray="6 4"/>
+<text x="355.7" y="52.0" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">matemática 5,5</text>
+<line x1="389.5" y1="46.0" x2="389.5" y2="290.0" style="stroke:var(--warm);stroke-width:2" stroke-dasharray="6 4"/>
+<text x="395.5" y="52.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">media 5,978</text>
+<line x1="390.8" y1="46.0" x2="390.8" y2="290.0" style="stroke:var(--accent);stroke-width:2" stroke-dasharray="6 4"/>
+<text x="396.8" y="36.0" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">probable 6</text>
+<text x="380.0" y="352.0" class="t t-s t-m" text-anchor="middle">Las barras son P(K = k) = a_k / N; las marcas se leen sobre el eje en años, donde el año k ocupa el centro de su barra.</text>
+</svg></div><figcaption><b>Las tres vidas sobre la distribución.</b> Barras de <span class="math">P(K=k)=a_k/N</span>. Tres marcas verticales: la vida matemática en <span class="math">5{,}5</span>, la vida media en <span class="math">5{,}978</span> y la vida probable en 6. Las dos últimas están casi juntas porque el reparto es suave; la matemática queda más a la izquierda porque el descuento resta peso a los años lejanos.</figcaption></figure><figure class="fig fig-esquema" id="11-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Esquema de qué resultado sale de cuál. De la anualidad constante A y de N_k igual a N_(k−1) menos a_k sale que a_(k+1) es (1+i) por a_k. De ahí, a_k es N por (1+i) elevado a k−1 sobre s_n. Con la simetría del sorteo, la probabilidad de que un título salga en el año k es a_k sobre N. Por un lado se obtiene la vida media, igual a (1/i)(n/a_n − 1); por otro, como a_k por v elevado a k es constante, la vida matemática es (n+1)/2.">
+<defs><marker id="c11i-f-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+<rect x="40.0" y="20.0" width="250.0" height="60.0" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<text x="165.0" y="44.0" class="t t-s t-b" text-anchor="middle">Anualidad A constante</text>
+<text x="165.0" y="64.0" class="t t-s t-m" text-anchor="middle">A = F(i·N(k−1) + a_k)</text>
+<rect x="470.0" y="20.0" width="250.0" height="60.0" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<text x="595.0" y="44.0" class="t t-s t-b" text-anchor="middle">Los vivos bajan</text>
+<text x="595.0" y="64.0" class="t t-s t-m" text-anchor="middle">N(k) = N(k−1) − a_k</text>
+<rect x="255.0" y="120.0" width="250.0" height="60.0" rx="10" style="fill:var(--card);stroke:var(--warm);stroke-width:1.6"/>
+<text x="380.0" y="144.0" class="t t-s t-b" text-anchor="middle">a_(k+1) = (1 + i) a_k</text>
+<text x="380.0" y="164.0" class="t t-s t-m" text-anchor="middle">restando dos años seguidos</text>
+<rect x="255.0" y="215.0" width="250.0" height="60.0" rx="10" style="fill:var(--card);stroke:var(--warm);stroke-width:1.6"/>
+<text x="380.0" y="239.0" class="t t-s t-b" text-anchor="middle">a_k = N (1+i)^(k−1) / s_n</text>
+<text x="380.0" y="259.0" class="t t-s t-m" text-anchor="middle">Σ a_k = N fija el primer término</text>
+<rect x="30.0" y="310.0" width="210.0" height="58.0" rx="10" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+<text x="135.0" y="334.0" class="t t-s t-b" text-anchor="middle">P(K = k) = a_k / N</text>
+<text x="135.0" y="354.0" class="t t-s t-m" text-anchor="middle">simetría del sorteo</text>
+<rect x="300.0" y="310.0" width="210.0" height="58.0" rx="10" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+<text x="405.0" y="334.0" class="t t-s t-b" text-anchor="middle">Vida media</text>
+<text x="405.0" y="354.0" class="t t-s t-m" text-anchor="middle">(1/i)(n/a_n − 1) = 5,978</text>
+<rect x="540.0" y="310.0" width="200.0" height="58.0" rx="10" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+<text x="640.0" y="334.0" class="t t-s t-b" text-anchor="middle">Vida matemática</text>
+<text x="640.0" y="354.0" class="t t-s t-m" text-anchor="middle">a_k·v^k constante → (n+1)/2</text>
+<line x1="165.0" y1="80.0" x2="330.0" y2="120.0" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#c11i-f-muted)"/>
+<line x1="595.0" y1="80.0" x2="430.0" y2="120.0" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#c11i-f-muted)"/>
+<line x1="380.0" y1="180.0" x2="380.0" y2="215.0" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#c11i-f-muted)"/>
+<line x1="300.0" y1="275.0" x2="150.0" y2="310.0" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#c11i-f-muted)"/>
+<line x1="460.0" y1="275.0" x2="640.0" y2="310.0" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#c11i-f-muted)"/>
+<line x1="240.0" y1="339.0" x2="300.0" y2="339.0" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#c11i-f-muted)"/>
+</svg></div><figcaption><b>Qué sale de qué.</b> Anualidad constante y títulos vivos que bajan dan <span class="math">a_{k+1}=(1+i)a_k</span>; de ahí, <span class="math">a_k=N(1+i)^{k-1}/s_{\overline{n}|}</span>. Con la simetría del sorteo, <span class="math">P(K=k)=a_k/N</span>. De esa distribución salen la vida media, <span class="math">\tfrac1i(n/a_{\overline{n}|}-1)=5{,}978</span>, y la vida matemática, que vale <span class="math">(n+1)/2</span> porque <span class="math">a_kv^k</span> es constante.</figcaption></figure><div class="lab" id="11-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Vida probable, media y matemática: mira las tres sobre la distribución del año de reembolso y cuál de ellas depende de la tasa</h3></div><p class="hint">Elige cómo se reparte el reembolso (anualidad constante, capital igual, capital creciente 15 % o todo al final) y mueve la tasa <span class="math">i</span> y el plazo <span class="math">n</span>. Arriba, la distribución <span class="math">a_k/N</span> con las tres vidas marcadas; abajo, cada vida como función de la tasa de 0 % a 15 %. La lectura dice cuál se mueve con la tasa: con anualidad constante la que no depende es la matemática; con capital igual, la que no depende es la media.</p><style>
+[id="11-lab-3"] canvas{max-width:720px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Cómo se reparte el reembolso
+    <select id="f11c-d">
+      <option value="anu" selected>Anualidad constante (cupón i)</option>
+      <option value="igual">Capital igual cada año</option>
+      <option value="crec">Capital creciente 15 % al año</option>
+      <option value="final">Todo al final</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Tasa i = <output id="f11c-i-o"></output><input id="f11c-i" type="range" min="0" max="15" step="0.5" value="6"></label>
+  <label class="ctl">Plazo n = <output id="f11c-n-o"></output><input id="f11c-n" type="range" min="3" max="20" step="1" value="10"></label>
+</div>
+<canvas id="f11c-cv" role="img" aria-label="Arriba, las barras de la probabilidad de que un título se reembolse en cada año, con tres líneas verticales: la vida probable, la vida media y la vida matemática. Abajo, las tres vidas como función de la tasa de 0 % a 15 %, con un punto en la tasa elegida."></canvas>
+<p class="hint">La vida matemática pondera cada año por el factor de descuento v^k: es la vida media «a valor actual». Mira cuál de las tres líneas de abajo se mueve con la tasa según el reparto.</p>
+<div class="legend"><span><i style="background:var(--good)"></i>probable (mediana)</span><span><i style="background:var(--accent)"></i>media</span><span><i style="background:var(--warm)"></i>matemática</span></div>
+<div class="readout texto" id="f11c-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Diez mil emisiones con sorteo: la vida media de un título</h3></div><p>Vas a simular con NumPy 10 000 emisiones del empréstito de Banco Ejemplo, en cada una mezclar los 10 000 títulos y registrar el año en que sale el título número 0, para estimar su vida media y compararla con la fórmula cerrada. Trabaja en la carpeta <code>matematica-financiera</code> del <a href="01-interes-simple.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\matematica-financiera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/matematica-financiera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>emprestito_sorteo.py</code> dentro de <code>matematica-financiera</code>. <code>numpy_financial</code> usa la convención de signos de flujo de caja, en la que lo que se paga es negativo: por eso <code>npf.pmt</code> devuelve la anualidad con signo negativo y el programa la cambia de signo.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Empréstito por sorteo de Banco Ejemplo: cuadro de amortización y simulación de la vida de un título.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python emprestito_sorteo.py</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import numpy_financial as npf</span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln"></span>
+<span class="ln">N, C, i, n = 10_000, 1_000, 0.06, 10</span>
+<span class="ln"></span>
+<span class="ln"># numpy_financial usa la convención de signos de flujo de caja: lo que se paga es negativo.</span>
+<span class="ln">anualidad = -npf.pmt(i, n, N * C)           # pmt devuelve -1 358 679,58 porque el banco "paga"</span>
+<span class="ln">print(f"anualidad = {anualidad:,.2f}")</span>
+<span class="ln"></span>
+<span class="ln"># Cuadro teórico: títulos amortizados cada año</span>
+<span class="ln">vivos, teorico = float(N), []</span>
+<span class="ln">for k in range(1, n + 1):</span>
+<span class="ln">    interes = C * i * vivos</span>
+<span class="ln">    a_k = (anualidad - interes) / C</span>
+<span class="ln">    teorico.append(a_k)</span>
+<span class="ln">    vivos -= a_k</span>
+<span class="ln">teorico = np.array(teorico)</span>
+<span class="ln">print("teóricos:", np.round(teorico, 2), " suma =", round(teorico.sum(), 2))</span>
+<span class="ln"></span>
+<span class="ln"># Cuadro entero: redondeo del acumulado teórico</span>
+<span class="ln">acum = np.round(np.cumsum(teorico)).astype(int)</span>
+<span class="ln">entero = np.diff(np.concatenate(([0], acum)))</span>
+<span class="ln">print("enteros :", entero, " suma =", entero.sum())</span>
+<span class="ln"></span>
+<span class="ln"># Vida media del cuadro y fórmula cerrada</span>
+<span class="ln">anios = np.arange(1, n + 1)</span>
+<span class="ln">vida_cuadro = (anios * entero).sum() / N</span>
+<span class="ln">a_n = npf.pv(i, n, -1)                       # a_{n|} al 6 %</span>
+<span class="ln">vida_formula = (n / a_n - 1) / i</span>
+<span class="ln">print(f"vida media del cuadro = {vida_cuadro:.4f}   fórmula (1/i)(n/a_n - 1) = {vida_formula:.4f}")</span>
+<span class="ln"></span>
+<span class="ln"># Simulación: 10 000 emisiones; en cada una se mezclan los 10 000 títulos y el título número 0 cae en un año</span>
+<span class="ln">rng = np.random.default_rng(2026)</span>
+<span class="ln">anio_de_posicion = np.repeat(anios, entero)  # la posición j del sorteo recibe ese año</span>
+<span class="ln">M = 10_000</span>
+<span class="ln">anio_del_titulo = np.empty(M, dtype=int)</span>
+<span class="ln">for e in range(M):</span>
+<span class="ln">    orden = rng.permutation(N)               # orden de salida de los títulos</span>
+<span class="ln">    posicion_del_titulo0 = np.argmax(orden == 0)</span>
+<span class="ln">    anio_del_titulo[e] = anio_de_posicion[posicion_del_titulo0]</span>
+<span class="ln">print(f"vida media simulada ({M} emisiones) = {anio_del_titulo.mean():.4f} ± {anio_del_titulo.std() / np.sqrt(M):.4f}")</span>
+<span class="ln"></span>
+<span class="ln">frecuencia = np.bincount(anio_del_titulo, minlength=n + 1)[1:] / M</span>
+<span class="ln">print("frecuencia simulada:", np.round(frecuencia, 4))</span>
+<span class="ln">print("a_k / N            :", np.round(entero / N, 4))</span>
+<span class="ln"></span>
+<span class="ln">plt.figure(figsize=(7, 4))</span>
+<span class="ln">plt.bar(anios - 0.2, frecuencia, 0.4, label="simulación")</span>
+<span class="ln">plt.bar(anios + 0.2, entero / N, 0.4, label="a_k / N del cuadro")</span>
+<span class="ln">plt.xlabel("año de reembolso del título")</span>
+<span class="ln">plt.ylabel("probabilidad")</span>
+<span class="ln">plt.xticks(anios)</span>
+<span class="ln">plt.legend()</span>
+<span class="ln">plt.tight_layout()</span>
+<span class="ln">plt.savefig("emprestito_sorteo.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 61 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Ejecútalo (tarda unos segundos):</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python emprestito_sorteo.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Mira la terminal y la figura <code>emprestito_sorteo.png</code>.</span></li></ol><p><b>Qué observar:</b> el programa imprime la anualidad <code>1,358,679.58</code> y los títulos teóricos <code>758.68 804.2 852.45 …</code> que suman 10 000, y el cuadro entero <code>759 804 852 904 958 1015 1076 1141 1209 1282</code>. La vida media del cuadro, <span class="math">5{,}9780</span>, coincide con la fórmula <span class="math">(1/i)(n/a_{\overline{n}|}-1)</span>. La simulación da una vida media de <span class="math">5{,}95\pm0{,}03</span> (con la semilla 2026 salió <span class="math">5{,}9519\pm0{,}0284</span>), a menos de una desviación estándar del valor teórico, y las frecuencias simuladas <code>0.0766 0.0783 0.0851 …</code> siguen a <span class="math">a_k/N</span> (<code>0.0759 0.0804 0.0852 …</code>) con un error del orden de <span class="math">1/\sqrt{10\,000}=0{,}01</span>. Cambia la semilla y comprueba que la media baila alrededor de <span class="math">5{,}978</span>.</p></div><div class="ml"><b>En la práctica</b><p><b>El sorteo y la vida media hoy.</b> Los empréstitos por sorteo clásicos casi no existen, pero su mecánica sigue viva. Los <b>bonos con amortización programada</b> y los <b>fondos de amortización</b> (<i>sinking funds</i>) de la deuda municipal y corporativa reembolsan tramos de la emisión cada año, y cuando el tramo es parcial, el depósito central de valores y el agente de pagos eligen <b>qué títulos se reembolsan</b> por sorteo o a prorrata entre los tenedores. Los <b>bonos con premios</b> (<i>lottery bonds</i>, <i>premium bonds</i>) de algunos Estados no pagan interés y reparten un fondo de premios por sorteo, justo el caso de los lotes de este capítulo, con el premio esperado <span class="math">L/N</span> como interés equivalente. La <b>vida media ponderada</b> (<i>weighted average life</i>, WAL) es la medida estándar de cuánto dura una emisión que se amortiza por tramos, y la usan las agencias calificadoras y los sistemas de gestión de activos y pasivos (ALM, <i>asset-liability management</i>) para comparar emisiones: es la vida media de este capítulo, con el flujo de capital como reparto. En una hoja de cálculo, el cuadro entero es una columna de <code>REDONDEAR</code> aplicada al acumulado; en Python, <code>numpy.random.Generator.permutation</code> mezcla los títulos y <code>numpy_financial.pmt</code> da la anualidad. En un core bancario, el sorteo debe ser reproducible: se publica la semilla o se hace ante notario, para que cualquier auditor pueda repetirlo.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="mf11-ejr-1"><p class="enunciado-t"><b>Ejercicio 11.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Un empréstito de 5 000 títulos de 1 000 dólares a 8 años, con cupón del 5 % y anualidad constante. Calcula la anualidad, los títulos del primer sorteo y los del último.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">A=NF/a_{\overline{8}|0{,}05}</span> y <span class="math">a_1=N/s_{\overline{8}|0{,}05}</span>. El último es <span class="math">a_8=a_1(1{,}05)^7</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">a_{\overline{8}|0{,}05}=6{,}463213</span> y <span class="math">s_{\overline{8}|0{,}05}=9{,}549109</span>. La anualidad es <span class="math">5\,000\,000/6{,}463213=773\,609{,}07</span> dólares; el primer sorteo, <span class="math">5\,000/9{,}549109=523{,}61</span> títulos; el último, <span class="math">523{,}61\cdot1{,}05^7=736{,}77</span> títulos.</p></details><div class="ejercicio" id="mf11-ejr-2"><p class="enunciado-t"><b>Ejercicio 11.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>En el empréstito de Banco Ejemplo, ¿cuántos títulos están vivos al empezar el año 4 y qué interés paga el banco ese año?</p></div><details class="pista"><summary>Pista</summary><p>Los vivos al empezar el año 4 son <span class="math">N_3=N\,a_{\overline{7}|}/a_{\overline{10}|}</span>. El interés es <span class="math">0{,}06\cdot1\,000\cdot N_3</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">a_{\overline{7}|}=5{,}582381</span>, así que <span class="math">N_3=10\,000\cdot5{,}582381/7{,}360087=7\,584{,}67</span> títulos. El interés del año 4 es <span class="math">0{,}06\cdot1\,000\cdot7\,584{,}67=455\,080{,}06</span> dólares, y el capital que se reembolsa es <span class="math">1\,358\,679{,}58-455\,080{,}06=903\,599{,}52</span>, o sea <span class="math">903{,}60</span> títulos.</p></details><div class="ejercicio" id="mf11-ejr-3"><p class="enunciado-t"><b>Ejercicio 11.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que en un empréstito con amortización constante (<span class="math">a_k=N/n</span> para todo <span class="math">k</span>), la vida media es <span class="math">(n+1)/2</span> para cualquier tasa, y que la vida matemática, en cambio, depende de la tasa.</p></div><details class="pista"><summary>Pista</summary><p>La vida media es el promedio de <span class="math">1,\dots,n</span>. La matemática pesa cada <span class="math">k</span> por <span class="math">v^k</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\bar k=\frac1n\sum_{k=1}^nk=\frac{n+1}2</span>. La matemática es <span class="math">\tilde k=\sum kv^k\big/\sum v^k</span>. Con <span class="math">n=3</span> e <span class="math">i=0</span> vale <span class="math">2</span>; con <span class="math">i=50\,\%</span> (<span class="math">v=2/3</span>), <span class="math">\tilde k=\frac{2/3+2\cdot4/9+3\cdot8/27}{2/3+4/9+8/27}=\frac{(18+24+24)/27}{(18+12+8)/27}=\frac{66}{38}=1{,}737&lt;2</span>. Depende de la tasa y es menor que la media, como dice la <a class="ref" href="#mf11-orden">Proposición 11.11</a>.</p></details><div class="ejercicio" id="mf11-ejr-4"><p class="enunciado-t"><b>Ejercicio 11.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Verifica con los números de Banco Ejemplo que <span class="math">\sum_ka_kv^k</span> es constante, con <span class="math">a_k=758{,}68\cdot1{,}06^{k-1}</span> y <span class="math">v=1/1{,}06</span>. ¿Cuánto vale esa constante <span class="math">a_1v</span>?</p></div><details class="pista"><summary>Pista</summary><p><span class="math">a_kv^k=a_1\cdot1{,}06^{k-1}\cdot1{,}06^{-k}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">a_kv^k=a_1/1{,}06=758{,}68/1{,}06\approx715{,}74</span> para cada <span class="math">k=1,\dots,10</span>: por ejemplo, <span class="math">a_{10}v^{10}=1\,281{,}77/1{,}790848=715{,}74</span>. Los diez términos son iguales (suman <span class="math">7\,157{,}4</span>), así que la ponderación por valor actual da el mismo peso a cada año y <span class="math">\tilde k=5{,}5</span>.</p></details><div class="ejercicio" id="mf11-ejr-5"><p class="enunciado-t"><b>Ejercicio 11.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Un empréstito con lotes de 20 000 títulos reparte un fondo de 120 000 dólares al año durante 6 años. ¿Cuál es el premio esperado de un título cada año y en total? ¿Cuánto vale ese premio esperado, hoy, para un comprador que exige 5 %?</p></div><details class="pista"><summary>Pista</summary><p>Aplica la <a class="ref" href="#mf11-premio">Proposición 11.2</a> y <span class="math">a_{\overline{6}|0{,}05}=5{,}075692</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Cada año, <span class="math">120\,000/20\,000=6</span> dólares; en 6 años, 36 dólares. Su valor actual es <span class="math">6\,a_{\overline{6}|0{,}05}=6\cdot5{,}075692=30{,}45</span> dólares por título.</p></details><div class="ejercicio" id="mf11-ejr-6"><p class="enunciado-t"><b>Ejercicio 11.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Emilia tiene 10 títulos del empréstito de Banco Ejemplo. Calcula la probabilidad de que <b>ninguno</b> de sus diez títulos salga en los dos primeros sorteos, con la aproximación binomial.</p></div><details class="pista"><summary>Pista</summary><p>Cada título evita los dos primeros sorteos con probabilidad <span class="math">1-(a_1+a_2)/N</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(a_1+a_2)/N=1\,562{,}88/10\,000=0{,}156288</span> y <span class="math">(1-0{,}156288)^{10}=0{,}8437^{10}=0{,}1828</span> (la binomial aproxima a la hipergeométrica porque son solo 10 de 10 000). Hay 18 % de probabilidad de que ninguno de sus títulos salga en los dos primeros años.</p></details><div class="ejercicio" id="mf11-ejr-7"><p class="enunciado-t"><b>Ejercicio 11.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que en un empréstito con anualidad constante la vida media <span class="math">\bar k</span> crece con la tasa <span class="math">i</span> y que tiende a <span class="math">(n+1)/2</span> cuando <span class="math">i\to0</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para el límite, desarrolla <span class="math">a_{\overline{n}|}</span> en potencias de <span class="math">i</span>: <span class="math">a_{\overline{n}|}=n-\frac{n(n+1)}2\,i+\dots</span> Para el crecimiento, observa que <span class="math">a_k/N</span> pasa de uniforme a más cargado en los últimos años cuando <span class="math">i</span> sube.</p></details><details class="solucion"><summary>Solución</summary><p>Con <span class="math">a_k/N=q^{k-1}/s_{\overline{n}|}</span>, la razón <span class="math">p_{k+1}/p_k=q</span> crece con <span class="math">q</span>, así que la ley de <span class="math">K</span> con <span class="math">q'&gt;q</span> domina a la de <span class="math">q</span> en razón de verosimilitudes monótona, y la esperanza de una función creciente (<span class="math">k</span>) es mayor. Para el límite: <span class="math">a_{\overline{n}|}=\sum_{k=1}^n(1+i)^{-k}=n-i\sum k+O(i^2)=n-\frac{n(n+1)}2i+O(i^2)</span>, así que <span class="math">\dfrac n{a_{\overline{n}|}}=1+\frac{n+1}2i+O(i^2)</span> y <span class="math">\bar k=\dfrac1i\Bigl(\dfrac n{a_{\overline{n}|}}-1\Bigr)\to\dfrac{n+1}2</span>.</p></details><div class="ejercicio" id="mf11-ejr-8"><p class="enunciado-t"><b>Ejercicio 11.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Si el empréstito reembolsa con <b>prima de reembolso</b> <span class="math">p</span> (<i>redemption premium</i>: cada título sorteado recibe <span class="math">F(1+p)</span> en vez de <span class="math">F</span>), con cupón <span class="math">i</span> y anualidad constante, ¿qué recurrencia cumplen los <span class="math">a_k</span>?</p></div><details class="pista"><summary>Pista</summary><p>Repite la resta de dos anualidades consecutivas del teorema, pero con el reembolso <span class="math">F(1+p)\,a_k</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">A=iF\,N_{k-1}+F(1+p)a_k=iF\,N_k+F(1+p)a_{k+1}</span>, y <span class="math">N_k-N_{k-1}=-a_k</span> da <span class="math">(1+p)(a_{k+1}-a_k)=i\,a_k</span>, o sea <span class="math">a_{k+1}=\bigl(1+\dfrac i{1+p}\bigr)a_k</span>. Con prima, los <span class="math">a_k</span> crecen a una tasa menor que el cupón.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi cuadro de títulos</h3></div><div class="code-copia"><pre><code>Te voy a pasar el cuadro de amortización de un empréstito con anualidad constante, con $N$ títulos, valor $F$, cupón $i$ y $n$ años. Revisa que los títulos del año siguiente sean $(1+i)$ veces los del año anterior, que sumen $N$ y que el interés de cada año sea $iF$ por los títulos vivos al empezar el año. Señala el primer error sin darme el cuadro correcto.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Otra vida, otra tasa</h3></div><div class="code-copia"><pre><code>Dame cuatro empréstitos distintos (anualidad constante, capital igual, capital creciente y reembolso único) y para cada uno pídeme que calcule a mano las tres vidas con una tasa que tú elijas. Corrígeme con la fórmula $\bar k$ y con la ponderación por $v^k$ cuando me equivoque, y dime cuál de las tres vidas no se movió con la tasa.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un empréstito por sorteo devuelve la deuda en tramos de títulos, y con anualidad constante los títulos reembolsados crecen a la tasa del cupón: <span class="math">a_k=a_1(1+i)^{k-1}</span>, con <span class="math">a_1=N/s_{\overline{n}|}</span>. El año en que sale un título dado es aleatorio, con probabilidad <span class="math">a_k/N</span> en cada año, y se resume con tres números: la vida probable, la mediana; la vida media, <span class="math">\frac1i(n/a_{\overline{n}|}-1)</span>; y la vida matemática, ponderada por valor actual, que con anualidad constante vale <span class="math">(n+1)/2</span> sin importar la tasa. <b>En un empréstito por sorteo, el plazo de cada título es aleatorio y sus vidas probable, media y matemática lo resumen.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué distingue un empréstito seriado de uno de sorteo de títulos?</summary><p>En el seriado se agrupan los títulos en series y cada año se reembolsa una serie completa; en el de sorteo de títulos se extraen números individuales.</p></details><details><summary>¿Cuánto vale el premio esperado por título y año en un empréstito con lotes de fondo <span class="math">L</span> y <span class="math">N</span> títulos?</summary><p><span class="math">L/N</span>, el mismo todos los años aunque bajen los títulos vivos.</p></details><details><summary>¿Qué cumplen los títulos amortizados con anualidad constante?</summary><p>Crecen a la tasa del cupón: <span class="math">a_{k+1}=(1+i)\,a_k</span>, con <span class="math">a_1=N/s_{\overline{n}|}</span>.</p></details><details><summary>¿Qué probabilidad tiene un título de salir en el sorteo <span class="math">k</span>?</summary><p><span class="math">a_k/N</span>, y la condicional de salir sabiendo que sigue vivo es <span class="math">a_k/N_{k-1}</span>.</p></details><details><summary>¿Por qué la vida matemática vale <span class="math">(n+1)/2</span> con anualidad constante?</summary><p>Porque <span class="math">a_kv^k</span> es constante, así que la ponderación por valor actual da pesos iguales.</p></details><details><summary>¿Cuál es la vida probable del empréstito de Banco Ejemplo?</summary><p>6 años: el año 5 acumula <span class="math">4\,276{,}75</span> títulos y el 6, <span class="math">5\,292{,}03</span>, que pasa la mitad de la emisión.</p></details><details><summary>¿Por qué un cuadro real no tiene anualidad exactamente constante?</summary><p>Porque los títulos son enteros: el redondeo hace que el interés, calculado sobre los vivos reales, varíe unos dólares.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué son los <i>premium bonds</i> de algunos Estados y cómo se determina la «tasa» de su fondo de premios?<small>Pista: busca «premium bonds prize fund rate monthly draw».</small></li><li>¿En qué se diferencia la vida media ponderada (WAL) de la duración cuando los deudores pueden prepagar, y qué es un modelo de prepago, con su tasa de prepago condicional (<i>conditional prepayment rate</i>)?<small>Pista: busca «WAL versus duration prepayment CPR PSA mortgage-backed».</small></li><li>¿Cómo se puede auditar un sorteo cuya semilla es pública: qué fuentes de azar verificables evitan que alguien escoja la semilla a su favor?<small>Pista: busca «verifiable randomness public beacon lottery audit seed».</small></li><li>¿Qué es el algoritmo de Fisher-Yates y por qué sirve para sortear sin sesgo?<small>Pista: busca «Fisher-Yates shuffle uniform permutation».</small></li><li>¿Qué diferencia hay entre un <i>sinking fund</i> obligatorio y uno opcional, y cómo cambia lo que gana o pierde el tenedor?<small>Pista: busca «mandatory vs optional sinking fund provision bond indenture».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Premium_Bond" target="_blank" rel="noopener">Premium Bond <small>el bono del Estado británico que paga premios por sorteo en vez de intereses, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Lottery_bond" target="_blank" rel="noopener">Lottery bond <small>bonos que combinan reembolso y premios por sorteo, y su historia, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Sinking_fund" target="_blank" rel="noopener">Sinking fund <small>el fondo de amortización que reembolsa una emisión por tramos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Weighted-average_life" target="_blank" rel="noopener">Weighted-average life <small>la vida media de una emisión que se amortiza por tramos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle" target="_blank" rel="noopener">Fisher–Yates shuffle <small>el algoritmo para mezclar sin sesgo, en inglés</small></a><a class="vid" href="https://numpy.org/numpy-financial/latest/" target="_blank" rel="noopener">numpy-financial <small>las funciones <code>pmt</code>, <code>pv</code> y <code>fv</code> de la práctica, en inglés</small></a><a class="vid" href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.permutation.html" target="_blank" rel="noopener">numpy.random.Generator.permutation <small>la mezcla que hace el sorteo, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot}=window.Lab;
+  const fx=(v,d)=>{let s=v.toFixed(d);if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return s.replace('.',',').replace('-','−');};
+  const miles=(v,d)=>{const s=Math.abs(v).toFixed(d||0).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0?'−':'')+s.join(',');};
+  const N=10000,n=10,C=1000;
+  const cv=()=>+$('#f11d-c').value/100,Lv=()=>+$('#f11d-l').value,rv=()=>+$('#f11d-r').value/100;
+  function plan(c){const q=1+c;let s=0;for(let k=0;k<n;k++)s+=Math.pow(q,k);return Array.from({length:n},(_,k)=>N/s*Math.pow(q,k));}
+  function precio(c,L,r){
+    const ak=plan(c);let vivos=N,P=0;
+    for(let k=1;k<=n;k++){const f=c*C*vivos/N+C*ak[k-1]/N+L/N;P+=f/Math.pow(1+r,k);vivos-=ak[k-1];}
+    return P;
+  }
+  function rendimiento(c,L,precioDado){
+    let lo=0.0001,hi=0.5;
+    if(precio(c,L,lo)<precioDado)return NaN;
+    for(let j=0;j<80;j++){const m=(lo+hi)/2;precio(c,L,m)>precioDado?lo=m:hi=m;}
+    return (lo+hi)/2;
+  }
+  const dibujar=canvasWidget($('#f11d-cv'),w=>w<520?0.85:0.5,(ctx,w,h)=>{
+    const c=cv(),L=Lv(),r=rv();
+    const F=frame(ctx,w,h,{x0:0.02,x1:0.10,y0:750,y1:1300,sx:0.01,sy:100,etiqueta:v=>v<1?fx(v*100,0)+' %':String(Math.round(v))});
+    const f=(cc,LL)=>x=>precio(cc,LL,x);
+    window.Lab.curve(ctx,F,f(c,0),tok('--muted'),2,[5,4]);
+    window.Lab.curve(ctx,F,f(c,L),tok('--accent'),2.8);
+    ctx.strokeStyle=tok('--warm');ctx.lineWidth=1.6;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(F.p.l,F.Y(1000));ctx.lineTo(F.p.l+F.pw,F.Y(1000));ctx.stroke();ctx.setLineDash([]);
+    dot(ctx,F.X(r),F.Y(precio(c,L,r)),tok('--accent'),6);
+    const y=rendimiento(c,L,1000);if(isFinite(y)&&y>=0.02&&y<=0.10)dot(ctx,F.X(y),F.Y(1000),tok('--warm'),5);
+  });
+  function leer(){
+    const c=cv(),L=Lv(),r=rv();$('#f11d-c-o').textContent=fx(c*100,1)+' %';$('#f11d-l-o').textContent='US$ '+miles(L);$('#f11d-r-o').textContent=fx(r*100,1)+' %';
+    const P=precio(c,L,r),P0=precio(c,0,r),y=rendimiento(c,L,1000),y0=rendimiento(c,0,1000);
+    let h='<span class="big">Precio de emisión para un rendimiento de '+fx(r*100,1)+' %: US$ '+fx(P,2)+' por título de 1 000</span>';
+    h+='<span>Sin lotes, el mismo cupón valdría US$ '+fx(P0,2)+'; los lotes aportan US$ '+fx(P-P0,2)+' al precio ('+fx(L/N,2)+' esperados por título cada año).</span>';
+    h+='<span>Rendimiento de quien compra a la par (1 000): '+fx(y*100,4)+' % con lotes, '+fx(y0*100,4)+' % sin lotes.</span>';
+    if(Math.abs(c-0.04)<1e-9&&L===50000&&Math.abs(r-0.06)<1e-9)h+='<span class="ok">Empréstito con lotes de Banco Ejemplo: cupón 4 %, fondo de 50 000 al año (10 premios de 5 000): precio 944,23 al 6 %; a la par rinde 4,8066 %.</span>';
+    if(P<1000)h+='<span class="warn">El precio queda bajo la par: para vender a 1 000 hay que subir el cupón o el fondo de lotes.</span>';
+    else h+='<span class="ok">El precio llega a la par o la supera: el emisor puede colocar a 1 000.</span>';
+    $('#f11d-out').innerHTML=h;dibujar();
+  }
+  ['c','l','r'].forEach(k=>$('#f11d-'+k).addEventListener('input',leer));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame}=window.Lab;
+  const fx=(v,d)=>{let s=v.toFixed(d);if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return s.replace('.',',').replace('-','−');};
+  const miles=(v,d)=>{const s=Math.abs(v).toFixed(d||0).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0?'−':'')+s.join(',');};
+  const C=1000,I=0.06;
+  const a10=(1-Math.pow(1+I,-10))/I;
+  const Nv=()=>+$('#f11b-n').value,Av=()=>+$('#f11b-a').value,Rv=()=>$('#f11b-r').value;
+  function anualidadPlazo(N,n){return N*C/((1-Math.pow(1+I,-n))/I);}
+  function ajustarRango(){
+    const N=Nv();const a=$('#f11b-a');a.min=(N*C*I*1.03).toFixed(2);a.max=(N*C*0.30).toFixed(2);
+  }
+  function calcular(){
+    const N=Nv(),A=Av(),metodo=Rv();
+    // cuadro teórico
+    const teo=[];let out=N,cum=[];
+    for(let k=1;k<=40&&out>0.01;k++){
+      const int=C*I*out;let a=(A-int)/C;
+      if(a<=0){return {error:true};}
+      const ultimo=a>=out-0.01;if(ultimo)a=out;
+      teo.push({k,vivos:out,int,a,pago:int+a*C});out-=a;
+      if(ultimo)break;
+    }
+    if(out>0.01)return {error:true};
+    const n=teo.length;
+    // cuadro entero
+    const fila=[];let vivos=N,acumT=0,acumE=0,carry=0;
+    for(let k=1;k<=n;k++){
+      const t=teo[k-1];acumT+=t.a;let e;
+      const int=C*I*vivos;
+      if(k===n)e=vivos;
+      else if(metodo==='acum'){const nuevo=Math.round(acumT);e=Math.min(vivos,nuevo-acumE);}
+      else if(metodo==='anio'){e=Math.min(vivos,Math.round(t.a));}
+      else{const disp=A-int+carry;e=Math.min(vivos,Math.max(0,Math.floor(disp/C+1e-9)));}
+      let pago=int+e*C,rest=0;
+      if(metodo==='resto'){const disp=A-int+carry;rest=disp-e*C;carry=rest;pago=A;if(k===n){pago=int+e*C;}}
+      fila.push({k,vivos,int,teo:t.a,e,pago,rest});
+      vivos-=e;acumE+=e;
+    }
+    // el método de la parte entera puede dejar títulos vivos: se sortean en el último año
+    return {teo,fila,n,sobrante:vivos};
+  }
+  let datos=null;
+  const dibujar=canvasWidget($('#f11b-cv'),w=>w<520?1.0:0.62,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!datos||datos.error)return;
+    const {fila,n}=datos;const h1=Math.round(h*0.6);
+    let ymax=0;fila.forEach(r=>ymax=Math.max(ymax,r.teo,r.e));ymax*=1.12;
+    const fmt=v=>v>=1000?String(Math.round(v/100)/10).replace('.',',')+' k':String(Math.round(v));
+    const F=frame(ctx,w,h1,{x0:0,x1:n+1,y0:0,y1:ymax,sx:Math.max(1,Math.ceil(n/12)),etiqueta:fmt});
+    fila.forEach(r=>{const x0=F.X(r.k-0.34),x1=F.X(r.k+0.34);
+      ctx.fillStyle=tok('--accent');ctx.globalAlpha=0.65;ctx.fillRect(x0,F.Y(r.e),x1-x0,F.Y(0)-F.Y(r.e));ctx.globalAlpha=1;
+      ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.6;ctx.strokeRect(x0+0.5,F.Y(r.teo),x1-x0-1,F.Y(0)-F.Y(r.teo));});
+    ctx.save();ctx.translate(0,h1+10);
+    const dif=fila.map(r=>r.pago-(r.k===n?r.pago:Av()));
+    let dm=1;dif.forEach(d=>dm=Math.max(dm,Math.abs(d)));
+    const F2=frame(ctx,w,h-h1-10,{x0:0,x1:n+1,y0:-dm*1.15,y1:dm*1.15,sx:Math.max(1,Math.ceil(n/12)),etiqueta:v=>Math.abs(v)>=1000?fx(v/1000,1)+' k':String(Math.round(v))});
+    fila.forEach((r,j)=>{if(r.k===n)return;const d=dif[j];ctx.fillStyle=tok('--warm');ctx.globalAlpha=0.8;const x0=F2.X(r.k-0.34),x1=F2.X(r.k+0.34);ctx.fillRect(x0,Math.min(F2.Y(0),F2.Y(d)),x1-x0,Math.abs(F2.Y(d)-F2.Y(0)));ctx.globalAlpha=1;});
+    ctx.restore();
+  });
+  function leer(){
+    const N=Nv(),A=Av();$('#f11b-n-o').textContent=miles(N);$('#f11b-a-o').textContent='US$ '+miles(A,2);
+    datos=calcular();
+    const tab=$('#f11b-tab'),out=$('#f11b-out');
+    if(datos.error){tab.innerHTML='';out.innerHTML='<span class="warn">Con esa anualidad el interés del primer año se come todo: la anualidad debe superar 600 dólares por cada 10 títulos de 1 000 al 6 %.</span>';dibujar();return;}
+    const {fila,n,sobrante}=datos;
+    let h='<table><thead><tr><th>Año</th><th>Vivos</th><th>Interés</th><th>Teóricos</th><th>Sorteados</th><th>Pago real</th><th>Real − A</th></tr></thead><tbody>';
+    let sumE=0;
+    fila.forEach(r=>{sumE+=r.e;const d=r.pago-A;h+='<tr><td>'+r.k+'</td><td>'+miles(r.vivos)+'</td><td>'+miles(r.int,2)+'</td><td>'+miles(r.teo,2)+'</td><td>'+miles(r.e)+'</td><td>'+miles(r.pago,2)+'</td><td class="dif">'+(r.k===n?'(último)':(d>=0?'+':'−')+miles(Math.abs(d),2))+'</td></tr>';});
+    h+='</tbody></table>';tab.innerHTML=h;
+    const pri=fila[0];
+    let s='<span class="big">Primer año: '+fx(pri.teo,2)+' títulos teóricos, '+miles(pri.e)+' sorteados · duración del plan: '+n+' años</span>';
+    s+='<span>Se sortean '+miles(sumE)+' títulos en total de '+miles(N)+'. La anualidad real se aparta de A hasta US$ '+miles(Math.max(0,...fila.slice(0,n-1).map(r=>Math.abs(r.pago-A))),2)+' en los años intermedios; el último año paga US$ '+miles(fila[n-1].pago,2)+'.</span>';
+    if(Math.abs(N-10000)<1&&Math.abs(A-1358679.58)<0.006&&Rv()==='acum')s+='<span class="ok">Es el empréstito de Banco Ejemplo: 758,68; 804,20; 852,45… títulos teóricos, y 759; 804; 852… enteros.</span>';
+    if(Rv()==='resto')s+='<span>Con la parte entera, el dinero que no alcanza para un título más se guarda como remanente y se suma al año siguiente: la anualidad pagada es A cada año.</span>';
+    out.innerHTML=s;dibujar();
+  }
+  $('#f11b-n').addEventListener('input',()=>{const N=Nv();ajustarRango();$('#f11b-a').value=(Math.round(anualidadPlazo(N,10)*100)/100).toFixed(2);$('#f11b-p').value='0';leer();});
+  $('#f11b-a').addEventListener('input',()=>{$('#f11b-p').value='0';leer();});
+  $('#f11b-r').addEventListener('change',leer);
+  $('#f11b-p').addEventListener('change',()=>{const p=+$('#f11b-p').value;if(p){$('#f11b-a').value=(Math.round(anualidadPlazo(Nv(),p)*100)/100).toFixed(2);}leer();});
+  ajustarRango();$('#f11b-a').value='1358679.58';leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const fx=(v,d)=>{let s=v.toFixed(d);if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return s.replace('.',',').replace('-','−');};
+  const miles=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  const N=10000;let semilla=2026,cache=null,ck='';
+  const iv=()=>+$('#f11a-i').value/100,nv=()=>+$('#f11a-n').value,mv=()=>+$('#f11a-m').value;
+  function plan(i,n){const q=1+i;let s=0;for(let k=0;k<n;k++)s+=Math.pow(q,k);const a=[];for(let k=0;k<n;k++)a.push(N/s*Math.pow(q,k));return a;}
+  function simular(){
+    const i=iv(),n=nv(),m=mv(),ak=plan(i,n),R=mulberry32(semilla);
+    const cnt=new Array(n).fill(0),primeras=[];
+    for(let e=0;e<m;e++){
+      let vivos=N,K=n;
+      for(let k=1;k<=n;k++){
+        if(R()<ak[k-1]/vivos){K=k;break;}
+        vivos-=ak[k-1];
+      }
+      cnt[K-1]++;if(e<10)primeras.push(K);
+    }
+    cache={cnt,primeras,ak,m,n,i};ck=[i,n,m,semilla].join('|');
+  }
+  const dibujar=canvasWidget($('#f11a-cv'),w=>w<520?0.8:0.5,(ctx,w,h)=>{
+    if(!cache||ck!==[iv(),nv(),mv(),semilla].join('|'))simular();
+    const {cnt,ak,m,n}=cache;
+    let ymax=0;for(let k=0;k<n;k++)ymax=Math.max(ymax,ak[k]/N,cnt[k]/m);ymax*=1.15;
+    const F=frame(ctx,w,h,{x0:0,x1:n+1,y0:0,y1:ymax,sx:1,etiqueta:v=>v>=1&&Number.isInteger(v)?String(v):(v===0?'0':fx(v*100,0)+' %')});
+    ctx.fillStyle=tok('--accent');ctx.globalAlpha=0.65;
+    for(let k=1;k<=n;k++){const y=cnt[k-1]/m;ctx.fillRect(F.X(k-0.32),F.Y(y),F.X(k+0.32)-F.X(k-0.32),F.Y(0)-F.Y(y));}
+    ctx.globalAlpha=1;
+    for(let k=1;k<=n;k++)dot(ctx,F.X(k),F.Y(ak[k-1]/N),tok('--warm'),5);
+    let EK=0;for(let k=1;k<=n;k++)EK+=k*ak[k-1]/N;
+    ctx.strokeStyle=tok('--good');ctx.setLineDash([5,4]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(F.X(EK),F.p.t);ctx.lineTo(F.X(EK),F.p.t+F.ph);ctx.stroke();ctx.setLineDash([]);
+    ctx.font='600 12px '+tok('--f-body');ctx.fillStyle=tok('--good');ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('vida media '+fx(EK,3),F.X(EK)+5,F.p.t+3);
+  });
+  function leer(){
+    const i=iv(),n=nv(),m=mv();$('#f11a-i-o').textContent=fx(i*100,1)+' %';$('#f11a-n-o').textContent=n+' años';$('#f11a-m-o').textContent=miles(m);
+    if(!cache||ck!==[i,n,m,semilla].join('|'))simular();
+    const {cnt,ak,primeras}=cache;
+    let EK=0,sim=0,E2=0;for(let k=1;k<=n;k++){EK+=k*ak[k-1]/N;E2+=k*k*ak[k-1]/N;sim+=k*cnt[k-1]/m;}const dt=Math.sqrt(Math.max(E2-EK*EK,0));
+    let h='<span class="big">Vida media teórica '+fx(EK,3)+' años · simulada '+fx(sim,3)+' años</span>';
+    h+='<span>Primer sorteo: '+fx(ak[0],2)+' títulos teóricos, probabilidad '+fx(ak[0]/N*100,2)+' % · simulada '+fx(cnt[0]/m*100,2)+' %. Último año: teórica '+fx(ak[n-1]/N*100,2)+' % · simulada '+fx(cnt[n-1]/m*100,2)+' %.</span>';
+    h+='<span>Las primeras diez emisiones, el año en que salió tu título: '+primeras.join(', ')+'. Semilla '+semilla+'.</span>';
+    const mejor=Math.abs(sim-EK)<2.5*dt/Math.sqrt(m);
+    h+=mejor?'<span class="ok">La simulación sigue a la teoría: con más emisiones el error baja como 1 sobre la raíz de M.</span>':'<span class="warn">Pocas emisiones: la frecuencia todavía se aleja de la teoría; sube M o cambia la semilla.</span>';
+    $('#f11a-out').innerHTML=h;dibujar();
+  }
+  ['i','n','m'].forEach(k=>$('#f11a-'+k).addEventListener('input',leer));
+  $('#f11a-sem').addEventListener('click',()=>{semilla=(semilla*48271)%2147483647;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot}=window.Lab;
+  const fx=(v,d)=>{let s=v.toFixed(d);if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return s.replace('.',',').replace('-','−');};
+  const dv=()=>$('#f11c-d').value,iv=()=>+$('#f11c-i').value/100,nv=()=>+$('#f11c-n').value;
+  function pesos(d,i,n){
+    const p=[];
+    if(d==='anu'){for(let k=0;k<n;k++)p.push(Math.pow(1+i,k));}
+    else if(d==='igual'){for(let k=0;k<n;k++)p.push(1);}
+    else if(d==='crec'){for(let k=0;k<n;k++)p.push(Math.pow(1.15,k));}
+    else{for(let k=0;k<n;k++)p.push(k===n-1?1:0);}
+    const s=p.reduce((a,b)=>a+b,0);return p.map(x=>x/s);
+  }
+  function vidas(d,i,n){
+    const p=pesos(d,i,n);let media=0,cum=0,probable=n,hallada=false;
+    p.forEach((x,k)=>{media+=(k+1)*x;cum+=x;if(!hallada&&cum>=0.5-1e-9){probable=k+1;hallada=true;}});
+    const v=1/(1+i);let num=0,den=0;p.forEach((x,k)=>{const w=x*Math.pow(v,k+1);num+=(k+1)*w;den+=w;});
+    return {p,probable,media,mate:num/den};
+  }
+  const dibujar=canvasWidget($('#f11c-cv'),w=>w<520?1.1:0.75,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const d=dv(),i=iv(),n=nv(),V=vidas(d,i,n);const h1=Math.round(h*0.52);
+    const ymax=Math.max(...V.p)*1.2;
+    const F=frame(ctx,w,h1,{x0:0,x1:n+1,y0:0,y1:ymax,sx:Math.max(1,Math.ceil(n/12)),etiqueta:v=>v===0?'0':(v>=1&&Number.isInteger(v)?String(v):fx(v*100,0)+' %')});
+    ctx.fillStyle=tok('--accent');ctx.globalAlpha=0.35;
+    V.p.forEach((x,k)=>{ctx.fillRect(F.X(k+1-0.36),F.Y(x),F.X(k+1+0.36)-F.X(k+1-0.36),F.Y(0)-F.Y(x));});ctx.globalAlpha=1;
+    const marca=(v,col,txt,dy)=>{ctx.strokeStyle=tok(col);ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(F.X(v),F.p.t);ctx.lineTo(F.X(v),F.p.t+F.ph);ctx.stroke();ctx.setLineDash([]);ctx.font='600 11px '+tok('--f-body');ctx.fillStyle=tok(col);ctx.textAlign=v>n*0.6?'right':'left';ctx.textBaseline='top';ctx.fillText(txt,F.X(v)+(v>n*0.6?-4:4),F.p.t+dy);};
+    marca(V.probable,'--good','probable '+V.probable,2);marca(V.media,'--accent','media '+fx(V.media,3),16);marca(V.mate,'--warm','matemática '+fx(V.mate,3),30);
+    ctx.save();ctx.translate(0,h1+10);
+    const F2=frame(ctx,w,h-h1-10,{x0:0,x1:15,y0:0,y1:n+1,sx:3,etiqueta:v=>Math.abs(v)<100?String(Math.round(v*10)/10).replace('.',','):String(v)});
+    const pr=[],me=[],ma=[];
+    const N=60;for(let k=0;k<=N;k++){const t=15*k/N,Vv=vidas(d,t/100,n);pr.push([t,Vv.probable]);me.push([t,Vv.media]);ma.push([t,Vv.mate]);}
+    const trazo=(pts,col,lw)=>{ctx.strokeStyle=tok(col);ctx.lineWidth=lw;ctx.beginPath();pts.forEach(([t,y],j)=>{const px=F2.X(t),py=F2.Y(y);j?ctx.lineTo(px,py):ctx.moveTo(px,py);});ctx.stroke();};
+    trazo(pr,'--good',2);trazo(me,'--accent',2.6);trazo(ma,'--warm',2.6);
+    dot(ctx,F2.X(i*100),F2.Y(V.probable),tok('--good'),4);dot(ctx,F2.X(i*100),F2.Y(V.media),tok('--accent'),5);dot(ctx,F2.X(i*100),F2.Y(V.mate),tok('--warm'),5);
+    ctx.font='600 11px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='top';ctx.fillText('años de vida contra la tasa i (%)',F2.p.l+F2.pw-4,F2.p.t+2);
+    ctx.restore();
+  });
+  function leer(){
+    const d=dv(),i=iv(),n=nv();$('#f11c-i-o').textContent=fx(i*100,1)+' %';$('#f11c-n-o').textContent=n+' años';
+    const V=vidas(d,i,n);
+    let h='<span class="big">Probable '+V.probable+' años · media '+fx(V.media,3)+' años · matemática '+fx(V.mate,3)+' años</span>';
+    const V0=vidas(d,0,n),V15=vidas(d,0.15,n);
+    const dm=Math.abs(V15.media-V0.media),dq=Math.abs(V15.mate-V0.mate);
+    let cual=[];if(dm>0.005)cual.push('la media');if(dq>0.005)cual.push('la matemática');if(V0.probable!==V15.probable)cual.push('la probable');
+    h+='<span>De 0 % a 15 %, cambian: '+(cual.length?cual.join(' y '):'ninguna de las tres')+'. La media se mueve '+fx(dm,3)+' años; la matemática, '+fx(dq,3)+' años.</span>';
+    if(d==='anu')h+='<span>Con anualidad constante, a_k·v^k no cambia de un año a otro, así que la vida matemática vale (n + 1)/2 = '+fx((n+1)/2,3)+' para cualquier tasa. Lo que se mueve con la tasa es la vida media, porque la tasa cambia el reparto.</span>';
+    if(d==='igual')h+='<span>Con capital igual, la vida media es (n + 1)/2 sin importar la tasa, y la que depende de la tasa es la matemática: el descuento resta peso a los años lejanos.</span>';
+    if(d==='final')h+='<span>Todo se reembolsa en el año '+n+': las tres vidas valen '+n+' y no dependen de la tasa.</span>';
+    if(d==='crec')h+='<span>Con capital creciente la vida media no depende de la tasa (el reparto es fijo) pero la matemática sí.</span>';
+    if(d==='anu'&&Math.abs(i-0.06)<1e-9&&n===10)h+='<span class="ok">Es el empréstito de Banco Ejemplo: vida probable 6, media 5,978 y matemática 5,5.</span>';
+    $('#f11c-out').innerHTML=h;dibujar();
+  }
+  $('#f11c-d').addEventListener('change',leer);['i','n'].forEach(k=>$('#f11c-'+k).addEventListener('input',leer));
+  leer();
+})();
+</script>
+</body>
+</html>

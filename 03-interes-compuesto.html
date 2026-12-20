@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Interés compuesto · Matemática financiera · Matemática financiera</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática del valor del dinero en el tiempo: interés y descuento simple, compuesto y continuo, la fuerza de interés, rentas ciertas constantes, fraccionadas, variables y continuas, amortización, bonos y empréstitos, duración e inmunización, títulos de capitalización y el cálculo de la tasa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="interes-compuesto">
+<header class="topbar"><a class="brand" href="index.html">Matemática <b>financiera</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 03 DE 14</span><h1>Interés compuesto: tasas efectivas y nominales</h1><p class="lede">Emilia Tobar tiene 10 000 dólares ahorrados y tres bancos le ofrecen tasas que no se pueden comparar a simple vista: 5,8 % «nominal mensual», 5,9 % «nominal trimestral» y 6 % anual. Detrás de las tres hay una sola idea: el interés ganado se suma al capital y empieza a ganar interés él también. Este capítulo la convierte en una función, $a(t)=(1+i)^t$, y demuestra que es la única función de acumulación continua (o monótona) que cumple $a(s+t)=a(s)\,a(t)$: reinvertir en cualquier fecha no cambia el resultado. De ahí salen la tasa efectiva y la nominal convertible $m$ veces, la fórmula que las convierte entre sí, la comparación exacta con el interés simple (quién gana antes y después del primer período, demostrada con convexidad), el factor de descuento $v$ y la regla del 72.</p><p class="descargas"><a href="03-interes-compuesto.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>En el <a href="01-interes-simple.html">cap. 1</a>, la función de acumulación <span class="math">a(t)=1+it</span> pagaba cada año los mismos intereses, calculados siempre sobre el capital inicial. Casi nadie ahorra así: lo normal es dejar el interés en la cuenta, y entonces el año siguiente el banco calcula el interés sobre un saldo mayor. Eso es el <b>interés compuesto</b> (<i>compound interest</i>). Este capítulo lo define, demuestra que es la única forma de acumular que no depende de cuándo se reinvierte, y enseña a convertir entre las tasas con que lo anuncian los bancos.</p></div><div class="enunciado enunciado-observacion" id="mf03-emilia"><p class="enunciado-t"><b>Observación 3.1</b> <span class="nombre">(Las finanzas de Emilia)</span></p><p><b>Emilia Tobar</b>, diseñadora independiente de 34 años y clienta de <b>Banco Ejemplo</b>, tiene 10 000 dólares apartados desde marzo de 2027 para la educación de su hija Lara, que tiene 8 años. Quiere saber cuánto tendrá en 10 años y qué oferta de ahorro le conviene. Todo el capítulo usa esos 10 000 y la tasa de referencia del curso, <b>6 % efectivo anual</b>.</p></div></section>
+<section><h2>Capitalizar: el interés se suma al capital</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en un manzano. Con <b>interés simple</b>, cada año recoges las manzanas y te las comes: el árbol da siempre la misma cosecha. Con <b>interés compuesto</b>, cada año plantas las semillas de la cosecha: al segundo año hay más árboles, y al tercero, todavía más. La cosecha crece porque la ganancia se vuelve parte del huerto.</p></div><div class="prose"><p>La palabra clave es <b>capitalizar</b> (<i>to compound</i>): sumar al capital el interés ganado en un período, de modo que en el período siguiente ese interés también gane interés. Con una tasa efectiva <span class="math">i</span> por período, si al inicio de un período hay un saldo <span class="math">S</span>, al final hay <span class="math">S(1+i)</span>.</p></div><div class="enunciado enunciado-definicion" id="mf03-compuesto"><p class="enunciado-t"><b>Definición 3.2</b> <span class="nombre">(interés compuesto)</span></p><p>Una operación está a <b>interés compuesto</b> (<i>compound interest</i>) con tasa efectiva <span class="math">i</span> por período si, al final de cada período, el interés ganado, <span class="math">i</span> veces el saldo del inicio, se suma al saldo. Si <span class="math">A(n)</span> es el monto al final del período <span class="math">n</span>,</p><div class="math-display" id="eq:mf03-recurrencia">A(n)=A(n-1)\,(1+i),\qquad A(0)=C.\tag{3.1}</div></div><div class="enunciado enunciado-teorema" id="mf03-monto"><p class="enunciado-t"><b>Teorema 3.3</b> <span class="nombre">(monto a interés compuesto)</span></p><p>Si un capital <span class="math">C</span> está a interés compuesto con tasa <span class="math">i</span> por período, entonces para todo entero <span class="math">n\ge0</span>, <span class="math">A(n)=C\,(1+i)^n</span>. El interés ganado en el período <span class="math">n</span> es <span class="math">I_n=A(n)-A(n-1)=C\,i\,(1+i)^{n-1}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf03-monto">Teorema 3.3</a></summary><p>Por inducción sobre <span class="math">n</span>. Para <span class="math">n=0</span>, <span class="math">A(0)=C=C(1+i)^0</span>. Si <span class="math">A(n-1)=C(1+i)^{n-1}</span>, la recurrencia <a class="ref" href="#eq:mf03-recurrencia">(3.1)</a> da <span class="math">A(n)=C(1+i)^{n-1}(1+i)=C(1+i)^n</span>. El interés del período es <span class="math">A(n)-A(n-1)=C(1+i)^{n-1}[(1+i)-1]=C\,i\,(1+i)^{n-1}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Los intereses de un año son los del año anterior multiplicados por <span class="math">1+i</span>: forman una <b>progresión geométrica</b> (<i>geometric progression</i>), mientras que los del interés simple formaban una aritmética de diferencia 0. Con el ahorro de Emilia:</p><div class="tbl"><table><thead><tr><th>Año</th><th>Saldo al inicio</th><th>Interés del año</th><th>Saldo al final</th></tr></thead><tbody><tr><td>1</td><td>10 000,00</td><td>600,00</td><td>10 600,00</td></tr><tr><td>2</td><td>10 600,00</td><td>636,00</td><td>11 236,00</td></tr><tr><td>3</td><td>11 236,00</td><td>674,16</td><td>11 910,16</td></tr><tr><td>4</td><td>11 910,16</td><td>714,61</td><td>12 624,77</td></tr><tr><td>5</td><td>12 624,77</td><td>757,49</td><td>13 382,26</td></tr><tr><td>10</td><td>16 894,79</td><td>1 013,69</td><td>17 908,48</td></tr></tbody></table></div><p>Los intereses suben de 600 a más de 1 000 dólares por año sin que Emilia haya puesto un centavo más. En 10 años gana 7 908,48 dólares; a interés simple habría ganado 6 000. Los 1 908,48 de diferencia son <b>interés sobre interés</b> (<i>interest on interest</i>).</p></div><figure class="fig fig-comparacion" id="03-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 366" role="img" aria-label="Barras apiladas de 0 a 10 años para un ahorro de 10 000 dólares al 6 % efectivo anual. Cada barra tiene tres partes: el capital de 10 000, el interés simple acumulado (600 por año) y el interés sobre interés, que empieza en 0 y llega a 1 908,48 en el año 10. El total del año 10 es 17 908,48 dólares, contra 16 000 a interés simple.">
+<path d="M70.0 280.0 L710.0 280.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 280.0 L70.0 280.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="284.0" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M70.0 240.0 L710.0 240.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 240.0 L70.0 240.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="244.0" class="t t-s t-m" text-anchor="end">3 000</text>
+<path d="M70.0 200.0 L710.0 200.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 200.0 L70.0 200.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="204.0" class="t t-s t-m" text-anchor="end">6 000</text>
+<path d="M70.0 160.0 L710.0 160.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 160.0 L70.0 160.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="164.0" class="t t-s t-m" text-anchor="end">9 000</text>
+<path d="M70.0 120.0 L710.0 120.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 120.0 L70.0 120.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="124.0" class="t t-s t-m" text-anchor="end">12 000</text>
+<path d="M70.0 80.0 L710.0 80.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 80.0 L70.0 80.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="84.0" class="t t-s t-m" text-anchor="end">15 000</text>
+<path d="M70.0 40.0 L710.0 40.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 40.0 L70.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="44.0" class="t t-s t-m" text-anchor="end">18 000</text>
+<path d="M104.3 280.0 L104.3 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="104.3" y="297.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M161.4 280.0 L161.4 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="161.4" y="297.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M218.6 280.0 L218.6 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="218.6" y="297.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M275.7 280.0 L275.7 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="275.7" y="297.0" class="t t-s t-m" text-anchor="middle">3</text>
+<path d="M332.9 280.0 L332.9 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="332.9" y="297.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M390.0 280.0 L390.0 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="390.0" y="297.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M447.1 280.0 L447.1 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="447.1" y="297.0" class="t t-s t-m" text-anchor="middle">6</text>
+<path d="M504.3 280.0 L504.3 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="504.3" y="297.0" class="t t-s t-m" text-anchor="middle">7</text>
+<path d="M561.4 280.0 L561.4 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="561.4" y="297.0" class="t t-s t-m" text-anchor="middle">8</text>
+<path d="M618.6 280.0 L618.6 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="618.6" y="297.0" class="t t-s t-m" text-anchor="middle">9</text>
+<path d="M675.7 280.0 L675.7 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="675.7" y="297.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M70.0 280.0 L710.0 280.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M70.0 280.0 L70.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="710.0" y="313.0" class="t t-s t-m" text-anchor="end">años</text>
+<text x="70.0" y="32.0" class="t t-s t-m" text-anchor="start">dólares</text>
+<rect x="85.3" y="146.7" width="38.0" height="133.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<rect x="142.4" y="146.7" width="38.0" height="133.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<rect x="142.4" y="138.7" width="38.0" height="8.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.75"/>
+<rect x="199.6" y="146.7" width="38.0" height="133.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<rect x="199.6" y="130.7" width="38.0" height="16.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.75"/>
+<rect x="199.6" y="130.2" width="38.0" height="0.5" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="256.7" y="146.7" width="38.0" height="133.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<rect x="256.7" y="122.7" width="38.0" height="24.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.75"/>
+<rect x="256.7" y="121.2" width="38.0" height="1.5" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="313.9" y="146.7" width="38.0" height="133.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<rect x="313.9" y="114.7" width="38.0" height="32.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.75"/>
+<rect x="313.9" y="111.7" width="38.0" height="3.0" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="371.0" y="146.7" width="38.0" height="133.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<rect x="371.0" y="106.7" width="38.0" height="40.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.75"/>
+<rect x="371.0" y="101.6" width="38.0" height="5.1" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="428.1" y="146.7" width="38.0" height="133.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<rect x="428.1" y="98.7" width="38.0" height="48.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.75"/>
+<rect x="428.1" y="90.9" width="38.0" height="7.8" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="485.3" y="146.7" width="38.0" height="133.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<rect x="485.3" y="90.7" width="38.0" height="56.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.75"/>
+<rect x="485.3" y="79.5" width="38.0" height="11.2" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="542.4" y="146.7" width="38.0" height="133.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<rect x="542.4" y="82.7" width="38.0" height="64.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.75"/>
+<rect x="542.4" y="67.5" width="38.0" height="15.2" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="599.6" y="146.7" width="38.0" height="133.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<rect x="599.6" y="74.7" width="38.0" height="72.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.75"/>
+<rect x="599.6" y="54.7" width="38.0" height="19.9" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="656.7" y="146.7" width="38.0" height="133.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<rect x="656.7" y="66.7" width="38.0" height="80.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.75"/>
+<rect x="656.7" y="41.2" width="38.0" height="25.4" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="675.7" y="33.2" class="t t-s t-b" text-anchor="middle" style="fill:var(--ink)">17 908,48</text>
+<path d="M699.7 66.7 L699.7 66.7" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<rect x="100.0" y="322.0" width="14.0" height="12.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<text x="120.0" y="332.0" class="t t-s" text-anchor="start">capital 10 000</text>
+<rect x="250.0" y="322.0" width="14.0" height="12.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.75"/>
+<text x="270.0" y="332.0" class="t t-s" text-anchor="start">interés simple: 600 por año</text>
+<rect x="470.0" y="322.0" width="14.0" height="12.0" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="490.0" y="332.0" class="t t-s" text-anchor="start">interés sobre interés</text>
+<text x="380.0" y="356.0" class="t t-s t-m" text-anchor="middle">El interés compuesto agrega, a los 600 de cada año, el interés ganado por los intereses anteriores: 1 908,48 en 10 años</text>
+</svg></div><figcaption><b>Capital, interés simple e interés sobre interés.</b> Cada barra es el ahorro de Emilia al final del año <span class="math">n</span>, de 0 a 10. Abajo, el capital de 10 000; encima, en verde, el interés que habría ganado a interés simple (600 por año); en naranja, el interés sobre interés, que empieza casi invisible y llega a 1 908,48 en el año 10. El total de la última barra es <span class="math">17\,908{,}48</span>.</figcaption></figure><div class="lab" id="03-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Simple contra compuesto: mira las dos curvas de acumulación cruzarse en t = 1</h3></div><p class="hint">Mueve la tasa, el horizonte y el instante <span class="math">t</span>. La gráfica muestra <span class="math">a(t)</span> en el interés simple (recta, naranja) y en el compuesto (exponencial, azul). En <span class="math">t=1</span> valen lo mismo, siempre. Lleva <span class="math">t</span> a <span class="math">0{,}5</span>: el simple gana. Llévalo a <span class="math">5</span>: gana el compuesto. La lectura da los montos de un capital de 10 000 dólares y la ventaja de cada uno.</p><style>
+[id="03-lab-1"] canvas{max-width:760px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Tasa i = <output id="f3a-i-o"></output><input id="f3a-i" type="range" min="1" max="40" step="0.5" value="6"></label>
+  <label class="ctl">Horizonte = <output id="f3a-h-o"></output><input id="f3a-h" type="range" min="1" max="20" step="1" value="10"></label>
+  <label class="ctl">Instante t = <output id="f3a-t-o"></output><input id="f3a-t" type="range" min="0" max="20" step="0.05" value="0.5"></label>
+</div>
+<canvas id="f3a-cv" role="img" aria-label="Curvas de acumulación a(t) de 0 al horizonte elegido: la recta del interés simple 1 más i t y la exponencial del compuesto 1 más i elevado a t. Se cortan en t igual a 0 y en t igual a 1. Un punto vertical marca el instante t elegido en cada curva."></canvas>
+<p class="hint">Con la tasa que elijas, las dos curvas valen lo mismo en t = 0 y en t = 1. Antes de 1 gana el simple; después, el compuesto. Con i pequeña casi no se ven; sube la tasa para verlo.</p>
+<div class="legend"><span><i style="background:var(--warm)"></i>simple 1 + it</span><span><i style="background:var(--accent)"></i>compuesto (1 + i)<sup>t</sup></span></div>
+<div class="readout texto" id="f3a-out" aria-live="polite"></div></div></section>
+<section><h2>a(t) = (1 + i)ᵗ y su característica fundamental: a(s + t) = a(s) a(t)</h2><div class="prose"><p>El teorema anterior solo vale para períodos enteros. Para saber qué pasa a los 2,5 años o a los 100 días hace falta una función definida para todo <span class="math">t\ge0</span>.</p></div><div class="enunciado enunciado-definicion" id="mf03-acum"><p class="enunciado-t"><b>Definición 3.4</b> <span class="nombre">(función de acumulación del interés compuesto)</span></p><p>Con tasa efectiva <span class="math">i&gt;0</span> por período, el <b>interés compuesto</b> tiene función de acumulación</p><div class="math-display" id="eq:mf03-at">a(t)=(1+i)^t,\qquad t\ge0.\tag{3.2}</div><p>Para <span class="math">t</span> entero coincide con el <a class="ref" href="#mf03-monto">Teorema 3.3</a>; para <span class="math">t</span> fraccionario es la extensión exponencial. El monto de un capital <span class="math">C</span> es <span class="math">A(t)=C\,a(t)</span>.</p></div><div class="prose"><p>Su propiedad más importante sale de las leyes de los exponentes, y es lo que distingue al interés compuesto de todo lo demás.</p></div><div class="enunciado enunciado-proposicion" id="mf03-caracteristica"><p class="enunciado-t"><b>Proposición 3.5</b> <span class="nombre">(característica fundamental)</span></p><p>Para todo <span class="math">s,t\ge0</span>,</p><div class="math-display" id="eq:mf03-cauchy">a(s+t)=a(s)\,a(t).\tag{3.3}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf03-caracteristica">Proposición 3.5</a></summary><p><span class="math">(1+i)^{s+t}=(1+i)^s(1+i)^t</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Lo que dice la <a class="ref" href="#eq:mf03-cauchy">(3.3)</a> en palabras: <b>invertir <span class="math">s+t</span> años seguidos da lo mismo que invertir <span class="math">s</span> años, cobrar todo e invertir el monto <span class="math">t</span> años más</b>. El factor del segundo tramo, <span class="math">a(t)</span>, no depende de cuánto se había ganado antes. A interés compuesto no importa cuándo se cobra y se vuelve a invertir, mientras la tasa no cambie. Esa independencia de la historia es lo que más adelante permitirá elegir cualquier fecha para plantear una <b>ecuación de valor</b> (<i>equation of value</i>, la que iguala pagos comparados en una misma fecha, como en el <a href="01-interes-simple.html">cap. 1</a>; <a href="05-descuento-compuesto.html">cap. 5</a>).</p><p>El <a href="01-interes-simple.html">cap. 1</a> mostró que el interés simple no cumple la <a class="ref" href="#eq:mf03-cauchy">(3.3)</a>. La diferencia se calcula exacta:</p><div class="math-display">a(s)\,a(t)-a(s+t)=(1+is)(1+it)-(1+i(s+t))=i^2st&gt;0.</div><p>Reinvertir a interés simple da <span class="math">i^2st</span> más que esperar: el interés del primer tramo se pone a ganar interés en el segundo, y eso ya es capitalizar. Con Emilia, <span class="math">i=6\,\%</span>, <span class="math">s=2</span> y <span class="math">t=3</span>: <span class="math">1{,}12\times1{,}18=1{,}3216</span> contra <span class="math">1+0{,}06\cdot5=1{,}30</span>, y la diferencia es <span class="math">0{,}0036\cdot6=0{,}0216</span>.</p></div><figure class="fig fig-linea-de-tiempo" id="03-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Línea de tiempo de 0 a 5 años con un punto intermedio en el año 2. A interés compuesto al 6 %, capitalizar 5 años seguidos da el factor 1,338226, igual a capitalizar 2 años y luego 3 años, 1,1236 por 1,191016. A interés simple, 1 más 0,06 por 5 da 1,30 pero reinvertir en el año 2 da 1,12 por 1,18, igual a 1,3216: el resultado depende de si se reinvierte.">
+<defs><marker id="mf03d4-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="mf03d4-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="mf03d4-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<path d="M60.0 190.0 L704.0 190.0" class="ln" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#mf03d4-ink)"/>
+<path d="M70.0 186.0 L70.0 194.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="70.0" y="210.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M194.0 186.0 L194.0 194.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="194.0" y="210.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M318.0 186.0 L318.0 194.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="318.0" y="210.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M442.0 186.0 L442.0 194.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="442.0" y="210.0" class="t t-s t-m" text-anchor="middle">3</text>
+<path d="M566.0 186.0 L566.0 194.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="566.0" y="210.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M690.0 186.0 L690.0 194.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="690.0" y="210.0" class="t t-s t-m" text-anchor="middle">5</text>
+<text x="712.0" y="194.0" class="t t-s t-m" text-anchor="start">años</text>
+<circle cx="318.0" cy="190.0" r="5" style="fill:var(--ink);stroke:none;stroke-width:2"/>
+<path d="M70.0 180.0 Q380.0 70.0 690.0 180.0" style="stroke:var(--accent);stroke-width:2.6;fill:none" marker-end="url(#mf03d4-accent)"/>
+<text x="380.0" y="100.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">camino directo: a(5) = 1,06<tspan style="baseline-shift:super;font-size:72%">5</tspan> = 1,338226</text>
+<path d="M70.0 200.0 Q194.0 255.0 318.0 200.0" style="stroke:var(--good);stroke-width:2.2;fill:none" marker-end="url(#mf03d4-good)"/>
+<path d="M318.0 200.0 Q504.0 255.0 690.0 200.0" style="stroke:var(--good);stroke-width:2.2;fill:none" marker-end="url(#mf03d4-good)"/>
+<text x="194.0" y="255.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">a(2) = 1,1236</text>
+<text x="504.0" y="255.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">a(3) = 1,191016</text>
+<text x="380.0" y="282.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">dos tramos reinvirtiendo en el año 2: 1,1236 × 1,191016 = 1,338226</text>
+<rect x="70.0" y="296.0" width="620.0" height="26.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;opacity:0.35"/>
+<text x="380.0" y="314.0" class="t t-s" text-anchor="middle">A interés simple no coincide: 1 + 0,06·5 = 1,30, pero (1 + 0,06·2)(1 + 0,06·3) = 1,12 × 1,18 = 1,3216</text>
+<text x="380.0" y="30.0" class="t t-b" text-anchor="middle">Capital de 10 000 dólares al 6 % anual: ¿importa si lo parto en dos tramos?</text>
+</svg></div><figcaption><b>Dos caminos sobre la misma línea de tiempo.</b> Capital 1 al 6 %, de 0 a 5 años. Arriba, el camino directo, <span class="math">a(5)=1{,}06^5=1{,}338226</span>. Abajo, dos tramos: <span class="math">a(2)=1{,}1236</span> y después <span class="math">a(3)=1{,}191016</span>; su producto es <span class="math">1{,}338226</span>, igual. Cuadro rojo: a interés simple, <span class="math">1+0{,}06\cdot5=1{,}30</span>, pero <span class="math">1{,}12\times1{,}18=1{,}3216</span>.</figcaption></figure><div class="lab" id="03-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>a(s + t) = a(s) a(t): parte un plazo en dos tramos y reinvierte; con interés compuesto el resultado no cambia, con simple sí</h3></div><p class="hint">Elige la tasa, el tramo <span class="math">s</span> y el tramo <span class="math">t</span>, y alterna entre interés compuesto y simple. La línea azul es el camino directo y el trazo verde grueso, el camino con reinversión en el año <span class="math">s</span>. Con interés compuesto el verde queda tapado por el azul: es la misma curva. Con interés simple se separan, y la lectura da la diferencia, <span class="math">i^2st</span>.</p><style>
+[id="03-lab-3"] canvas{max-width:760px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Tasa i = <output id="f3c-i-o"></output><input id="f3c-i" type="range" min="1" max="30" step="0.5" value="6"></label>
+  <label class="ctl">Primer tramo s = <output id="f3c-s-o"></output><input id="f3c-s" type="range" min="0.5" max="10" step="0.5" value="2"></label>
+  <label class="ctl">Segundo tramo t = <output id="f3c-t-o"></output><input id="f3c-t" type="range" min="0.5" max="10" step="0.5" value="3"></label>
+</div>
+<div class="btns" role="group" aria-label="Tipo de interés">
+  <button type="button" id="f3c-comp" aria-pressed="true">Interés compuesto</button><button type="button" id="f3c-simp" aria-pressed="false">Interés simple</button>
+</div>
+<canvas id="f3c-cv" role="img" aria-label="Dos trayectorias del capital de 1 en el tiempo. La continua es el camino directo a(t) hasta s más t. La punteada capitaliza hasta s, retira el monto y lo reinvierte durante t. Con interés compuesto las dos coinciden; con interés simple, la reinvertida queda por encima y se nota un quiebre en s."></canvas>
+<p class="hint">Se invierte 1 durante s años, se cobra todo y se reinvierte durante otros t años. ¿Es lo mismo que dejarlo s + t años seguidos? Con interés compuesto sí, siempre. Con interés simple no: el interés del primer tramo se pone a ganar interés en el segundo.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>directo a(s + t)</span><span><i style="background:var(--good)"></i>reinvertido a(s)·a(t)</span></div>
+<div class="readout texto" id="f3c-out" aria-live="polite"></div></div><div class="prose"><p>La pregunta natural es la recíproca: ¿hay otras funciones de acumulación con la propiedad <a class="ref" href="#eq:mf03-cauchy">(3.3)</a>? No. El interés compuesto es el único.</p></div><div class="enunciado enunciado-teorema" id="mf03-unicidad"><p class="enunciado-t"><b>Teorema 3.6</b> <span class="nombre">(caracterización del interés compuesto)</span></p><p>Sea <span class="math">a:[0,\infty)\to\mathbb R</span> una función de acumulación (con <span class="math">a(0)=1</span>) <b>monótona no decreciente</b> tal que <span class="math">a(s+t)=a(s)\,a(t)</span> para todo <span class="math">s,t\ge0</span>, y sea <span class="math">1+i=a(1)&gt;1</span>. Entonces <span class="math">a(t)=(1+i)^t</span> para todo <span class="math">t\ge0</span>. (La misma conclusión vale si, en vez de monótona, <span class="math">a</span> es continua.)</p></div><div class="prose"><p>La idea: la propiedad fija <span class="math">a</span> en los enteros, después en las fracciones, y la monotonía llena los huecos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf03-unicidad">Teorema 3.6</a></summary><p><b>Paso 1: enteros.</b> Por inducción, <span class="math">a(n)=a(1)^n</span>: <span class="math">a(n+1)=a(n)\,a(1)=a(1)^{n+1}</span>.</p><p><b>Paso 2: inversos de enteros.</b> Para un entero <span class="math">q\ge1</span>, <span class="math">a(1)=a\bigl(q\cdot\tfrac1q\bigr)=a\bigl(\tfrac1q\bigr)^q</span> (aplicar la propiedad <span class="math">q</span> veces). Como <span class="math">a\ge1&gt;0</span> por ser monótona con <span class="math">a(0)=1</span>, <span class="math">a(1/q)</span> es la única raíz <span class="math">q</span>-ésima positiva de <span class="math">1+i</span>: <span class="math">a(1/q)=(1+i)^{1/q}</span>. (Si en vez de monótona <span class="math">a</span> es continua, también es positiva: <span class="math">a(t)=a(t/2)^2\ge0</span>, y <span class="math">a(t)\ne0</span> porque, para <span class="math">t\le1</span>, <span class="math">a(1)=a(t)\,a(1-t)\ne0</span> ya que <span class="math">a(1)=1+i&gt;0</span>, y para <span class="math">t&gt;1</span>, <span class="math">a(t)=a(t-1)\,a(1)</span>, con lo que se sube de un tramo de longitud 1 al siguiente por inducción. Luego <span class="math">a&gt;0</span> y la raíz es la misma.)</p><p><b>Paso 3: racionales.</b> Para <span class="math">p,q</span> enteros positivos, <span class="math">a(p/q)=a(1/q)^p=(1+i)^{p/q}</span>, por el paso 1 aplicado al tramo <span class="math">1/q</span>.</p><p><b>Paso 4: reales.</b> Sea <span class="math">t\ge0</span> cualquiera. Hay racionales <span class="math">r_k\le t\le r_k'</span> con <span class="math">r_k\to t</span> y <span class="math">r_k'\to t</span>. Por la monotonía, <span class="math">a(r_k)\le a(t)\le a(r_k')</span>, o sea</p><div class="math-display">(1+i)^{r_k}\le a(t)\le(1+i)^{r_k'}.</div><p>Cuando <span class="math">k\to\infty</span>, las dos cotas tienden a <span class="math">(1+i)^t</span> por la continuidad de la exponencial, y <span class="math">a(t)</span> queda atrapada: <span class="math">a(t)=(1+i)^t</span>. Si <span class="math">a</span> es continua en vez de monótona, el paso 4 es directo: <span class="math">a(t)=\lim a(r_k)=(1+i)^t</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-observacion" id="mf03-hamel"><p class="enunciado-t"><b>Observación 3.7</b> <span class="nombre">(Sin monotonía ni continuidad)</span></p><p>La hipótesis del paso 4 no se puede quitar. La ecuación <span class="math">a(s+t)=a(s)\,a(t)</span> es la <b>ecuación funcional de Cauchy</b> (<i>Cauchy functional equation</i>) en su forma multiplicativa, y sin ninguna regularidad admite soluciones raras, no medibles, construidas con el axioma de elección. Ninguna se parece a una función de acumulación: una cantidad de dinero real no da saltos arbitrarios. Para el curso, <span class="math">a</span> siempre es monótona.</p></div><figure class="fig fig-flujo" id="03-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Esquema de la demostración de que una función de acumulación continua con a de s más t igual a a de s por a de t es la exponencial. Cinco pasos en cadena: a de n es a de 1 a la n; a de 1 sobre q elevada a q es a de 1; a de p sobre q es 1 más i elevada a p sobre q; la continuidad extiende el resultado a los reales; por tanto a de t es 1 más i elevada a t.">
+<defs><marker id="mf03d3-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="20.0" y="90.0" width="128.0" height="96.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="84.0" y="112.0" class="t t-s t-b" text-anchor="middle">1. Hipótesis</text>
+<text x="84.0" y="142.0" class="t t-s t-b" text-anchor="middle">a(s + t) = a(s) a(t)</text>
+<text x="84.0" y="164.0" class="t t-s t-m" text-anchor="middle">a(1) = 1 + i,  a continua</text>
+<path d="M148.0 138.0 L168.0 138.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#mf03d3-muted)"/>
+<rect x="168.0" y="90.0" width="128.0" height="96.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="232.0" y="112.0" class="t t-s t-b" text-anchor="middle">2. Enteros</text>
+<text x="232.0" y="142.0" class="t t-s t-b" text-anchor="middle">a(n) = a(1)<tspan style="baseline-shift:super;font-size:72%">n</tspan></text>
+<text x="232.0" y="164.0" class="t t-s t-m" text-anchor="middle">inducción: a(n+1) = a(n) a(1)</text>
+<path d="M296.0 138.0 L316.0 138.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#mf03d3-muted)"/>
+<rect x="316.0" y="90.0" width="128.0" height="96.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="112.0" class="t t-s t-b" text-anchor="middle">3. Inversos</text>
+<text x="380.0" y="142.0" class="t t-s t-b" text-anchor="middle">a(1/q)<tspan style="baseline-shift:super;font-size:72%">q</tspan> = a(1)</text>
+<text x="380.0" y="164.0" class="t t-s t-m" text-anchor="middle">q tramos de 1/q suman 1</text>
+<path d="M444.0 138.0 L464.0 138.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#mf03d3-muted)"/>
+<rect x="464.0" y="90.0" width="128.0" height="96.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="528.0" y="112.0" class="t t-s t-b" text-anchor="middle">4. Racionales</text>
+<text x="528.0" y="142.0" class="t t-s t-b" text-anchor="middle">a(p/q) = (1 + i)<tspan style="baseline-shift:super;font-size:72%">p/q</tspan></text>
+<text x="528.0" y="164.0" class="t t-s t-m" text-anchor="middle">p tramos de 1/q</text>
+<path d="M592.0 138.0 L612.0 138.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#mf03d3-muted)"/>
+<rect x="612.0" y="90.0" width="128.0" height="96.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="676.0" y="112.0" class="t t-s t-b" text-anchor="middle">5. Reales</text>
+<text x="676.0" y="142.0" class="t t-s t-b" text-anchor="middle">a(t) = (1 + i)<tspan style="baseline-shift:super;font-size:72%">t</tspan></text>
+<text x="676.0" y="164.0" class="t t-s t-m" text-anchor="middle">por continuidad</text>
+<text x="380.0" y="56.0" class="t t-s t-m" text-anchor="middle">a(0) = 1  (la hipótesis con s = t = 0 da a(0) = a(0)²,  y a(0) ≠ 0)</text>
+<rect x="20.0" y="230.0" width="720.0" height="100.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="256.0" class="t t-s t-b" text-anchor="middle">Por qué el paso 5 necesita continuidad (o monotonía)</text>
+<text x="380.0" y="280.0" class="t t-s" text-anchor="middle">Sin ella, la ecuación a(s + t) = a(s) a(t) admite soluciones extrañas que no son exponenciales (Hamel).</text>
+<text x="380.0" y="302.0" class="t t-s" text-anchor="middle">Con a creciente, basta: para t real se encierra entre racionales p/q &lt; t &lt; r/s,  y a(p/q) ≤ a(t) ≤ a(r/s).</text>
+<text x="380.0" y="322.0" class="t t-s" text-anchor="middle">Al acercar los racionales a t, las dos cotas tienden a (1 + i)<tspan style="baseline-shift:super;font-size:72%">t</tspan>.</text>
+</svg></div><figcaption><b>Esquema de la demostración.</b> De <span class="math">a(s+t)=a(s)a(t)</span> con <span class="math">a(1)=1+i</span> se obtiene <span class="math">a(n)=a(1)^n</span>, luego <span class="math">a(1/q)^q=a(1)</span>, luego <span class="math">a(p/q)=(1+i)^{p/q}</span> y, por monotonía (o continuidad), <span class="math">a(t)=(1+i)^t</span> para todo real <span class="math">t</span>.</figcaption></figure><div class="prose"><p>El teorema pasa de un <b>modelo</b> (una exponencial) a una <b>propiedad</b> (reinvertir sin perder nada). Si un banco asegura que el saldo de una cuenta crece sin importar cuándo se retira y se vuelve a depositar, la cuenta es exponencial. El <a href="04-fuerza-de-interes.html">cap. 4</a> llega a la misma conclusión por otro camino: una fuerza de interés constante.</p></div></section>
+<section><h2>Tasa efectiva y tasa nominal convertible m veces</h2><div class="prose"><p>En la práctica, el interés casi nunca se capitaliza una vez al año. Una cuenta de ahorros acredita intereses cada mes; un depósito a plazo, cada trimestre. Y el banco anuncia una tasa <b>anual</b> aunque el interés se capitalice más seguido. Hay que distinguir dos tasas.</p></div><div class="enunciado enunciado-definicion" id="mf03-tasas"><p class="enunciado-t"><b>Definición 3.8</b> <span class="nombre">(tasa efectiva y tasa nominal)</span></p><p>La <b>tasa efectiva</b> (<i>effective rate</i>) <span class="math">i</span> de un período es lo que gana realmente un capital de 1 en ese período: <span class="math">i=a(t+1)/a(t)-1</span>. La <b>tasa efectiva anual</b> es la del año.</p><p>Una <b>tasa nominal anual convertible <span class="math">m</span> veces al año</b> (<i>nominal rate compounded <span class="math">m</span> times a year</i>), que se escribe <span class="math">i^{(m)}</span>, es una tasa anunciada: el año se divide en <span class="math">m</span> períodos iguales y en cada uno se aplica la tasa efectiva <span class="math">i^{(m)}/m</span>. Para <span class="math">m=12</span> (mensual), <span class="math">i^{(12)}/12</span> es la tasa del mes.</p></div><div class="prose"><p>Lo que cambia es el hábito de decir las cosas: «5,8 % nominal mensual» no quiere decir que en un año se gane 5,8 %, sino que cada mes se gana <span class="math">5{,}8/12=0{,}483333\,\%</span>, y en un año esas ganancias se componen. Por eso el anuncio es una <b>tasa por período disfrazada de tasa anual</b>, y se divide entre <span class="math">m</span> por convención.</p></div><div class="enunciado enunciado-ejemplo" id="mf03-ej-oferta"><p class="enunciado-t"><b>Ejemplo 3.9</b> <span class="nombre">(la oferta mensual)</span></p><p>Un depósito a «5,8 % nominal convertible mensualmente» gana <span class="math">0{,}483333\,\%</span> al mes. Después de 12 meses, 1 dólar se convierte en <span class="math">(1{,}00483333)^{12}=1{,}059567</span>: en el año se gana <span class="math">5{,}9567\,\%</span>, no <span class="math">5{,}8\,\%</span>. La <b>tasa efectiva anual</b> es <span class="math">5{,}9567\,\%</span>.</p></div><div class="lab" id="03-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mueve m de 1 a 365 y mira cómo crece la tasa efectiva para una misma nominal</h3></div><p class="hint">Elige una tasa nominal <span class="math">j</span> y mueve <span class="math">m</span>. La curva azul es la tasa efectiva <span class="math">(1+j/m)^m-1</span> en función de <span class="math">m</span>; la línea punteada es el límite que alcanzará cuando <span class="math">m</span> crezca sin tope. Los botones llevan <span class="math">m</span> a los valores usuales. Con <span class="math">j=12\,\%</span>: <span class="math">m=1</span> da 12 %, <span class="math">m=2</span> da 12,36 %, <span class="math">m=4</span> da 12,5509 %, <span class="math">m=12</span> da 12,6825 % y <span class="math">m=365</span> da 12,7475 %.</p><style>
+[id="03-lab-2"] canvas{max-width:760px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Tasa nominal = <output id="f3b-j-o"></output><input id="f3b-j" type="range" min="1" max="40" step="0.5" value="12"></label>
+  <label class="ctl">m (capitalizaciones por año) = <output id="f3b-m-o"></output><input id="f3b-m" type="range" min="1" max="365" step="1" value="12"></label>
+</div>
+<div class="btns" role="group" aria-label="Valores usuales de m">
+  <button type="button" data-f3b="1">m = 1 (anual)</button><button type="button" data-f3b="2">2 (semestral)</button><button type="button" data-f3b="4">4 (trimestral)</button><button type="button" data-f3b="12">12 (mensual)</button><button type="button" data-f3b="365">365 (diaria)</button>
+</div>
+<canvas id="f3b-cv" role="img" aria-label="Tasa efectiva anual que equivale a la tasa nominal elegida convertible m veces, para m de 1 a 365. La curva sube y se aplana hacia el límite e elevado a j menos 1, dibujado como una línea punteada. Un punto marca el valor de m elegido."></canvas>
+<p class="hint">La tasa nominal j se divide en m partes iguales, y cada parte gana interés sobre las anteriores. Más capitalizaciones, más efectiva; pero el aumento se frena: el límite es e<sup>j</sup> − 1.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>efectiva (1 + j/m)<sup>m</sup> − 1</span><span><i style="background:var(--warm)"></i>límite e<sup>j</sup> − 1</span></div>
+<div class="readout texto" id="f3b-out" aria-live="polite"></div></div><figure class="fig fig-comparacion" id="03-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Barras horizontales de la tasa efectiva anual que equivale a una tasa nominal del 12 por ciento convertible m veces al año: m igual a 1, 12 por ciento; m igual a 2, 12,36; m igual a 4, 12,5509; m igual a 12, 12,6825; m igual a 365, 12,7475; en el límite, 12,7497. El eje empieza en 12 por ciento y crece cada vez más despacio.">
+<text x="380.0" y="28.0" class="t t-b" text-anchor="middle">Una misma tasa nominal del 12 %, capitalizada cada vez más seguido (el eje empieza en 12 %)</text>
+<rect x="130.0" y="50.0" width="4.0" height="28.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.5"/>
+<text x="120.0" y="69.0" class="t t-s t-b" text-anchor="end">m = 1</text>
+<text x="142.0" y="69.0" class="t t-s t-b" text-anchor="start">12,00 %</text>
+<rect x="130.0" y="92.0" width="238.0" height="28.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.5"/>
+<text x="120.0" y="111.0" class="t t-s t-b" text-anchor="end">m = 2</text>
+<text x="376.0" y="111.0" class="t t-s t-b" text-anchor="start">12,36 %</text>
+<rect x="130.0" y="134.0" width="362.1" height="28.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.5"/>
+<text x="120.0" y="153.0" class="t t-s t-b" text-anchor="end">m = 4</text>
+<text x="500.1" y="153.0" class="t t-s t-b" text-anchor="start">12,5509 %</text>
+<rect x="130.0" y="176.0" width="447.6" height="28.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.5"/>
+<text x="120.0" y="195.0" class="t t-s t-b" text-anchor="end">m = 12</text>
+<text x="585.6" y="195.0" class="t t-s t-b" text-anchor="start">12,6825 %</text>
+<rect x="130.0" y="218.0" width="489.9" height="28.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.5"/>
+<text x="120.0" y="237.0" class="t t-s t-b" text-anchor="end">m = 365</text>
+<text x="627.9" y="237.0" class="t t-s t-b" text-anchor="start">12,7475 %</text>
+<rect x="130.0" y="260.0" width="491.3" height="28.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.8"/>
+<text x="120.0" y="279.0" class="t t-s t-b" text-anchor="end">m → ∞</text>
+<text x="629.3" y="279.0" class="t t-s t-b" text-anchor="start">12,7497 %</text>
+<path d="M130.0 300.0 L130.0 305.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="130.0" y="320.0" class="t t-s t-m" text-anchor="middle">12,0</text>
+<path d="M260.0 300.0 L260.0 305.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="260.0" y="320.0" class="t t-s t-m" text-anchor="middle">12,2</text>
+<path d="M390.0 300.0 L390.0 305.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="390.0" y="320.0" class="t t-s t-m" text-anchor="middle">12,4</text>
+<path d="M520.0 300.0 L520.0 305.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="520.0" y="320.0" class="t t-s t-m" text-anchor="middle">12,6</text>
+<path d="M650.0 300.0 L650.0 305.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="650.0" y="320.0" class="t t-s t-m" text-anchor="middle">12,8</text>
+<path d="M130.0 300.0 L650.0 300.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="690.0" y="320.0" class="t t-s t-m" text-anchor="start">% efectivo</text>
+</svg></div><figcaption><b>Una nominal del 12 % capitalizada cada vez más seguido.</b> Las barras (con el eje desde 12 %) muestran la tasa efectiva: 12 % con <span class="math">m=1</span>; 12,36 % con 2; 12,5509 % con 4; 12,6825 % con 12; 12,7475 % con 365 y, en el límite, 12,7497 %. Cada duplicación de <span class="math">m</span> agrega menos que la anterior.</figcaption></figure></section>
+<section><h2>Equivalencia entre tasas efectivas y nominales</h2><div class="enunciado enunciado-definicion" id="mf03-equivalentes"><p class="enunciado-t"><b>Definición 3.10</b> <span class="nombre">(tasas equivalentes)</span></p><p>Dos tasas son <b>equivalentes</b> (<i>equivalent rates</i>) si, aplicadas al mismo capital durante el mismo tiempo, producen el mismo monto. Para el interés compuesto basta comparar un año.</p></div><div class="prose"><p>Una nominal <span class="math">i^{(m)}</span> es equivalente a la efectiva <span class="math">i</span> si en un año las dos producen el mismo factor:</p><div class="math-display" id="eq:mf03-equiv">1+i=\Bigl(1+\frac{i^{(m)}}{m}\Bigr)^{m}.\tag{3.4}</div><p>Despejando una tasa en términos de la otra:</p><div class="math-display" id="eq:mf03-conversion">i=\Bigl(1+\frac{i^{(m)}}{m}\Bigr)^{m}-1,\qquad i^{(m)}=m\Bigl[(1+i)^{1/m}-1\Bigr].\tag{3.5}</div></div><figure class="fig fig-flujo" id="03-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Diagrama de conversión entre la tasa efectiva anual i y la nominal convertible m veces. De nominal a efectiva: 1 más i es 1 más i de m sobre m, elevado a m. De efectiva a nominal: i de m es m por la raíz m-ésima de 1 más i menos 1. Ejemplo con m igual a 12: una nominal de 5,8 por ciento da una efectiva de 5,9567 por ciento, y una efectiva de 6 por ciento da una nominal de 5,8411 por ciento.">
+<defs><marker id="mf03d6-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="mf03d6-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="40.0" y="70.0" width="230.0" height="90.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="155.0" y="112.0" class="t t-s t-b" text-anchor="middle">i<tspan style="baseline-shift:super;font-size:72%">(m)</tspan> nominal</text>
+<text x="155.0" y="129.0" class="t t-s" text-anchor="middle">se aplica i<tspan style="baseline-shift:super;font-size:72%">(m)</tspan>/m cada período</text>
+<rect x="490.0" y="70.0" width="230.0" height="90.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="605.0" y="112.0" class="t t-s t-b" text-anchor="middle">i efectiva anual</text>
+<text x="605.0" y="129.0" class="t t-s" text-anchor="middle">lo que realmente gana el año</text>
+<path d="M270.0 98.0 L490.0 98.0" class="ln" style="stroke:var(--accent);stroke-width:2.4;fill:none" marker-end="url(#mf03d6-accent)"/>
+<text x="380.0" y="88.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">1 + i = (1 + i<tspan style="baseline-shift:super;font-size:72%">(m)</tspan>/m)<tspan style="baseline-shift:super;font-size:72%">m</tspan></text>
+<path d="M490.0 134.0 L270.0 134.0" class="ln" style="stroke:var(--good);stroke-width:2.4;fill:none" marker-end="url(#mf03d6-good)"/>
+<text x="380.0" y="154.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">i<tspan style="baseline-shift:super;font-size:72%">(m)</tspan> = m[(1 + i)<tspan style="baseline-shift:super;font-size:72%">1/m</tspan> − 1]</text>
+<rect x="40.0" y="200.0" width="330.0" height="100.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="205.0" y="224.0" class="t t-s t-b" text-anchor="middle">De nominal a efectiva, m = 12</text>
+<text x="205.0" y="248.0" class="t t-s" text-anchor="middle">i<tspan style="baseline-shift:super;font-size:72%">(12)</tspan> = 5,8 %  →  5,8/12 = 0,483333 % al mes</text>
+<text x="205.0" y="270.0" class="t t-s" text-anchor="middle">(1,00483333)<tspan style="baseline-shift:super;font-size:72%">12</tspan> = 1,059567</text>
+<text x="205.0" y="290.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">i = 5,9567 %</text>
+<rect x="390.0" y="200.0" width="330.0" height="100.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="555.0" y="224.0" class="t t-s t-b" text-anchor="middle">De efectiva a nominal, m = 12</text>
+<text x="555.0" y="248.0" class="t t-s" text-anchor="middle">i = 6 %  →  1,06<tspan style="baseline-shift:super;font-size:72%">1/12</tspan> = 1,00486755</text>
+<text x="555.0" y="270.0" class="t t-s" text-anchor="middle">12 × 0,00486755 = 0,0584106</text>
+<text x="555.0" y="290.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">i<tspan style="baseline-shift:super;font-size:72%">(12)</tspan> = 5,8411 %</text>
+<text x="380.0" y="36.0" class="t t-b" text-anchor="middle">Dos tasas son equivalentes si en un año hacen crecer el capital lo mismo</text>
+</svg></div><figcaption><b>Conversión entre efectiva y nominal.</b> Arriba, las dos fórmulas de la <a class="ref" href="#eq:mf03-conversion">(3.5)</a>. Abajo, los dos ejemplos con <span class="math">m=12</span>: nominal <span class="math">5{,}8\,\%</span> → efectiva <span class="math">5{,}9567\,\%</span>, y efectiva <span class="math">6\,\%</span> → nominal <span class="math">5{,}8411\,\%</span>.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="mf03-ej-tabla"><p class="enunciado-t"><b>Ejemplo 3.11</b> <span class="nombre">(una nominal del 12 %)</span></p><p>Para <span class="math">i^{(m)}=12\,\%</span>: <span class="math">m=1</span> da <span class="math">i=12\,\%</span>; <span class="math">m=2</span> da <span class="math">(1{,}06)^2-1=12{,}36\,\%</span>; <span class="math">m=4</span> da <span class="math">(1{,}03)^4-1=12{,}5509\,\%</span>; <span class="math">m=12</span> da <span class="math">(1{,}01)^{12}-1=12{,}6825\,\%</span>; <span class="math">m=365</span> da <span class="math">12{,}7475\,\%</span>. Para un millón de capitalizaciones, <span class="math">12{,}7497\,\%</span>, que es <span class="math">e^{0{,}12}-1=12{,}749685\,\%</span> (el <a href="04-fuerza-de-interes.html">cap. 4</a> demuestra por qué).</p></div><div class="prose"><p>La conversión también va de efectiva a nominal. Para el 6 % efectivo de referencia:</p><div class="tbl"><table><thead><tr><th><span class="math">m</span></th><th>1</th><th>2</th><th>4</th><th>12</th><th>365</th></tr></thead><tbody><tr><td><span class="math">i^{(m)}</span></td><td>6,0000 %</td><td>5,9126 %</td><td>5,8695 %</td><td>5,8411 %</td><td>5,8274 %</td></tr></tbody></table></div><p>La nominal <b>baja</b> al capitalizar más seguido. Es lo contrario del ejemplo anterior, donde la nominal estaba fija y la efectiva subía: son las dos caras de que capitalizar más seguido rinde más. El resultado se demuestra una vez, para todo <span class="math">m</span>.</p></div><div class="enunciado enunciado-proposicion" id="mf03-monotonia"><p class="enunciado-t"><b>Proposición 3.12</b> <span class="nombre">(el efecto de capitalizar más seguido)</span></p><p>Sea <span class="math">i&gt;0</span>. (a) La función <span class="math">m\mapsto i^{(m)}=m[(1+i)^{1/m}-1]</span> es decreciente en <span class="math">m</span>, con <span class="math">i^{(1)}=i</span>; por tanto <span class="math">i^{(m)}&lt;i</span> para todo <span class="math">m&gt;1</span>. (b) Para una <b>nominal fija</b> <span class="math">j</span>, la efectiva <span class="math">(1+j/m)^m-1</span> crece con <span class="math">m</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf03-monotonia">Proposición 3.12</a></summary><p>(a) Sea <span class="math">\varphi(u)=(1+i)^u</span> con <span class="math">u=1/m\in(0,1]</span>. Entonces</p><div class="math-display">i^{(m)}=\frac{\varphi(u)-\varphi(0)}{u-0}</div><p>es la <b>pendiente de la secante</b> de <span class="math">\varphi</span> entre <span class="math">0</span> y <span class="math">u</span>. La función <span class="math">\varphi</span> es <b>convexa</b> (<i>convex</i>: su gráfica se curva hacia arriba; esa propiedad es la <b>convexidad</b>, <i>convexity</i>), porque <span class="math">\varphi''(u)=\bigl(\ln(1+i)\bigr)^2(1+i)^u&gt;0</span>. Y para una función convexa la pendiente de la secante desde un punto fijo crece con el otro extremo: es el lema de las tres cuerdas. Si <span class="math">x&lt;y&lt;z</span>, se escribe <span class="math">y=\lambda x+(1-\lambda)z</span> con <span class="math">\lambda=\frac{z-y}{z-x}</span> y la convexidad da <span class="math">\varphi(y)\le\lambda\varphi(x)+(1-\lambda)\varphi(z)</span>; como <span class="math">1-\lambda=\frac{y-x}{z-x}</span>, al reordenar queda <span class="math">\frac{\varphi(y)-\varphi(x)}{y-x}\le\frac{\varphi(z)-\varphi(x)}{z-x}</span>. Al crecer <span class="math">m</span>, <span class="math">u=1/m</span> decrece y la pendiente decrece. Con <span class="math">m=1</span> la secante va de <span class="math">0</span> a <span class="math">1</span> y su pendiente es <span class="math">(1+i)-1=i</span>.</p><p>(b) Sea <span class="math">i_m</span> la efectiva equivalente a la nominal fija <span class="math">j</span> con <span class="math">m</span> conversiones, es decir, <span class="math">i^{(m)}(i_m)=j</span> en la notación de (a), que depende de <span class="math">i</span>. Para <span class="math">m</span> fijo, <span class="math">i\mapsto i^{(m)}</span> es creciente. Por (a), a la misma efectiva <span class="math">i_m</span> la nominal con <span class="math">m+1</span> conversiones es menor: <span class="math">i^{(m+1)}(i_m)&lt;i^{(m)}(i_m)=j=i^{(m+1)}(i_{m+1})</span>. Como <span class="math">i\mapsto i^{(m+1)}</span> es creciente, esto fuerza <span class="math">i_m&lt;i_{m+1}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La conversión también se encadena entre nominales: la efectiva es el puente. Una nominal del 12 % mensual equivale a una efectiva de <span class="math">12{,}6825\,\%</span> y, de ahí, a una nominal trimestral de <span class="math">4[(1{,}126825)^{1/4}-1]=12{,}1204\,\%</span>. Y la tasa del <b>período</b> (no anualizada) sale de la misma fórmula: al 6 % efectivo anual, el mes rinde <span class="math">(1{,}06)^{1/12}-1=0{,}486755\,\%</span>, que es <span class="math">i^{(12)}/12=5{,}8411/12</span>: la nominal dividida entre <span class="math">m</span> <b>es</b> la tasa efectiva del período.</p></div><div class="enunciado enunciado-observacion" id="mf03-cuidado"><p class="enunciado-t"><b>Observación 3.13</b> <span class="nombre">(Dos usos de «mensual»)</span></p><p>«6 % mensual» puede querer decir tres cosas distintas: <span class="math">0{,}5\,\%</span> al mes (nominal), <span class="math">0{,}486755\,\%</span> al mes (equivalente a 6 % efectivo) o 6 % <b>cada mes</b>. Los contratos escriben «tasa efectiva anual» y «tasa nominal convertible mensualmente» para evitar la confusión; mejor leer siempre cuál de las dos es.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La tasa efectiva de una nominal del 12 % y el valor de 10 000 dólares</h3></div><p>Vas a tabular con NumPy la efectiva equivalente a 12 % nominal con <span class="math">m=1,2,4,12,365</span> y un millón de capitalizaciones, compararla con el límite <span class="math">e^{0{,}12}-1</span> y graficarla. Trabaja en la carpeta <code>matematica-financiera</code> del <a href="01-interes-simple.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\matematica-financiera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/matematica-financiera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>tasa_efectiva.py</code> dentro de <code>matematica-financiera</code>. <code>numpy_financial</code> usa la convención de signos de <b>flujo de caja</b> (<i>cash flow</i>, los pagos y cobros a lo largo del tiempo): lo que se paga (el depósito) es <b>negativo</b> y lo que se recibe, positivo.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Tasa efectiva equivalente a una nominal del 12 % convertible m veces al año.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python tasa_efectiva.py</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import numpy_financial as npf</span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln"></span>
+<span class="ln">j = 0.12                                      # tasa nominal anual</span>
+<span class="ln">ms = np.array([1, 2, 4, 12, 365, 10**6])      # capitalizaciones por año</span>
+<span class="ln">efectiva = (1 + j / ms) ** ms - 1</span>
+<span class="ln">limite = np.exp(j) - 1                        # lo que vale en el límite m -&gt; infinito</span>
+<span class="ln"></span>
+<span class="ln">print(f"{'m':&gt;9} {'efectiva':&gt;12} {'falta para el límite':&gt;22}")</span>
+<span class="ln">for m, e in zip(ms, efectiva):</span>
+<span class="ln">    print(f"{m:&gt;9} {100 * e:&gt;10.4f} % {100 * (limite - e):&gt;20.6f} %")</span>
+<span class="ln">print(f"límite e^0,12 - 1 = {100 * limite:.4f} %")</span>
+<span class="ln"></span>
+<span class="ln"># numpy_financial usa signos de flujo de caja: lo que se paga (el depósito) es negativo</span>
+<span class="ln">print("valor final de 10 000 al 6 % en 10 años:", round(npf.fv(0.06, 10, 0, -10000), 2))</span>
+<span class="ln">print("tasa que lleva 10 000 a 17 908,48 en 10 años:", round(npf.rate(10, 0, -10000, 17908.48), 6))</span>
+<span class="ln"></span>
+<span class="ln">mm = np.logspace(0, 6, 200)</span>
+<span class="ln">plt.figure(figsize=(7, 4.2))</span>
+<span class="ln">plt.semilogx(mm, 100 * ((1 + j / mm) ** mm - 1), label="efectiva (1 + j/m)^m - 1")</span>
+<span class="ln">plt.axhline(100 * limite, ls="--", color="tab:red", label="límite e^j - 1")</span>
+<span class="ln">plt.xlabel("m (capitalizaciones por año)")</span>
+<span class="ln">plt.ylabel("tasa efectiva (%)")</span>
+<span class="ln">plt.legend()</span>
+<span class="ln">plt.tight_layout()</span>
+<span class="ln">plt.savefig("tasa_efectiva.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 32 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Ejecútalo:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python tasa_efectiva.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Mira la terminal y la figura <code>tasa_efectiva.png</code>.</span></li></ol><p><b>Qué observar:</b> la efectiva sube de <span class="math">12{,}0000\,\%</span> (<span class="math">m=1</span>) a <span class="math">12{,}3600\,\%</span>, <span class="math">12{,}5509\,\%</span>, <span class="math">12{,}6825\,\%</span> y <span class="math">12{,}7475\,\%</span> (<span class="math">m=365</span>), y con un millón de capitalizaciones llega a <span class="math">12{,}7497\,\%</span>, a un millonésimo de punto del límite <span class="math">e^{0{,}12}-1</span>. Cada paso agrega menos que el anterior, y en la figura la curva se aplana contra la línea roja. Además, <code>npf.fv(0.06, 10, 0, -10000)</code> da <span class="math">17\,908{,}48</span> (positivo, porque es lo que se recibe) y <code>npf.rate</code> recupera el <span class="math">6\,\%</span>.</p></div><div class="lab" id="03-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Comparador de ofertas: varias tasas nominales con distinta capitalización convertidas a efectiva y ordenadas de mejor a peor</h3></div><p class="hint">Cuatro depósitos, cada uno con su tasa nominal y su forma de capitalizar (anual, semestral, trimestral, mensual o diaria). Cambia cualquier valor y la lista se reordena por tasa efectiva. Las tres primeras filas son las ofertas de Emilia: 5,8 % mensual, 5,9 % trimestral y 6 % anual. Sale ganadora la trimestral, con 6,0318 %.</p><style>
+[id="03-lab-4"] .f3d-tab{width:100%;border-collapse:collapse}
+[id="03-lab-4"] .f3d-tab input,[id="03-lab-4"] .f3d-tab select{font:500 .9rem var(--f-mono);padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;max-width:140px}
+[id="03-lab-4"] .f3d-tab select{max-width:none;min-width:11em;font-family:var(--f-body)}
+[id="03-lab-4"] .f3d-tab td,[id="03-lab-4"] .f3d-tab th{padding:6px 6px;vertical-align:middle}
+[id="03-lab-4"] .f3d-barras{display:grid;gap:8px}
+[id="03-lab-4"] .f3d-fila{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+[id="03-lab-4"] .f3d-fila .f3d-et{font:600 .84rem var(--f-display);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+[id="03-lab-4"] .f3d-fila .f3d-b{height:20px;border-radius:5px;background:var(--accent-soft);position:relative;overflow:hidden}
+[id="03-lab-4"] .f3d-fila .f3d-b i{display:block;height:100%;background:var(--accent);opacity:.65;border-radius:5px}
+[id="03-lab-4"] .f3d-fila.mejor .f3d-b i{background:var(--good);opacity:.9}
+[id="03-lab-4"] .f3d-fila.mejor .f3d-et{color:var(--good)}
+</style>
+<div class="ctls">
+  <label class="ctl">Plazo = <output id="f3d-n-o"></output><input id="f3d-n" type="range" min="1" max="30" step="1" value="10"></label>
+  <label class="ctl">Capital = <output id="f3d-c-o"></output><input id="f3d-c" type="range" min="1000" max="50000" step="1000" value="10000"></label>
+</div>
+<div style="overflow-x:auto">
+<table class="f3d-tab">
+  <thead><tr><th>Oferta</th><th>Tasa nominal (%)</th><th>Se capitaliza</th></tr></thead>
+  <tbody id="f3d-filas"></tbody>
+</table>
+</div>
+<div class="f3d-barras" id="f3d-barras" aria-label="Ofertas ordenadas de mejor a peor por tasa efectiva anual"></div>
+<p class="hint">Cambia una tasa o su forma de capitalizar: la lista se reordena sola. La oferta que anuncia el número más alto no siempre es la mejor.</p>
+<div class="readout texto" id="f3d-out" aria-live="polite"></div></div><figure class="fig fig-comparacion" id="03-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Tres ofertas de ahorro convertidas a tasa efectiva anual y al valor de 10 000 dólares a 10 años. Nominal 5,8 por ciento mensual: efectiva 5,9567 por ciento, 17 835,45 dólares. Nominal 5,9 por ciento trimestral: efectiva 6,0318 por ciento, 17 962,32 dólares, la mejor. Efectiva 6 por ciento anual: 17 908,48 dólares.">
+<text x="380.0" y="28.0" class="t t-b" text-anchor="middle">¿Cuál oferta conviene? Se comparan por la tasa efectiva, no por el número que anuncian</text>
+<text x="40.0" y="64.0" class="t t-s t-b" text-anchor="start">5,8 % nominal, capitalización mensual</text>
+<rect x="40.0" y="74.0" width="218.5" height="30.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1;opacity:0.55"/>
+<text x="268.5" y="94.0" class="t t-s t-b" text-anchor="start">efectiva 5,9567 %</text>
+<text x="740.0" y="94.0" class="t t-s" text-anchor="end">10 años: 17 835,45</text>
+<text x="40.0" y="144.0" class="t t-s t-b" text-anchor="start">5,9 % nominal, capitalización trimestral</text>
+<rect x="40.0" y="154.0" width="313.6" height="30.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.85"/>
+<text x="363.6" y="174.0" class="t t-s t-b" text-anchor="start">efectiva 6,0318 %</text>
+<text x="740.0" y="174.0" class="t t-s" text-anchor="end">10 años: 17 962,32</text>
+<text x="40.0" y="224.0" class="t t-s t-b" text-anchor="start">6 % efectivo anual</text>
+<rect x="40.0" y="234.0" width="273.3" height="30.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<text x="323.3" y="254.0" class="t t-s t-b" text-anchor="start">efectiva 6,0000 %</text>
+<text x="740.0" y="254.0" class="t t-s" text-anchor="end">10 años: 17 908,48</text>
+<text x="40.0" y="306.0" class="t t-s t-m" text-anchor="start">Escala de las barras desde 5,8 %. La mejor (verde) anuncia 5,9 %, menos que el 6 % anual, pero capitaliza cuatro veces al año.</text>
+</svg></div><figcaption><b>Las tres ofertas de Emilia.</b> Convertidas a efectiva: 5,8 % mensual → <span class="math">5{,}9567\,\%</span>; 5,9 % trimestral → <span class="math">6{,}0318\,\%</span> (la mejor); 6 % anual → <span class="math">6{,}0000\,\%</span>. Con 10 000 dólares a 10 años: 17 835,45; 17 962,32 y 17 908,48.</figcaption></figure><div class="enunciado enunciado-observacion" id="mf03-emilia-ofertas"><p class="enunciado-t"><b>Observación 3.14</b> <span class="nombre">(Las finanzas de Emilia: tres ofertas)</span></p><p>Banco Ejemplo le muestra a Emilia tres productos de ahorro: uno a <b>5,8 % nominal capitalizado mensualmente</b>, otro a <b>5,9 % nominal capitalizado trimestralmente</b> y un depósito a <b>6 % efectivo anual</b>. El de 6 % parece el mejor. Convertidas, las efectivas son <span class="math">5{,}9567\,\%</span>, <span class="math">6{,}0318\,\%</span> y <span class="math">6{,}0000\,\%</span>: la de 5,9 % trimestral es la mejor, aunque anuncie un número menor. Con 10 000 dólares a 10 años, la diferencia entre la mejor y la peor es de <span class="math">17\,962{,}32-17\,835{,}45=126{,}87</span> dólares.</p></div></section>
+<section><h2>Comparación con el interés simple: quién gana antes y después del primer período</h2><div class="prose"><p>Las dos curvas comparten dos puntos: <span class="math">a(0)=1</span> y <span class="math">a(1)=1+i</span>. En el primer período la recta del simple y la exponencial del compuesto valen lo mismo en los extremos. ¿Cuál va por encima entre ellos? ¿Y después?</p></div><div class="enunciado enunciado-teorema" id="mf03-comparacion"><p class="enunciado-t"><b>Teorema 3.15</b> <span class="nombre">(simple contra compuesto)</span></p><p>Sea <span class="math">i&gt;0</span> y <span class="math">t&gt;0</span>. Entonces</p><div class="math-display">(1+i)^t&lt;1+it\quad\text{si }0&lt;t&lt;1,\qquad (1+i)^t=1+it\quad\text{si }t=1,\qquad (1+i)^t&gt;1+it\quad\text{si }t&gt;1.</div></div><div class="prose"><p>La idea: la exponencial es convexa, y una función convexa queda <b>por debajo</b> de su cuerda entre dos puntos y <b>por encima</b> fuera de ellos. La cuerda que une <span class="math">(0,1)</span> con <span class="math">(1,1+i)</span> es justamente la recta del interés simple.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf03-comparacion">Teorema 3.15</a></summary><p>Sea <span class="math">\varphi(t)=(1+i)^t</span>, estrictamente convexa porque <span class="math">\varphi''(t)=\bigl(\ln(1+i)\bigr)^2(1+i)^t&gt;0</span>. La recta <span class="math">r(t)=1+it</span> pasa por <span class="math">(0,1)</span> y <span class="math">(1,1+i)</span>, los mismos puntos que <span class="math">\varphi</span>.</p><p><i>Caso <span class="math">0&lt;t&lt;1</span>.</i> Se escribe <span class="math">t=(1-t)\cdot0+t\cdot1</span> y se aplica la convexidad estricta:</p><div class="math-display">\varphi(t)&lt;(1-t)\varphi(0)+t\,\varphi(1)=(1-t)+t(1+i)=1+it.</div><p><i>Caso <span class="math">t&gt;1</span>.</i> Se escribe <span class="math">1=\bigl(1-\tfrac1t\bigr)\cdot0+\tfrac1t\cdot t</span>, y se aplica la convexidad:</p><div class="math-display">\varphi(1)&lt;\Bigl(1-\frac1t\Bigr)\varphi(0)+\frac1t\,\varphi(t),\quad\text{es decir,}\quad 1+i&lt;1-\frac1t+\frac{\varphi(t)}t.</div><p>Multiplicando por <span class="math">t&gt;0</span> y despejando, <span class="math">\varphi(t)&gt;t(1+i)-t+1=1+it</span>. El caso <span class="math">t=1</span> es igualdad por definición. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-grafica" id="03-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Dos curvas de acumulación con una tasa exagerada del 20 por ciento para que se distingan: la recta del interés simple, 1 más 0,2 t, y la exponencial del compuesto, 1,2 elevado a t. Se cortan en t igual a 0 y en t igual a 1. Entre 0 y 1 la recta va por encima; después de 1, la exponencial gana y la ventaja crece.">
+<path d="M70.0 280.0 L710.0 280.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 280.0 L70.0 280.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="284.0" class="t t-s t-m" text-anchor="end">1,0</text>
+<path d="M70.0 217.5 L710.0 217.5" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 217.5 L70.0 217.5" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="221.5" class="t t-s t-m" text-anchor="end">1,2</text>
+<path d="M70.0 155.0 L710.0 155.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 155.0 L70.0 155.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="159.0" class="t t-s t-m" text-anchor="end">1,4</text>
+<path d="M70.0 92.5 L710.0 92.5" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 92.5 L70.0 92.5" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="96.5" class="t t-s t-m" text-anchor="end">1,6</text>
+<path d="M70.0 30.0 L710.0 30.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 30.0 L70.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="34.0" class="t t-s t-m" text-anchor="end">1,8</text>
+<path d="M70.0 280.0 L70.0 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="70.0" y="297.0" class="t t-s t-m" text-anchor="middle">0,0</text>
+<path d="M176.7 280.0 L176.7 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="176.7" y="297.0" class="t t-s t-m" text-anchor="middle">0,5</text>
+<path d="M283.3 280.0 L283.3 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="283.3" y="297.0" class="t t-s t-m" text-anchor="middle">1,0</text>
+<path d="M390.0 280.0 L390.0 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="390.0" y="297.0" class="t t-s t-m" text-anchor="middle">1,5</text>
+<path d="M496.7 280.0 L496.7 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="496.7" y="297.0" class="t t-s t-m" text-anchor="middle">2,0</text>
+<path d="M603.3 280.0 L603.3 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="603.3" y="297.0" class="t t-s t-m" text-anchor="middle">2,5</text>
+<path d="M710.0 280.0 L710.0 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="710.0" y="297.0" class="t t-s t-m" text-anchor="middle">3,0</text>
+<path d="M70.0 280.0 L710.0 280.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M70.0 280.0 L70.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="710.0" y="313.0" class="t t-s t-m" text-anchor="end">t (años)</text>
+<text x="70.0" y="22.0" class="t t-s t-m" text-anchor="start">a(t)</text>
+<path d="M70.0 280.0 L71.8 279.5 L73.6 279.0 L75.3 278.4 L77.1 277.9 L78.9 277.4 L80.7 276.9 L82.4 276.4 L84.2 275.8 L86.0 275.3 L87.8 274.8 L89.6 274.3 L91.3 273.8 L93.1 273.2 L94.9 272.7 L96.7 272.2 L98.4 271.7 L100.2 271.1 L102.0 270.6 L103.8 270.1 L105.6 269.6 L107.3 269.1 L109.1 268.5 L110.9 268.0 L112.7 267.5 L114.4 267.0 L116.2 266.5 L118.0 265.9 L119.8 265.4 L121.6 264.9 L123.3 264.4 L125.1 263.9 L126.9 263.3 L128.7 262.8 L130.4 262.3 L132.2 261.8 L134.0 261.2 L135.8 260.7 L137.6 260.2 L139.3 259.7 L141.1 259.2 L142.9 258.6 L144.7 258.1 L146.4 257.6 L148.2 257.1 L150.0 256.6 L151.8 256.0 L153.6 255.5 L155.3 255.0 L157.1 254.5 L158.9 254.0 L160.7 253.4 L162.4 252.9 L164.2 252.4 L166.0 251.9 L167.8 251.4 L169.6 250.8 L171.3 250.3 L173.1 249.8 L174.9 249.3 L176.7 248.7 L178.4 248.2 L180.2 247.7 L182.0 247.2 L183.8 246.7 L185.6 246.1 L187.3 245.6 L189.1 245.1 L190.9 244.6 L192.7 244.1 L194.4 243.5 L196.2 243.0 L198.0 242.5 L199.8 242.0 L201.6 241.5 L203.3 240.9 L205.1 240.4 L206.9 239.9 L208.7 239.4 L210.4 238.9 L212.2 238.3 L214.0 237.8 L215.8 237.3 L217.6 236.8 L219.3 236.3 L221.1 235.7 L222.9 235.2 L224.7 234.7 L226.4 234.2 L228.2 233.6 L230.0 233.1 L231.8 232.6 L233.6 232.1 L235.3 231.6 L237.1 231.0 L238.9 230.5 L240.7 230.0 L242.4 229.5 L244.2 229.0 L246.0 228.4 L247.8 227.9 L249.6 227.4 L251.3 226.9 L253.1 226.4 L254.9 225.8 L256.7 225.3 L258.4 224.8 L260.2 224.3 L262.0 223.8 L263.8 223.2 L265.6 222.7 L267.3 222.2 L269.1 221.7 L270.9 221.1 L272.7 220.6 L274.4 220.1 L276.2 219.6 L278.0 219.1 L279.8 218.5 L281.6 218.0 L283.3 217.5 L283.3 217.5 L281.6 218.1 L279.8 218.6 L278.0 219.2 L276.2 219.8 L274.4 220.3 L272.7 220.9 L270.9 221.5 L269.1 222.0 L267.3 222.6 L265.6 223.2 L263.8 223.7 L262.0 224.3 L260.2 224.8 L258.4 225.4 L256.7 225.9 L254.9 226.5 L253.1 227.1 L251.3 227.6 L249.6 228.2 L247.8 228.7 L246.0 229.3 L244.2 229.8 L242.4 230.4 L240.7 230.9 L238.9 231.5 L237.1 232.0 L235.3 232.6 L233.6 233.1 L231.8 233.7 L230.0 234.2 L228.2 234.8 L226.4 235.3 L224.7 235.8 L222.9 236.4 L221.1 236.9 L219.3 237.5 L217.6 238.0 L215.8 238.5 L214.0 239.1 L212.2 239.6 L210.4 240.1 L208.7 240.7 L206.9 241.2 L205.1 241.7 L203.3 242.3 L201.6 242.8 L199.8 243.3 L198.0 243.9 L196.2 244.4 L194.4 244.9 L192.7 245.5 L190.9 246.0 L189.1 246.5 L187.3 247.0 L185.6 247.6 L183.8 248.1 L182.0 248.6 L180.2 249.1 L178.4 249.7 L176.7 250.2 L174.9 250.7 L173.1 251.2 L171.3 251.7 L169.6 252.2 L167.8 252.8 L166.0 253.3 L164.2 253.8 L162.4 254.3 L160.7 254.8 L158.9 255.3 L157.1 255.8 L155.3 256.4 L153.6 256.9 L151.8 257.4 L150.0 257.9 L148.2 258.4 L146.4 258.9 L144.7 259.4 L142.9 259.9 L141.1 260.4 L139.3 260.9 L137.6 261.4 L135.8 261.9 L134.0 262.4 L132.2 262.9 L130.4 263.4 L128.7 263.9 L126.9 264.4 L125.1 264.9 L123.3 265.4 L121.6 265.9 L119.8 266.4 L118.0 266.9 L116.2 267.4 L114.4 267.9 L112.7 268.4 L110.9 268.9 L109.1 269.4 L107.3 269.9 L105.6 270.4 L103.8 270.8 L102.0 271.3 L100.2 271.8 L98.4 272.3 L96.7 272.8 L94.9 273.3 L93.1 273.8 L91.3 274.3 L89.6 274.7 L87.8 275.2 L86.0 275.7 L84.2 276.2 L82.4 276.7 L80.7 277.1 L78.9 277.6 L77.1 278.1 L75.3 278.6 L73.6 279.0 L71.8 279.5 L70.0 280.0 Z" style="stroke:none;stroke-width:0;fill:var(--warm-soft);fill-opacity:0.9"/>
+<path d="M283.3 217.5 L286.9 216.4 L290.4 215.2 L294.0 214.1 L297.6 212.9 L301.1 211.8 L304.7 210.6 L308.2 209.4 L311.8 208.3 L315.3 207.1 L318.9 205.9 L322.4 204.8 L326.0 203.6 L329.6 202.4 L333.1 201.2 L336.7 200.0 L340.2 198.8 L343.8 197.6 L347.3 196.4 L350.9 195.2 L354.4 194.0 L358.0 192.8 L361.6 191.6 L365.1 190.4 L368.7 189.1 L372.2 187.9 L375.8 186.7 L379.3 185.4 L382.9 184.2 L386.4 183.0 L390.0 181.7 L393.6 180.5 L397.1 179.2 L400.7 177.9 L404.2 176.7 L407.8 175.4 L411.3 174.1 L414.9 172.9 L418.4 171.6 L422.0 170.3 L425.6 169.0 L429.1 167.7 L432.7 166.5 L436.2 165.2 L439.8 163.9 L443.3 162.6 L446.9 161.2 L450.4 159.9 L454.0 158.6 L457.6 157.3 L461.1 156.0 L464.7 154.6 L468.2 153.3 L471.8 152.0 L475.3 150.6 L478.9 149.3 L482.4 147.9 L486.0 146.6 L489.6 145.2 L493.1 143.9 L496.7 142.5 L500.2 141.1 L503.8 139.8 L507.3 138.4 L510.9 137.0 L514.4 135.6 L518.0 134.2 L521.6 132.8 L525.1 131.4 L528.7 130.0 L532.2 128.6 L535.8 127.2 L539.3 125.8 L542.9 124.4 L546.4 122.9 L550.0 121.5 L553.6 120.1 L557.1 118.6 L560.7 117.2 L564.2 115.8 L567.8 114.3 L571.3 112.8 L574.9 111.4 L578.4 109.9 L582.0 108.5 L585.6 107.0 L589.1 105.5 L592.7 104.0 L596.2 102.5 L599.8 101.0 L603.3 99.5 L606.9 98.0 L610.4 96.5 L614.0 95.0 L617.6 93.5 L621.1 92.0 L624.7 90.5 L628.2 89.0 L631.8 87.4 L635.3 85.9 L638.9 84.3 L642.4 82.8 L646.0 81.2 L649.6 79.7 L653.1 78.1 L656.7 76.6 L660.2 75.0 L663.8 73.4 L667.3 71.8 L670.9 70.3 L674.4 68.7 L678.0 67.1 L681.6 65.5 L685.1 63.9 L688.7 62.3 L692.2 60.6 L695.8 59.0 L699.3 57.4 L702.9 55.8 L706.4 54.1 L710.0 52.5 L710.0 92.5 L706.4 93.5 L702.9 94.6 L699.3 95.6 L695.8 96.7 L692.2 97.7 L688.7 98.7 L685.1 99.8 L681.6 100.8 L678.0 101.9 L674.4 102.9 L670.9 104.0 L667.3 105.0 L663.8 106.0 L660.2 107.1 L656.7 108.1 L653.1 109.2 L649.6 110.2 L646.0 111.2 L642.4 112.3 L638.9 113.3 L635.3 114.4 L631.8 115.4 L628.2 116.5 L624.7 117.5 L621.1 118.5 L617.6 119.6 L614.0 120.6 L610.4 121.7 L606.9 122.7 L603.3 123.8 L599.8 124.8 L596.2 125.8 L592.7 126.9 L589.1 127.9 L585.6 129.0 L582.0 130.0 L578.4 131.0 L574.9 132.1 L571.3 133.1 L567.8 134.2 L564.2 135.2 L560.7 136.2 L557.1 137.3 L553.6 138.3 L550.0 139.4 L546.4 140.4 L542.9 141.5 L539.3 142.5 L535.8 143.5 L532.2 144.6 L528.7 145.6 L525.1 146.7 L521.6 147.7 L518.0 148.8 L514.4 149.8 L510.9 150.8 L507.3 151.9 L503.8 152.9 L500.2 154.0 L496.7 155.0 L493.1 156.0 L489.6 157.1 L486.0 158.1 L482.4 159.2 L478.9 160.2 L475.3 161.3 L471.8 162.3 L468.2 163.3 L464.7 164.4 L461.1 165.4 L457.6 166.5 L454.0 167.5 L450.4 168.5 L446.9 169.6 L443.3 170.6 L439.8 171.7 L436.2 172.7 L432.7 173.7 L429.1 174.8 L425.6 175.8 L422.0 176.9 L418.4 177.9 L414.9 179.0 L411.3 180.0 L407.8 181.0 L404.2 182.1 L400.7 183.1 L397.1 184.2 L393.6 185.2 L390.0 186.2 L386.4 187.3 L382.9 188.3 L379.3 189.4 L375.8 190.4 L372.2 191.5 L368.7 192.5 L365.1 193.5 L361.6 194.6 L358.0 195.6 L354.4 196.7 L350.9 197.7 L347.3 198.8 L343.8 199.8 L340.2 200.8 L336.7 201.9 L333.1 202.9 L329.6 204.0 L326.0 205.0 L322.4 206.0 L318.9 207.1 L315.3 208.1 L311.8 209.2 L308.2 210.2 L304.7 211.2 L301.1 212.3 L297.6 213.3 L294.0 214.4 L290.4 215.4 L286.9 216.5 L283.3 217.5 Z" style="stroke:none;stroke-width:0;fill:var(--good-soft);fill-opacity:0.9"/>
+<path d="M70.0 280.0 L74.0 278.8 L78.0 277.7 L82.0 276.5 L86.0 275.3 L90.0 274.1 L94.0 273.0 L98.0 271.8 L102.0 270.6 L106.0 269.5 L110.0 268.3 L114.0 267.1 L118.0 265.9 L122.0 264.8 L126.0 263.6 L130.0 262.4 L134.0 261.2 L138.0 260.1 L142.0 258.9 L146.0 257.7 L150.0 256.6 L154.0 255.4 L158.0 254.2 L162.0 253.0 L166.0 251.9 L170.0 250.7 L174.0 249.5 L178.0 248.4 L182.0 247.2 L186.0 246.0 L190.0 244.8 L194.0 243.7 L198.0 242.5 L202.0 241.3 L206.0 240.2 L210.0 239.0 L214.0 237.8 L218.0 236.6 L222.0 235.5 L226.0 234.3 L230.0 233.1 L234.0 232.0 L238.0 230.8 L242.0 229.6 L246.0 228.4 L250.0 227.3 L254.0 226.1 L258.0 224.9 L262.0 223.8 L266.0 222.6 L270.0 221.4 L274.0 220.2 L278.0 219.1 L282.0 217.9 L286.0 216.7 L290.0 215.5 L294.0 214.4 L298.0 213.2 L302.0 212.0 L306.0 210.9 L310.0 209.7 L314.0 208.5 L318.0 207.3 L322.0 206.2 L326.0 205.0 L330.0 203.8 L334.0 202.7 L338.0 201.5 L342.0 200.3 L346.0 199.1 L350.0 198.0 L354.0 196.8 L358.0 195.6 L362.0 194.5 L366.0 193.3 L370.0 192.1 L374.0 190.9 L378.0 189.8 L382.0 188.6 L386.0 187.4 L390.0 186.2 L394.0 185.1 L398.0 183.9 L402.0 182.7 L406.0 181.6 L410.0 180.4 L414.0 179.2 L418.0 178.0 L422.0 176.9 L426.0 175.7 L430.0 174.5 L434.0 173.4 L438.0 172.2 L442.0 171.0 L446.0 169.8 L450.0 168.7 L454.0 167.5 L458.0 166.3 L462.0 165.2 L466.0 164.0 L470.0 162.8 L474.0 161.6 L478.0 160.5 L482.0 159.3 L486.0 158.1 L490.0 157.0 L494.0 155.8 L498.0 154.6 L502.0 153.4 L506.0 152.3 L510.0 151.1 L514.0 149.9 L518.0 148.8 L522.0 147.6 L526.0 146.4 L530.0 145.2 L534.0 144.1 L538.0 142.9 L542.0 141.7 L546.0 140.5 L550.0 139.4 L554.0 138.2 L558.0 137.0 L562.0 135.9 L566.0 134.7 L570.0 133.5 L574.0 132.3 L578.0 131.2 L582.0 130.0 L586.0 128.8 L590.0 127.7 L594.0 126.5 L598.0 125.3 L602.0 124.1 L606.0 123.0 L610.0 121.8 L614.0 120.6 L618.0 119.5 L622.0 118.3 L626.0 117.1 L630.0 115.9 L634.0 114.8 L638.0 113.6 L642.0 112.4 L646.0 111.2 L650.0 110.1 L654.0 108.9 L658.0 107.7 L662.0 106.6 L666.0 105.4 L670.0 104.2 L674.0 103.0 L678.0 101.9 L682.0 100.7 L686.0 99.5 L690.0 98.4 L694.0 97.2 L698.0 96.0 L702.0 94.8 L706.0 93.7 L710.0 92.5" style="stroke:var(--warm);stroke-width:2.4;fill:none"/>
+<path d="M70.0 280.0 L74.0 278.9 L78.0 277.9 L82.0 276.8 L86.0 275.7 L90.0 274.6 L94.0 273.5 L98.0 272.4 L102.0 271.3 L106.0 270.2 L110.0 269.1 L114.0 268.0 L118.0 266.9 L122.0 265.8 L126.0 264.7 L130.0 263.6 L134.0 262.4 L138.0 261.3 L142.0 260.2 L146.0 259.0 L150.0 257.9 L154.0 256.7 L158.0 255.6 L162.0 254.4 L166.0 253.3 L170.0 252.1 L174.0 251.0 L178.0 249.8 L182.0 248.6 L186.0 247.4 L190.0 246.3 L194.0 245.1 L198.0 243.9 L202.0 242.7 L206.0 241.5 L210.0 240.3 L214.0 239.1 L218.0 237.9 L222.0 236.7 L226.0 235.4 L230.0 234.2 L234.0 233.0 L238.0 231.8 L242.0 230.5 L246.0 229.3 L250.0 228.0 L254.0 226.8 L258.0 225.5 L262.0 224.3 L266.0 223.0 L270.0 221.7 L274.0 220.5 L278.0 219.2 L282.0 217.9 L286.0 216.6 L290.0 215.4 L294.0 214.1 L298.0 212.8 L302.0 211.5 L306.0 210.2 L310.0 208.9 L314.0 207.5 L318.0 206.2 L322.0 204.9 L326.0 203.6 L330.0 202.2 L334.0 200.9 L338.0 199.6 L342.0 198.2 L346.0 196.9 L350.0 195.5 L354.0 194.2 L358.0 192.8 L362.0 191.4 L366.0 190.0 L370.0 188.7 L374.0 187.3 L378.0 185.9 L382.0 184.5 L386.0 183.1 L390.0 181.7 L394.0 180.3 L398.0 178.9 L402.0 177.5 L406.0 176.1 L410.0 174.6 L414.0 173.2 L418.0 171.8 L422.0 170.3 L426.0 168.9 L430.0 167.4 L434.0 166.0 L438.0 164.5 L442.0 163.0 L446.0 161.6 L450.0 160.1 L454.0 158.6 L458.0 157.1 L462.0 155.6 L466.0 154.1 L470.0 152.6 L474.0 151.1 L478.0 149.6 L482.0 148.1 L486.0 146.6 L490.0 145.1 L494.0 143.5 L498.0 142.0 L502.0 140.4 L506.0 138.9 L510.0 137.3 L514.0 135.8 L518.0 134.2 L522.0 132.7 L526.0 131.1 L530.0 129.5 L534.0 127.9 L538.0 126.3 L542.0 124.7 L546.0 123.1 L550.0 121.5 L554.0 119.9 L558.0 118.3 L562.0 116.7 L566.0 115.0 L570.0 113.4 L574.0 111.8 L578.0 110.1 L582.0 108.5 L586.0 106.8 L590.0 105.1 L594.0 103.5 L598.0 101.8 L602.0 100.1 L606.0 98.4 L610.0 96.7 L614.0 95.0 L618.0 93.3 L622.0 91.6 L626.0 89.9 L630.0 88.2 L634.0 86.5 L638.0 84.7 L642.0 83.0 L646.0 81.2 L650.0 79.5 L654.0 77.7 L658.0 76.0 L662.0 74.2 L666.0 72.4 L670.0 70.6 L674.0 68.9 L678.0 67.1 L682.0 65.3 L686.0 63.5 L690.0 61.7 L694.0 59.8 L698.0 58.0 L702.0 56.2 L706.0 54.3 L710.0 52.5" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M283.3 280.0 L283.3 30.0" class="ln" style="stroke:var(--ink);stroke-width:1.2;fill:none;stroke-dasharray:4 4"/>
+<circle cx="283.3" cy="217.5" r="5.5" style="fill:var(--ink);stroke:none;stroke-width:2"/>
+<text x="291.3" y="237.5" class="t t-s t-b" text-anchor="start">t = 1: las dos valen 1,2</text>
+<text x="176.7" y="232.7" class="t t-s" text-anchor="middle" style="fill:var(--warm)">gana el simple</text>
+<text x="496.7" y="48.8" class="t t-s" text-anchor="middle" style="fill:var(--good)">gana el compuesto</text>
+<text x="706.0" y="42.5" class="t t-s t-b" text-anchor="end" style="fill:var(--accent)">compuesto 1,728</text>
+<text x="706.0" y="114.5" class="t t-s t-b" text-anchor="end" style="fill:var(--warm)">simple 1,6</text>
+<text x="380.0" y="326.0" class="t t-s t-m" text-anchor="middle">Con t en fracción de período, el simple supera al compuesto; pasado el primer período, el compuesto no deja de ganar terreno</text>
+</svg></div><figcaption><b>Las dos curvas, con una tasa exagerada del 20 %.</b> Para que la separación se vea, la gráfica usa <span class="math">i=0{,}20</span>: la recta <span class="math">1+0{,}2t</span> y la exponencial <span class="math">1{,}2^t</span> se cortan en <span class="math">t=1</span> (valen <span class="math">1{,}2</span>). Antes, la recta va ligeramente arriba (naranja); después, la exponencial se despega y a los 3 años vale <span class="math">1{,}728</span> contra <span class="math">1{,}6</span>.</figcaption></figure><div class="prose"><p>Con las tasas reales la diferencia en el primer período es mínima y por eso suele ignorarse. Con el ahorro de Emilia, <span class="math">C=10\,000</span> y <span class="math">i=6\,\%</span>:</p><div class="tbl"><table><thead><tr><th><span class="math">t</span> (años)</th><th>0,25</th><th>0,5</th><th>1</th><th>2</th><th>5</th><th>10</th></tr></thead><tbody><tr><td>Simple</td><td>10 150,00</td><td>10 300,00</td><td>10 600,00</td><td>11 200,00</td><td>13 000,00</td><td>16 000,00</td></tr><tr><td>Compuesto</td><td>10 146,74</td><td>10 295,63</td><td>10 600,00</td><td>11 236,00</td><td>13 382,26</td><td>17 908,48</td></tr></tbody></table></div><p>A 3 meses, el simple da 3,26 dólares más; a los 5 años, el compuesto da 382,26 más; a los 10, 1 908,48 más. Eso explica una convención de los contratos: para <b>fracciones de un período</b>, muchos bancos aplican la fórmula de interés simple sobre la fracción (la <b>convención lineal</b>, <i>linear convention</i>): <span class="math">(1+i)^n(1+if)</span> en vez de <span class="math">(1+i)^{n+f}</span>. Es una regla de contrato, no una consecuencia del modelo exponencial, y por el teorema siempre da un poco más a quien presta.</p></div><figure class="fig fig-flujo" id="03-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 378" role="img" aria-label="Diagrama de decisión para elegir interés simple o compuesto. Primera pregunta: ¿los intereses se retiran o se reinvierten? Si se retiran en cada período, es interés simple. Si se reinvierten, es compuesto. Segunda pregunta: ¿el plazo es menor que un período de capitalización? Dentro de un período muchos contratos usan la convención lineal, interés simple sobre la fracción; con períodos enteros se usa el factor exponencial.">
+<defs><marker id="mf03d7-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="240.0" y="24.0" width="280.0" height="52.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="54.0" class="t t-s t-b" text-anchor="middle">¿Qué pasa con el interés ganado?</text>
+<path d="M300.0 76.0 L150.0 120.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#mf03d7-muted)"/>
+<text x="190.0" y="96.0" class="t t-s t-m" text-anchor="end">se retira o se paga</text>
+<path d="M460.0 76.0 L610.0 120.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#mf03d7-muted)"/>
+<text x="570.0" y="96.0" class="t t-s t-m" text-anchor="start">se suma al capital</text>
+<rect x="40.0" y="122.0" width="220.0" height="70.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="150.0" y="154.0" class="t t-s t-b" text-anchor="middle">Interés simple</text>
+<text x="150.0" y="171.0" class="t t-s" text-anchor="middle">a(t) = 1 + it</text>
+<rect x="500.0" y="122.0" width="220.0" height="70.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="610.0" y="154.0" class="t t-s t-b" text-anchor="middle">Interés compuesto</text>
+<text x="610.0" y="171.0" class="t t-s" text-anchor="middle">a(t) = (1 + i)<tspan style="baseline-shift:super;font-size:72%">t</tspan></text>
+<path d="M610.0 192.0 L610.0 226.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#mf03d7-muted)"/>
+<rect x="470.0" y="228.0" width="280.0" height="52.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="610.0" y="258.0" class="t t-s t-b" text-anchor="middle">¿El plazo es un número entero de períodos?</text>
+<path d="M540.0 280.0 L430.0 320.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#mf03d7-muted)"/>
+<text x="466.0" y="296.0" class="t t-s t-m" text-anchor="end">sí</text>
+<path d="M680.0 280.0 L640.0 320.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#mf03d7-muted)"/>
+<text x="682.0" y="302.0" class="t t-s t-m" text-anchor="start">no</text>
+<rect x="330.0" y="322.0" width="150.0" height="40.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="405.0" y="346.0" class="t t-s t-b" text-anchor="middle">(1 + i)<tspan style="baseline-shift:super;font-size:72%">n</tspan></text>
+<rect x="510.0" y="322.0" width="240.0" height="40.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="630.0" y="339.0" class="t t-s t-b" text-anchor="middle">(1 + i)<tspan style="baseline-shift:super;font-size:72%">t</tspan>  o convención lineal</text>
+<text x="630.0" y="356.0" class="t t-s" text-anchor="middle">(1 + i)<tspan style="baseline-shift:super;font-size:72%">n</tspan> (1 + i f), f = fracción</text>
+<text x="150.0" y="230.0" class="t t-s" text-anchor="middle">Ejemplos de interés simple: el cupón de un bono</text>
+<text x="150.0" y="248.0" class="t t-s" text-anchor="middle">que se cobra, el interés de un pagaré a menos</text>
+<text x="150.0" y="266.0" class="t t-s" text-anchor="middle">de un año, el préstamo puente del cap. 1</text>
+</svg></div><figcaption><b>¿Simple o compuesto?</b> La primera pregunta es qué pasa con el interés: si se retira o se paga, es simple; si se suma al capital, compuesto. Dentro del compuesto, con un plazo entero de períodos se usa <span class="math">(1+i)^n</span>; con fracción, el exponente <span class="math">t</span> o la convención lineal del contrato.</figcaption></figure><div class="prose"><p>El tiempo que tarda un capital en duplicarse resume la diferencia. A interés simple al 6 % se duplica cuando <span class="math">0{,}06\,t=1</span>, es decir, en <span class="math">16{,}67</span> años; a interés compuesto, en <span class="math">11{,}896</span> años (se calcula en la sección siguiente).</p></div></section>
+<section><h2>Valor actual y el factor de descuento v</h2><div class="prose"><p>Hasta aquí se pregunta cuánto vale hoy un capital en el futuro. La pregunta inversa también es frecuente: ¿cuánto hay que poner hoy para tener un monto dado en el futuro?</p></div><div class="enunciado enunciado-definicion" id="mf03-v"><p class="enunciado-t"><b>Definición 3.16</b> <span class="nombre">(factor de descuento y valor actual)</span></p><p>El <b>factor de descuento</b> (<i>discount factor</i>) es <span class="math">v=(1+i)^{-1}=\dfrac1{1+i}</span>. El <b>valor actual</b> (<i>present value</i>) de un capital <span class="math">C</span> que vence dentro de <span class="math">t</span> períodos es el capital que hoy crece hasta <span class="math">C</span>:</p><div class="math-display" id="eq:mf03-va">VA=C\,(1+i)^{-t}=C\,v^{t}.\tag{3.6}</div></div><div class="prose"><p>Como <span class="math">a(t)\,a(t)^{-1}=1</span>, descontar es deshacer la acumulación: <span class="math">v^t=1/a(t)</span>. Por la <a class="ref" href="#eq:mf03-cauchy">(3.3)</a>, <span class="math">v^{s+t}=v^s\,v^t</span>, y como <span class="math">v&lt;1</span> cuando <span class="math">i&gt;0</span>, <span class="math">v^t</span> decrece al alejarse la fecha: el dinero de mañana vale menos que el de hoy. Con la tasa de referencia, <span class="math">v=0{,}943396</span>.</p></div><div class="enunciado enunciado-ejemplo" id="mf03-ej-va"><p class="enunciado-t"><b>Ejemplo 3.17</b> <span class="nombre">(valor actual de una promesa)</span></p><p>Si dentro de 10 años le deben a Emilia 10 000 dólares y la tasa es 6 % efectivo, hoy esa promesa vale <span class="math">10\,000\cdot1{,}06^{-10}=10\,000\cdot0{,}558395=5\,583{,}95</span> dólares. Es el camino inverso del ahorro: 10 000 de hoy llegan a 17 908,48, y 10 000 del año 10 equivalen a 5 583,95 de hoy.</p></div><figure class="fig fig-linea-de-tiempo" id="03-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Línea de tiempo de 0 a 10 años al 6 % efectivo anual. Hacia abajo, lo que Emilia paga; hacia arriba, lo que recibe; las flechas punteadas son valores trasladados. Abajo: el depósito de 10 000 dólares en el año 0 se traslada al año 10 como 17 908,48, al multiplicar por 1,06 elevado a 10. Arriba: el cobro de 10 000 dólares que Emilia espera en el año 10 vale 5 583,95 en el año 0, al multiplicar por v elevado a 10, que es 0,558395.">
+<defs><marker id="mf03d8-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="mf03d8-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="mf03d8-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="mf03d8-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="380" y="22" class="t t-b" text-anchor="middle">Dos caminos sobre una misma línea de tiempo, al 6 % efectivo anual</text>
+<path d="M60 170 L694 170" class="ln" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#mf03d8-ink)"/>
+<path d="M70 166 L70 174" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="60" y="186" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M192 166 L192 174" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="192" y="190" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M314 166 L314 174" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="314" y="190" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M436 166 L436 174" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="436" y="190" class="t t-s t-m" text-anchor="middle">6</text>
+<path d="M558 166 L558 174" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="558" y="190" class="t t-s t-m" text-anchor="middle">8</text>
+<path d="M680 166 L680 174" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="690" y="186" class="t t-s t-m" text-anchor="start">10</text>
+<text x="722" y="174" class="t t-s t-m" text-anchor="start">años</text>
+<path d="M680 166 L680 106" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none" marker-end="url(#mf03d8-accent)"/>
+<text x="680" y="98" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">10 000</text>
+<text x="680" y="82" class="t t-s t-m" text-anchor="middle">cobro prometido</text>
+<path d="M70 166 L70 132" class="ln" style="stroke:var(--warm);stroke-width:2.6;fill:none;stroke-dasharray:5 3" marker-end="url(#mf03d8-warm)"/>
+<text x="70" y="124" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">5 583,95</text>
+<text x="70" y="108" class="t t-s t-m" text-anchor="middle">su valor hoy</text>
+<path d="M650 118 Q382 70 100 118" style="stroke:var(--warm);stroke-width:2.2;fill:none;stroke-dasharray:6 4" marker-end="url(#mf03d8-warm)"/>
+<text x="375" y="74" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">× v<tspan style="baseline-shift:super;font-size:72%">10</tspan> = 0,558395  (descontar)</text>
+<path d="M70 174 L70 234" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none" marker-end="url(#mf03d8-accent)"/>
+<text x="70" y="252" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">10 000</text>
+<text x="70" y="268" class="t t-s t-m" text-anchor="middle">depósito</text>
+<path d="M680 174 L680 281" class="ln" style="stroke:var(--good);stroke-width:2.6;fill:none;stroke-dasharray:5 3" marker-end="url(#mf03d8-good)"/>
+<text x="680" y="299" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">17 908,48</text>
+<text x="680" y="315" class="t t-s t-m" text-anchor="middle">su valor en el año 10</text>
+<path d="M100 232 Q382 290 650 232" style="stroke:var(--good);stroke-width:2.2;fill:none;stroke-dasharray:6 4" marker-end="url(#mf03d8-good)"/>
+<text x="375" y="284" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">× (1,06)<tspan style="baseline-shift:super;font-size:72%">10</tspan> = 1,790848  (capitalizar)</text>
+<text x="380" y="332" class="t t-s t-m" text-anchor="middle">Hacia arriba, lo que Emilia recibe; hacia abajo, lo que paga. Punteado: valor trasladado</text>
+</svg></div><figcaption><b>Capitalizar y descontar sobre la misma línea de tiempo.</b> Hacia arriba va lo que Emilia recibe y hacia abajo lo que paga; las flechas punteadas son valores trasladados. Abajo, el depósito de 10 000 que Emilia hace en el año 0 se traslada al año 10 como 17 908,48, al multiplicar por <span class="math">1{,}06^{10}=1{,}790848</span>. Arriba, el cobro de 10 000 que espera en el año 10 vale 5 583,95 en el año 0, al multiplicar por <span class="math">v^{10}=0{,}558395</span>.</figcaption></figure><div class="prose"><p>Las mismas fórmulas permiten despejar el plazo y la tasa. De <span class="math">C(1+i)^n=A</span> se obtienen</p><div class="math-display" id="eq:mf03-despeje">n=\frac{\ln(A/C)}{\ln(1+i)},\qquad i=\Bigl(\frac AC\Bigr)^{1/n}-1.\tag{3.7}</div><p><b>¿Cuánto se tarda en duplicar?</b> Con <span class="math">A=2C</span>, <span class="math">n=\ln2/\ln(1+i)</span>. Al 6 %, <span class="math">n=0{,}693147/0{,}058269=11{,}8957</span> años, es decir, <span class="math">11{,}896</span> años (11 años y 10,7 meses). <b>¿Qué tasa duplica en 10 años?</b> <span class="math">i=2^{1/10}-1=7{,}177\,\%</span>.</p><p>La <b>regla del 72</b> (<i>rule of 72</i>) es un atajo mental: el capital se duplica en unos <span class="math">72/(100\,i)</span> años, o <span class="math">72/6=12</span> años al 6 %. Se explica con el desarrollo del logaritmo: <span class="math">\ln(1+i)=i-\frac{i^2}2+\frac{i^3}3-\cdots\approx i\bigl(1-\frac i2\bigr)</span>, así que</p><div class="math-display">n=\frac{\ln2}{\ln(1+i)}\approx\frac{0{,}693}{i}\Bigl(1+\frac i2\Bigr)=\frac{0{,}693}i+0{,}347.</div><p>La regla compensa ese <span class="math">0{,}347</span>: <span class="math">0{,}72/i</span> y <span class="math">0{,}693/i+0{,}347</span> coinciden cuando <span class="math">0{,}027/i=0{,}347</span>, es decir, cerca de <span class="math">i=8\,\%</span>. Por eso funciona mejor entre 6 % y 10 %. Con tasas bajas sobrestima (al 2 %, regla 36 contra exacto 35,00); con tasas altas subestima (al 24 %, regla 3 contra exacto 3,22). Se usa 72 y no 69,3 porque 72 tiene muchos divisores (2, 3, 4, 6, 8, 9, 12), y eso facilita la cuenta mental.</p></div><figure class="fig fig-grafica" id="03-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 366" role="img" aria-label="Años que tarda en duplicarse un capital en función de la tasa efectiva anual, de 2 a 24 por ciento. La curva exacta es logaritmo de 2 sobre logaritmo de 1 más i; los puntos son la regla del 72, 72 dividido por la tasa. Al 6 por ciento el valor exacto es 11,896 años y la regla da 12. La regla es muy buena entre 6 y 10 por ciento y sobrestima el tiempo con tasas bajas y lo subestima con tasas altas.">
+<path d="M70.0 300.0 L710.0 300.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 300.0 L70.0 300.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="304.0" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M70.0 255.0 L710.0 255.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 255.0 L70.0 255.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="259.0" class="t t-s t-m" text-anchor="end">6</text>
+<path d="M70.0 210.0 L710.0 210.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 210.0 L70.0 210.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="214.0" class="t t-s t-m" text-anchor="end">12</text>
+<path d="M70.0 165.0 L710.0 165.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 165.0 L70.0 165.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="169.0" class="t t-s t-m" text-anchor="end">18</text>
+<path d="M70.0 120.0 L710.0 120.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 120.0 L70.0 120.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="124.0" class="t t-s t-m" text-anchor="end">24</text>
+<path d="M70.0 75.0 L710.0 75.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 75.0 L70.0 75.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="79.0" class="t t-s t-m" text-anchor="end">30</text>
+<path d="M70.0 30.0 L710.0 30.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 30.0 L70.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="34.0" class="t t-s t-m" text-anchor="end">36</text>
+<path d="M70.0 300.0 L70.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="70.0" y="317.0" class="t t-s t-m" text-anchor="middle">0 %</text>
+<path d="M176.7 300.0 L176.7 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="176.7" y="317.0" class="t t-s t-m" text-anchor="middle">4 %</text>
+<path d="M283.3 300.0 L283.3 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="283.3" y="317.0" class="t t-s t-m" text-anchor="middle">8 %</text>
+<path d="M390.0 300.0 L390.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="390.0" y="317.0" class="t t-s t-m" text-anchor="middle">12 %</text>
+<path d="M496.7 300.0 L496.7 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="496.7" y="317.0" class="t t-s t-m" text-anchor="middle">16 %</text>
+<path d="M603.3 300.0 L603.3 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="603.3" y="317.0" class="t t-s t-m" text-anchor="middle">20 %</text>
+<path d="M710.0 300.0 L710.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="710.0" y="317.0" class="t t-s t-m" text-anchor="middle">24 %</text>
+<path d="M70.0 300.0 L710.0 300.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M70.0 300.0 L70.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="710.0" y="333.0" class="t t-s t-m" text-anchor="end">tasa efectiva anual</text>
+<text x="70.0" y="22.0" class="t t-s t-m" text-anchor="start">años para duplicar</text>
+<path d="M110.0 -49.2 L113.8 -19.5 L117.5 5.6 L121.2 26.9 L125.0 45.4 L128.8 61.4 L132.5 75.6 L136.2 88.2 L140.0 99.4 L143.8 109.4 L147.5 118.5 L151.2 126.8 L155.0 134.3 L158.8 141.2 L162.5 147.5 L166.2 153.4 L170.0 158.8 L173.8 163.8 L177.5 168.5 L181.2 172.8 L185.0 176.9 L188.8 180.7 L192.5 184.3 L196.2 187.6 L200.0 190.8 L203.8 193.8 L207.5 196.6 L211.2 199.3 L215.0 201.8 L218.8 204.2 L222.5 206.5 L226.2 208.7 L230.0 210.8 L233.8 212.8 L237.5 214.7 L241.2 216.5 L245.0 218.2 L248.8 219.9 L252.5 221.5 L256.2 223.0 L260.0 224.5 L263.8 225.9 L267.5 227.2 L271.2 228.5 L275.0 229.8 L278.8 231.0 L282.5 232.2 L286.2 233.3 L290.0 234.4 L293.8 235.5 L297.5 236.5 L301.2 237.5 L305.0 238.4 L308.8 239.4 L312.5 240.3 L316.2 241.1 L320.0 242.0 L323.8 242.8 L327.5 243.6 L331.2 244.4 L335.0 245.1 L338.8 245.9 L342.5 246.6 L346.2 247.3 L350.0 247.9 L353.8 248.6 L357.5 249.2 L361.2 249.8 L365.0 250.5 L368.8 251.0 L372.5 251.6 L376.2 252.2 L380.0 252.7 L383.8 253.3 L387.5 253.8 L391.2 254.3 L395.0 254.8 L398.8 255.3 L402.5 255.8 L406.2 256.2 L410.0 256.7 L413.8 257.1 L417.5 257.6 L421.2 258.0 L425.0 258.4 L428.8 258.8 L432.5 259.2 L436.2 259.6 L440.0 260.0 L443.8 260.4 L447.5 260.7 L451.2 261.1 L455.0 261.5 L458.8 261.8 L462.5 262.1 L466.2 262.5 L470.0 262.8 L473.8 263.1 L477.5 263.4 L481.2 263.8 L485.0 264.1 L488.8 264.4 L492.5 264.7 L496.2 264.9 L500.0 265.2 L503.8 265.5 L507.5 265.8 L511.2 266.0 L515.0 266.3 L518.8 266.6 L522.5 266.8 L526.2 267.1 L530.0 267.3 L533.8 267.6 L537.5 267.8 L541.2 268.1 L545.0 268.3 L548.8 268.5 L552.5 268.7 L556.2 269.0 L560.0 269.2 L563.8 269.4 L567.5 269.6 L571.2 269.8 L575.0 270.0 L578.8 270.2 L582.5 270.4 L586.2 270.6 L590.0 270.8 L593.8 271.0 L597.5 271.2 L601.2 271.4 L605.0 271.6 L608.8 271.7 L612.5 271.9 L616.2 272.1 L620.0 272.3 L623.8 272.4 L627.5 272.6 L631.2 272.8 L635.0 272.9 L638.8 273.1 L642.5 273.3 L646.2 273.4 L650.0 273.6 L653.8 273.7 L657.5 273.9 L661.2 274.0 L665.0 274.2 L668.8 274.3 L672.5 274.5 L676.2 274.6 L680.0 274.8 L683.8 274.9 L687.5 275.0 L691.2 275.2 L695.0 275.3 L698.8 275.4 L702.5 275.6 L706.2 275.7 L710.0 275.8" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="123.3" cy="30.0" r="4.5" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="176.7" cy="165.0" r="4.5" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="230.0" cy="210.0" r="4.5" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="283.3" cy="232.5" r="4.5" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="336.7" cy="246.0" r="4.5" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="390.0" cy="255.0" r="4.5" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="550.0" cy="270.0" r="4.5" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="710.0" cy="277.5" r="4.5" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="230.0" cy="210.8" r="5.5" style="fill:var(--ink);stroke:none;stroke-width:2"/>
+<text x="242.0" y="202.8" class="t t-s t-b" text-anchor="start">6 %: exacto 11,896; regla 12</text>
+<rect x="443.3" y="45.0" width="14.0" height="12.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="463.3" y="55.0" class="t t-s" text-anchor="start">exacto ln 2 / ln(1 + i)</text>
+<circle cx="450.3" cy="73.5" r="4.5" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<text x="463.3" y="77.5" class="t t-s" text-anchor="start">regla: 72 / i</text>
+<text x="380.0" y="356.0" class="t t-s t-m" text-anchor="middle">Exacta y regla casi coinciden entre 6 % y 10 %; por eso se usa el 72 (que tiene muchos divisores) y no el 69,3</text>
+</svg></div><figcaption><b>La regla del 72 frente al valor exacto.</b> Años para duplicar según la tasa efectiva de 2 % a 24 %: la curva azul es <span class="math">\ln2/\ln(1+i)</span> y los puntos naranjas, <span class="math">72/i</span>. Al 6 %, exacto 11,896 y regla 12. Los puntos caen casi sobre la curva entre 6 % y 10 %.</figcaption></figure><div class="lab" id="03-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Regla del 72: predice en cuántos años se duplica un capital y compáralo con el valor exacto para varias tasas</h3></div><p class="hint">Elige una tasa y escribe tu predicción de años para duplicar; «Comprobar» compara con el valor exacto. La gráfica muestra la curva exacta y la regla del 72, y una tabla da el error de la regla en ocho tasas. Con 6 %: exacto 11,896, regla 12.</p><style>
+[id="03-lab-5"] canvas{max-width:760px;margin:0 auto}
+[id="03-lab-5"] .f3e-adiv{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:600 .86rem var(--f-display)}
+[id="03-lab-5"] .f3e-adiv input[type=number]{font:500 .95rem var(--f-mono);padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:6.5em}
+[id="03-lab-5"] table{width:100%;font-size:.86rem}
+</style>
+<div class="ctls">
+  <label class="ctl">Tasa efectiva anual i = <output id="f3e-i-o"></output><input id="f3e-i" type="range" min="1" max="30" step="0.5" value="6"></label>
+</div>
+<div class="f3e-adiv">
+  <label>Tu predicción (años para duplicar): <input type="number" id="f3e-p" min="0" max="100" step="0.1" value="12"></label>
+  <button type="button" class="primary" id="f3e-ver">Comprobar</button>
+</div>
+<canvas id="f3e-cv" role="img" aria-label="Años que tarda en duplicarse un capital según la tasa efectiva de 1 a 30 por ciento. La curva azul es el valor exacto logaritmo de 2 sobre logaritmo de 1 más i; la curva naranja punteada es la regla del 72, 72 sobre la tasa. Dos puntos marcan la tasa elegida."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>exacto ln 2 / ln(1 + i)</span><span><i style="background:var(--warm)"></i>regla 72 / i</span></div>
+<div class="readout texto" id="f3e-out" aria-live="polite"></div>
+<div style="overflow-x:auto"><table id="f3e-tab"><thead><tr><th>Tasa</th><th class="num">Exacto (años)</th><th class="num">72 / i</th><th class="num">Error de la regla</th></tr></thead><tbody></tbody></table></div></div><div class="prose"><p>Un último comentario sobre el vocabulario. El <b>valor actual</b> y la <b>tasa de descuento</b> (<i>discount rate</i>) se explican con interés compuesto en el <a href="05-descuento-compuesto.html">cap. 5</a>, donde aparece la otra tasa, <span class="math">d</span>, y las identidades <span class="math">d=iv</span> y <span class="math">d=1-v</span>; aquí basta el factor <span class="math">v</span>.</p></div><div class="ml"><b>En la práctica</b><p><b>Dónde vive esta idea.</b> Las hojas de cálculo traen las funciones de este capítulo: <code>VF(0,06; 10; 0; -10000)</code> da 17 908,48; <code>INT.EFECTIVO(0,058; 12)</code> convierte una nominal mensual en efectiva (5,9567 %) y <code>TASA.NOMINAL(0,06; 12)</code> hace el camino inverso (5,8411 %); en inglés, <code>FV</code>, <code>EFFECT</code> y <code>NOMINAL</code>. En Python, <code>numpy_financial.fv</code>, <code>pv</code> y <code>rate</code>. Los simuladores de ahorro y de crédito de la banca en línea calculan con esas fórmulas, y la <b>tasa efectiva anual</b> es el dato que las normas de protección al consumidor financiero suelen exigir que se muestre junto a la nominal, precisamente para que se puedan comparar ofertas como las de Emilia. El <b>core bancario</b> (<i>core banking</i>) acredita el interés de una cuenta cada día con la nominal dividida entre 365 o 360, y por eso una cuenta «a 5,8 % nominal» rinde en la práctica casi la efectiva de <span class="math">m=365</span>. Las convenciones de días (actual/365, 30/360) de los sistemas de tesorería son las que fijan qué es un «período» en cada contrato. QuantLib ofrece <code>ql.InterestRate</code> con la capitalización elegida (anual, mensual, continua) y la convierte a otra equivalente.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="mf03-ejr-1"><p class="enunciado-t"><b>Ejercicio 3.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Emilia deja 10 000 dólares siete años al 6 % efectivo anual. ¿Cuánto tiene al final y cuánto es interés sobre interés?</p></div><details class="pista"><summary>Pista</summary><p><span class="math">A=C(1+i)^7</span>. Compara con el simple, <span class="math">C(1+7i)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">A=10\,000\cdot1{,}06^7=15\,036{,}30</span> dólares. A interés simple tendría <span class="math">10\,000(1+0{,}42)=14\,200</span>. El interés sobre interés es <span class="math">15\,036{,}30-14\,200=836{,}30</span> dólares.</p></details><div class="ejercicio" id="mf03-ejr-2"><p class="enunciado-t"><b>Ejercicio 3.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Halla la tasa efectiva anual equivalente a un 9 % nominal convertible trimestralmente.</p></div><details class="pista"><summary>Pista</summary><p>Cada trimestre se gana <span class="math">9/4=2{,}25\,\%</span>. Aplica la <a class="ref" href="#eq:mf03-conversion">(3.5)</a>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">i=(1{,}0225)^4-1=9{,}3083\,\%</span>.</p></details><div class="ejercicio" id="mf03-ejr-3"><p class="enunciado-t"><b>Ejercicio 3.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>¿Cuánto debe depositar hoy Emilia para tener 25 000 dólares dentro de 8 años, si le pagan 6 % efectivo anual?</p></div><details class="pista"><summary>Pista</summary><p>Es el valor actual <a class="ref" href="#eq:mf03-va">(3.6)</a> de 25 000 con <span class="math">n=8</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">VA=25\,000\cdot1{,}06^{-8}=25\,000/1{,}593848=15\,685{,}31</span> dólares.</p></details><div class="ejercicio" id="mf03-ejr-4"><p class="enunciado-t"><b>Ejercicio 3.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>¿A qué tasa efectiva anual se duplica un capital en 8 años? Compara con lo que da la regla del 72.</p></div><details class="pista"><summary>Pista</summary><p>Usa <span class="math">i=2^{1/8}-1</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">i=2^{1/8}-1=9{,}0508\,\%</span>. La regla da <span class="math">72/8=9\,\%</span>: una aproximación excelente.</p></details><div class="ejercicio" id="mf03-ejr-5"><p class="enunciado-t"><b>Ejercicio 3.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Banco Ejemplo ofrece a Emilia un depósito a 6 % nominal convertible mensualmente, y otro a 6,1 % efectivo anual. ¿Cuál conviene?</p></div><details class="pista"><summary>Pista</summary><p>Convierte el primero a efectiva con <span class="math">m=12</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(1+0{,}06/12)^{12}-1=1{,}005^{12}-1=6{,}1678\,\%&gt;6{,}1\,\%</span>: conviene el nominal mensual aunque su número sea menor.</p></details><div class="ejercicio" id="mf03-ejr-6"><p class="enunciado-t"><b>Ejercicio 3.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que la nominal semestral equivalente a la efectiva <span class="math">i</span> es <span class="math">i^{(2)}=\dfrac{2i}{1+\sqrt{1+i}}</span> y calcúlala para <span class="math">i=6\,\%</span>.</p></div><details class="pista"><summary>Pista</summary><p>Parte de <span class="math">i^{(2)}=2(\sqrt{1+i}-1)</span> y multiplica y divide por <span class="math">\sqrt{1+i}+1</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">2(\sqrt{1+i}-1)=2\dfrac{(\sqrt{1+i}-1)(\sqrt{1+i}+1)}{\sqrt{1+i}+1}=\dfrac{2\,i}{1+\sqrt{1+i}}</span>. Con <span class="math">i=0{,}06</span>: <span class="math">\sqrt{1{,}06}=1{,}029563</span> y <span class="math">i^{(2)}=0{,}12/2{,}029563=5{,}9126\,\%</span>.</p></details><div class="ejercicio" id="mf03-ejr-7"><p class="enunciado-t"><b>Ejercicio 3.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que si <span class="math">a</span> es una función de acumulación <b>derivable</b> con <span class="math">a(s+t)=a(s)\,a(t)</span>, entonces <span class="math">a'(t)=a'(0)\,a(t)</span> y <span class="math">a(t)=(1+i)^t</span> con <span class="math">\ln(1+i)=a'(0)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Deriva la ecuación respecto de <span class="math">s</span> y evalúa en <span class="math">s=0</span>. Luego resuelve <span class="math">y'=ky</span> con <span class="math">y(0)=1</span> (el <a href="04-fuerza-de-interes.html">cap. 4</a> lo hace con la fuerza de interés).</p></details><details class="solucion"><summary>Solución</summary><p>Derivando respecto de <span class="math">s</span>: <span class="math">a'(s+t)=a'(s)\,a(t)</span>. Con <span class="math">s=0</span>, <span class="math">a'(t)=a'(0)\,a(t)</span>. Sea <span class="math">k=a'(0)</span>. Entonces <span class="math">\dfrac{d}{dt}\bigl(a(t)e^{-kt}\bigr)=a'(t)e^{-kt}-k\,a(t)e^{-kt}=0</span>, así que <span class="math">a(t)e^{-kt}</span> es constante, igual a su valor en 0, que es 1. De aquí, <span class="math">a(t)=e^{kt}=(e^k)^t</span>, y <span class="math">1+i=a(1)=e^k</span> da <span class="math">k=\ln(1+i)</span>.</p></details><div class="ejercicio" id="mf03-ejr-8"><p class="enunciado-t"><b>Ejercicio 3.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">f(i)=100\,i\cdot n(i)</span>, con <span class="math">n(i)=\ln2/\ln(1+i)</span> los años para duplicar, es creciente en <span class="math">i</span>, que tiende a <span class="math">69{,}3</span> cuando <span class="math">i\to0</span>, y halla la tasa para la que vale exactamente 72.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">f(i)=100\ln2\cdot i/\ln(1+i)</span>. Basta ver que <span class="math">g(i)=\ln(1+i)/i</span> es decreciente. Deriva y usa <span class="math">\ln(1+i)&gt;i/(1+i)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">g'(i)=\dfrac{\frac i{1+i}-\ln(1+i)}{i^2}&lt;0</span> porque <span class="math">\ln(1+i)&gt;\frac i{1+i}</span> (por ejemplo, porque <span class="math">\ln(1+i)=\int_0^i\frac{dx}{1+x}&gt;\frac i{1+i}</span>). Por tanto <span class="math">g</span> decrece y <span class="math">f</span> crece. Como <span class="math">g(i)\to1</span> cuando <span class="math">i\to0</span> (derivada del logaritmo en 1), <span class="math">f\to100\ln2=69{,}31</span>. La condición <span class="math">f(i)=72</span> equivale a <span class="math">i/\ln(1+i)=72/69{,}31=1{,}0387</span>, que se resuelve numéricamente: <span class="math">i\approx7{,}85\,\%</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Convierte y compara ofertas</h3></div><div class="code-copia"><pre><code>Te voy a dar cuatro ofertas de ahorro, algunas con tasa nominal y otras con tasa efectiva, con distintas capitalizaciones. Pídeme que yo calcule la tasa efectiva anual de cada una antes de decirme la tuya, ordena las ofertas de mejor a peor y señala si confundí la tasa del período con la anual. Corrígeme con la fórmula $(1+i^{(m)}/m)^m-1$ cuando me equivoque.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración</h3></div><div class="code-copia"><pre><code>Voy a pegarte mi demostración de que una función de acumulación monótona con $a(s+t)=a(s)\,a(t)$ y $a(1)=1+i$ es $(1+i)^t$. Revisa si cubro los enteros, los inversos de enteros, los racionales y los reales, y dónde uso la monotonía. Dime el primer paso que no se justifica, sin escribirme la demostración completa.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>El interés compuesto suma el interés ganado al capital: <span class="math">A(n)=C(1+i)^n</span> y, para todo plazo, <span class="math">a(t)=(1+i)^t</span>. Su propiedad <span class="math">a(s+t)=a(s)\,a(t)</span> dice que reinvertir en cualquier fecha no cambia el resultado, y el <a class="ref" href="#mf03-unicidad">Teorema 3.6</a> demuestra que solo la exponencial la cumple. Un banco anuncia una tasa nominal <span class="math">i^{(m)}</span>, que se aplica en <span class="math">m</span> partes iguales, y la efectiva sale de <span class="math">1+i=(1+i^{(m)}/m)^m</span>: capitalizar más seguido rinde más y se aplana hacia un límite. Frente al simple, el compuesto va por debajo en el primer período, coincide en <span class="math">t=1</span> y gana siempre después. El valor actual es el camino inverso, con el factor <span class="math">v=1/(1+i)</span>. <b>Una función de acumulación con <span class="math">a(s+t)=a(s)\,a(t)</span> es necesariamente exponencial: eso es el interés compuesto.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué dice la propiedad <span class="math">a(s+t)=a(s)\,a(t)</span> en palabras?</summary><p>Que invertir <span class="math">s+t</span> años seguidos da lo mismo que invertir <span class="math">s</span> años, cobrar todo y reinvertir <span class="math">t</span> años más.</p></details><details><summary>¿En qué se diferencian la tasa efectiva y la nominal convertible <span class="math">m</span> veces?</summary><p>La nominal es anunciada y se divide entre <span class="math">m</span> para cada período; la efectiva es lo que realmente se gana en el año: <span class="math">(1+i^{(m)}/m)^m-1</span>.</p></details><details><summary>¿Cuál es la efectiva de un 5,8 % nominal mensual?</summary><p><span class="math">5{,}9567\,\%</span>, porque <span class="math">(1+0{,}058/12)^{12}-1=0{,}059567</span>.</p></details><details><summary>¿Quién gana a los seis meses, el simple o el compuesto?</summary><p>El simple, por poco: <span class="math">(1+i)^{1/2}&lt;1+i/2</span> por la convexidad de la exponencial. Después del primer año gana siempre el compuesto.</p></details><details><summary>¿Por qué la nominal baja al capitalizar más seguido, para una misma efectiva?</summary><p>Porque <span class="math">i^{(m)}</span> es la pendiente de una secante de una función convexa, y esa pendiente decrece al acercar el extremo al origen.</p></details><details><summary>¿Cuánto vale hoy una promesa de 10 000 dólares dentro de 10 años al 6 %?</summary><p><span class="math">5\,583{,}95</span> dólares, es decir, <span class="math">10\,000\cdot v^{10}</span> con <span class="math">v=1/1{,}06</span>.</p></details><details><summary>¿En cuánto tiempo se duplica un capital al 6 % efectivo y qué da la regla del 72?</summary><p>En <span class="math">11{,}896</span> años; la regla da <span class="math">72/6=12</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué diferencia hay entre el APR y el APY que se anuncian en Estados Unidos, y cuál corresponde a la tasa efectiva de este capítulo?<small>Pista: busca «APR vs APY compound interest».</small></li><li>¿Cómo se construye una base de Hamel de los reales sobre los racionales?<small>Pista: busca «Hamel basis construction Zorn's lemma».</small></li><li>¿Qué diferencia hay entre «actual/actual» y «actual/365» cuando el año es bisiesto, y por qué importa en un crédito de varios años?<small>Pista: busca «actual/actual vs actual/365 leap year day count».</small></li><li>¿Por qué el interés compuesto se llama a veces «la octava maravilla del mundo» y de quién es la cita?<small>Pista: busca «compound interest eighth wonder of the world quote origin».</small></li><li>¿Qué es la tasa de costo efectivo o el costo financiero total que obliga a informar la normativa de protección al consumidor financiero?<small>Pista: busca «tasa de costo efectivo anual regulación consumidor financiero».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Compound_interest" target="_blank" rel="noopener">Compound interest <small>el interés compuesto, la fórmula, la tasa efectiva y la nominal y la regla del 72, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Rule_of_72" target="_blank" rel="noopener">Rule of 72 <small>la regla, su error según la tasa y la variante del 69,3, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Cauchy%27s_functional_equation" target="_blank" rel="noopener">Cauchy's functional equation <small>la ecuación <span class="math">f(x+y)=f(x)f(y)</span> y las condiciones que fuerzan la exponencial, en inglés</small></a><a class="vid" href="https://numpy.org/numpy-financial/latest/api.html" target="_blank" rel="noopener">numpy-financial <small>la referencia de <code>fv</code>, <code>pv</code>, <code>rate</code> y las demás funciones financieras, y su convención de signos, en inglés</small></a><a class="vid" href="https://support.microsoft.com/en-us/office/effect-function-910d4e4c-79e2-4009-95e6-507e04f11bc4" target="_blank" rel="noopener">Función INT.EFECTIVO (EFFECT) <small>la conversión de nominal a efectiva en una hoja de cálculo, en inglés</small></a><a class="vid" href="https://aaramirez.github.io/mate-calculo/02-limites.html" target="_blank" rel="noopener">Cálculo: límites <small>el límite del que depende la sección de <span class="math">m\to\infty</span>, en el [cap. 4](04-fuerza-de-interes.html)</small></a><a class="vid" href="https://aaramirez.github.io/mate-sucesiones-y-series/02-monotonas-y-el-numero-e.html" target="_blank" rel="noopener">Sucesiones y series: el número e <small>la sucesión <span class="math">(1+1/m)^m</span> y su límite</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const fx=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const miles=(v,d)=>{const s=Math.abs(v).toFixed(d),p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0?'−':'')+p.join(',');};
+  const I=()=>+$('#f3a-i').value/100,H=()=>+$('#f3a-h').value,T=()=>+$('#f3a-t').value;
+  const as=(i,t)=>1+i*t,ac=(i,t)=>Math.pow(1+i,t);
+  const dibujar=canvasWidget($('#f3a-cv'),w=>w<520?0.8:0.5,(ctx,w,h)=>{
+    const i=I(),H_=H(),t=Math.min(T(),H_);
+    const ymax=Math.max(as(i,H_),ac(i,H_))*1.04;
+    const F=frame(ctx,w,h,{x0:0,x1:H_,y0:1,y1:ymax,etiqueta:v=>fx(v,Math.abs(v)<10&&v%1?(ymax<2?2:1):0)});
+    ctx.save();ctx.strokeStyle=tok('--muted');ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(F.X(1),F.p.t);ctx.lineTo(F.X(1),F.p.t+F.ph);ctx.stroke();ctx.restore();
+    curve(ctx,F,x=>as(i,x),tok('--warm'),2.4);
+    curve(ctx,F,x=>ac(i,x),tok('--accent'),2.6);
+    dot(ctx,F.X(1),F.Y(1+i),tok('--ink'),5);
+    dot(ctx,F.X(t),F.Y(as(i,t)),tok('--warm'),5);dot(ctx,F.X(t),F.Y(ac(i,t)),tok('--accent'),5);
+    ctx.font='600 12px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.textBaseline='bottom';
+    ctx.fillText('a(t) frente a t (años)',F.p.l+6,F.p.t+14);
+  });
+  function leer(){
+    const i=I(),H_=H();$('#f3a-i-o').textContent=fx(i*100,1)+' %';$('#f3a-h-o').textContent=H_+' años';
+    $('#f3a-t').max=H_;if(+$('#f3a-t').value>H_)$('#f3a-t').value=H_;const t=T();$('#f3a-t-o').textContent=fx(t,2)+' años';
+    const C=10000;
+    const s=C*as(i,t),c=C*ac(i,t);
+    let h='<span class="big">Con US$ 10 000 a '+fx(i*100,1)+' % y t = '+fx(t,2)+' años: simple US$ '+miles(s,2)+' · compuesto US$ '+miles(c,2)+'</span>';
+    if(Math.abs(t-1)<0.026)h+='<span class="ok">En t = 1 las dos curvas se cortan: las dos dan US$ '+miles(C*(1+i),2)+'.</span>';
+    else if(t===0)h+='<span>En t = 0 las dos valen el capital.</span>';
+    else if(t<1)h+='<span class="warn">Antes del primer período gana el simple: US$ '+miles(s-c,2)+' más que el compuesto.</span>';
+    else h+='<span class="ok">Después del primer período gana el compuesto: US$ '+miles(c-s,2)+' más que el simple.</span>';
+    h+='<span>Al final del horizonte ('+H_+' años): simple US$ '+miles(C*as(i,H_),2)+' · compuesto US$ '+miles(C*ac(i,H_),2)+', una ventaja de US$ '+miles(C*(ac(i,H_)-as(i,H_)),2)+'.</span>';
+    $('#f3a-out').innerHTML=h;dibujar();
+  }
+  ['#f3a-i','#f3a-h','#f3a-t'].forEach(s=>$(s).addEventListener('input',leer));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,seg,dot}=window.Lab;
+  const fx=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  let compuesto=true;
+  const I=()=>+$('#f3c-i').value/100,S=()=>+$('#f3c-s').value,T=()=>+$('#f3c-t').value;
+  const a=(i,t)=>compuesto?Math.pow(1+i,t):1+i*t;
+  const dibujar=canvasWidget($('#f3c-cv'),w=>w<520?0.8:0.5,(ctx,w,h)=>{
+    const i=I(),s=S(),t=T(),tot=s+t;
+    const ymax=Math.max(a(i,tot),a(i,s)*a(i,t))*1.05;
+    const F=frame(ctx,w,h,{x0:0,x1:tot,y0:1,y1:ymax,etiqueta:v=>fx(v,Math.abs(v)<10&&v%1?2:0)});
+    ctx.save();ctx.strokeStyle=tok('--muted');ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(F.X(s),F.p.t);ctx.lineTo(F.X(s),F.p.t+F.ph);ctx.stroke();ctx.restore();
+    seg(ctx,F,x=>a(i,x),0,s,tok('--good'),7,200);
+    seg(ctx,F,x=>a(i,s)*a(i,x-s),s,tot,tok('--good'),7,200);
+    curve(ctx,F,x=>a(i,x),tok('--accent'),2.4);
+    dot(ctx,F.X(s),F.Y(a(i,s)),tok('--ink'),5);dot(ctx,F.X(tot),F.Y(a(i,tot)),tok('--accent'),5.5);dot(ctx,F.X(tot),F.Y(a(i,s)*a(i,t)),tok('--good'),4.5);
+    ctx.font='600 12px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.textBaseline='bottom';
+    ctx.fillText('capital 1: valor frente a los años',F.p.l+6,F.p.t+14);
+    ctx.textAlign='center';ctx.fillText('año s (se reinvierte)',Math.min(F.X(s),F.p.l+F.pw-70),F.p.t+F.ph-6);
+  });
+  function leer(){
+    const i=I(),s=S(),t=T();$('#f3c-i-o').textContent=fx(i*100,1)+' %';$('#f3c-s-o').textContent=fx(s,1)+' años';$('#f3c-t-o').textContent=fx(t,1)+' años';
+    const dir=a(i,s+t),rei=a(i,s)*a(i,t),d=rei-dir;
+    let h='<span class="big">'+(compuesto?'Interés compuesto':'Interés simple')+', s = '+fx(s,1)+', t = '+fx(t,1)+': directo '+fx(dir,6)+' · reinvertido '+fx(rei,6)+'</span>';
+    h+='<span>a(s) = '+fx(a(i,s),6)+' · a(t) = '+fx(a(i,t),6)+' · a(s)·a(t) = '+fx(rei,6)+' · a(s + t) = '+fx(dir,6)+'</span>';
+    if(compuesto)h+='<span class="ok">Las dos cantidades coinciden: a(s + t) = a(s)·a(t). No importa cuándo cobres y reinviertas, mientras la tasa no cambie.</span>';
+    else h+='<span class="warn">Diferencia: '+fx(d,6)+' = i²·s·t = '+fx(i*i*s*t,6)+'. Reinvertir en s rinde más que esperar: el simple no cumple a(s + t) = a(s)·a(t).</span>';
+    $('#f3c-out').innerHTML=h;dibujar();
+  }
+  ['#f3c-i','#f3c-s','#f3c-t'].forEach(q=>$(q).addEventListener('input',leer));
+  const modo=c=>{compuesto=c;$('#f3c-comp').setAttribute('aria-pressed',c);$('#f3c-simp').setAttribute('aria-pressed',!c);leer();};
+  $('#f3c-comp').addEventListener('click',()=>modo(true));$('#f3c-simp').addEventListener('click',()=>modo(false));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const fx=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const J=()=>+$('#f3b-j').value/100,M=()=>+$('#f3b-m').value;
+  const ef=(j,m)=>Math.pow(1+j/m,m)-1;
+  const dibujar=canvasWidget($('#f3b-cv'),w=>w<520?0.8:0.5,(ctx,w,h)=>{
+    const j=J(),m=M(),lim=Math.exp(j)-1;
+    const rg=(lim-j)*100,y0=j*100-rg*0.08,y1=lim*100+rg*0.15+1e-6;
+    let nl=0;  // frame rotula primero las 3 marcas del eje x (m = 1, 10, 100) y luego las del y
+    const F=frame(ctx,w,h,{x0:0,x1:Math.log10(365),y0:y0,y1:y1,sx:1,etiqueta:v=>(nl++<3)?String(Math.round(Math.pow(10,v))):fx(v,v<10?2:1)});
+    ctx.save();ctx.strokeStyle=tok('--warm');ctx.setLineDash([5,4]);ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(F.p.l,F.Y(lim*100));ctx.lineTo(F.p.l+F.pw,F.Y(lim*100));ctx.stroke();ctx.restore();
+    curve(ctx,F,x=>ef(j,Math.pow(10,x))*100,tok('--accent'),2.6);
+    dot(ctx,F.X(Math.log10(m)),F.Y(ef(j,m)*100),tok('--ink'),5.5);
+    ctx.font='600 12px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.textBaseline='bottom';
+    ctx.fillText('tasa efectiva (%) frente a m (escala logarítmica, hasta 365)',F.p.l+6,F.p.t+14);
+    ctx.textAlign='right';ctx.fillStyle=tok('--warm');ctx.textBaseline='bottom';ctx.fillText('límite '+fx(lim*100,4)+' %',F.p.l+F.pw-4,F.Y(lim*100)-4);
+  });
+  function leer(){
+    const j=J(),m=M();$('#f3b-j-o').textContent=fx(j*100,1)+' %';$('#f3b-m-o').textContent=m;
+    const e=ef(j,m),lim=Math.exp(j)-1;
+    let h='<span class="big">Nominal '+fx(j*100,1)+' % convertible '+m+' '+(m===1?'vez':'veces')+' al año: efectiva '+fx(e*100,4)+' %</span>';
+    h+='<span>Cada período gana '+fx(j*100/m,6)+' %. Una nominal de '+fx(j*100,1)+' % con m = 1 da '+fx(j*100,4)+' %: la capitalización agrega '+fx((e-j)*100,4)+' puntos.</span>';
+    h+='<span>El límite (capitalización continua) es e<sup>'+fx(j,3)+'</sup> − 1 = '+fx(lim*100,4)+' %; faltan '+fx((lim-e)*100,4)+' puntos.</span>';
+    if(m===365&&Math.abs(j-0.12)<1e-9)h+='<span class="ok">Con m = 365 la efectiva es 12,7475 %: ya casi toca el límite 12,7497 %.</span>';
+    $('#f3b-out').innerHTML=h;dibujar();
+  }
+  $('#f3b-j').addEventListener('input',leer);$('#f3b-m').addEventListener('input',leer);
+  document.querySelectorAll('button[data-f3b]').forEach(b=>b.addEventListener('click',()=>{$('#f3b-m').value=b.dataset.f3b;leer();}));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const fx=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const miles=(v,d)=>{const s=Math.abs(v).toFixed(d),p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0?'−':'')+p.join(',');};
+  const FORMAS=[[1,'anual (m = 1)'],[2,'semestral (m = 2)'],[4,'trimestral (m = 4)'],[12,'mensual (m = 12)'],[365,'diaria (m = 365)']];
+  const of=[{n:'Depósito A',j:5.8,m:12},{n:'Depósito B',j:5.9,m:4},{n:'Depósito C',j:6,m:1},{n:'Depósito D',j:5.7,m:365}];
+  const tb=$('#f3d-filas');
+  of.forEach((o,k)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td><b>'+o.n+'</b></td><td><input type="number" step="0.01" min="0" max="100" value="'+o.j+'" aria-label="Tasa nominal de '+o.n+'" data-k="'+k+'"></td><td><select aria-label="Capitalización de '+o.n+'" data-s="'+k+'">'+FORMAS.map(f=>'<option value="'+f[0]+'"'+(f[0]===o.m?' selected':'')+'>'+f[1]+'</option>').join('')+'</select></td>';
+    tb.appendChild(tr);
+  });
+  tb.addEventListener('input',e=>{const t=e.target;if(t.dataset.k!==undefined){const v=parseFloat(t.value);of[+t.dataset.k].j=isNaN(v)?0:Math.max(0,v);}leer();});
+  tb.addEventListener('change',e=>{const t=e.target;if(t.dataset.s!==undefined){of[+t.dataset.s].m=+t.value;}leer();});
+  const ef=o=>Math.pow(1+o.j/100/o.m,o.m)-1;
+  function leer(){
+    const n=+$('#f3d-n').value,C=+$('#f3d-c').value;$('#f3d-n-o').textContent=n+' años';$('#f3d-c-o').textContent='US$ '+miles(C,0);
+    const lista=of.map(o=>({o,e:ef(o)})).sort((a,b)=>b.e-a.e);
+    const emax=lista[0].e,emin=Math.min(...lista.map(x=>x.e))-0.002;
+    $('#f3d-barras').innerHTML=lista.map((x,k)=>{
+      const w=Math.max(4,(x.e-emin)/(emax-emin+0.002)*100);
+      const forma=FORMAS.find(f=>f[0]===x.o.m)[1].split(' ')[0];
+      return '<div class="f3d-fila'+(k===0?' mejor':'')+'"><div class="f3d-et"><span>'+(k+1)+'.º '+x.o.n+': '+fx(x.o.j,2)+' % nominal, '+forma+'</span><span>efectiva '+fx(x.e*100,4)+' %</span></div><div class="f3d-b"><i style="width:'+w.toFixed(1)+'%"></i></div></div>';
+    }).join('');
+    const b=lista[0],p=lista[lista.length-1];
+    let h='<span class="big">La mejor: '+b.o.n+' ('+fx(b.o.j,2)+' % '+FORMAS.find(f=>f[0]===b.o.m)[1].split(' ')[0]+'), efectiva '+fx(b.e*100,4)+' %</span>';
+    h+='<span>Con US$ '+miles(C,0)+' a '+n+' años: '+lista.map(x=>x.o.n+' US$ '+miles(C*Math.pow(1+x.e,n),2)).join(' · ')+'.</span>';
+    h+='<span>La mejor supera a la peor en US$ '+miles(C*(Math.pow(1+b.e,n)-Math.pow(1+p.e,n)),2)+'.</span>';
+    if(of[0].j===5.8&&of[1].j===5.9&&of[2].j===6&&of[0].m===12&&of[1].m===4&&of[2].m===1)h+='<span class="ok">Las tres ofertas de Emilia: 5,9567 % · 6,0318 % · 6,0000 %. La trimestral gana aunque anuncie menos que la anual.</span>';
+    $('#f3d-out').innerHTML=h;
+  }
+  $('#f3d-n').addEventListener('input',leer);$('#f3d-c').addEventListener('input',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const fx=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const I=()=>+$('#f3e-i').value;
+  const ex=r=>Math.log(2)/Math.log(1+r/100);
+  const dibujar=canvasWidget($('#f3e-cv'),w=>w<520?0.8:0.5,(ctx,w,h)=>{
+    const r=I();
+    const F=frame(ctx,w,h,{x0:1,x1:30,y0:0,y1:36,sx:5,sy:6,etiqueta:v=>fx(v,0)});
+    curve(ctx,F,x=>72/x,tok('--warm'),2.4,[6,4]);
+    curve(ctx,F,x=>ex(x),tok('--accent'),2.6);
+    dot(ctx,F.X(r),F.Y(ex(r)),tok('--accent'),5.5);dot(ctx,F.X(r),F.Y(72/r),tok('--warm'),5);
+    ctx.font='600 12px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='right';ctx.textBaseline='top';
+    ctx.fillText('años para duplicar frente a la tasa (%)',F.p.l+F.pw-4,F.p.t+4);
+  });
+  const filas=[2,4,6,8,10,12,18,24];
+  const tb=document.querySelector('#f3e-tab tbody');
+  tb.innerHTML=filas.map(r=>'<tr><td>'+r+' %</td><td class="num">'+fx(ex(r),3)+'</td><td class="num">'+fx(72/r,3)+'</td><td class="num">'+fx((72/r/ex(r)-1)*100,1)+' %</td></tr>').join('');
+  let msg='';
+  function leer(){
+    const r=I();$('#f3e-i-o').textContent=fx(r,1)+' %';
+    const e=ex(r),a=72/r;
+    let h='<span class="big">A '+fx(r,1)+' % efectivo anual, el capital se duplica en '+fx(e,3)+' años</span>';
+    h+='<span>Regla del 72: 72 / '+fx(r,1)+' = '+fx(a,3)+' años ('+(a>=e?'sobrestima':'subestima')+' '+fx(Math.abs(a/e-1)*100,1)+' %). Con 69,3 en vez de 72: '+fx(69.3/r,3)+' años.</span>';
+    h+='<span>Exacto: n = ln 2 / ln(1 + i). Con i pequeña, ln(1 + i) ≈ i − i²/2, así que n ≈ 0,693/i + 0,35: el 72 compensa ese 0,35 para tasas entre 6 % y 10 %.</span>';
+    $('#f3e-out').innerHTML=h+msg;dibujar();
+  }
+  $('#f3e-i').addEventListener('input',()=>{msg='';leer();});
+  $('#f3e-ver').addEventListener('click',()=>{
+    const r=I(),p=parseFloat($('#f3e-p').value),e=ex(r);
+    if(isNaN(p))return;
+    const err=Math.abs(p-e);
+    msg=err<0.05?'<span class="ok">Exacto: tu predicción de '+fx(p,1)+' años coincide con '+fx(e,3)+'.</span>':'<span class="'+(err<0.6?'ok':'warn')+'">Tu predicción: '+fx(p,1)+' años. Exacto: '+fx(e,3)+'. Te alejaste '+fx(err,3)+' años.</span>';
+    leer();
+  });
+  leer();
+})();
+</script>
+</body>
+</html>

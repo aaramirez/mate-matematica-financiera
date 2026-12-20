@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Duración e inmunización · Matemática financiera · Matemática financiera</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática del valor del dinero en el tiempo: interés y descuento simple, compuesto y continuo, la fuerza de interés, rentas ciertas constantes, fraccionadas, variables y continuas, amortización, bonos y empréstitos, duración e inmunización, títulos de capitalización y el cálculo de la tasa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="duracion-e-inmunizacion">
+<header class="topbar"><a class="brand" href="index.html">Matemática <b>financiera</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 12 DE 14</span><h1>Duración, convexidad e inmunización</h1><p class="lede">Emilia necesita 50 000 dólares dentro de 10 años para la universidad de Lara. Si compra un bono a 10 años y las tasas bajan, ¿gana o pierde? Y si compra dos bonos, uno a 5 y otro a 20 años, ¿puede arreglárselas para que no le importe lo que hagan las tasas? Este capítulo mide cuánto cambia el valor de un flujo cuando cambia la tasa: la derivada da la duración, la segunda derivada da la convexidad, y con las dos se aproxima el precio de un bono con un error que se calcula. Después demuestra el teorema de Redington: un balance con el mismo valor y la misma duración, y activos más dispersos que los pasivos, no pierde ante un cambio pequeño de tasas, y con un pasivo único y activos a los dos lados, no pierde ante ninguno. Termina con el límite del resultado: solo vale si la curva se mueve en paralelo.</p><p class="descargas"><a href="12-duracion-e-inmunizacion.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>En el <a href="10-bonos-y-emprestitos.html">cap. 10</a> el precio de un bono salía de una fórmula con el rendimiento adentro, y se vio que si el rendimiento sube, el precio baja. Aquí se pregunta cuánto baja y se contesta con una derivada. La respuesta tiene un nombre, la <b>duración</b>, que se volvió la medida de riesgo de tasa de bancos, aseguradoras y fondos; y tiene una aplicación, la <b>inmunización</b>: armar un balance cuyo valor neto no se mueva cuando se mueve la tasa. Las demostraciones usan lo que se vio en <a href="https://aaramirez.github.io/mate-calculo/04-derivada.html" target="_blank" rel="noopener">Cálculo</a> sobre derivadas y el desarrollo de Taylor.</p></div></section>
+<section><h2>Sensibilidad del valor actual a la tasa: la derivada</h2><div class="analogia"><b>Imagínalo así</b><p>Una subasta de bonos es como un balancín. De un lado están los pagos futuros, del otro la tasa. Cuando la tasa sube, los pagos lejanos se hunden más que los cercanos, porque se descuentan durante más tiempo. La derivada dice qué tan inclinado queda el balancín por cada punto de tasa; la segunda derivada, qué tan curvo es el camino por el que se inclina.</p></div><div class="enunciado enunciado-observacion" id="mf12-emilia"><p class="enunciado-t"><b>Observación 12.1</b> <span class="nombre">(Las finanzas de Emilia)</span></p><p><b>Emilia Tobar</b> quiere tener <b>50 000 dólares</b> dentro de 10 años para la universidad de <b>Lara</b>. Con la tasa plana de referencia del curso, 6 % efectivo anual, eso vale hoy <span class="math">50\,000\,(1{,}06)^{-10}=27\,919{,}74</span> dólares. Pero la tasa no se queda quieta: ¿qué pasa con ese valor si baja o sube un punto? Y si Emilia comprara bonos para tener la meta cubierta, ¿qué conviene comprar para que el cambio de la tasa no la dañe? Las dos preguntas tienen la misma herramienta, la derivada del valor actual respecto de la tasa.</p></div><div class="prose"><p>Un <b>flujo</b> (<i>cash flow</i>) es una lista de pagos <span class="math">F_t\ge0</span> en los instantes <span class="math">t</span> (años, no necesariamente enteros). Su <b>valor actual</b> (<i>present value</i>) a la tasa efectiva anual <span class="math">i&gt;-1</span> es</p><div class="math-display" id="eq:mf12-V">V(i)=\sum_tF_t\,(1+i)^{-t}.\tag{12.1}</div><p>Cada término es una función derivable de <span class="math">i</span>. Como la suma es finita, se deriva término a término (<a href="https://aaramirez.github.io/mate-calculo/04-derivada.html" target="_blank" rel="noopener">Cálculo, cap. 4</a>):</p><div class="math-display" id="eq:mf12-derivadas">V'(i)=-\sum_tt\,F_t\,(1+i)^{-t-1},\qquad V''(i)=\sum_tt(t+1)\,F_t\,(1+i)^{-t-2}.\tag{12.2}</div></div><div class="enunciado enunciado-proposicion" id="mf12-V"><p class="enunciado-t"><b>Proposición 12.2</b> <span class="nombre">(el valor baja y es convexo)</span></p><p>Si todos los pagos son no negativos y alguno es positivo con <span class="math">t&gt;0</span>, para cada <span class="math">i&gt;-1</span> se tiene <span class="math">V'(i)&lt;0</span> y <span class="math">V''(i)&gt;0</span>: el valor actual <b>decrece y es convexo</b> como función de la tasa.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf12-V">Proposición 12.2</a></summary><p>Por <a class="ref" href="#eq:mf12-derivadas">(12.2)</a>, <span class="math">V'</span> es la suma, cambiada de signo, de términos <span class="math">tF_t(1+i)^{-t-1}\ge0</span>, de los cuales alguno es positivo (el del pago positivo con <span class="math">t&gt;0</span>); y <span class="math">V''</span> es la suma de términos <span class="math">t(t+1)F_t(1+i)^{-t-2}\ge0</span>, y ese mismo término es positivo. Una función con segunda derivada positiva es convexa. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="12-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Precio del bono de Banco Ejemplo 2032 en función del rendimiento nominal anual, entre 2 % y 14 %. La curva es decreciente y convexa. En el 8 %, donde el precio es 1 000 dólares, se dibuja la recta tangente, cuya pendiente es menos el precio por la duración modificada, y la parábola de segundo orden, que se pega mejor a la curva. A los lados, los puntos de 5 % y 11 %, donde la recta se queda por debajo del precio exacto.">
+
+<line x1="80.0" y1="310.0" x2="720.0" y2="310.0" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="76.0" y1="310.0" x2="80.0" y2="310.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="73.0" y="314.0" class="t t-s t-m" text-anchor="end">700</text>
+<line x1="80.0" y1="232.9" x2="720.0" y2="232.9" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="76.0" y1="232.9" x2="80.0" y2="232.9" style="stroke:var(--muted);stroke-width:1"/>
+<text x="73.0" y="236.9" class="t t-s t-m" text-anchor="end">900</text>
+<line x1="80.0" y1="155.7" x2="720.0" y2="155.7" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="76.0" y1="155.7" x2="80.0" y2="155.7" style="stroke:var(--muted);stroke-width:1"/>
+<text x="73.0" y="159.7" class="t t-s t-m" text-anchor="end">1 100</text>
+<line x1="80.0" y1="78.6" x2="720.0" y2="78.6" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="76.0" y1="78.6" x2="80.0" y2="78.6" style="stroke:var(--muted);stroke-width:1"/>
+<text x="73.0" y="82.6" class="t t-s t-m" text-anchor="end">1 300</text>
+<line x1="80.0" y1="310.0" x2="720.0" y2="310.0" style="stroke:var(--muted);stroke-width:1.4"/>
+<line x1="80.0" y1="40.0" x2="80.0" y2="310.0" style="stroke:var(--muted);stroke-width:1.4"/>
+<line x1="80.0" y1="310.0" x2="80.0" y2="314.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="80.0" y="327.0" class="t t-s t-m" text-anchor="middle">2 %</text>
+<line x1="240.0" y1="310.0" x2="240.0" y2="314.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="240.0" y="327.0" class="t t-s t-m" text-anchor="middle">5 %</text>
+<line x1="400.0" y1="310.0" x2="400.0" y2="314.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="400.0" y="327.0" class="t t-s t-m" text-anchor="middle">8 %</text>
+<line x1="560.0" y1="310.0" x2="560.0" y2="314.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="560.0" y="327.0" class="t t-s t-m" text-anchor="middle">11 %</text>
+<line x1="720.0" y1="310.0" x2="720.0" y2="314.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="720.0" y="327.0" class="t t-s t-m" text-anchor="middle">14 %</text>
+<text x="720.0" y="343.0" class="t t-s t-m" text-anchor="end">rendimiento nominal anual</text>
+<text x="80.0" y="32.0" class="t t-s t-m" text-anchor="start">precio</text>
+<path d="M80.0 84.7 L85.3 86.8 L90.7 88.9 L96.0 91.0 L101.3 93.1 L106.7 95.2 L112.0 97.2 L117.3 99.3 L122.7 101.3 L128.0 103.3 L133.3 105.4 L138.7 107.4 L144.0 109.4 L149.3 111.4 L154.7 113.3 L160.0 115.3 L165.3 117.3 L170.7 119.2 L176.0 121.1 L181.3 123.1 L186.7 125.0 L192.0 126.9 L197.3 128.8 L202.7 130.7 L208.0 132.6 L213.3 134.4 L218.7 136.3 L224.0 138.2 L229.3 140.0 L234.7 141.8 L240.0 143.6 L245.3 145.5 L250.7 147.3 L256.0 149.1 L261.3 150.9 L266.7 152.6 L272.0 154.4 L277.3 156.2 L282.7 157.9 L288.0 159.7 L293.3 161.4 L298.7 163.1 L304.0 164.8 L309.3 166.5 L314.7 168.2 L320.0 169.9 L325.3 171.6 L330.7 173.3 L336.0 174.9 L341.3 176.6 L346.7 178.2 L352.0 179.9 L357.3 181.5 L362.7 183.1 L368.0 184.8 L373.3 186.4 L378.7 188.0 L384.0 189.6 L389.3 191.1 L394.7 192.7 L400.0 194.3 L405.3 195.8 L410.7 197.4 L416.0 198.9 L421.3 200.5 L426.7 202.0 L432.0 203.5 L437.3 205.0 L442.7 206.6 L448.0 208.1 L453.3 209.5 L458.7 211.0 L464.0 212.5 L469.3 214.0 L474.7 215.4 L480.0 216.9 L485.3 218.3 L490.7 219.8 L496.0 221.2 L501.3 222.6 L506.7 224.1 L512.0 225.5 L517.3 226.9 L522.7 228.3 L528.0 229.7 L533.3 231.1 L538.7 232.4 L544.0 233.8 L549.3 235.2 L554.7 236.5 L560.0 237.9 L565.3 239.2 L570.7 240.6 L576.0 241.9 L581.3 243.2 L586.7 244.6 L592.0 245.9 L597.3 247.2 L602.7 248.5 L608.0 249.8 L613.3 251.1 L618.7 252.3 L624.0 253.6 L629.3 254.9 L634.7 256.2 L640.0 257.4 L645.3 258.7 L650.7 259.9 L656.0 261.1 L661.3 262.4 L666.7 263.6 L672.0 264.8 L677.3 266.0 L682.7 267.3 L688.0 268.5 L693.3 269.7 L698.7 270.8 L704.0 272.0 L709.3 273.2 L714.7 274.4 L720.0 275.6" style="stroke:var(--accent);stroke-width:2.8;fill:none"/>
+<path d="M80.0 100.4 L85.3 102.0 L90.7 103.6 L96.0 105.1 L101.3 106.7 L106.7 108.3 L112.0 109.8 L117.3 111.4 L122.7 112.9 L128.0 114.5 L133.3 116.1 L138.7 117.6 L144.0 119.2 L149.3 120.8 L154.7 122.3 L160.0 123.9 L165.3 125.5 L170.7 127.0 L176.0 128.6 L181.3 130.2 L186.7 131.7 L192.0 133.3 L197.3 134.8 L202.7 136.4 L208.0 138.0 L213.3 139.5 L218.7 141.1 L224.0 142.7 L229.3 144.2 L234.7 145.8 L240.0 147.4 L245.3 148.9 L250.7 150.5 L256.0 152.1 L261.3 153.6 L266.7 155.2 L272.0 156.7 L277.3 158.3 L282.7 159.9 L288.0 161.4 L293.3 163.0 L298.7 164.6 L304.0 166.1 L309.3 167.7 L314.7 169.3 L320.0 170.8 L325.3 172.4 L330.7 174.0 L336.0 175.5 L341.3 177.1 L346.7 178.6 L352.0 180.2 L357.3 181.8 L362.7 183.3 L368.0 184.9 L373.3 186.5 L378.7 188.0 L384.0 189.6 L389.3 191.2 L394.7 192.7 L400.0 194.3 L405.3 195.8 L410.7 197.4 L416.0 199.0 L421.3 200.5 L426.7 202.1 L432.0 203.7 L437.3 205.2 L442.7 206.8 L448.0 208.4 L453.3 209.9 L458.7 211.5 L464.0 213.1 L469.3 214.6 L474.7 216.2 L480.0 217.7 L485.3 219.3 L490.7 220.9 L496.0 222.4 L501.3 224.0 L506.7 225.6 L512.0 227.1 L517.3 228.7 L522.7 230.3 L528.0 231.8 L533.3 233.4 L538.7 235.0 L544.0 236.5 L549.3 238.1 L554.7 239.6 L560.0 241.2 L565.3 242.8 L570.7 244.3 L576.0 245.9 L581.3 247.5 L586.7 249.0 L592.0 250.6 L597.3 252.2 L602.7 253.7 L608.0 255.3 L613.3 256.9 L618.7 258.4 L624.0 260.0 L629.3 261.5 L634.7 263.1 L640.0 264.7 L645.3 266.2 L650.7 267.8 L656.0 269.4 L661.3 270.9 L666.7 272.5 L672.0 274.1 L677.3 275.6 L682.7 277.2 L688.0 278.8 L693.3 280.3 L698.7 281.9 L704.0 283.4 L709.3 285.0 L714.7 286.6 L720.0 288.1" style="stroke:var(--warm);stroke-width:2;fill:none" stroke-dasharray="6 4"/>
+<path d="M80.0 86.4 L85.3 88.4 L90.7 90.5 L96.0 92.5 L101.3 94.5 L106.7 96.5 L112.0 98.5 L117.3 100.4 L122.7 102.4 L128.0 104.4 L133.3 106.3 L138.7 108.3 L144.0 110.2 L149.3 112.2 L154.7 114.1 L160.0 116.0 L165.3 117.9 L170.7 119.8 L176.0 121.7 L181.3 123.6 L186.7 125.5 L192.0 127.4 L197.3 129.2 L202.7 131.1 L208.0 132.9 L213.3 134.8 L218.7 136.6 L224.0 138.4 L229.3 140.2 L234.7 142.1 L240.0 143.9 L245.3 145.6 L250.7 147.4 L256.0 149.2 L261.3 151.0 L266.7 152.7 L272.0 154.5 L277.3 156.2 L282.7 158.0 L288.0 159.7 L293.3 161.4 L298.7 163.2 L304.0 164.9 L309.3 166.6 L314.7 168.3 L320.0 169.9 L325.3 171.6 L330.7 173.3 L336.0 175.0 L341.3 176.6 L346.7 178.3 L352.0 179.9 L357.3 181.5 L362.7 183.1 L368.0 184.8 L373.3 186.4 L378.7 188.0 L384.0 189.6 L389.3 191.1 L394.7 192.7 L400.0 194.3 L405.3 195.8 L410.7 197.4 L416.0 198.9 L421.3 200.5 L426.7 202.0 L432.0 203.5 L437.3 205.0 L442.7 206.6 L448.0 208.0 L453.3 209.5 L458.7 211.0 L464.0 212.5 L469.3 214.0 L474.7 215.4 L480.0 216.9 L485.3 218.3 L490.7 219.8 L496.0 221.2 L501.3 222.6 L506.7 224.0 L512.0 225.4 L517.3 226.8 L522.7 228.2 L528.0 229.6 L533.3 231.0 L538.7 232.3 L544.0 233.7 L549.3 235.0 L554.7 236.4 L560.0 237.7 L565.3 239.0 L570.7 240.4 L576.0 241.7 L581.3 243.0 L586.7 244.3 L592.0 245.6 L597.3 246.8 L602.7 248.1 L608.0 249.4 L613.3 250.6 L618.7 251.9 L624.0 253.1 L629.3 254.3 L634.7 255.6 L640.0 256.8 L645.3 258.0 L650.7 259.2 L656.0 260.4 L661.3 261.6 L666.7 262.8 L672.0 263.9 L677.3 265.1 L682.7 266.3 L688.0 267.4 L693.3 268.5 L698.7 269.7 L704.0 270.8 L709.3 271.9 L714.7 273.0 L720.0 274.1" style="stroke:var(--good);stroke-width:2;fill:none" stroke-dasharray="2 3"/>
+<circle cx="400.0" cy="194.3" r="5.5" style="fill:var(--ink);stroke:none"/>
+<text x="410.0" y="186.3" class="t t-s t-b" text-anchor="start">P(8 %) = 1 000,00</text>
+<line x1="240.0" y1="310.0" x2="240.0" y2="143.6" style="stroke:var(--muted);stroke-width:1" stroke-dasharray="2 3"/>
+<circle cx="240.0" cy="143.6" r="4" style="fill:var(--accent);stroke:none"/>
+<line x1="560.0" y1="310.0" x2="560.0" y2="237.9" style="stroke:var(--muted);stroke-width:1" stroke-dasharray="2 3"/>
+<circle cx="560.0" cy="237.9" r="4" style="fill:var(--accent);stroke:none"/>
+<text x="246.0" y="135.6" class="t t-s" text-anchor="start">1 131,28</text>
+<text x="556.0" y="227.9" class="t t-s" text-anchor="end">886,94</text>
+<line x1="110.0" y1="350.0" x2="140.0" y2="350.0" style="stroke:var(--accent);stroke-width:2.8"/>
+<text x="146.0" y="354.0" class="t t-s" text-anchor="start">precio exacto</text>
+<line x1="270.0" y1="350.0" x2="300.0" y2="350.0" style="stroke:var(--warm);stroke-width:2" stroke-dasharray="6 4"/>
+<text x="306.0" y="354.0" class="t t-s" text-anchor="start">recta: −P·D*·Δy</text>
+<line x1="450.0" y1="350.0" x2="480.0" y2="350.0" style="stroke:var(--good);stroke-width:2" stroke-dasharray="2 3"/>
+<text x="486.0" y="354.0" class="t t-s" text-anchor="start">parábola: con convexidad</text>
+</svg></div><figcaption><b>El precio de un bono contra el rendimiento.</b> La curva azul es el precio del bono de Banco Ejemplo 2032 (cupón 8 % semestral, 5 años, el del <a href="10-bonos-y-emprestitos.html">cap. 10</a>) para rendimientos nominales de 2 % a 14 %: decrece y se curva hacia arriba. En el 8 % el precio es <span class="math">1\,000{,}00</span>. La recta punteada naranja es la tangente en ese punto y la parábola verde agrega el término de segundo orden. A cada lado se marca el precio exacto en 5 % y 11 %.</figcaption></figure><div class="prose"><p>Dos consecuencias se leen en la figura. Primera: la recta tangente queda <b>por debajo</b> de la curva en todas partes, porque la curva es convexa: aproximar el precio con la tangente subestima. Segunda: la pendiente de la tangente, <span class="math">V'(i)</span>, mide cuánto cambia el precio por unidad de tasa, y depende de cuánto valga el bono. Para comparar instrumentos de tamaños distintos conviene dividir por el precio, y eso lleva a la duración.</p></div><figure class="fig fig-esquema" id="12-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Esquema de derivaciones. El valor V de i es la suma de F_t por (1+i) a la menos t. Derivando una vez se obtiene V&#x27; y la duración modificada menos V&#x27; sobre V. La duración de Macaulay es D igual a D* por (1+i). Derivando dos veces se obtiene V&#x27;&#x27; y la convexidad V&#x27;&#x27; sobre V. Con las dos, el desarrollo de Taylor da el cambio relativo del valor: menos D* por delta i más un medio de la convexidad por delta i al cuadrado.">
+<defs><marker id="c12c-f-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+<rect x="240.0" y="14.0" width="280.0" height="62.0" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<text x="380.0" y="38.0" class="t t-s t-b" text-anchor="middle">V(i) = Σ F_t (1+i)^(−t)</text>
+<text x="380.0" y="58.0" class="t t-s t-m" text-anchor="middle">valor actual de un flujo</text>
+<rect x="30.0" y="120.0" width="300.0" height="62.0" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<text x="180.0" y="144.0" class="t t-s t-b" text-anchor="middle">V′(i) = −Σ t F_t (1+i)^(−t−1)</text>
+<text x="180.0" y="164.0" class="t t-s t-m" text-anchor="middle">primera derivada</text>
+<rect x="430.0" y="120.0" width="300.0" height="62.0" rx="10" style="fill:var(--card);stroke:var(--warm);stroke-width:1.6"/>
+<text x="580.0" y="144.0" class="t t-s t-b" text-anchor="middle">V″(i) = Σ t(t+1) F_t (1+i)^(−t−2)</text>
+<text x="580.0" y="164.0" class="t t-s t-m" text-anchor="middle">segunda derivada</text>
+<rect x="30.0" y="225.0" width="300.0" height="62.0" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<text x="180.0" y="249.0" class="t t-s t-b" text-anchor="middle">D* = −V′/V   y   D = D*·(1+i)</text>
+<text x="180.0" y="269.0" class="t t-s t-m" text-anchor="middle">duración modificada y de Macaulay</text>
+<rect x="430.0" y="225.0" width="300.0" height="62.0" rx="10" style="fill:var(--card);stroke:var(--warm);stroke-width:1.6"/>
+<text x="580.0" y="249.0" class="t t-s t-b" text-anchor="middle">Conv = V″ / V</text>
+<text x="580.0" y="269.0" class="t t-s t-m" text-anchor="middle">convexidad</text>
+<rect x="150.0" y="320.0" width="460.0" height="52.0" rx="10" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+<text x="380.0" y="344.0" class="t t-s t-b" text-anchor="middle">ΔV/V ≈ −D*·Δi + ½·Conv·Δi²</text>
+<text x="380.0" y="364.0" class="t t-s t-m" text-anchor="middle">Taylor de orden dos</text>
+<line x1="330.0" y1="76.0" x2="180.0" y2="120.0" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#c12c-f-muted)"/>
+<line x1="430.0" y1="76.0" x2="580.0" y2="120.0" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#c12c-f-muted)"/>
+<line x1="180.0" y1="182.0" x2="180.0" y2="225.0" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#c12c-f-muted)"/>
+<line x1="580.0" y1="182.0" x2="580.0" y2="225.0" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#c12c-f-muted)"/>
+<line x1="180.0" y1="287.0" x2="300.0" y2="320.0" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#c12c-f-muted)"/>
+<line x1="580.0" y1="287.0" x2="460.0" y2="320.0" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#c12c-f-muted)"/>
+</svg></div><figcaption><b>De la fórmula a la aproximación.</b> El valor <span class="math">V(i)=\sum F_t(1+i)^{-t}</span> se deriva una vez para dar <span class="math">V'</span> y la duración modificada <span class="math">D^*=-V'/V</span>, y otra vez para dar <span class="math">V''</span> y la convexidad <span class="math">\operatorname{Conv}=V''/V</span>. La duración de Macaulay es <span class="math">D=D^*(1+i)</span>. Con las dos se aproxima el cambio relativo del precio: <span class="math">\Delta V/V\approx-D^*\Delta i+\tfrac12\operatorname{Conv}\Delta i^2</span>.</figcaption></figure></section>
+<section><h2>Duración de Macaulay y duración modificada</h2><div class="enunciado enunciado-definicion" id="mf12-def-D"><p class="enunciado-t"><b>Definición 12.3</b> <span class="nombre">(duración modificada y duración de Macaulay)</span></p><p>La <b>duración modificada</b> (<i>modified duration</i>) es la sensibilidad relativa del valor a la tasa,</p><div class="math-display">D^*(i)=-\frac{V'(i)}{V(i)}=\frac{\sum_ttF_t(1+i)^{-t-1}}{V(i)}.</div><p>La <b>duración de Macaulay</b> (<i>Macaulay duration</i>), que Frederick Macaulay definió en 1938, es el <b>plazo medio ponderado</b> de los pagos, con pesos proporcionales a su valor actual:</p><div class="math-display" id="eq:mf12-macaulay">D(i)=\sum_tt\,w_t,\qquad w_t=\frac{F_t(1+i)^{-t}}{V(i)}.\tag{12.3}</div><p>Los pesos son positivos y suman 1.</p></div><div class="enunciado enunciado-proposicion" id="mf12-relaciones"><p class="enunciado-t"><b>Proposición 12.4</b> <span class="nombre">(relaciones de la duración)</span></p><p>(a) <span class="math">D^*(i)=D(i)/(1+i)</span>.</p><p>(b) <span class="math">\min_tt\le D\le\max_tt</span>, y <span class="math">D=n</span> para un solo pago al plazo <span class="math">n</span> (un cupón cero).</p><p>(c) Con la <b>fuerza de interés</b> <span class="math">\delta=\ln(1+i)</span> del <a href="04-fuerza-de-interes.html">cap. 4</a>, <span class="math">V(\delta)=\sum F_te^{-\delta t}</span> y <span class="math">D=-\dfrac1V\dfrac{dV}{d\delta}</span> <b>exactamente</b>: la duración de Macaulay es la semielasticidad del valor respecto de <span class="math">\delta</span>.</p><p>(d) <span class="math">\dfrac{dD}{d\delta}=-\operatorname{Var}_w(t)\le0</span>: la duración <b>baja</b> cuando la tasa sube.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf12-relaciones">Proposición 12.4</a></summary><p>(a) <span class="math">D^*=\dfrac{\sum_ttF_t(1+i)^{-t}}{V}\cdot\dfrac1{1+i}=\dfrac D{1+i}</span>, por <a class="ref" href="#eq:mf12-macaulay">(12.3)</a> y <a class="ref" href="#eq:mf12-derivadas">(12.2)</a>.</p><p>(b) <span class="math">D</span> es un promedio de los <span class="math">t</span> con pesos positivos que suman 1, así que queda entre el mínimo y el máximo; con un solo pago en <span class="math">n</span> todos los pesos están en <span class="math">t=n</span>.</p><p>(c) <span class="math">\dfrac{dV}{d\delta}=-\sum_ttF_te^{-\delta t}</span>, y dividiendo por <span class="math">V</span> y cambiando de signo sale <span class="math">\sum tw_t=D</span>. En términos de <span class="math">i</span>, por la regla de la cadena <span class="math">\frac{dV}{di}=\frac{dV}{d\delta}\frac{d\delta}{di}=\frac1{1+i}\frac{dV}{d\delta}</span>, que es (a).</p><p>(d) <span class="math">D=-V_\delta/V</span> y <span class="math">\dfrac{dD}{d\delta}=-\dfrac{V_{\delta\delta}V-V_\delta^2}{V^2}=-\Bigl(\dfrac{V_{\delta\delta}}V-D^2\Bigr)</span>. Pero <span class="math">V_{\delta\delta}/V=\sum t^2w_t=E_w(t^2)</span>, así que el paréntesis es <span class="math">E_w(t^2)-E_w(t)^2=\operatorname{Var}_w(t)</span>, que no es negativa. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con (b) y (d) se leen las propiedades que usan los gestores: el cupón cero tiene duración igual a su plazo; un bono con cupones tiene duración menor que su plazo, porque devuelve algo antes; y a mayor rendimiento, menor duración (estrictamente, salvo con un solo pago, cuya duración es su plazo para cualquier tasa).</p></div><div class="enunciado enunciado-ejemplo" id="mf12-ej-bono"><p class="enunciado-t"><b>Ejemplo 12.5</b> <span class="nombre">(la duración del bono de Banco Ejemplo)</span></p><p>El bono 2032 del <a href="10-bonos-y-emprestitos.html">cap. 10</a> paga 40 dólares cada semestre y 1 000 más al final del semestre 10. Con el rendimiento nominal semestral del 8 % (4 % por semestre) vale <span class="math">1\,000{,}00</span>. Los valores actuales de los diez pagos son <span class="math">38{,}46;\ 36{,}98;\ \dots;\ 702{,}59</span>, y sus plazos, <span class="math">0{,}5;\ 1;\ \dots;\ 5</span> años. La media ponderada es</p><div class="math-display">D=\sum t\,w_t=4{,}2177\ \text{años},\qquad D^*=\frac{4{,}2177}{1{,}04}=4{,}0554.</div><p>(El divisor es <span class="math">1+j=1{,}04</span>, con <span class="math">j</span> el rendimiento por período del bono, porque la tasa se mide en el período de pago.) Un cupón cero que durara 4,2177 años reaccionaría igual a un cambio pequeño de la tasa.</p></div><figure class="fig fig-esquema" id="12-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Los flujos del bono 2032 como pesos sobre la línea de tiempo. Cada barra es el valor actual de un pago, del cupón de 40 dólares de cada semestre al pago final de 1 040 dólares en el año 5, descontados al 8 % nominal semestral. Un triángulo de apoyo en 4,2177 años equilibra la regla: la duración de Macaulay es el centro de gravedad de los valores actuales.">
+
+<line x1="60.0" y1="240.0" x2="720.0" y2="240.0" style="stroke:var(--muted);stroke-width:2"/>
+<rect x="106.0" y="231.3" width="28.0" height="8.7" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="120.0" y="226.3" class="t t-xs" text-anchor="middle">38,46</text>
+<line x1="120.0" y1="240.0" x2="120.0" y2="245.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="120.0" y="258.0" class="t t-s t-m" text-anchor="middle">0,5</text>
+<rect x="166.0" y="231.7" width="28.0" height="8.3" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="180.0" y="226.7" class="t t-xs" text-anchor="middle">36,98</text>
+<line x1="180.0" y1="240.0" x2="180.0" y2="245.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="180.0" y="258.0" class="t t-s t-m" text-anchor="middle">1,0</text>
+<rect x="226.0" y="232.0" width="28.0" height="8.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="240.0" y="227.0" class="t t-xs" text-anchor="middle">35,56</text>
+<line x1="240.0" y1="240.0" x2="240.0" y2="245.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="240.0" y="258.0" class="t t-s t-m" text-anchor="middle">1,5</text>
+<rect x="286.0" y="232.3" width="28.0" height="7.7" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="300.0" y="227.3" class="t t-xs" text-anchor="middle">34,19</text>
+<line x1="300.0" y1="240.0" x2="300.0" y2="245.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="300.0" y="258.0" class="t t-s t-m" text-anchor="middle">2,0</text>
+<rect x="346.0" y="232.6" width="28.0" height="7.4" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="360.0" y="227.6" class="t t-xs" text-anchor="middle">32,88</text>
+<line x1="360.0" y1="240.0" x2="360.0" y2="245.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="360.0" y="258.0" class="t t-s t-m" text-anchor="middle">2,5</text>
+<rect x="406.0" y="232.9" width="28.0" height="7.1" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="420.0" y="227.9" class="t t-xs" text-anchor="middle">31,61</text>
+<line x1="420.0" y1="240.0" x2="420.0" y2="245.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="420.0" y="258.0" class="t t-s t-m" text-anchor="middle">3,0</text>
+<rect x="466.0" y="233.2" width="28.0" height="6.8" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="480.0" y="228.2" class="t t-xs" text-anchor="middle">30,40</text>
+<line x1="480.0" y1="240.0" x2="480.0" y2="245.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="480.0" y="258.0" class="t t-s t-m" text-anchor="middle">3,5</text>
+<rect x="526.0" y="233.4" width="28.0" height="6.6" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="540.0" y="228.4" class="t t-xs" text-anchor="middle">29,23</text>
+<line x1="540.0" y1="240.0" x2="540.0" y2="245.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="540.0" y="258.0" class="t t-s t-m" text-anchor="middle">4,0</text>
+<rect x="586.0" y="233.7" width="28.0" height="6.3" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="600.0" y="228.7" class="t t-xs" text-anchor="middle">28,10</text>
+<line x1="600.0" y1="240.0" x2="600.0" y2="245.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="600.0" y="258.0" class="t t-s t-m" text-anchor="middle">4,5</text>
+<rect x="646.0" y="81.9" width="28.0" height="158.1" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="660.0" y="76.9" class="t t-xs" text-anchor="middle">702,59</text>
+<line x1="660.0" y1="240.0" x2="660.0" y2="245.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="660.0" y="258.0" class="t t-s t-m" text-anchor="middle">5,0</text>
+<text x="720.0" y="276.0" class="t t-s t-m" text-anchor="end">años</text>
+<path d="M566.1 246 L544.1 290 L588.1 290 z" style="stroke:var(--warm);stroke-width:2;fill:var(--warm-soft)"/>
+<text x="566.1" y="308.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">D = 4,2177 años</text>
+<text x="60.0" y="28.0" class="t t-s t-m" text-anchor="start">valor actual de cada pago (dólares)</text>
+<text x="60.0" y="336.0" class="t t-s t-m" text-anchor="start">Suma de las barras = precio 1 000,00; la última barra, 1 040 de pago al año 5, vale 702,59 hoy.</text>
+</svg></div><figcaption><b>La duración como centro de gravedad.</b> Cada barra es el valor actual de un pago del bono 2032 al 8 %: de <span class="math">38{,}46</span> en el semestre 1 a <span class="math">702{,}59</span> en el semestre 10 (el último pago, 1 040). Sobre una regla de años, el punto donde se equilibra es la duración, <span class="math">4{,}2177</span> años, a la derecha de la mitad porque el último pago pesa un 70 % del valor (702,59 de 1 000).</figcaption></figure><div class="lab" id="12-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La duración como centro de gravedad: mira los flujos como pesos sobre la línea de tiempo y el punto de equilibrio moverse con la tasa</h3></div><p class="hint">Elige un instrumento (el bono 2032, un cupón cero a 10 años o el plan de ahorro de Emilia) y arrastra el triángulo de apoyo a lo largo de la regla, con el ratón, el dedo o el deslizador. La regla se inclina hacia donde pesa más el valor actual de los pagos; en equilibrio, el apoyo está en la duración de Macaulay. Sube el rendimiento y los pagos lejanos pesan menos: la duración baja. Con el bono al 8 %, la duración es 4,2177 años.</p><style>
+[id="12-lab-3"] canvas{max-width:720px;margin:0 auto;touch-action:pan-y;cursor:ew-resize}
+</style>
+<div class="opciones">
+  <label>Instrumento
+    <select id="f12c-ins">
+      <option value="bono" selected>Bono Banco Ejemplo 2032 (cupón 8 %, semestral)</option>
+      <option value="cero">Cupón cero de 1 000 a 10 años</option>
+      <option value="plan">Plan de ahorro: 10 pagos anuales de 3 600</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Rendimiento y = <output id="f12c-y-o"></output><input id="f12c-y" type="range" min="1" max="20" step="0.1" value="8"></label>
+  <label class="ctl">Punto de apoyo = <output id="f12c-p-o"></output><input id="f12c-p" type="range" min="0" max="10" step="0.01" value="2.5"></label>
+</div>
+<div class="btns"><button type="button" id="f12c-eq">Poner el apoyo en la duración</button></div>
+<canvas id="f12c-cv" role="img" aria-label="Una regla horizontal con los años en el eje. Sobre ella, una barra por cada pago del instrumento, con altura proporcional a su valor actual. La regla se apoya en un triángulo que se arrastra a lo largo de ella y se inclina hacia el lado que pesa más. En equilibrio, el apoyo está en la duración de Macaulay."></canvas>
+<p class="hint">Arrastra el triángulo (o usa el deslizador). La regla se inclina hacia donde está el peso. Sube el rendimiento: los pagos lejanos pesan menos y la duración baja.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>valor actual de cada pago</span><span><i style="background:var(--warm)"></i>duración de Macaulay</span></div>
+<div class="readout texto" id="f12c-out" aria-live="polite"></div></div><figure class="fig fig-comparacion" id="12-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Duración de Macaulay de seis instrumentos, en años: bono cupón cero a 5 años, 5; plan de ahorro de Emilia con diez pagos anuales al 6 %, 5,0220; bono Banco Ejemplo 2032 al 8 %, 4,2177; cupón cero a 10 años, 10; perpetuidad al 6 %, 17,6667; cupón cero a 20 años, 20. Solo el cupón cero iguala su duración a su plazo.">
+
+<line x1="250.0" y1="30.0" x2="250.0" y2="300.0" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<text x="250.0" y="317.0" class="t t-s t-m" text-anchor="middle">0</text>
+<line x1="356.8" y1="30.0" x2="356.8" y2="300.0" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<text x="356.8" y="317.0" class="t t-s t-m" text-anchor="middle">5</text>
+<line x1="463.6" y1="30.0" x2="463.6" y2="300.0" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<text x="463.6" y="317.0" class="t t-s t-m" text-anchor="middle">10</text>
+<line x1="570.5" y1="30.0" x2="570.5" y2="300.0" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<text x="570.5" y="317.0" class="t t-s t-m" text-anchor="middle">15</text>
+<line x1="677.3" y1="30.0" x2="677.3" y2="300.0" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<text x="677.3" y="317.0" class="t t-s t-m" text-anchor="middle">20</text>
+<text x="720.0" y="334.0" class="t t-s t-m" text-anchor="end">duración de Macaulay (años)</text>
+<text x="240.0" y="58.0" class="t t-s" text-anchor="end">Cupón cero a 5 años</text>
+<rect x="250.0" y="40.0" width="106.8" height="28.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="364.8" y="59.0" class="t t-s t-b" text-anchor="start">5</text>
+<text x="240.0" y="102.0" class="t t-s" text-anchor="end">Plan de ahorro, 10 pagos anuales</text>
+<rect x="250.0" y="84.0" width="107.3" height="28.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="365.3" y="103.0" class="t t-s t-b" text-anchor="start">5,0220</text>
+<text x="240.0" y="146.0" class="t t-s" text-anchor="end">Bono 2032 al 8 %</text>
+<rect x="250.0" y="128.0" width="90.1" height="28.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="348.1" y="147.0" class="t t-s t-b" text-anchor="start">4,2177</text>
+<text x="240.0" y="190.0" class="t t-s" text-anchor="end">Cupón cero a 10 años</text>
+<rect x="250.0" y="172.0" width="213.6" height="28.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="471.6" y="191.0" class="t t-s t-b" text-anchor="start">10</text>
+<text x="240.0" y="234.0" class="t t-s" text-anchor="end">Perpetuidad al 6 %</text>
+<rect x="250.0" y="216.0" width="377.4" height="28.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="635.4" y="235.0" class="t t-s t-b" text-anchor="start">17,6667</text>
+<text x="240.0" y="278.0" class="t t-s" text-anchor="end">Cupón cero a 20 años</text>
+<rect x="250.0" y="260.0" width="427.3" height="28.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="685.3" y="279.0" class="t t-s t-b" text-anchor="start">20</text>
+</svg></div><figcaption><b>La duración de seis instrumentos.</b> Cupón cero a 5 años: 5. Plan de ahorro de Emilia (10 pagos anuales iguales al 6 %): <span class="math">5{,}0220</span>. Bono 2032 al 8 %: <span class="math">4{,}2177</span>. Cupón cero a 10 años: 10. Perpetuidad al 6 %: <span class="math">17{,}6667</span>. Cupón cero a 20 años: 20. Solo el cupón cero tiene duración igual a su plazo.</figcaption></figure><div class="prose"><p>Dos duraciones se calculan con fórmulas cerradas de capítulos anteriores. Para una <b>renta constante</b> de <span class="math">n</span> pagos al final de cada año, <span class="math">\sum tv^t=(Ia)_{\overline{n}|}</span> del <a href="08-rentas-variables.html">cap. 8</a>, y</p><div class="math-display">D=\frac{(Ia)_{\overline{n}|}}{a_{\overline{n}|}}=\frac{\ddot a_{\overline{n}|}-nv^n}{i\,a_{\overline{n}|}}.</div><p>Para el plan de ahorro de Emilia al 6 %, <span class="math">D=36{,}962408/7{,}360087=5{,}0220</span> años. Para una <b>perpetuidad</b> de 1 al final de cada año, <span class="math">\sum tv^t=(1+i)/i^2</span> y <span class="math">V=1/i</span>, así que <span class="math">D=(1+i)/i</span>, que al 6 % es <span class="math">17{,}6667</span> años. Esta es una serie infinita, y se deriva término a término porque es una serie de potencias en <span class="math">v</span> con <span class="math">|v|&lt;1</span>: dentro de su radio de convergencia una serie de potencias se puede derivar término a término. Por eso <span class="math">\sum tv^t=v/(1-v)^2</span>.</p></div></section>
+<section><h2>Convexidad y la aproximación de segundo orden</h2><div class="prose"><p>La duración es la primera derivada y da una <b>recta</b>. Como <span class="math">V</span> es convexa, la recta se queda corta. El segundo término del desarrollo de Taylor repara el error, y su coeficiente es la convexidad.</p></div><div class="enunciado enunciado-definicion" id="mf12-def-conv"><p class="enunciado-t"><b>Definición 12.6</b> <span class="nombre">(convexidad)</span></p><p>La <b>convexidad</b> (<i>convexity</i>) es la segunda derivada relativa del valor,</p><div class="math-display" id="eq:mf12-conv">\operatorname{Conv}(i)=\frac{V''(i)}{V(i)}=\frac{\sum_tt(t+1)F_t(1+i)^{-t-2}}{V(i)}.\tag{12.4}</div></div><div class="prose"><p>El <b>desarrollo de Taylor</b> de segundo orden de <span class="math">V</span> alrededor de <span class="math">i</span> (<a href="https://aaramirez.github.io/mate-calculo/07-taylor.html" target="_blank" rel="noopener">Cálculo, cap. 7</a>), dividido por <span class="math">V(i)</span>, da la aproximación que sirve en la práctica:</p><div class="math-display" id="eq:mf12-taylor">\frac{V(i+\Delta)-V(i)}{V(i)}\approx-D^*\,\Delta+\tfrac12\operatorname{Conv}\,\Delta^2.\tag{12.5}</div><p>El primer término es la aproximación por duración; el segundo, la corrección por convexidad.</p></div><div class="enunciado enunciado-proposicion" id="mf12-conv-disp"><p class="enunciado-t"><b>Proposición 12.7</b> <span class="nombre">(la convexidad mide la dispersión)</span></p><p>Con <span class="math">D</span> la duración de Macaulay y <span class="math">\operatorname{Var}_w(t)=\sum w_t(t-D)^2</span> la varianza de los plazos con los pesos de <a class="ref" href="#eq:mf12-macaulay">(12.3)</a>,</p><div class="math-display" id="eq:mf12-conv-var">\operatorname{Conv}=\frac{D^2+D+\operatorname{Var}_w(t)}{(1+i)^2}.\tag{12.6}</div><p>A igual duración, más dispersión de los plazos significa más convexidad.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf12-conv-disp">Proposición 12.7</a></summary><p>Como <span class="math">t(t+1)=t^2+t</span>, <a class="ref" href="#eq:mf12-conv">(12.4)</a> da <span class="math">\operatorname{Conv}=(1+i)^{-2}\sum w_t(t^2+t)=(1+i)^{-2}\bigl(E_w(t^2)+E_w(t)\bigr)</span>. Con <span class="math">E_w(t)=D</span> y <span class="math">E_w(t^2)=D^2+\operatorname{Var}_w(t)</span> sale la fórmula. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para un cupón cero a <span class="math">n</span> años, la varianza es cero y <span class="math">\operatorname{Conv}=n(n+1)/(1+i)^2</span>. Para los bonos del <a href="10-bonos-y-emprestitos.html">cap. 10</a>, con pagos en el período <span class="math">1/m</span> de año, las fórmulas son las mismas con el tiempo medido en períodos, y al volver a años se divide <span class="math">D</span> entre <span class="math">m</span> y <span class="math">\operatorname{Conv}</span> entre <span class="math">m^2</span>.</p></div><div class="enunciado enunciado-ejemplo" id="mf12-ej-conv"><p class="enunciado-t"><b>Ejemplo 12.8</b> <span class="nombre">(duración y convexidad del bono 2032)</span></p><p>Con el rendimiento 8 % nominal semestral, el bono vale <span class="math">1\,000{,}00</span>, su duración de Macaulay es <span class="math">4{,}2177</span> años, la modificada <span class="math">4{,}0554</span> y la convexidad, en años al cuadrado, <span class="math">20{,}1886</span>. Si el rendimiento sube 1 punto, la aproximación por duración da <span class="math">1\,000(1-0{,}040554)=959{,}45</span>; con convexidad, <span class="math">959{,}45+\tfrac12\cdot1\,000\cdot20{,}1886\cdot0{,}0001\approx960{,}45</span>; el precio exacto es <span class="math">960{,}44</span>. Si sube 3 puntos: <span class="math">878{,}34</span> y <span class="math">887{,}42</span> contra <span class="math">886{,}94</span> exacto.</p></div><div class="enunciado enunciado-proposicion" id="mf12-error"><p class="enunciado-t"><b>Proposición 12.9</b> <span class="nombre">(el signo del error)</span></p><p>Con flujos no negativos: (a) la aproximación por duración <b>siempre subestima</b> el precio, para cualquier <span class="math">\Delta\ne0</span>; (b) la aproximación de segundo orden <b>subestima</b> si la tasa baja (<span class="math">\Delta&lt;0</span>) y <b>sobrestima</b> si sube (<span class="math">\Delta&gt;0</span>).</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf12-error">Proposición 12.9</a></summary><p>(a) <span class="math">V</span> es convexa por la <a class="ref" href="#mf12-V">Proposición 12.2</a>, así que queda por encima de su tangente. (b) Por Taylor con resto de Lagrange, <span class="math">V(i+\Delta)=V+V'\Delta+\tfrac12V''\Delta^2+\tfrac16V'''(\xi)\Delta^3</span> para algún <span class="math">\xi</span> entre <span class="math">i</span> y <span class="math">i+\Delta</span>. Derivando <a class="ref" href="#eq:mf12-derivadas">(12.2)</a> otra vez, <span class="math">V'''=-\sum t(t+1)(t+2)F_t(1+i)^{-t-3}&lt;0</span>. Entonces el error, definido siempre como <b>aproximación menos exacto</b>, es <span class="math">-\tfrac16V'''(\xi)\Delta^3</span>: negativo si <span class="math">\Delta&lt;0</span> (la aproximación subestima) y positivo si <span class="math">\Delta&gt;0</span> (sobrestima). En (a), ese error es menos la distancia de la curva a su tangente, y es negativo. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="12-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Errores de las dos aproximaciones del precio del bono 2032, en dólares, para cambios del rendimiento de menos 3, menos 1, más 1 y más 3 puntos. El error es la aproximación menos el precio exacto. La aproximación lineal por la duración subestima el precio, con errores de menos 9,62 y menos 1,03 si el rendimiento baja, y menos 0,99 y menos 8,60 si sube. La aproximación con convexidad deja errores de menos 0,53; menos 0,02; más 0,02 y más 0,49.">
+
+<line x1="90.0" y1="270.8" x2="700.0" y2="270.8" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="86.0" y1="270.8" x2="90.0" y2="270.8" style="stroke:var(--muted);stroke-width:1"/>
+<text x="83.0" y="274.8" class="t t-s t-m" text-anchor="end">-10</text>
+<line x1="90.0" y1="232.3" x2="700.0" y2="232.3" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="86.0" y1="232.3" x2="90.0" y2="232.3" style="stroke:var(--muted);stroke-width:1"/>
+<text x="83.0" y="236.3" class="t t-s t-m" text-anchor="end">-8</text>
+<line x1="90.0" y1="193.8" x2="700.0" y2="193.8" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="86.0" y1="193.8" x2="90.0" y2="193.8" style="stroke:var(--muted);stroke-width:1"/>
+<text x="83.0" y="197.8" class="t t-s t-m" text-anchor="end">-6</text>
+<line x1="90.0" y1="155.4" x2="700.0" y2="155.4" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="86.0" y1="155.4" x2="90.0" y2="155.4" style="stroke:var(--muted);stroke-width:1"/>
+<text x="83.0" y="159.4" class="t t-s t-m" text-anchor="end">-4</text>
+<line x1="90.0" y1="116.9" x2="700.0" y2="116.9" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="86.0" y1="116.9" x2="90.0" y2="116.9" style="stroke:var(--muted);stroke-width:1"/>
+<text x="83.0" y="120.9" class="t t-s t-m" text-anchor="end">-2</text>
+<line x1="90.0" y1="78.5" x2="700.0" y2="78.5" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="86.0" y1="78.5" x2="90.0" y2="78.5" style="stroke:var(--muted);stroke-width:1"/>
+<text x="83.0" y="82.5" class="t t-s t-m" text-anchor="end">0</text>
+<line x1="90.0" y1="40.0" x2="700.0" y2="40.0" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="86.0" y1="40.0" x2="90.0" y2="40.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="83.0" y="44.0" class="t t-s t-m" text-anchor="end">2</text>
+<line x1="90.0" y1="290.0" x2="700.0" y2="290.0" style="stroke:var(--muted);stroke-width:1.4"/>
+<line x1="90.0" y1="40.0" x2="90.0" y2="290.0" style="stroke:var(--muted);stroke-width:1.4"/>
+<text x="90.0" y="32.0" class="t t-s t-m" text-anchor="start">error = aproximación − exacto (dólares)</text>
+<rect x="132.2" y="78.5" width="30.0" height="185.0" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<rect x="170.2" y="78.5" width="30.0" height="0.0" rx="0" style="fill:var(--good);stroke:var(--good);stroke-width:1.2"/>
+<rect x="170.2" y="78.5" width="30.0" height="10.2" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="147.2" y="277.4" class="t t-xs" text-anchor="middle">-9,62</text>
+<text x="185.2" y="102.7" class="t t-xs" text-anchor="middle">-0,53</text>
+<text x="166.2" y="307.0" class="t t-s t-m" text-anchor="middle">−3 puntos</text>
+<text x="166.2" y="323.0" class="t t-xs t-m" text-anchor="middle">exacto 1 131,28</text>
+<rect x="284.8" y="78.5" width="30.0" height="19.8" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<rect x="322.8" y="78.5" width="30.0" height="0.0" rx="0" style="fill:var(--good);stroke:var(--good);stroke-width:1.2"/>
+<rect x="322.8" y="78.5" width="30.0" height="0.4" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="299.8" y="112.2" class="t t-xs" text-anchor="middle">-1,03</text>
+<text x="337.8" y="92.8" class="t t-xs" text-anchor="middle">-0,02</text>
+<text x="318.8" y="307.0" class="t t-s t-m" text-anchor="middle">−1 punto</text>
+<text x="318.8" y="323.0" class="t t-xs t-m" text-anchor="middle">exacto 1 041,58</text>
+<rect x="437.2" y="78.5" width="30.0" height="19.1" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<rect x="475.2" y="78.5" width="30.0" height="0.0" rx="0" style="fill:var(--good);stroke:var(--good);stroke-width:1.2"/>
+<rect x="475.2" y="78.1" width="30.0" height="0.4" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="452.2" y="111.5" class="t t-xs" text-anchor="middle">-0,99</text>
+<text x="490.2" y="73.1" class="t t-xs" text-anchor="middle">0,02</text>
+<text x="471.2" y="307.0" class="t t-s t-m" text-anchor="middle">+1 punto</text>
+<text x="471.2" y="323.0" class="t t-xs t-m" text-anchor="middle">exacto 960,44</text>
+<rect x="589.8" y="78.5" width="30.0" height="165.4" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<rect x="627.8" y="78.5" width="30.0" height="0.0" rx="0" style="fill:var(--good);stroke:var(--good);stroke-width:1.2"/>
+<rect x="627.8" y="69.1" width="30.0" height="9.3" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="604.8" y="257.8" class="t t-xs" text-anchor="middle">-8,60</text>
+<text x="642.8" y="64.1" class="t t-xs" text-anchor="middle">0,49</text>
+<text x="623.8" y="307.0" class="t t-s t-m" text-anchor="middle">+3 puntos</text>
+<text x="623.8" y="323.0" class="t t-xs t-m" text-anchor="middle">exacto 886,94</text>
+<line x1="100.0" y1="344.0" x2="120.0" y2="344.0" style="stroke:var(--warm);stroke-width:8"/>
+<text x="126.0" y="348.0" class="t t-s" text-anchor="start">solo duración</text>
+<line x1="260.0" y1="344.0" x2="280.0" y2="344.0" style="stroke:var(--good);stroke-width:8"/>
+<text x="286.0" y="348.0" class="t t-s" text-anchor="start">duración y convexidad</text>
+</svg></div><figcaption><b>Los errores de las dos aproximaciones.</b> Para cambios del rendimiento de <span class="math">-3</span> puntos, <span class="math">-1</span> punto, <span class="math">+1</span> punto y <span class="math">+3</span> puntos, el error en dólares, siempre aproximación menos exacto, de la aproximación por duración (naranja: <span class="math">-9{,}62</span>; <span class="math">-1{,}03</span>; <span class="math">-0{,}99</span>; <span class="math">-8{,}60</span>) y el de duración y convexidad (verde: <span class="math">-0{,}53</span>; <span class="math">-0{,}02</span>; <span class="math">+0{,}02</span>; <span class="math">+0{,}49</span>). El de la duración es siempre negativo (subestima); el de la convexidad cambia de signo: subestima si el rendimiento baja y sobrestima si sube.</figcaption></figure><div class="lab" id="12-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mueve la tasa y compara el precio exacto con la aproximación de duración y con la de duración y convexidad</h3></div><p class="hint">Elige el instrumento y mueve el cambio del rendimiento <span class="math">\Delta y</span> de <span class="math">-6</span> a <span class="math">+6</span> puntos. La curva azul es el precio exacto, la recta naranja punteada usa solo la duración y la parábola verde agrega la convexidad. La lectura da los tres precios, los errores y, en el punto de partida, el precio, la duración de Macaulay, la modificada y la convexidad. Con el bono 2032 al 8 %, <span class="math">\Delta y=+3</span> puntos: exacto <span class="math">886{,}94</span>, duración <span class="math">878{,}34</span>, con convexidad <span class="math">887{,}42</span>.</p><style>
+[id="12-lab-1"] canvas{max-width:720px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Instrumento
+    <select id="f12a-ins">
+      <option value="bono" selected>Bono Banco Ejemplo 2032 (cupón 8 %, semestral, 5 años) al 8 %</option>
+      <option value="cero">Cupón cero de 1 000 a 10 años al 6 %</option>
+      <option value="plan">Plan de ahorro: 10 pagos anuales de 3 600 al 6 %</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Cambio del rendimiento Δy = <output id="f12a-d-o"></output><input id="f12a-d" type="range" min="-6" max="6" step="0.1" value="3"></label>
+</div>
+<canvas id="f12a-cv" role="img" aria-label="Precio del instrumento en función del rendimiento, con tres curvas: el precio exacto, la recta tangente de la aproximación por duración y la parábola de la aproximación con duración y convexidad. Un punto marca el cambio de rendimiento elegido en cada curva."></canvas>
+<p class="hint">El punto de partida es el rendimiento de la etiqueta. La recta usa solo la duración modificada; la parábola agrega la convexidad. Nota: la tasa es nominal anual convertible en el período del instrumento (semestral para el bono, anual para los otros).</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>precio exacto</span><span><i style="background:var(--warm)"></i>solo duración</span><span><i style="background:var(--good)"></i>duración y convexidad</span></div>
+<div class="readout texto" id="f12a-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La duración y la convexidad de un bono con NumPy</h3></div><p>Vas a calcular la duración, la modificada y la convexidad del bono 2032 a partir de sus flujos, a comprobar que <span class="math">-P'/P</span> coincide con la duración modificada y a comparar la aproximación con el precio exacto para cambios de <span class="math">\pm1\,\%</span> y <span class="math">\pm3\,\%</span>. Trabaja en la carpeta <code>matematica-financiera</code> del <a href="01-interes-simple.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\matematica-financiera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/matematica-financiera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>duracion_bono.py</code> dentro de <code>matematica-financiera</code>. <code>numpy_financial</code> usa la convención de signos de flujo de caja, en la que lo que se paga es negativo: por eso en el control con <code>npf.pv</code> los pagos van con signo negativo y el resultado sale positivo.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Duración y convexidad del bono Banco Ejemplo 2032 y el error de las aproximaciones.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python duracion_bono.py</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import numpy_financial as npf</span>
+<span class="ln">import pandas as pd</span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln"></span>
+<span class="ln"># 10 cupones semestrales de 40 y el reembolso de 1 000 en el último</span>
+<span class="ln">flujos = np.full(10, 40.0)</span>
+<span class="ln">flujos[-1] += 1000.0</span>
+<span class="ln">t = np.arange(1, 11)                 # semestres</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def precio(y):</span>
+<span class="ln">    """Precio con rendimiento nominal anual y, convertible semestralmente."""</span>
+<span class="ln">    return (flujos / (1 + y / 2) ** t).sum()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">y0 = 0.08</span>
+<span class="ln">j = y0 / 2</span>
+<span class="ln">P0 = precio(y0)</span>
+<span class="ln">vp = flujos / (1 + j) ** t</span>
+<span class="ln"></span>
+<span class="ln">macaulay = (t * vp).sum() / P0 / 2                      # en años</span>
+<span class="ln">modificada = macaulay / (1 + j)</span>
+<span class="ln">convexidad = (flujos * t * (t + 1) / (1 + j) ** (t + 2)).sum() / P0 / 4   # en años²</span>
+<span class="ln">print(f"precio {P0:.2f}  Macaulay {macaulay:.4f}  modificada {modificada:.4f}  convexidad {convexidad:.4f}")</span>
+<span class="ln"></span>
+<span class="ln"># numpy_financial usa la convención de signos de flujo de caja: lo que se paga es negativo</span>
+<span class="ln">print("control con npf.pv:", round(npf.pv(j, 10, -40, -1000), 2))</span>
+<span class="ln"></span>
+<span class="ln"># la derivada numérica de P respecto de y debe ser -P·D*</span>
+<span class="ln">h = 1e-6</span>
+<span class="ln">print("-P'/P numérica:", round(-(precio(y0 + h) - precio(y0 - h)) / (2 * h) / P0, 4))</span>
+<span class="ln"></span>
+<span class="ln">filas = []</span>
+<span class="ln">for dy in (-0.03, -0.01, 0.01, 0.03):</span>
+<span class="ln">    exacto = precio(y0 + dy)</span>
+<span class="ln">    lineal = P0 * (1 - modificada * dy)</span>
+<span class="ln">    cuadratica = P0 * (1 - modificada * dy + 0.5 * convexidad * dy ** 2)</span>
+<span class="ln">    filas.append({"dy": f"{dy:+.0%}", "exacto": exacto, "duración": lineal, "dur.+conv.": cuadratica,</span>
+<span class="ln">                  "error dur.": lineal - exacto, "error dur.+conv.": cuadratica - exacto})</span>
+<span class="ln">tabla = pd.DataFrame(filas).set_index("dy")</span>
+<span class="ln">print(tabla.round(2).to_string())</span>
+<span class="ln"></span>
+<span class="ln">ys = np.linspace(0.02, 0.14, 200)</span>
+<span class="ln">plt.figure(figsize=(7, 4.2))</span>
+<span class="ln">plt.plot(ys, [precio(y) for y in ys], label="exacto")</span>
+<span class="ln">plt.plot(ys, P0 * (1 - modificada * (ys - y0)), "--", label="duración")</span>
+<span class="ln">plt.plot(ys, P0 * (1 - modificada * (ys - y0) + 0.5 * convexidad * (ys - y0) ** 2), ":", label="duración y convexidad")</span>
+<span class="ln">plt.ylim(700, 1400)</span>
+<span class="ln">plt.xlabel("rendimiento nominal anual")</span>
+<span class="ln">plt.ylabel("precio")</span>
+<span class="ln">plt.legend()</span>
+<span class="ln">plt.tight_layout()</span>
+<span class="ln">plt.savefig("duracion_bono.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 59 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Ejecútalo:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python duracion_bono.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Mira la terminal y la figura <code>duracion_bono.png</code>.</span></li></ol><p><b>Qué observar:</b> la terminal imprime <code>precio 1000.00  Macaulay 4.2177  modificada 4.0554  convexidad 20.1886</code>, y el control con <code>npf.pv</code> da <code>1000.0</code>. La derivada numérica <code>-P'/P</code> da <code>4.0554</code>, igual a la duración modificada. En la tabla, el error de la aproximación por duración es siempre negativo y crece rápido con el cambio: <code>-1.03</code> y <code>-0.99</code> para <span class="math">\pm1\,\%</span>, pero <code>-9.62</code> y <code>-8.60</code> para <span class="math">\pm3\,\%</span> (unas nueve veces más para un cambio tres veces mayor, porque el error crece como <span class="math">\Delta^2</span>). Con convexidad, los errores son <code>-0.02</code> y <code>0.02</code> para <span class="math">\pm1\,\%</span> y <code>-0.53</code> y <code>0.49</code> para <span class="math">\pm3\,\%</span>: la recta deja de servir a partir de uno o dos puntos, y la parábola aguanta hasta tres. En la figura se ve la recta debajo de la curva y la parábola pegada a ella.</p></div><div class="ml"><b>En la práctica</b><p><b>Duración y convexidad en las mesas de dinero y en las hojas de cálculo.</b> Las hojas de cálculo traen <code>DURACION</code> (duración de Macaulay) y <code>DURACION.MODIF</code> (la modificada) para un bono con fecha de liquidación, vencimiento, cupón, rendimiento y frecuencia, y <code>PRECIO</code> para el precio; el mismo cálculo con los flujos de la práctica se hace en una columna con <code>SUMAPRODUCTO</code>. En Python, <code>numpy-financial</code> valora el flujo (<code>pv</code>, <code>npv</code>), y QuantLib calcula <code>ql.BondFunctions.duration</code> con la convención que se elija (Macaulay, modificada, simple) y <code>ql.BondFunctions.convexity</code>. Las mesas de dinero y los sistemas de riesgo de bancos y fondos reportan, para cada cartera, el <b>valor de un punto básico</b> (<i>DV01</i> o <i>PV01</i>, el cambio en dólares por un <b>punto básico</b>, <i>basis point</i>, es decir 0,01 puntos porcentuales de tasa), que es <span class="math">V\cdot D^*\cdot0{,}0001</span>: la duración modificada en dólares. La normativa prudencial de bancos y aseguradoras exige medir el riesgo de tasa de interés de la cartera bancaria (IRRBB, <i>interest rate risk in the banking book</i>) con estas sensibilidades y con escenarios de choque, y los sistemas de gestión de activos y pasivos (ALM, <i>asset-liability management</i>) los calculan cada noche sobre toda la cartera.</p></div></section>
+<section><h2>Inmunización de Redington: activos y pasivos con igual duración y mayor convexidad (demostración)</h2><div class="prose"><p>Un banco o una aseguradora tiene <b>activos</b> (lo que cobrará) y <b>pasivos</b> (lo que debe), con sus propias curvas de valor. Su patrimonio es la diferencia, y cuando la tasa cambia, las dos curvas se mueven. <b>Inmunizar</b> (<i>to immunize</i>) es construir la cartera para que el patrimonio no sufra, o dicho de otro modo, para que el <b>excedente</b> (<i>surplus</i>) <span class="math">S(i)=V_A(i)-V_L(i)</span> no sea negativo cerca de la tasa actual. El actuario inglés Frank Redington formuló las condiciones en 1952.</p></div><div class="enunciado enunciado-teorema" id="mf12-redington"><p class="enunciado-t"><b>Teorema 12.10</b> <span class="nombre">(Redington)</span></p><p>Sean <span class="math">V_A</span> y <span class="math">V_L</span> los valores actuales de activos y pasivos, derivables dos veces, y <span class="math">i_0</span> la tasa actual. Si 1. <span class="math">V_A(i_0)=V_L(i_0)</span> (mismo valor), 2. <span class="math">V_A'(i_0)=V_L'(i_0)</span> (misma duración modificada, dado lo anterior), 3. <span class="math">V_A''(i_0)&gt;V_L''(i_0)</span> (los activos tienen más convexidad),</p><p>entonces <span class="math">S(i)=V_A(i)-V_L(i)</span> tiene un mínimo local estricto en <span class="math">i_0</span> con <span class="math">S(i_0)=0</span>: existe <span class="math">\varepsilon&gt;0</span> tal que <span class="math">S(i)&gt;0</span> para <span class="math">0&lt;|i-i_0|&lt;\varepsilon</span>. Es decir, el excedente no es negativo ante un cambio pequeño de la tasa, hacia arriba o hacia abajo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf12-redington">Teorema 12.10</a></summary><p><span class="math">S</span> es derivable dos veces y, por las tres condiciones, <span class="math">S(i_0)=0</span>, <span class="math">S'(i_0)=0</span> y <span class="math">S''(i_0)&gt;0</span>. El desarrollo de Taylor con resto de Peano da</p><div class="math-display">S(i)=S(i_0)+S'(i_0)(i-i_0)+\tfrac12S''(i_0)(i-i_0)^2+o\bigl((i-i_0)^2\bigr)=(i-i_0)^2\Bigl(\tfrac12S''(i_0)+o(1)\Bigr).</div><p>Como <span class="math">S''(i_0)&gt;0</span>, existe <span class="math">\varepsilon&gt;0</span> tal que <span class="math">\tfrac12S''(i_0)+o(1)&gt;0</span> para <span class="math">0&lt;|i-i_0|&lt;\varepsilon</span>, y entonces <span class="math">S(i)&gt;0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Las condiciones 2 y 3 se leen con las medidas de este capítulo. Como <span class="math">V_A(i_0)=V_L(i_0)=V</span>, dividir entre <span class="math">V</span> da: (2) <span class="math">D^*_A=D^*_L</span>, es decir, igual duración; (3) <span class="math">\operatorname{Conv}_A&gt;\operatorname{Conv}_L</span>. Por la <a class="ref" href="#mf12-conv-disp">Proposición 12.7</a>, con igual duración eso quiere decir que los <b>plazos de los activos están más dispersos que los de los pasivos</b>. Es la intuición del teorema: dos fuerzas se compensan en primer orden (la duración), y en segundo orden la convexidad inclina la balanza a favor de quien tiene más.</p></div><div class="enunciado enunciado-ejemplo" id="mf12-ej-redington"><p class="enunciado-t"><b>Ejemplo 12.11</b> <span class="nombre">(la meta de Emilia con dos bonos cupón cero)</span></p><p>El pasivo de Emilia es un pago de 50 000 dólares en <span class="math">t=10</span>, con valor actual <span class="math">27\,919{,}74</span> y duración 10. Los activos son dos bonos cupón cero, a 5 y a 20 años. Para que la duración sea 10 hacen falta pesos <span class="math">w</span> y <span class="math">1-w</span> con <span class="math">5w+20(1-w)=10</span>, o sea <span class="math">w=2/3</span>: dos tercios del valor actual en el bono a 5 años, <span class="math">18\,613{,}16</span> dólares, y un tercio en el de 20, <span class="math">9\,306{,}58</span>. Esos valores actuales dan los nominales <span class="math">18\,613{,}16\cdot1{,}06^5=24\,908{,}61</span> y <span class="math">9\,306{,}58\cdot1{,}06^{20}=29\,847{,}46</span>. La convexidad de los activos es <span class="math">\dfrac{\frac23\cdot5\cdot6+\frac13\cdot20\cdot21}{1{,}06^2}=142{,}40</span> y la del pasivo, <span class="math">\dfrac{10\cdot11}{1{,}06^2}=97{,}90</span>: se cumplen las tres condiciones. El excedente es</p><div class="math-display">S(i)=24\,908{,}61\,(1+i)^{-5}+29\,847{,}46\,(1+i)^{-20}-50\,000\,(1+i)^{-10},</div><p>y vale <span class="math">70{,}08</span> al 5 %, <span class="math">0{,}00</span> al 6 %, <span class="math">55{,}18</span> al 7 % y <span class="math">196{,}42</span> al 8 %: nunca negativo.</p></div><figure class="fig fig-esquema" id="12-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="La meta de Emilia en la línea de tiempo. Abajo, el pasivo: 50 000 dólares dentro de 10 años, con valor actual 27 919,74. Arriba, los dos activos: un bono cupón cero a 5 años con valor nominal 24 908,61 y valor actual 18 613,16, y otro a 20 años con valor nominal 29 847,46 y valor actual 9 306,58. Los valores actuales pesan dos tercios y un tercio, y su centro de gravedad cae en el año 10, la duración del pasivo.">
+<defs><marker id="c12e-f-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--good)"/></marker><marker id="c12e-f-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--warm)"/></marker></defs>
+<line x1="40.0" y1="190.0" x2="730.0" y2="190.0" style="stroke:var(--muted);stroke-width:1.6"/>
+<line x1="60.0" y1="186.0" x2="60.0" y2="194.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="60.0" y="210.0" class="t t-s t-m" text-anchor="middle">0</text>
+<line x1="220.0" y1="186.0" x2="220.0" y2="194.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="220.0" y="210.0" class="t t-s t-m" text-anchor="middle">5</text>
+<line x1="380.0" y1="186.0" x2="380.0" y2="194.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="380.0" y="210.0" class="t t-s t-m" text-anchor="middle">10</text>
+<line x1="540.0" y1="186.0" x2="540.0" y2="194.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="540.0" y="210.0" class="t t-s t-m" text-anchor="middle">15</text>
+<line x1="700.0" y1="186.0" x2="700.0" y2="194.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="700.0" y="210.0" class="t t-s t-m" text-anchor="middle">20</text>
+<text x="730.0" y="226.0" class="t t-s t-m" text-anchor="end">años</text>
+<line x1="220.0" y1="188.0" x2="220.0" y2="60.0" style="stroke:var(--good);stroke-width:4" marker-end="url(#c12e-f-good)"/>
+<text x="228.0" y="54.0" class="t t-b" text-anchor="start" style="fill:var(--good)">nominal 24 908,61</text>
+<text x="228.0" y="70.0" class="t t-s" text-anchor="start">VA 18 613,16 (⅔)</text>
+<line x1="700.0" y1="188.0" x2="700.0" y2="60.0" style="stroke:var(--good);stroke-width:4" marker-end="url(#c12e-f-good)"/>
+<text x="692.0" y="54.0" class="t t-b" text-anchor="end" style="fill:var(--good)">nominal 29 847,46</text>
+<text x="692.0" y="70.0" class="t t-s" text-anchor="end">VA 9 306,58 (⅓)</text>
+<line x1="380.0" y1="192.0" x2="380.0" y2="300.0" style="stroke:var(--warm);stroke-width:4" marker-end="url(#c12e-f-warm)"/>
+<text x="388.0" y="296.0" class="t t-b" text-anchor="start" style="fill:var(--warm)">pasivo 50 000</text>
+<text x="388.0" y="312.0" class="t t-s" text-anchor="start">VA 27 919,74</text>
+<path d="M380.0 196 L371.0 214 L389.0 214 z" style="stroke:var(--ink);stroke-width:1.5;fill:var(--ink)"/>
+<text x="366.0" y="232.0" class="t t-s" text-anchor="end">centro de gravedad de los activos = 5·⅔ + 20·⅓ = 10</text>
+<text x="40.0" y="340.0" class="t t-s t-m" text-anchor="start">Tasa plana 6 %: VA de los activos = VA del pasivo y duración de los activos = duración del pasivo = 10 años.</text>
+</svg></div><figcaption><b>El balance de Emilia en la línea de tiempo.</b> Abajo, el pasivo: 50 000 dólares en el año 10 (valor actual <span class="math">27\,919{,}74</span>). Arriba, los dos activos: un cupón cero a 5 años con nominal <span class="math">24\,908{,}61</span> (valor actual <span class="math">18\,613{,}16</span>, dos tercios) y otro a 20 años con nominal <span class="math">29\,847{,}46</span> (valor actual <span class="math">9\,306{,}58</span>, un tercio). El centro de gravedad de los valores actuales de los activos es <span class="math">5\cdot\frac23+20\cdot\frac13=10</span>, el plazo del pasivo.</figcaption></figure><figure class="fig fig-comparacion" id="12-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Excedente de activos sobre pasivo, en dólares, para tasas de 2 % a 12 %. Con la cartera de dos bonos a 5 y 20 años con igual valor actual y duración que el pasivo, la curva toca cero en el 6 % y es positiva a los dos lados, con forma de parábola. Con solo un bono a 5 años, el excedente cruza el cero en el 6 % y queda negativo si la tasa baja; con solo un bono a 20 años, queda negativo si la tasa sube.">
+
+<line x1="80.0" y1="310.0" x2="720.0" y2="310.0" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="76.0" y1="310.0" x2="80.0" y2="310.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="73.0" y="314.0" class="t t-s t-m" text-anchor="end">-2 000</text>
+<line x1="80.0" y1="242.5" x2="720.0" y2="242.5" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="76.0" y1="242.5" x2="80.0" y2="242.5" style="stroke:var(--muted);stroke-width:1"/>
+<text x="73.0" y="246.5" class="t t-s t-m" text-anchor="end">-1 000</text>
+<line x1="80.0" y1="175.0" x2="720.0" y2="175.0" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="76.0" y1="175.0" x2="80.0" y2="175.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="73.0" y="179.0" class="t t-s t-m" text-anchor="end">0</text>
+<line x1="80.0" y1="107.5" x2="720.0" y2="107.5" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="76.0" y1="107.5" x2="80.0" y2="107.5" style="stroke:var(--muted);stroke-width:1"/>
+<text x="73.0" y="111.5" class="t t-s t-m" text-anchor="end">1 000</text>
+<line x1="80.0" y1="40.0" x2="720.0" y2="40.0" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="76.0" y1="40.0" x2="80.0" y2="40.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="73.0" y="44.0" class="t t-s t-m" text-anchor="end">2 000</text>
+<line x1="80.0" y1="310.0" x2="720.0" y2="310.0" style="stroke:var(--muted);stroke-width:1.4"/>
+<line x1="80.0" y1="40.0" x2="80.0" y2="310.0" style="stroke:var(--muted);stroke-width:1.4"/>
+<line x1="80.0" y1="310.0" x2="80.0" y2="314.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="80.0" y="327.0" class="t t-s t-m" text-anchor="middle">2 %</text>
+<line x1="208.0" y1="310.0" x2="208.0" y2="314.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="208.0" y="327.0" class="t t-s t-m" text-anchor="middle">4 %</text>
+<line x1="336.0" y1="310.0" x2="336.0" y2="314.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="336.0" y="327.0" class="t t-s t-m" text-anchor="middle">6 %</text>
+<line x1="464.0" y1="310.0" x2="464.0" y2="314.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="464.0" y="327.0" class="t t-s t-m" text-anchor="middle">8 %</text>
+<line x1="592.0" y1="310.0" x2="592.0" y2="314.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="592.0" y="327.0" class="t t-s t-m" text-anchor="middle">10 %</text>
+<line x1="720.0" y1="310.0" x2="720.0" y2="314.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="720.0" y="327.0" class="t t-s t-m" text-anchor="middle">12 %</text>
+<text x="720.0" y="343.0" class="t t-s t-m" text-anchor="end">tasa plana i</text>
+<text x="80.0" y="32.0" class="t t-s t-m" text-anchor="start">excedente (dólares)</text>
+<path d="M80.0 65.0 L83.2 68.4 L86.4 71.8 L89.6 75.0 L92.8 78.2 L96.0 81.4 L99.2 84.4 L102.4 87.4 L105.6 90.3 L108.8 93.2 L112.0 96.0 L115.2 98.7 L118.4 101.4 L121.6 104.0 L124.8 106.5 L128.0 109.0 L131.2 111.4 L134.4 113.8 L137.6 116.1 L140.8 118.3 L144.0 120.5 L147.2 122.6 L150.4 124.7 L153.6 126.7 L156.8 128.7 L160.0 130.6 L163.2 132.5 L166.4 134.3 L169.6 136.1 L172.8 137.8 L176.0 139.4 L179.2 141.1 L182.4 142.6 L185.6 144.2 L188.8 145.6 L192.0 147.1 L195.2 148.5 L198.4 149.8 L201.6 151.1 L204.8 152.4 L208.0 153.6 L211.2 154.8 L214.4 155.9 L217.6 157.0 L220.8 158.1 L224.0 159.1 L227.2 160.1 L230.4 161.1 L233.6 162.0 L236.8 162.8 L240.0 163.7 L243.2 164.5 L246.4 165.3 L249.6 166.0 L252.8 166.7 L256.0 167.4 L259.2 168.0 L262.4 168.6 L265.6 169.2 L268.8 169.8 L272.0 170.3 L275.2 170.8 L278.4 171.2 L281.6 171.6 L284.8 172.0 L288.0 172.4 L291.2 172.8 L294.4 173.1 L297.6 173.4 L300.8 173.6 L304.0 173.9 L307.2 174.1 L310.4 174.3 L313.6 174.5 L316.8 174.6 L320.0 174.7 L323.2 174.8 L326.4 174.9 L329.6 175.0 L332.8 175.0 L336.0 175.0 L339.2 175.0 L342.4 175.0 L345.6 174.9 L348.8 174.8 L352.0 174.7 L355.2 174.6 L358.4 174.5 L361.6 174.4 L364.8 174.2 L368.0 174.0 L371.2 173.8 L374.4 173.6 L377.6 173.4 L380.8 173.1 L384.0 172.8 L387.2 172.6 L390.4 172.3 L393.6 171.9 L396.8 171.6 L400.0 171.3 L403.2 170.9 L406.4 170.5 L409.6 170.2 L412.8 169.8 L416.0 169.3 L419.2 168.9 L422.4 168.5 L425.6 168.0 L428.8 167.6 L432.0 167.1 L435.2 166.6 L438.4 166.1 L441.6 165.6 L444.8 165.1 L448.0 164.6 L451.2 164.0 L454.4 163.5 L457.6 162.9 L460.8 162.3 L464.0 161.7 L467.2 161.2 L470.4 160.6 L473.6 159.9 L476.8 159.3 L480.0 158.7 L483.2 158.1 L486.4 157.4 L489.6 156.8 L492.8 156.1 L496.0 155.4 L499.2 154.8 L502.4 154.1 L505.6 153.4 L508.8 152.7 L512.0 152.0 L515.2 151.3 L518.4 150.6 L521.6 149.9 L524.8 149.1 L528.0 148.4 L531.2 147.7 L534.4 146.9 L537.6 146.2 L540.8 145.4 L544.0 144.7 L547.2 143.9 L550.4 143.1 L553.6 142.4 L556.8 141.6 L560.0 140.8 L563.2 140.0 L566.4 139.2 L569.6 138.4 L572.8 137.6 L576.0 136.8 L579.2 136.0 L582.4 135.2 L585.6 134.4 L588.8 133.6 L592.0 132.8 L595.2 131.9 L598.4 131.1 L601.6 130.3 L604.8 129.5 L608.0 128.6 L611.2 127.8 L614.4 127.0 L617.6 126.1 L620.8 125.3 L624.0 124.4 L627.2 123.6 L630.4 122.8 L633.6 121.9 L636.8 121.1 L640.0 120.2 L643.2 119.4 L646.4 118.5 L649.6 117.7 L652.8 116.8 L656.0 115.9 L659.2 115.1 L662.4 114.2 L665.6 113.4 L668.8 112.5 L672.0 111.7 L675.2 110.8 L678.4 109.9 L681.6 109.1 L684.8 108.2 L688.0 107.4 L691.2 106.5 L694.4 105.6 L697.6 104.8 L700.8 103.9 L704.0 103.1 L707.2 102.2 L710.4 101.3 L713.6 100.5 L716.8 99.6 L720.0 98.8" style="stroke:var(--good);stroke-width:3;fill:none"/>
+<path d="M249.6 308.0 L252.8 302.6 L256.0 297.2 L259.2 291.9 L262.4 286.6 L265.6 281.3 L268.8 276.1 L272.0 270.9 L275.2 265.8 L278.4 260.7 L281.6 255.6 L284.8 250.6 L288.0 245.6 L291.2 240.6 L294.4 235.7 L297.6 230.8 L300.8 226.0 L304.0 221.2 L307.2 216.4 L310.4 211.7 L313.6 206.9 L316.8 202.3 L320.0 197.6 L323.2 193.0 L326.4 188.5 L329.6 184.0 L332.8 179.5 L336.0 175.0 L339.2 170.6 L342.4 166.2 L345.6 161.8 L348.8 157.5 L352.0 153.2 L355.2 148.9 L358.4 144.7 L361.6 140.5 L364.8 136.3 L368.0 132.2 L371.2 128.1 L374.4 124.0 L377.6 120.0 L380.8 116.0 L384.0 112.0 L387.2 108.0 L390.4 104.1 L393.6 100.2 L396.8 96.4 L400.0 92.5 L403.2 88.7 L406.4 85.0 L409.6 81.2 L412.8 77.5 L416.0 73.8 L419.2 70.2 L422.4 66.5 L425.6 62.9 L428.8 59.4 L432.0 55.8 L435.2 52.3 L438.4 48.8 L441.6 45.3 L444.8 41.9" style="stroke:var(--warm);stroke-width:2.2;fill:none" stroke-dasharray="6 4"/>
+<path d="M294.4 47.9 L297.6 58.5 L300.8 69.0 L304.0 79.3 L307.2 89.5 L310.4 99.6 L313.6 109.5 L316.8 119.3 L320.0 128.9 L323.2 138.4 L326.4 147.7 L329.6 157.0 L332.8 166.0 L336.0 175.0 L339.2 183.8 L342.4 192.5 L345.6 201.1 L348.8 209.5 L352.0 217.9 L355.2 226.1 L358.4 234.1 L361.6 242.1 L364.8 249.9 L368.0 257.6 L371.2 265.3 L374.4 272.8 L377.6 280.1 L380.8 287.4 L384.0 294.6 L387.2 301.6 L390.4 308.6" style="stroke:var(--accent);stroke-width:2.2;fill:none" stroke-dasharray="2 3"/>
+<circle cx="336.0" cy="175.0" r="5" style="fill:var(--ink);stroke:none"/>
+<text x="346.0" y="199.0" class="t t-s t-b" text-anchor="start">6 %: excedente 0</text>
+<line x1="100.0" y1="352.0" x2="124.0" y2="352.0" style="stroke:var(--good);stroke-width:3"/>
+<text x="130.0" y="356.0" class="t t-s" text-anchor="start">mitad y mitad en duración: 5 y 20 años</text>
+<line x1="400.0" y1="352.0" x2="424.0" y2="352.0" style="stroke:var(--warm);stroke-width:2.2" stroke-dasharray="6 4"/>
+<text x="430.0" y="356.0" class="t t-s" text-anchor="start">solo a 5 años</text>
+<line x1="560.0" y1="352.0" x2="584.0" y2="352.0" style="stroke:var(--accent);stroke-width:2.2" stroke-dasharray="2 3"/>
+<text x="590.0" y="356.0" class="t t-s" text-anchor="start">solo a 20 años</text>
+</svg></div><figcaption><b>El excedente en función de la tasa.</b> La curva verde es la cartera de dos bonos (5 y 20 años): toca cero en el 6 % y sube a los dos lados como una parábola. Si Emilia comprara solo el bono a 5 años (naranja punteada), el excedente cruzaría el cero y sería negativo si la tasa baja; solo el de 20 años (azul punteada), negativo si sube. Casar el valor y la duración es lo que asegura el mínimo.</figcaption></figure><figure class="fig fig-flujo" id="12-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Diagrama de flujo para inmunizar un balance en una tasa i cero. Primera pregunta: ¿el valor actual de los activos es igual al de los pasivos? Si no, se ajusta el monto. Segunda: ¿la duración de los activos es igual a la de los pasivos? Si no, se mueven los plazos o los pesos. Tercera: ¿la convexidad de los activos es mayor que la de los pasivos? Si no, se reparten los activos en plazos más dispersos. Si las tres se cumplen, el excedente tiene un mínimo local en cero en i cero y es no negativo cerca de i cero para cambios paralelos de tasa.">
+<defs><marker id="c12g-f-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--good)"/></marker><marker id="c12g-f-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--warm)"/></marker></defs>
+<path d="M130 30 L240 70 L130 110 L20 70 z" style="stroke:var(--accent);stroke-width:1.8;fill:var(--card)"/>
+<text x="130.0" y="66.0" class="t t-s t-b" text-anchor="middle">V_A(i0) = V_L(i0)?</text>
+<text x="130.0" y="82.0" class="t t-s t-m" text-anchor="middle">mismo valor actual</text>
+<path d="M380 30 L490 70 L380 110 L270 70 z" style="stroke:var(--accent);stroke-width:1.8;fill:var(--card)"/>
+<text x="380.0" y="66.0" class="t t-s t-b" text-anchor="middle">D_A = D_L?</text>
+<text x="380.0" y="82.0" class="t t-s t-m" text-anchor="middle">misma duración</text>
+<path d="M630 30 L740 70 L630 110 L520 70 z" style="stroke:var(--accent);stroke-width:1.8;fill:var(--card)"/>
+<text x="630.0" y="66.0" class="t t-s t-b" text-anchor="middle">Conv_A &gt; Conv_L?</text>
+<text x="630.0" y="82.0" class="t t-s t-m" text-anchor="middle">activos más dispersos</text>
+<line x1="240.0" y1="70.0" x2="270.0" y2="70.0" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#c12g-f-good)"/>
+<line x1="490.0" y1="70.0" x2="520.0" y2="70.0" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#c12g-f-good)"/>
+<text x="256.0" y="62.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<text x="506.0" y="62.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<line x1="130.0" y1="110.0" x2="130.0" y2="176.0" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#c12g-f-warm)"/>
+<text x="136.0" y="148.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">no</text>
+<rect x="40.0" y="176.0" width="180.0" height="42.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="130.0" y="202.0" class="t t-s" text-anchor="middle">ajustar los montos</text>
+<line x1="380.0" y1="110.0" x2="380.0" y2="176.0" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#c12g-f-warm)"/>
+<text x="386.0" y="148.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">no</text>
+<rect x="290.0" y="176.0" width="180.0" height="42.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="380.0" y="202.0" class="t t-s" text-anchor="middle">mover plazos o pesos</text>
+<line x1="630.0" y1="110.0" x2="630.0" y2="176.0" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#c12g-f-warm)"/>
+<text x="636.0" y="148.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">no</text>
+<rect x="540.0" y="176.0" width="180.0" height="42.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="630.0" y="202.0" class="t t-s" text-anchor="middle">dispersar los activos</text>
+<rect x="60.0" y="290.0" width="640.0" height="64.0" rx="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.8"/>
+<text x="380.0" y="316.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">Redington: S(i) = V_A − V_L tiene un mínimo local en i0</text>
+<text x="380.0" y="338.0" class="t t-s" text-anchor="middle">y S(i) ≥ 0 cerca de i0, para cambios de tasa pequeños y paralelos</text>
+<line x1="740.0" y1="70.0" x2="740.0" y2="322.0" style="stroke:var(--good);stroke-width:1.8" stroke-dasharray="5 4"/>
+<line x1="740.0" y1="322.0" x2="700.0" y2="322.0" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#c12g-f-good)"/>
+<text x="732.0" y="200.0" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">sí</text>
+</svg></div><figcaption><b>Cómo inmunizar en la tasa actual.</b> Tres preguntas, en orden. ¿Valen lo mismo los activos y los pasivos? Si no, ajustar los montos. ¿Tienen la misma duración? Si no, mover plazos o pesos. ¿Los activos tienen más convexidad? Si no, repartirlos en plazos más dispersos. Con los tres «sí», el excedente tiene un mínimo local en cero en la tasa actual.</figcaption></figure><div class="lab" id="12-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Ajusta dos activos para cubrir un pasivo y mira si el excedente queda positivo ante cualquier cambio de tasa</h3></div><p class="hint">El pasivo es la meta de Emilia: 50 000 dólares en el año 10. Los activos son dos bonos cupón cero en los plazos <span class="math">t_1</span> y <span class="math">t_2</span> que tú eliges, con un reparto del valor actual que puedes igualar automáticamente a la duración del pasivo o fijar tú. Arriba, la línea de tiempo con el pasivo como flecha hacia abajo y los dos bonos hacia arriba; abajo, el excedente en función de la tasa, con un punto en la tasa que elijas. Con <span class="math">t_1=5</span>, <span class="math">t_2=20</span> y reparto automático se obtiene la cartera del capítulo: excedente <span class="math">70{,}08</span>; <span class="math">0{,}00</span>; <span class="math">55{,}18</span> y <span class="math">196{,}42</span> a 5 %, 6 %, 7 % y 8 %.</p><style>
+[id="12-lab-2"] canvas{max-width:720px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Plazo del activo corto t₁ = <output id="f12b-t1-o"></output><input id="f12b-t1" type="range" min="1" max="9" step="0.5" value="5"></label>
+  <label class="ctl">Plazo del activo largo t₂ = <output id="f12b-t2-o"></output><input id="f12b-t2" type="range" min="11" max="30" step="0.5" value="20"></label>
+  <label class="ctl">Parte del valor actual en el corto = <output id="f12b-w-o"></output><input id="f12b-w" type="range" min="0" max="100" step="0.1" value="66.7"></label>
+  <label class="ctl">Tasa plana i = <output id="f12b-i-o"></output><input id="f12b-i" type="range" min="2" max="12" step="0.1" value="7"></label>
+</div>
+<div class="opciones">
+  <label>Reparto del valor actual
+    <select id="f12b-auto"><option value="1" selected>Igualar la duración automáticamente</option><option value="0">Lo fijo yo con el deslizador</option></select></label>
+</div>
+<canvas id="f12b-cv" role="img" aria-label="Arriba, la línea de tiempo de 0 a 30 años con el pasivo de 50 000 dólares en el año 10 como flecha hacia abajo y los dos bonos cupón cero como flechas hacia arriba en sus plazos. Abajo, el excedente de activos sobre pasivo en función de la tasa plana de 2 % a 12 %, con un punto en la tasa elegida."></canvas>
+<p class="hint">El pasivo es la meta de Emilia: 50 000 dólares dentro de 10 años, con valor actual 27 919,74 al 6 %. Los dos activos son bonos cupón cero que valen hoy lo mismo que el pasivo.</p>
+<div class="legend"><span><i style="background:var(--good)"></i>activos</span><span><i style="background:var(--warm)"></i>pasivo</span><span><i style="background:var(--accent)"></i>excedente S(i)</span></div>
+<div class="readout texto" id="f12b-out" aria-live="polite"></div></div><div class="prose"><p>La segunda condición no es un detalle. Si la duración de los activos no coincide con la del pasivo, el excedente cruza el cero con pendiente distinta de cero, y un lado del cambio de tasa daña. La tercera tampoco: con igual duración pero menos convexidad, <span class="math">S''&lt;0</span> y el mínimo se vuelve <b>máximo</b>; el excedente es negativo a ambos lados (el ejercicio 7 lo pide). El teorema de Redington es una condición suficiente, no necesaria, y solo da una protección <b>local</b>: no dice hasta dónde. Esa pregunta se responde en la sección siguiente.</p></div></section>
+<section><h2>Inmunización completa</h2><div class="prose"><p>El teorema de Redington asegura el excedente en un vecindario de <span class="math">i_0</span>, de tamaño desconocido. Para un pasivo <b>único</b> hay una versión que lo asegura para <b>cualquier</b> tasa y se demuestra con una desigualdad de convexidad.</p></div><div class="enunciado enunciado-teorema" id="mf12-completa"><p class="enunciado-t"><b>Teorema 12.12</b> <span class="nombre">(inmunización completa con un pasivo único)</span></p><p>Sea un pasivo <span class="math">L</span> que vence en <span class="math">t_0</span> y activos con pagos <span class="math">A_j\ge0</span> en los plazos <span class="math">t_j</span> (no todos iguales a <span class="math">t_0</span>). Si a la tasa <span class="math">i_0</span> 1. <span class="math">V_A(i_0)=V_L(i_0)=V</span>, y 2. la duración de Macaulay de los activos es <span class="math">t_0</span>, la del pasivo,</p><p>entonces <span class="math">S(i)=V_A(i)-V_L(i)\ge0</span> para <b>todo</b> <span class="math">i&gt;-1</span>, y <span class="math">S(i)=0</span> solo en <span class="math">i=i_0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf12-completa">Teorema 12.12</a></summary><p>Sea <span class="math">r=(1+i_0)/(1+i)&gt;0</span> y <span class="math">w_j=A_j(1+i_0)^{-t_j}/V</span>, pesos positivos que suman 1 por (1). Entonces</p><div class="math-display">V_A(i)=\sum_jA_j(1+i)^{-t_j}=\sum_jA_j(1+i_0)^{-t_j}\,r^{t_j}=V\sum_jw_j\,r^{t_j},\qquad V_L(i)=L(1+i)^{-t_0}=V\,r^{t_0},</div><p>porque <span class="math">L(1+i_0)^{-t_0}=V</span>. La condición (2) dice <span class="math">\sum_jw_jt_j=t_0</span>. La función <span class="math">g(x)=r^x=e^{x\ln r}</span> es convexa en <span class="math">x</span> para cualquier <span class="math">r&gt;0</span>, y estrictamente convexa si <span class="math">r\ne1</span>. La <b>desigualdad de Jensen</b> (<a href="https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html" target="_blank" rel="noopener">Probabilidad, cap. 7</a>) para esta media ponderada da</p><div class="math-display">\sum_jw_j\,g(t_j)\ \ge\ g\Bigl(\sum_jw_jt_j\Bigr)=g(t_0)=r^{t_0}.</div><p>Multiplicando por <span class="math">V</span>, <span class="math">V_A(i)\ge V_L(i)</span> para todo <span class="math">i&gt;-1</span>. La igualdad exige <span class="math">r=1</span> (es decir <span class="math">i=i_0</span>) o que todos los <span class="math">t_j</span> sean iguales, que se excluyó. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Dos cosas llaman la atención. Primero, <b>no hace falta pedir convexidad</b>: la tercera condición de Redington queda incluida, porque con un pasivo en un solo punto, los activos con la misma duración pero a los dos lados del pasivo (<span class="math">t_j&lt;t_0</span> y <span class="math">t_j&gt;t_0</span>) tienen necesariamente más dispersión. Segundo, <b>vale para cualquier cambio de tasa plana</b>, no solo para los pequeños. La cartera de Emilia lo ilustra: con activos a 5 y 20 años, el excedente es positivo en 4 % (316,84), en 8 % (196,42) y hasta en 10 % (625,76).</p></div><figure class="fig fig-comparacion" id="12-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Excedente de la cartera inmunizada de Emilia a distintas tasas planas: 316,84 dólares al 4 %, 70,08 al 5 %, 0,00 al 6 %, 55,18 al 7 %, 196,42 al 8 % y 625,76 al 10 %. Nunca es negativo.">
+
+<line x1="80.0" y1="290.0" x2="720.0" y2="290.0" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="76.0" y1="290.0" x2="80.0" y2="290.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="73.0" y="294.0" class="t t-s t-m" text-anchor="end">0</text>
+<line x1="80.0" y1="218.6" x2="720.0" y2="218.6" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="76.0" y1="218.6" x2="80.0" y2="218.6" style="stroke:var(--muted);stroke-width:1"/>
+<text x="73.0" y="222.6" class="t t-s t-m" text-anchor="end">200</text>
+<line x1="80.0" y1="147.1" x2="720.0" y2="147.1" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="76.0" y1="147.1" x2="80.0" y2="147.1" style="stroke:var(--muted);stroke-width:1"/>
+<text x="73.0" y="151.1" class="t t-s t-m" text-anchor="end">400</text>
+<line x1="80.0" y1="75.7" x2="720.0" y2="75.7" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="76.0" y1="75.7" x2="80.0" y2="75.7" style="stroke:var(--muted);stroke-width:1"/>
+<text x="73.0" y="79.7" class="t t-s t-m" text-anchor="end">600</text>
+<line x1="80.0" y1="290.0" x2="720.0" y2="290.0" style="stroke:var(--muted);stroke-width:1.4"/>
+<line x1="80.0" y1="40.0" x2="80.0" y2="290.0" style="stroke:var(--muted);stroke-width:1.4"/>
+<text x="80.0" y="32.0" class="t t-s t-m" text-anchor="start">excedente (dólares)</text>
+<rect x="101.3" y="176.8" width="64.0" height="113.2" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="133.3" y="169.8" class="t t-s t-b" text-anchor="middle">316,84</text>
+<text x="133.3" y="307.0" class="t t-s t-m" text-anchor="middle">i = 4 %</text>
+<rect x="208.0" y="265.0" width="64.0" height="25.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="240.0" y="258.0" class="t t-s t-b" text-anchor="middle">70,08</text>
+<text x="240.0" y="307.0" class="t t-s t-m" text-anchor="middle">i = 5 %</text>
+<rect x="314.7" y="290.0" width="64.0" height="1.5" rx="3" style="fill:var(--ink);stroke:var(--good);stroke-width:1.2"/>
+<text x="346.7" y="283.0" class="t t-s t-b" text-anchor="middle">0,00</text>
+<text x="346.7" y="307.0" class="t t-s t-m" text-anchor="middle">i = 6 %</text>
+<rect x="421.3" y="270.3" width="64.0" height="19.7" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="453.3" y="263.3" class="t t-s t-b" text-anchor="middle">55,18</text>
+<text x="453.3" y="307.0" class="t t-s t-m" text-anchor="middle">i = 7 %</text>
+<rect x="528.0" y="219.9" width="64.0" height="70.1" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="560.0" y="212.9" class="t t-s t-b" text-anchor="middle">196,42</text>
+<text x="560.0" y="307.0" class="t t-s t-m" text-anchor="middle">i = 8 %</text>
+<rect x="634.7" y="66.5" width="64.0" height="223.5" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="666.7" y="59.5" class="t t-s t-b" text-anchor="middle">625,76</text>
+<text x="666.7" y="307.0" class="t t-s t-m" text-anchor="middle">i = 10 %</text>
+<text x="380.0" y="334.0" class="t t-s t-m" text-anchor="middle">Con la tasa en 6 % el excedente vale cero; en cualquier otra, es positivo.</text>
+</svg></div><figcaption><b>El excedente de la cartera de Emilia.</b> Barras del excedente en dólares con la tasa plana en 4 %, 5 %, 6 %, 7 %, 8 % y 10 %: <span class="math">316{,}84</span>; <span class="math">70{,}08</span>; <span class="math">0{,}00</span>; <span class="math">55{,}18</span>; <span class="math">196{,}42</span> y <span class="math">625{,}76</span>. Es cero solo en la tasa de partida y positivo en todas las demás.</figcaption></figure><div class="prose"><p>Con varios pasivos, la idea se extiende por pares: se <b>cubre cada pasivo <span class="math">L_s</span> con su propio par de activos</b> que lo rodean, con el mismo valor y la misma duración; el excedente total es la suma de excedentes no negativos, y por tanto no es negativo. La cartera resultante es más cara de armar (tiene más flujos de los que parece necesitar), y por eso en la práctica se usan los resultados locales y se rebalancea. La alternativa más estricta es el <b>casamiento de flujos</b> (<i>cash-flow matching</i>): para cada pasivo, un activo que paga justo ese monto en esa fecha. El excedente es cero para cualquier tasa, sin condiciones, pero rara vez hay activos que calcen exactos.</p></div><div class="enunciado enunciado-observacion" id="mf12-rebalanceo"><p class="enunciado-t"><b>Observación 12.13</b> <span class="nombre">(la inmunización envejece)</span></p><p>La duración de una cartera cambia con el paso del tiempo (cada día que pasa, los plazos son un día más cortos) y con cada cambio de tasa (por la <a class="ref" href="#mf12-relaciones">Proposición 12.4</a>, parte (d), la duración baja si la tasa sube). La cartera inmunizada hoy deja de estarlo mañana, y por eso se <b>rebalancea</b> periódicamente: se recalculan duraciones y convexidades y se compran o venden activos para volver a igualarlas.</p></div></section>
+<section><h2>Los límites: tasa plana y desplazamientos paralelos (las curvas de tasas están en Finanzas cuantitativas)</h2><div class="prose"><p>Todo lo anterior descontó cada pago con <b>la misma tasa</b>, sea cual fuera su plazo: una <b>curva plana</b>. Y los cambios de tasa fueron <b>paralelos</b>: todos los plazos se mueven lo mismo. Es lo que permite resumir el riesgo en un solo número, la duración. En la realidad, cada plazo tiene su propia <b>tasa al contado</b> (<i>spot rate</i>), la <b>curva de tasas</b> (<i>yield curve</i>), y los plazos cortos y largos se mueven distinto: la curva se <b>inclina</b> o se <b>aplana</b> (<i>twist</i>). El estudio de la curva, sus modelos y sus derivados es de <a href="https://aaramirez.github.io/finanzas-cuantitativas/temario.html" target="_blank" rel="noopener">Finanzas cuantitativas</a>; la medición del riesgo de tasa de una cartera, de <a href="https://aaramirez.github.io/mate-riesgo-financiero/temario.html" target="_blank" rel="noopener">Matemática del riesgo financiero</a>. Aquí alcanza con ver que <b>el teorema falla</b> si el cambio no es paralelo.</p></div><div class="enunciado enunciado-ejemplo" id="mf12-ej-giro"><p class="enunciado-t"><b>Ejemplo 12.14</b> <span class="nombre">(un giro de la curva y la cartera de Emilia)</span></p><p>La tasa al contado es <span class="math">r(t)=6\,\%+s+\tau\,(t-10)/10</span>: un desplazamiento paralelo <span class="math">s</span> más un <b>giro</b> <span class="math">\tau</span> alrededor del año 10, que deja fija la tasa a 10 años, baja <span class="math">\tau/2</span> en el año 5 y sube <span class="math">\tau</span> en el año 20. Con la cartera de Emilia (bonos a 5 y 20 años): - paralelo <span class="math">s=+1</span> punto, <span class="math">\tau=0</span>: excedente <span class="math">+55{,}18</span> dólares, el de siempre; - giro <span class="math">\tau=+1</span> punto, <span class="math">s=0</span>: la tasa a 5 años pasa a 5,5 %, a 10 años queda en 6 % y a 20 años sube a 7 %. Excedente <b><span class="math">-1\,148{,}16</span></b> dólares.</p><p>Igualar duraciones no bastó: el bono a 5 años gana un poco porque su tasa baja, pero el de 20 años pierde mucho más porque su tasa sube y pesa 20 años por un tercio del valor, y el pasivo (con <span class="math">t-10=0</span>) no cambia. En primer orden, <span class="math">\Delta S\approx-\dfrac{\tau}{10(1+i)}\sum_tt(t-10)(A_t-L_t)v^t=-131\,697\,\tau</span> dólares, que con <span class="math">\tau=0{,}01</span> da <span class="math">-1\,317</span>.</p></div><figure class="fig fig-comparacion" id="12-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Tres curvas de tasas al contado según el plazo, de 0 a 22 años. La curva plana al 6 %; la misma desplazada en paralelo un punto, al 7 %; y la curva girada, que pasa por 6 % en el año 10, vale 5,5 % en el año 5 y 7 % en el año 20. Con el desplazamiento paralelo el excedente de la cartera de Emilia es 55,18 dólares; con el giro, es menos 1 148,16 dólares. Marcas en los años 5, 10 y 20, donde están los flujos.">
+
+<line x1="80.0" y1="256.7" x2="460.0" y2="256.7" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="76.0" y1="256.7" x2="80.0" y2="256.7" style="stroke:var(--muted);stroke-width:1"/>
+<text x="73.0" y="260.7" class="t t-s t-m" text-anchor="end">5,0 %</text>
+<line x1="80.0" y1="170.0" x2="460.0" y2="170.0" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="76.0" y1="170.0" x2="80.0" y2="170.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="73.0" y="174.0" class="t t-s t-m" text-anchor="end">6,0 %</text>
+<line x1="80.0" y1="83.3" x2="460.0" y2="83.3" style="stroke:var(--line);stroke-width:1" stroke-dasharray="3 4"/>
+<line x1="76.0" y1="83.3" x2="80.0" y2="83.3" style="stroke:var(--muted);stroke-width:1"/>
+<text x="73.0" y="87.3" class="t t-s t-m" text-anchor="end">7,0 %</text>
+<line x1="80.0" y1="300.0" x2="460.0" y2="300.0" style="stroke:var(--muted);stroke-width:1.4"/>
+<line x1="80.0" y1="40.0" x2="80.0" y2="300.0" style="stroke:var(--muted);stroke-width:1.4"/>
+<line x1="80.0" y1="300.0" x2="80.0" y2="304.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="80.0" y="317.0" class="t t-s t-m" text-anchor="middle">0</text>
+<line x1="166.4" y1="300.0" x2="166.4" y2="304.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="166.4" y="317.0" class="t t-s t-m" text-anchor="middle">5</text>
+<line x1="252.7" y1="300.0" x2="252.7" y2="304.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="252.7" y="317.0" class="t t-s t-m" text-anchor="middle">10</text>
+<line x1="339.1" y1="300.0" x2="339.1" y2="304.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="339.1" y="317.0" class="t t-s t-m" text-anchor="middle">15</text>
+<line x1="425.5" y1="300.0" x2="425.5" y2="304.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="425.5" y="317.0" class="t t-s t-m" text-anchor="middle">20</text>
+<text x="460.0" y="333.0" class="t t-s t-m" text-anchor="end">plazo (años)</text>
+<text x="80.0" y="32.0" class="t t-s t-m" text-anchor="start">tasa al contado</text>
+<path d="M80.0 170.0 L88.6 170.0 L97.3 170.0 L105.9 170.0 L114.5 170.0 L123.2 170.0 L131.8 170.0 L140.5 170.0 L149.1 170.0 L157.7 170.0 L166.4 170.0 L175.0 170.0 L183.6 170.0 L192.3 170.0 L200.9 170.0 L209.5 170.0 L218.2 170.0 L226.8 170.0 L235.5 170.0 L244.1 170.0 L252.7 170.0 L261.4 170.0 L270.0 170.0 L278.6 170.0 L287.3 170.0 L295.9 170.0 L304.5 170.0 L313.2 170.0 L321.8 170.0 L330.5 170.0 L339.1 170.0 L347.7 170.0 L356.4 170.0 L365.0 170.0 L373.6 170.0 L382.3 170.0 L390.9 170.0 L399.5 170.0 L408.2 170.0 L416.8 170.0 L425.5 170.0 L434.1 170.0 L442.7 170.0 L451.4 170.0 L460.0 170.0" style="stroke:var(--muted);stroke-width:2.2;fill:none" stroke-dasharray="5 4"/>
+<path d="M80.0 83.3 L88.6 83.3 L97.3 83.3 L105.9 83.3 L114.5 83.3 L123.2 83.3 L131.8 83.3 L140.5 83.3 L149.1 83.3 L157.7 83.3 L166.4 83.3 L175.0 83.3 L183.6 83.3 L192.3 83.3 L200.9 83.3 L209.5 83.3 L218.2 83.3 L226.8 83.3 L235.5 83.3 L244.1 83.3 L252.7 83.3 L261.4 83.3 L270.0 83.3 L278.6 83.3 L287.3 83.3 L295.9 83.3 L304.5 83.3 L313.2 83.3 L321.8 83.3 L330.5 83.3 L339.1 83.3 L347.7 83.3 L356.4 83.3 L365.0 83.3 L373.6 83.3 L382.3 83.3 L390.9 83.3 L399.5 83.3 L408.2 83.3 L416.8 83.3 L425.5 83.3 L434.1 83.3 L442.7 83.3 L451.4 83.3 L460.0 83.3" style="stroke:var(--accent);stroke-width:2.4;fill:none"/>
+<path d="M80.0 256.7 L88.6 252.3 L97.3 248.0 L105.9 243.7 L114.5 239.3 L123.2 235.0 L131.8 230.7 L140.5 226.3 L149.1 222.0 L157.7 217.7 L166.4 213.3 L175.0 209.0 L183.6 204.7 L192.3 200.3 L200.9 196.0 L209.5 191.7 L218.2 187.3 L226.8 183.0 L235.5 178.7 L244.1 174.3 L252.7 170.0 L261.4 165.7 L270.0 161.3 L278.6 157.0 L287.3 152.7 L295.9 148.3 L304.5 144.0 L313.2 139.7 L321.8 135.3 L330.5 131.0 L339.1 126.7 L347.7 122.3 L356.4 118.0 L365.0 113.7 L373.6 109.3 L382.3 105.0 L390.9 100.7 L399.5 96.3 L408.2 92.0 L416.8 87.7 L425.5 83.3 L434.1 79.0 L442.7 74.7 L451.4 70.3 L460.0 66.0" style="stroke:var(--warm);stroke-width:2.6;fill:none"/>
+<line x1="166.4" y1="40.0" x2="166.4" y2="300.0" style="stroke:var(--line);stroke-width:1" stroke-dasharray="2 3"/>
+<text x="166.4" y="52.0" class="t t-xs t-m" text-anchor="middle">activo</text>
+<line x1="252.7" y1="40.0" x2="252.7" y2="300.0" style="stroke:var(--line);stroke-width:1" stroke-dasharray="2 3"/>
+<text x="252.7" y="52.0" class="t t-xs t-m" text-anchor="middle">pasivo</text>
+<line x1="425.5" y1="40.0" x2="425.5" y2="300.0" style="stroke:var(--line);stroke-width:1" stroke-dasharray="2 3"/>
+<text x="425.5" y="52.0" class="t t-xs t-m" text-anchor="middle">activo</text>
+<rect x="500.0" y="50.0" width="230.0" height="96.0" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="615.0" y="74.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">Desplazamiento paralelo +1 punto</text>
+<text x="615.0" y="96.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">excedente +55,18</text>
+<text x="615.0" y="118.0" class="t t-s t-m" text-anchor="middle">Redington funciona</text>
+<rect x="500.0" y="170.0" width="230.0" height="96.0" rx="10" style="fill:var(--card);stroke:var(--warm);stroke-width:1.4"/>
+<text x="615.0" y="194.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">Giro: 5,5 % a 5 años, 7 % a 20</text>
+<text x="615.0" y="216.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">excedente −1 148,16</text>
+<text x="615.0" y="238.0" class="t t-s t-m" text-anchor="middle">Redington falla</text>
+<text x="615.0" y="300.0" class="t t-s t-m" text-anchor="middle">Las curvas de tasas y sus giros se estudian en</text>
+<text x="615.0" y="316.0" class="t t-s t-b" text-anchor="middle">Finanzas cuantitativas</text>
+<line x1="100.0" y1="352.0" x2="124.0" y2="352.0" style="stroke:var(--muted);stroke-width:2.2" stroke-dasharray="5 4"/>
+<text x="130.0" y="356.0" class="t t-s" text-anchor="start">plana 6 %</text>
+<line x1="250.0" y1="352.0" x2="274.0" y2="352.0" style="stroke:var(--accent);stroke-width:2.4"/>
+<text x="280.0" y="356.0" class="t t-s" text-anchor="start">paralela +1 punto</text>
+<line x1="430.0" y1="352.0" x2="454.0" y2="352.0" style="stroke:var(--warm);stroke-width:2.6"/>
+<text x="460.0" y="356.0" class="t t-s" text-anchor="start">giro</text>
+</svg></div><figcaption><b>Tres curvas de tasas.</b> La plana del 6 %, la desplazada en paralelo un punto (7 %) y la girada: 5,5 % a 5 años, 6 % a 10 y 7 % a 20. Con el paralelo, el excedente de la cartera de Emilia es <span class="math">+55{,}18</span> y Redington funciona; con el giro es <span class="math">-1\,148{,}16</span> y falla. Las marcas verticales señalan los plazos de los flujos.</figcaption></figure><div class="lab" id="12-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Contraejemplo de Redington: con un cambio de tasas que no es paralelo, mira el excedente inmunizado volverse negativo</h3></div><p class="hint">La cartera es la de Emilia (bonos a 5 y 20 años contra una meta de 50 000 dólares a 10 años). Mueve el desplazamiento paralelo <span class="math">s</span> y el giro <span class="math">\tau</span> de la curva. Arriba, la curva de tasas al contado frente a la plana del 6 %, con marcas en los plazos 5, 10 y 20; abajo, el excedente en función del giro. Con <span class="math">\tau=0</span> el excedente nunca es negativo; con <span class="math">\tau=+1</span> punto es <span class="math">-1\,148{,}16</span>.</p><style>
+[id="12-lab-4"] canvas{max-width:720px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Desplazamiento paralelo s = <output id="f12d-s-o"></output><input id="f12d-s" type="range" min="-3" max="3" step="0.05" value="0"></label>
+  <label class="ctl">Giro τ (largas suben, cortas bajan) = <output id="f12d-t-o"></output><input id="f12d-t" type="range" min="-3" max="3" step="0.05" value="1"></label>
+</div>
+<div class="btns"><button type="button" id="f12d-b1">Paralelo +1 punto</button><button type="button" id="f12d-b2">Giro +1 punto</button><button type="button" id="f12d-b3">Giro −1 punto</button><button type="button" id="f12d-b0">Sin cambio</button></div>
+<canvas id="f12d-cv" role="img" aria-label="Arriba, la curva de tasas al contado según el plazo, de 0 a 22 años, comparada con la curva plana del 6 %, con marcas en los años 5, 10 y 20. Abajo, el excedente de la cartera inmunizada en función del giro, de menos 3 a más 3 puntos, con un punto en el giro elegido."></canvas>
+<p class="hint">La tasa al contado a t años es r(t) = 6 % + s + τ·(t − 10)/10: el giro pivota en el año 10 (la tasa del pasivo no se mueve con τ), baja τ/2 en el año 5 y sube τ en el año 20.</p>
+<div class="legend"><span><i style="background:var(--muted)"></i>curva plana 6 %</span><span><i style="background:var(--warm)"></i>curva nueva</span><span><i style="background:var(--accent)"></i>excedente según el giro</span></div>
+<div class="readout texto" id="f12d-out" aria-live="polite"></div></div><div class="prose"><p>Hay más límites que el giro:</p><ul><li><b>Pagos que dependen de la tasa.</b> Una hipoteca se paga por adelantado cuando la tasa baja, y un bono rescatable (<i>callable</i>) lo rescata el emisor; los flujos cambian con la tasa, y la convexidad puede volverse <b>negativa</b>: ni la duración ni la fórmula de este capítulo describen eso, y se usa la <b>duración efectiva</b> (<i>effective duration</i>), que se calcula repreciando el instrumento con un modelo.</li><li><b>Riesgo de crédito y de liquidez.</b> Un bono puede perder valor sin que cambie la tasa libre de riesgo, y vender un activo para rebalancear cuesta.</li><li><b>Los costos de rebalancear.</b> Rebalancear a menudo es caro; rebalancear poco deja la cartera desprotegida.</li><li><b>La duración por tramos.</b> Para que un giro no sorprenda, los gestores miden la sensibilidad a la tasa de <b>cada plazo clave</b> por separado (<i>key rate durations</i>, por ejemplo 2, 5, 10 y 30 años) en lugar de una sola duración, y la cartera se cubre en cada tramo. Es la extensión natural, y el tema de Finanzas cuantitativas.</li></ul></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="mf12-ejr-1"><p class="enunciado-t"><b>Ejercicio 12.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula la duración de Macaulay del plan de ahorro de Emilia (10 pagos anuales de 3 600 dólares, al final de cada año, al 6 %) y su duración modificada.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">D=(Ia)_{\overline{10}|}/a_{\overline{10}|}</span>, con <span class="math">(Ia)_{\overline{10}|}=36{,}962408</span> y <span class="math">a_{\overline{10}|}=7{,}360087</span> del <a href="08-rentas-variables.html">cap. 8</a> y el <a href="06-rentas-ciertas.html">cap. 6</a>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">D=36{,}962408/7{,}360087=5{,}0220</span> años y <span class="math">D^*=5{,}0220/1{,}06=4{,}7377</span>. (La duración no depende de los 3 600: el monto se cancela en el cociente.)</p></details><div class="ejercicio" id="mf12-ejr-2"><p class="enunciado-t"><b>Ejercicio 12.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Un cupón cero a 10 años de 1 000 dólares se valora al 6 %. Estima con la duración y con la duración y convexidad el cambio de su precio si la tasa sube a 7 %, y compáralo con el exacto.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">D^*=10/1{,}06</span> y <span class="math">\operatorname{Conv}=10\cdot11/1{,}06^2</span>. El exacto es <span class="math">(1{,}06/1{,}07)^{10}-1</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">D^*=9{,}4340</span> y <span class="math">\operatorname{Conv}=97{,}8996</span>. Por duración: <span class="math">-9{,}4340\cdot0{,}01=-9{,}434\,\%</span>. Con convexidad: <span class="math">-9{,}434\,\%+\tfrac12\cdot97{,}8996\cdot0{,}0001=-8{,}944\,\%</span>. Exacto: <span class="math">(1{,}06/1{,}07)^{10}-1=-8{,}962\,\%</span>. La convexidad corrige casi todo el error (queda <span class="math">0{,}018</span> puntos), y como la tasa sube, la segunda aproximación sobrestima (<a class="ref" href="#mf12-error">Proposición 12.9</a>).</p></details><div class="ejercicio" id="mf12-ejr-3"><p class="enunciado-t"><b>Ejercicio 12.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">\operatorname{Conv}\ge(D^2+D)/(1+i)^2</span> y que la igualdad vale si y solo si todos los pagos caen en el mismo plazo.</p></div><details class="pista"><summary>Pista</summary><p>Usa la <a class="ref" href="#mf12-conv-disp">Proposición 12.7</a> y la varianza de los plazos con pesos <span class="math">w_t</span>.</p></details><details class="solucion"><summary>Solución</summary><p>De <a class="ref" href="#eq:mf12-conv-var">(12.6)</a>, <span class="math">\operatorname{Conv}=\bigl(D^2+D+\operatorname{Var}_w(t)\bigr)/(1+i)^2</span> con <span class="math">\operatorname{Var}_w(t)\ge0</span>, y la varianza es cero exactamente cuando todos los <span class="math">t</span> con peso positivo son iguales, es decir, cuando hay un solo plazo (un cupón cero).</p></details><div class="ejercicio" id="mf12-ejr-4"><p class="enunciado-t"><b>Ejercicio 12.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula la duración de una perpetuidad que paga 1 al final de cada año con tasa <span class="math">i</span>, y comprueba con la <a class="ref" href="#mf12-relaciones">Proposición 12.4</a> que <span class="math">D</span> baja cuando <span class="math">i</span> sube.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\sum_{t\ge1}tv^t=v/(1-v)^2</span> y <span class="math">\sum_{t\ge1}v^t=v/(1-v)=1/i</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\sum tv^t=\dfrac v{(1-v)^2}=\dfrac{(1+i)^{-1}}{i^2/(1+i)^2}=\dfrac{1+i}{i^2}</span>, y <span class="math">V=1/i</span>, así que <span class="math">D=(1+i)/i=1+1/i</span>. Decrece con <span class="math">i</span>, como dice la parte (d): al 6 %, <span class="math">17{,}6667</span> años; al 12 %, <span class="math">9{,}3333</span>.</p></details><div class="ejercicio" id="mf12-ejr-5"><p class="enunciado-t"><b>Ejercicio 12.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Emilia prefiere una cartera con dos bonos cupón cero a 4 y a 16 años en lugar de 5 y 20. Halla los pesos, los valores nominales, y el excedente a 5 % y a 8 %. Compáralo con el de la cartera de 5 y 20 años.</p></div><details class="pista"><summary>Pista</summary><p>Duración: <span class="math">4w+16(1-w)=10</span>. Cada valor actual es <span class="math">w\cdot27\,919{,}74</span> y el nominal es el valor actual por <span class="math">1{,}06^t</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">w=\tfrac12</span>: <span class="math">13\,959{,}87</span> dólares de valor actual en cada uno, con nominales <span class="math">17\,624{,}01</span> (a 4 años) y <span class="math">35\,462{,}98</span> (a 16 años). El excedente es <span class="math">49{,}66</span> al 5 % y <span class="math">145{,}81</span> al 8 %, menores que los <span class="math">70{,}08</span> y <span class="math">196{,}42</span> de la cartera 5 y 20: los plazos están menos dispersos, la convexidad de los activos es <span class="math">129{,}94</span> en lugar de <span class="math">142{,}40</span>, y el excedente crece más despacio.</p></details><div class="ejercicio" id="mf12-ejr-6"><p class="enunciado-t"><b>Ejercicio 12.6</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">\dfrac{dD}{d\delta}=-\operatorname{Var}_w(t)</span> derivando directamente los pesos <span class="math">w_t(\delta)=F_te^{-\delta t}/V(\delta)</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">D=\sum tw_t</span> y <span class="math">\dfrac{dw_t}{d\delta}=w_t\bigl(-t+D\bigr)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\dfrac{d}{d\delta}\ln w_t=-t-\dfrac{V'}V=-t+D</span>, así que <span class="math">\dfrac{dw_t}{d\delta}=w_t(D-t)</span>. Entonces <span class="math">\dfrac{dD}{d\delta}=\sum tw_t(D-t)=D\sum tw_t-\sum t^2w_t=D^2-E_w(t^2)=-\operatorname{Var}_w(t)</span>.</p></details><div class="ejercicio" id="mf12-ejr-7"><p class="enunciado-t"><b>Ejercicio 12.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que si <span class="math">V_A=V_L</span> y <span class="math">V_A'=V_L'</span> en <span class="math">i_0</span> pero <span class="math">V_A''&lt;V_L''</span>, entonces <span class="math">S</span> tiene un máximo local estricto en <span class="math">i_0</span> y <span class="math">S(i)&lt;0</span> cerca de <span class="math">i_0</span>. Da un ejemplo: un pasivo con pagos de igual valor actual en los años 1 y 19, y un activo que es un cupón cero a 10 años.</p></div><details class="pista"><summary>Pista</summary><p>El mismo desarrollo de Taylor del <a class="ref" href="#mf12-redington">Teorema 12.10</a> con <span class="math">S''(i_0)&lt;0</span>. Para el ejemplo, la desigualdad de Jensen de la <a class="ref" href="#mf12-completa">Teorema 12.12</a> con los papeles cambiados.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">S(i_0)=S'(i_0)=0</span> y <span class="math">S''(i_0)&lt;0</span>, entonces <span class="math">S(i)=(i-i_0)^2\bigl(\tfrac12S''(i_0)+o(1)\bigr)&lt;0</span> cerca de <span class="math">i_0</span>, y <span class="math">i_0</span> es un máximo local estricto. En el ejemplo, los pesos del pasivo son <span class="math">\tfrac12</span> y <span class="math">\tfrac12</span> en <span class="math">t=1</span> y <span class="math">t=19</span>, con duración <span class="math">\tfrac12\cdot1+\tfrac12\cdot19=10</span>, la del activo. Con <span class="math">r=(1+i_0)/(1+i)</span> y <span class="math">V</span> el valor común, <span class="math">V_L(i)=V\bigl(\tfrac12r+\tfrac12r^{19}\bigr)\ge V\,r^{10}=V_A(i)</span> por Jensen, con desigualdad estricta si <span class="math">r\ne1</span>: el excedente es negativo para toda tasa distinta de <span class="math">i_0</span>. El activo está menos disperso que el pasivo, y por eso pierde.</p></details><div class="ejercicio" id="mf12-ejr-8"><p class="enunciado-t"><b>Ejercicio 12.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Con <span class="math">r(t)=6\,\%+\tau(t-10)/10</span> y la cartera de Emilia, demuestra que el cambio del excedente es, en primer orden, <span class="math">\Delta S\approx-\dfrac{\tau}{10(1+i)}\sum_tt(t-10)\bigl(A_t-L_t\bigr)v^t</span>, donde <span class="math">A_t</span> son los pagos de los activos y <span class="math">L_t</span> los del pasivo, y calcúlalo.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\partial V_t/\partial r_t=-t\,F_t(1+r_t)^{-t-1}</span> para el pago al plazo <span class="math">t</span>. El pasivo tiene <span class="math">t-10=0</span>.</p></details><details class="solucion"><summary>Solución</summary><p>El valor del pago en <span class="math">t</span> cambia <span class="math">\Delta V_t\approx-tF_tv^t\,\Delta r_t/(1+i)</span> y <span class="math">\Delta r_t=\tau(t-10)/10</span>. Sumando sobre activos y restando los pasivos sale la fórmula. Solo cuentan los activos (el pasivo tiene <span class="math">t-10=0</span>): <span class="math">5\cdot(-5)\cdot18\,613{,}16+20\cdot10\cdot9\,306{,}58=1\,395\,987</span>, y <span class="math">\Delta S\approx-\dfrac{\tau}{10\cdot1{,}06}\cdot1\,395\,987=-131\,697\,\tau</span>, que con <span class="math">\tau=0{,}01</span> es <span class="math">-1\,317</span> (el exacto, <span class="math">-1\,148{,}16</span>, difiere por los términos de segundo orden).</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi duración</h3></div><div class="code-copia"><pre><code>Te voy a pasar los pagos de un bono (cupón, plazo, rendimiento y frecuencia) y mi cálculo de la duración de Macaulay, la modificada y la convexidad. Revisa que use los valores actuales como pesos, que el plazo esté en años, que divida la modificada entre $1+j$ con $j$ el rendimiento por período y que la convexidad tenga las unidades correctas. Señala el primer error sin darme el resultado.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>¿Está inmunizado?</h3></div><div class="code-copia"><pre><code>Dame tres balances sencillos (un pasivo y dos activos cupón cero, con montos y plazos) y para cada uno pídeme que diga, sin calcular la curva completa, si cumple las tres condiciones de Redington. Después dime en cuáles el excedente es negativo ante un giro de la curva, y corrígeme con la fórmula de primer orden.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>La derivada del valor actual respecto de la tasa, dividida por el valor, es la duración modificada: cuánto cambia el valor, en porcentaje, por unidad de tasa. La duración de Macaulay es el plazo medio ponderado por valor actual, y la segunda derivada es la convexidad, que mide la dispersión de los plazos. Con las dos se aproxima el precio de un bono con un error que se calcula. Un balance con activos y pasivos del mismo valor y la misma duración, y activos más convexos, tiene un excedente que no baja de cero ante un cambio pequeño de la tasa (Redington); y con un pasivo único y activos a los dos lados, ante cualquier cambio de la tasa plana. El resultado depende de la tasa plana y de los cambios paralelos: un giro de la curva puede dañar el balance inmunizado. <b>La duración es la elasticidad del valor respecto a la tasa, y casar duraciones protege contra cambios pequeños.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué es la duración modificada de un flujo?</summary><p><span class="math">D^*=-V'(i)/V(i)</span>, el cambio relativo del valor por unidad de tasa.</p></details><details><summary>¿Cómo se relacionan la duración de Macaulay y la modificada?</summary><p><span class="math">D^*=D/(1+i)</span>, con <span class="math">i</span> el rendimiento por período del instrumento.</p></details><details><summary>¿Cuál es la duración de un cupón cero a 10 años?</summary><p>10 años, igual a su plazo; la de un bono con cupones es menor que su plazo.</p></details><details><summary>¿Por qué la aproximación por duración siempre subestima el precio?</summary><p>Porque el valor es convexo en la tasa y la recta tangente queda por debajo de la curva.</p></details><details><summary>¿Cuáles son las tres condiciones de Redington?</summary><p>Igual valor actual, igual duración y mayor convexidad de los activos que de los pasivos.</p></details><details><summary>¿Qué más dice la inmunización completa que la de Redington?</summary><p>Que con un pasivo único y activos a ambos lados, el excedente es no negativo para todas las tasas, no solo cerca de la actual.</p></details><details><summary>¿Qué cambio de la curva no protege la inmunización de Redington?</summary><p>Un cambio no paralelo, como un giro: los plazos largos y cortos se mueven distinto.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué fue lo que descubrió Frederick Macaulay en 1938 con la «duración» y por qué lo midió en años?<small>Pista: busca «Macaulay duration 1938 Some theoretical problems suggested by the movements of interest rates».</small></li><li>¿Cuántos contratos de futuros de bonos hacen falta para cubrir una cartera, y cómo sale esa razón de cobertura de los DV01 de la cartera y del futuro?<small>Pista: busca «DV01 PV01 hedge ratio bond futures».</small></li><li>¿Qué es la <b>duración de spread</b> (<i>spread duration</i>) y por qué un bono corporativo puede perder valor aunque la tasa libre de riesgo no se mueva?<small>Pista: busca «spread duration credit spread DV01 corporate bond».</small></li><li>¿Cómo se calcula la duración efectiva repreciando el instrumento con un modelo de prepago, con choques de tasa hacia arriba y hacia abajo?<small>Pista: busca «effective duration formula prepayment model option-adjusted».</small></li><li>¿Qué escenarios de choque de tasa prescribe el Comité de Basilea para medir el IRRBB y qué mide el cambio en el valor económico del capital (<i>economic value of equity</i>)?<small>Pista: busca «Basel IRRBB prescribed interest rate shock scenarios EVE».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Bond_duration" target="_blank" rel="noopener">Bond duration <small>la duración de Macaulay, la modificada y su historia, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Convexity_(finance)" target="_blank" rel="noopener">Convexity (finance) <small>la convexidad de un bono y de una cartera, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Immunization_(finance)" target="_blank" rel="noopener">Immunization (finance) <small>la inmunización de Redington y sus variantes, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Key_rate_duration" target="_blank" rel="noopener">Key rate duration <small>la sensibilidad a cada plazo de la curva, en inglés</small></a><a class="vid" href="https://www.quantlib.org/" target="_blank" rel="noopener">QuantLib <small>la biblioteca de código abierto que calcula duración y convexidad de bonos, en inglés</small></a><a class="vid" href="https://numpy.org/numpy-financial/latest/" target="_blank" rel="noopener">numpy-financial <small>las funciones <code>pv</code>, <code>npv</code> y <code>pmt</code> de la práctica, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const fx=(v,d)=>{let s=v.toFixed(d);if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return s.replace('.',',').replace('-','−');};
+  const INS={
+    bono:{m:2,y0:8,F:[40,40,40,40,40,40,40,40,40,1040]},
+    cero:{m:1,y0:6,F:[0,0,0,0,0,0,0,0,0,1000]},
+    plan:{m:1,y0:6,F:[3600,3600,3600,3600,3600,3600,3600,3600,3600,3600]}
+  };
+  const cur=()=>INS[$('#f12c-ins').value],yv=()=>+$('#f12c-y').value/100,pv=()=>+$('#f12c-p').value;
+  function datos(){
+    const I=cur(),j=yv()/I.m;const pts=I.F.map((f,k)=>({t:(k+1)/I.m,v:f/Math.pow(1+j,k+1)})).filter(x=>x.v>0);
+    const P=pts.reduce((a,b)=>a+b.v,0),D=pts.reduce((a,b)=>a+b.t*b.v,0)/P;
+    return {pts,P,D,Dm:D/(1+j),T:Math.max(...pts.map(x=>x.t))};
+  }
+  const pad=26;let geom={};
+  const dibujar=canvasWidget($('#f12c-cv'),w=>w<520?0.8:0.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const d=datos(),T=d.T+0.4,p=pv(),X=t=>pad+t/T*(w-2*pad),yb=Math.round(h*0.68);
+    geom={X,T,w,pad};
+    const th=Math.max(-0.32,Math.min(0.32,(d.D-p)*0.09*(10/T)));
+    ctx.save();ctx.translate(X(p),yb);ctx.rotate(th);ctx.translate(-X(p),-yb);
+    ctx.fillStyle=tok('--card');ctx.strokeStyle=tok('--muted');ctx.lineWidth=2;ctx.fillRect(pad-8,yb-4,w-2*pad+16,8);ctx.strokeRect(pad-8,yb-4,w-2*pad+16,8);
+    const mx=Math.max(...d.pts.map(x=>x.v)),hmax=h*0.5,bw=Math.max(7,Math.min(26,(w-2*pad)/T/ (cur().m===2?2.6:1.8)));
+    ctx.font='10px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';
+    d.pts.forEach(x=>{const hh=Math.max(3,x.v/mx*hmax);ctx.fillStyle=tok('--accent-soft');ctx.strokeStyle=tok('--accent');ctx.lineWidth=1.4;ctx.fillRect(X(x.t)-bw/2,yb-4-hh,bw,hh);ctx.strokeRect(X(x.t)-bw/2,yb-4-hh,bw,hh);
+      ctx.fillStyle=tok('--muted');if(Math.round(x.t*2)%2===0||cur().m===1)ctx.fillText(String(Math.round(x.t*10)/10).replace('.',','),X(x.t),yb+7);});
+    ctx.strokeStyle=tok('--warm');ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(X(d.D),yb-hmax-8);ctx.lineTo(X(d.D),yb+4);ctx.stroke();ctx.setLineDash([]);
+    ctx.restore();
+    ctx.fillStyle=tok('--ink');ctx.beginPath();ctx.moveTo(X(p),yb+4);ctx.lineTo(X(p)-16,yb+44);ctx.lineTo(X(p)+16,yb+44);ctx.closePath();ctx.fill();
+    ctx.font='600 12px '+tok('--f-body');ctx.fillStyle=tok('--warm');ctx.textAlign='center';ctx.textBaseline='bottom';
+    ctx.save();ctx.translate(X(p),yb);ctx.rotate(th);ctx.translate(-X(p),-yb);ctx.fillText('D = '+fx(d.D,4),X(d.D),yb-hmax-10);ctx.restore();
+    ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillText('años',w-pad,h-4);
+  });
+  function leer(){
+    const d=datos(),p=pv(),I=cur();
+    $('#f12c-y-o').textContent=fx(yv()*100,1)+' %';$('#f12c-p-o').textContent=fx(p,2)+' años';
+    $('#f12c-p').max=String(Math.ceil(d.T*100)/100);
+    const par=p-d.D;
+    let h='<span class="big">Precio US$ '+fx(d.P,2)+' · duración de Macaulay '+fx(d.D,4)+' años · modificada '+fx(d.Dm,4)+'</span>';
+    h+='<span>Apoyo en '+fx(p,2)+' años: el momento de los pesos respecto al apoyo es '+fx((d.D-p)*d.P,2)+' (precio por años). '+(Math.abs(par)<0.02?'<b class="ok">Equilibrio: el apoyo está en la duración.</b>':(par<0?'La regla cae a la derecha: los pagos lejanos pesan más que los cercanos.':'La regla cae a la izquierda: pesan más los pagos cercanos.'))+'</span>';
+    if(I===INS.bono&&Math.abs(yv()-0.08)<1e-9)h+='<span class="ok">Con el bono al 8 %: duración 4,2177 años y modificada 4,0554, como en el capítulo 10.</span>';
+    $('#f12c-out').innerHTML=h;dibujar();
+  }
+  const cv=$('#f12c-cv');let arr=false;
+  const mover=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*geom.w,t=(x-geom.pad)/(geom.w-2*geom.pad)*geom.T;
+    const s=$('#f12c-p');s.value=Math.max(0,Math.min(+s.max,t)).toFixed(2);leer();};
+  cv.addEventListener('pointerdown',e=>{arr=true;cv.setPointerCapture(e.pointerId);mover(e);});
+  cv.addEventListener('pointermove',e=>{if(arr)mover(e);});
+  cv.addEventListener('pointerup',()=>{arr=false;});cv.addEventListener('pointercancel',()=>{arr=false;});
+  $('#f12c-ins').addEventListener('change',()=>{$('#f12c-y').value=cur().y0;leer();});
+  ['y','p'].forEach(k=>$('#f12c-'+k).addEventListener('input',leer));
+  $('#f12c-eq').addEventListener('click',()=>{$('#f12c-p').value=datos().D.toFixed(2);leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,curve}=window.Lab;
+  const fx=(v,d)=>{let s=v.toFixed(d);if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return s.replace('.',',').replace('-','−');};
+  const miles=(v,d)=>{const s=Math.abs(v).toFixed(d||0).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0?'−':'')+s.join(',');};
+  const INS={
+    bono:{m:2,y0:0.08,F:[40,40,40,40,40,40,40,40,40,1040],et:'bono'},
+    cero:{m:1,y0:0.06,F:[0,0,0,0,0,0,0,0,0,1000],et:'cupón cero a 10 años'},
+    plan:{m:1,y0:0.06,F:[3600,3600,3600,3600,3600,3600,3600,3600,3600,3600],et:'plan de ahorro'}
+  };
+  const cur=()=>INS[$('#f12a-ins').value],dv=()=>+$('#f12a-d').value/100;
+  function precio(I,y){const j=y/I.m;let p=0;I.F.forEach((f,k)=>{p+=f/Math.pow(1+j,k+1);});return p;}
+  function medidas(I,y){
+    const j=y/I.m;let p=0,s1=0,s2=0;
+    I.F.forEach((f,k)=>{const t=k+1,v=f/Math.pow(1+j,t);p+=v;s1+=t*v;s2+=f*t*(t+1)/Math.pow(1+j,t+2);});
+    const D=s1/p/I.m;return {p,D,Dm:D/(1+j),conv:s2/p/(I.m*I.m)};
+  }
+  const dibujar=canvasWidget($('#f12a-cv'),w=>w<520?0.85:0.55,(ctx,w,h)=>{
+    const I=cur(),y0=I.y0,M=medidas(I,y0),d=dv();
+    const lo=Math.max(0.005,y0-0.06),hi=y0+0.06;
+    const ex=y=>precio(I,y),li=y=>M.p*(1-M.Dm*(y-y0)),cu=y=>M.p*(1-M.Dm*(y-y0)+0.5*M.conv*(y-y0)*(y-y0));
+    let mn=Infinity,mx=-Infinity;for(let k=0;k<=60;k++){const y=lo+(hi-lo)*k/60,v=ex(y);mn=Math.min(mn,v);mx=Math.max(mx,v);}
+    const pad=(mx-mn)*0.06;
+    const F=frame(ctx,w,h,{x0:lo,x1:hi,y0:mn-pad,y1:mx+pad,sx:0.02,etiqueta:v=>Math.abs(v)<0.5?fx(v*100,0)+' %':miles(v)});
+    curve(ctx,F,li,tok('--warm'),2,[6,4]);curve(ctx,F,cu,tok('--good'),2.2,[2,3]);curve(ctx,F,ex,tok('--accent'),2.8);
+    dot(ctx,F.X(y0),F.Y(M.p),tok('--ink'),5);
+    const y=y0+d;if(y>=lo&&y<=hi){dot(ctx,F.X(y),F.Y(ex(y)),tok('--accent'),6);dot(ctx,F.X(y),F.Y(li(y)),tok('--warm'),4.5);dot(ctx,F.X(y),F.Y(cu(y)),tok('--good'),4.5);}
+  });
+  function leer(){
+    const I=cur(),y0=I.y0,M=medidas(I,y0),d=dv(),y=y0+d;$('#f12a-d-o').textContent=(d>=0?'+':'−')+fx(Math.abs(d)*100,1)+' puntos';
+    const ex=precio(I,y),li=M.p*(1-M.Dm*d),cu=M.p*(1-M.Dm*d+0.5*M.conv*d*d);
+    let h='<span class="big">Precio exacto al '+fx(y*100,1)+' %: US$ '+fx(ex,2)+' · solo duración: '+fx(li,2)+' · con convexidad: '+fx(cu,2)+'</span>';
+    h+='<span>Errores: duración '+fx(li-ex,2)+' ('+fx((li-ex)/ex*100,3)+' %); con convexidad '+fx(cu-ex,2)+' ('+fx((cu-ex)/ex*100,3)+' %). La recta siempre queda por debajo del precio exacto: la curva es convexa.</span>';
+    h+='<span>En el punto de partida ('+fx(y0*100,0)+' %): precio '+fx(M.p,2)+' · duración de Macaulay '+fx(M.D,4)+' años · modificada '+fx(M.Dm,4)+' · convexidad '+fx(M.conv,4)+'.</span>';
+    $('#f12a-out').innerHTML=h;dibujar();
+  }
+  $('#f12a-ins').addEventListener('change',leer);$('#f12a-d').addEventListener('input',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,curve,arrow}=window.Lab;
+  const fx=(v,d)=>{let s=v.toFixed(d);if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return s.replace('.',',').replace('-','−');};
+  const miles=(v,d)=>{const s=Math.abs(v).toFixed(d||0).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0?'−':'')+s.join(',');};
+  const I0=0.06,TL=10,L=50000,VL=L/Math.pow(1+I0,TL);
+  const t1=()=>+$('#f12b-t1').value,t2=()=>+$('#f12b-t2').value,auto=()=>$('#f12b-auto').value==='1',iv=()=>+$('#f12b-i').value/100;
+  function w1(){return auto()?(t2()-TL)/(t2()-t1()):(+$('#f12b-w').value)/100;}
+  function cartera(){
+    const a=w1(),A1=a*VL,A2=(1-a)*VL;
+    return {a,A1,A2,N1:A1*Math.pow(1+I0,t1()),N2:A2*Math.pow(1+I0,t2())};
+  }
+  function S(c,i){return c.N1*Math.pow(1+i,-t1())+c.N2*Math.pow(1+i,-t2())-L*Math.pow(1+i,-TL);}
+  const dibujar=canvasWidget($('#f12b-cv'),w=>w<520?1.15:0.8,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const c=cartera(),h1=Math.round(h*0.42);
+    const T=32,padL=34,padR=14,X=t=>padL+t/T*(w-padL-padR),yb=Math.round(h1*0.52);
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(padL,yb);ctx.lineTo(w-padR,yb);ctx.stroke();
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    for(let t=0;t<=30;t+=5){ctx.beginPath();ctx.moveTo(X(t),yb-3);ctx.lineTo(X(t),yb+3);ctx.stroke();ctx.fillText(String(t),X(t),yb+6);}
+    const esc=(h1*0.42)/Math.max(c.N1,c.N2,L);
+    arrow(ctx,X(t1()),yb-2,X(t1()),yb-2-Math.max(10,c.N1*esc),tok('--good'),3);
+    arrow(ctx,X(t2()),yb-2,X(t2()),yb-2-Math.max(10,c.N2*esc),tok('--good'),3);
+    arrow(ctx,X(TL),yb+2,X(TL),yb+2+Math.max(10,L*esc),tok('--warm'),3);
+    ctx.textBaseline='bottom';ctx.fillStyle=tok('--good');ctx.font='600 11px '+tok('--f-body');
+    ctx.fillText(miles(c.N1),X(t1()),yb-6-Math.max(10,c.N1*esc));ctx.fillText(miles(c.N2),X(t2()),yb-6-Math.max(10,c.N2*esc));
+    ctx.fillStyle=tok('--warm');ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('50 000',X(TL)+6,yb+10+L*esc*0.7);
+    ctx.save();ctx.translate(0,h1+6);
+    let mn=0,mx=0;for(let k=0;k<=60;k++){const v=S(c,0.02+0.1*k/60);mn=Math.min(mn,v);mx=Math.max(mx,v);}
+    const pad=(mx-mn)*0.12+1;
+    const F=frame(ctx,w,h-h1-6,{x0:0.02,x1:0.12,y0:mn-pad,y1:mx+pad,sx:0.02,etiqueta:v=>Math.abs(v)<0.5?fx(v*100,0)+' %':miles(v)});
+    curve(ctx,F,i=>S(c,i),tok('--accent'),2.8);
+    dot(ctx,F.X(0.06),F.Y(S(c,0.06)),tok('--ink'),4);dot(ctx,F.X(iv()),F.Y(S(c,iv())),tok('--accent'),6);
+    ctx.restore();
+  });
+  function leer(){
+    const c=cartera(),i=iv();
+    $('#f12b-t1-o').textContent=fx(t1(),1)+' años';$('#f12b-t2-o').textContent=fx(t2(),1)+' años';$('#f12b-i-o').textContent=fx(i*100,1)+' %';
+    $('#f12b-w').disabled=auto();
+    if(auto())$('#f12b-w').value=(c.a*100).toFixed(1);
+    $('#f12b-w-o').textContent=fx(c.a*100,2)+' %';
+    const DA=c.a*t1()+(1-c.a)*t2(),convA=(c.a*t1()*(t1()+1)+(1-c.a)*t2()*(t2()+1))/Math.pow(1+I0,2),convL=TL*(TL+1)/Math.pow(1+I0,2);
+    let h='<span class="big">Excedente al '+fx(i*100,1)+' %: US$ '+fx(S(c,i),2)+'</span>';
+    h+='<span>Excedente a 5 %, 6 %, 7 % y 8 %: '+[0.05,0.06,0.07,0.08].map(r=>fx(S(c,r),2)).join(' · ')+'.</span>';
+    h+='<span>Valores actuales al 6 %: '+fx(c.A1,2)+' (corto) y '+fx(c.A2,2)+' (largo), suman '+fx(c.A1+c.A2,2)+' = pasivo '+fx(VL,2)+'. Valores nominales: '+fx(c.N1,2)+' y '+fx(c.N2,2)+'.</span>';
+    h+='<span>Duración de los activos '+fx(DA,4)+' años (pasivo: 10). Convexidad de los activos '+fx(convA,2)+' (pasivo: '+fx(convL,2)+').</span>';
+    const dOk=Math.abs(DA-TL)<0.005;
+    if(dOk&&convA>convL)h+='<span class="ok">Se cumplen las tres condiciones de Redington: el excedente es cero en el 6 % y positivo a los dos lados.</span>';
+    else if(!dOk)h+='<span class="warn">Las duraciones no coinciden: el excedente cruza el cero en el 6 % y queda negativo para un lado de cambio de tasa.</span>';
+    else h+='<span class="warn">La duración coincide pero la convexidad de los activos no supera la del pasivo: el 6 % no es un mínimo del excedente.</span>';
+    $('#f12b-out').innerHTML=h;dibujar();
+  }
+  ['t1','t2','w','i'].forEach(k=>$('#f12b-'+k).addEventListener('input',leer));$('#f12b-auto').addEventListener('change',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,curve}=window.Lab;
+  const fx=(v,d)=>{let s=v.toFixed(d);if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return s.replace('.',',').replace('-','−');};
+  const miles=(v,d)=>{const s=Math.abs(v).toFixed(d||0).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0?'−':'')+s.join(',');};
+  const VL=50000/Math.pow(1.06,10),N1=VL*2/3*Math.pow(1.06,5),N2=VL/3*Math.pow(1.06,20),L=50000;
+  const sv=()=>+$('#f12d-s').value/100,tv=()=>+$('#f12d-t').value/100;
+  const r=(t,s,tau)=>0.06+s+tau*(t-10)/10;
+  const PV=(F,t,s,tau)=>F*Math.pow(1+r(t,s,tau),-t);
+  const S=(s,tau)=>PV(N1,5,s,tau)+PV(N2,20,s,tau)-PV(L,10,s,tau);
+  const dibujar=canvasWidget($('#f12d-cv'),w=>w<520?1.15:0.8,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const s=sv(),tau=tv(),h1=Math.round(h*0.45);
+    const F=frame(ctx,w,h1,{x0:0,x1:22,y0:0.02,y1:0.1,sx:5,sy:0.02,etiqueta:v=>v<1&&v!==0?fx(v*100,0)+' %':String(v)});
+    curve(ctx,F,()=>0.06,tok('--muted'),2,[5,4]);
+    curve(ctx,F,t=>r(t,s,tau),tok('--warm'),3);
+    [[5,'activo'],[10,'pasivo'],[20,'activo']].forEach(([t,n])=>{dot(ctx,F.X(t),F.Y(r(t,s,tau)),tok('--warm'),5);ctx.font='600 11px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillText(n+' '+t,F.X(t),F.Y(r(t,s,tau))-8);});
+    ctx.save();ctx.translate(0,h1+10);
+    let mn=0,mx=0;for(let k=0;k<=60;k++){const v=S(s,-0.03+0.06*k/60);mn=Math.min(mn,v);mx=Math.max(mx,v);}
+    const pad=(mx-mn)*0.1+1;
+    const F2=frame(ctx,w,h-h1-10,{x0:-0.03,x1:0.03,y0:mn-pad,y1:mx+pad,sx:0.01,etiqueta:v=>Math.abs(v)<0.5?fx(v*100,0):miles(v)});
+    curve(ctx,F2,x=>S(s,x),tok('--accent'),2.8);
+    ctx.fillStyle=tok('--warm');ctx.globalAlpha=0.12;ctx.fillRect(F2.p.l,F2.Y(0),F2.pw,F2.p.t+F2.ph-F2.Y(0));ctx.globalAlpha=1;
+    dot(ctx,F2.X(tau),F2.Y(S(s,tau)),tok('--accent'),6);
+    ctx.font='600 11px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='top';ctx.fillText('excedente (US$) contra el giro τ (puntos)',F2.p.l+F2.pw-4,F2.p.t+2);
+    ctx.restore();
+  });
+  function leer(){
+    const s=sv(),tau=tv();$('#f12d-s-o').textContent=(s>=0?'+':'−')+fx(Math.abs(s)*100,2)+' puntos';$('#f12d-t-o').textContent=(tau>=0?'+':'−')+fx(Math.abs(tau)*100,2)+' puntos';
+    const e=S(s,tau);
+    let h='<span class="big">Excedente: US$ '+fx(e,2)+'</span>';
+    h+='<span>Tasas al contado: 5 años '+fx(r(5,s,tau)*100,2)+' % · 10 años '+fx(r(10,s,tau)*100,2)+' % · 20 años '+fx(r(20,s,tau)*100,2)+' %.</span>';
+    h+='<span>Valor actual de los activos '+fx(PV(N1,5,s,tau)+PV(N2,20,s,tau),2)+' · del pasivo '+fx(PV(L,10,s,tau),2)+' (partían de 27 919,74).</span>';
+    if(Math.abs(tau)<1e-9)h+='<span class="ok">Cambio paralelo: el excedente es '+(Math.abs(s)<1e-9?'cero':'positivo')+'. Redington protege, tan grande o tan pequeño sea el desplazamiento.</span>';
+    else if(e<-0.005)h+='<span class="warn">Con este giro el excedente es negativo: igualar duraciones no bastó porque la curva no se movió en paralelo.</span>';
+    else h+='<span>Con este giro los activos todavía ganan, pero la protección no fue por Redington sino porque las largas bajaron.</span>';
+    $('#f12d-out').innerHTML=h;dibujar();
+  }
+  ['s','t'].forEach(k=>$('#f12d-'+k).addEventListener('input',leer));
+  const poner=(s,t)=>{$('#f12d-s').value=s;$('#f12d-t').value=t;leer();};
+  $('#f12d-b1').addEventListener('click',()=>poner(1,0));$('#f12d-b2').addEventListener('click',()=>poner(0,1));$('#f12d-b3').addEventListener('click',()=>poner(0,-1));$('#f12d-b0').addEventListener('click',()=>poner(0,0));
+  leer();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Interés continuo · Matemática financiera · Matemática financiera</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática del valor del dinero en el tiempo: interés y descuento simple, compuesto y continuo, la fuerza de interés, rentas ciertas constantes, fraccionadas, variables y continuas, amortización, bonos y empréstitos, duración e inmunización, títulos de capitalización y el cálculo de la tasa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="fuerza-de-interes">
+<header class="topbar"><a class="brand" href="index.html">Matemática <b>financiera</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 04 DE 14</span><h1>Interés continuo y la fuerza de interés</h1><p class="lede">¿Qué pasa si un banco capitaliza cada mes, cada día, cada segundo? La tasa efectiva sube con cada recorte del período, pero no sin tope: se acerca a $e^{j}-1$, donde $j$ es la nominal. Ese límite define la tasa continua, y su versión instantánea, la fuerza de interés $\delta(t)=a'(t)/a(t)$, mide a qué ritmo relativo crece el dinero en cada momento. El capítulo demuestra el límite (con una desigualdad que da la monotonía y el cálculo del logaritmo que da el valor), define $\delta$ como derivada logarítmica, demuestra el teorema central $a(t)=\exp\int_0^t\delta(s)\,ds$ y lo usa para valorar capitales con fuerzas variables, incluida la que sube un punto por año. Con fuerza constante sale el interés compuesto; con cualquier otra, el valor del dinero depende de las dos fechas y no solo de su distancia.</p><p class="descargas"><a href="04-fuerza-de-interes.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>El <a href="03-interes-compuesto.html">cap. 3</a> dejó una pregunta abierta: capitalizar con más frecuencia sube la <b>tasa efectiva</b> (<i>effective rate</i>), pero cada paso agrega menos. ¿Hay un techo? Sí, y se llama <b>interés continuo</b> (<i>continuous compounding</i>). Este capítulo lo demuestra, lo lleva de una tasa constante a una <b>fuerza de interés</b> (<i>force of interest</i>) que puede cambiar en cada instante y deduce que toda función de acumulación se recupera de su fuerza integrándola.</p></div><div class="enunciado enunciado-observacion" id="mf04-emilia"><p class="enunciado-t"><b>Observación 4.1</b> <span class="nombre">(Las finanzas de Emilia)</span></p><p><b>Emilia Tobar</b> lee la letra pequeña de una cuenta de inversión de <b>Banco Ejemplo</b>, cuyo rendimiento «se capitaliza continuamente» y sube con el tiempo: la tasa instantánea es <span class="math">\delta(t)=0{,}05+0{,}01\,t</span> por año (5 % hoy, 6 % dentro de un año, 10 % en cinco). Quiere saber en cuánto convierte esa cuenta sus 10 000 dólares. La respuesta, al final del capítulo, es 14 549,91 en 5 años y 27 182,82 en 10. En el camino necesita lo que sigue: qué es capitalizar continuamente, qué es una fuerza de interés y cómo se integra.</p></div></section>
+<section><h2>El límite de (1 + i/m)ᵐ (el cálculo del límite está en Cálculo en una variable)</h2><div class="prose"><p>Si un banco acredita un interés de <span class="math">j/m</span> cada <span class="math">1/m</span> de año, el factor anual es <span class="math">(1+j/m)^m</span>. Con <span class="math">j=12\,\%</span> el cap. 3 calculó <span class="math">m=1,2,4,12,365</span> y <span class="math">10^6</span>: 12 %, 12,36 %, 12,5509 %, 12,6825 %, 12,7475 % y 12,7497 %. La sucesión de factores crece y parece detenerse. Dos preguntas la describen: ¿crece siempre? ¿A qué número se acerca?</p></div><div class="analogia"><b>Imagínalo así</b><p>Cortas un pastel en <span class="math">m</span> pedazos y repartes uno cada <span class="math">1/m</span> de año. Con pocos pedazos, el interés queda sin trabajar largo rato; con muchos, cada pedazo se reinvierte casi al instante. Pero un pedazo cortado en la mitad no aporta el doble: la ganancia por reinvertir más seguido existe y se achica hasta casi desaparecer.</p></div><div class="enunciado enunciado-teorema" id="mf04-limite"><p class="enunciado-t"><b>Teorema 4.2</b> <span class="nombre">(el límite de (1 + x/m)^m)</span></p><p>Para todo número real <span class="math">x</span>,</p><div class="math-display" id="eq:mf04-limite">\lim_{m\to\infty}\Bigl(1+\frac xm\Bigr)^{m}=e^{x}.\tag{4.1}</div><p>Además, si <span class="math">x&gt;0</span>, la sucesión <span class="math">\bigl(1+x/m\bigr)^m</span> es <b>estrictamente creciente</b> en <span class="math">m</span>, así que <span class="math">e^x</span> es su <b>supremo</b> (<i>supremum</i>, la menor de las cotas superiores).</p></div><div class="prose"><p>La idea: el logaritmo vuelve el exponente un factor, <span class="math">m\ln(1+x/m)</span>, y ese producto tiene límite porque <span class="math">\ln</span> tiene derivada 1 en el punto 1. La monotonía sale de comparar medias.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf04-limite">Teorema 4.2</a></summary><p><b>El valor del límite.</b> Sea <span class="math">x\neq0</span> y <span class="math">m&gt;|x|</span>, de modo que <span class="math">1+x/m&gt;0</span>. Entonces</p><div class="math-display">\Bigl(1+\frac xm\Bigr)^m=\exp\Bigl(m\ln\bigl(1+\tfrac xm\bigr)\Bigr)=\exp\Bigl(x\cdot\frac{\ln(1+h)}{h}\Bigr),\qquad h=\frac xm.</div><p>Cuando <span class="math">m\to\infty</span>, <span class="math">h\to0</span> y <span class="math">\ln(1+h)/h\to1</span>, porque ese cociente es el cociente incremental de <span class="math">\ln</span> en el punto 1, donde la derivada vale <span class="math">1/1=1</span> (<a href="https://aaramirez.github.io/mate-calculo/04-derivada.html" target="_blank" rel="noopener">Cálculo, cap. 4</a>). El exponente tiende a <span class="math">x</span> y, por la continuidad de la exponencial, el límite es <span class="math">e^x</span>. Con <span class="math">x=0</span> la sucesión es constante, 1.</p><p><b>La monotonía.</b> Sea <span class="math">x&gt;0</span> y <span class="math">m\ge1</span>. Se aplica la desigualdad entre la media geométrica y la aritmética a los <span class="math">m+1</span> números positivos formados por <span class="math">m</span> copias de <span class="math">1+x/m</span> y un 1:</p><div class="math-display">\Bigl[\Bigl(1+\frac xm\Bigr)^m\cdot1\Bigr]^{1/(m+1)}\le\frac{m\bigl(1+\frac xm\bigr)+1}{m+1}=\frac{m+1+x}{m+1}=1+\frac x{m+1}.</div><p>Al elevar a la <span class="math">m+1</span> queda <span class="math">\bigl(1+\frac xm\bigr)^m\le\bigl(1+\frac x{m+1}\bigr)^{m+1}</span>. La igualdad exige que los <span class="math">m+1</span> números sean iguales, es decir, <span class="math">1+x/m=1</span>, y eso es imposible con <span class="math">x&gt;0</span>: la desigualdad es estricta. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Las dos pruebas usan hechos del curso de <a href="https://aaramirez.github.io/mate-calculo/02-limites.html" target="_blank" rel="noopener">Cálculo</a> (el límite <span class="math">\ln(1+h)/h</span>) y de <a href="https://aaramirez.github.io/mate-sucesiones-y-series/02-monotonas-y-el-numero-e.html" target="_blank" rel="noopener">Sucesiones y series</a>, donde el número <span class="math">e</span> aparece como límite de <span class="math">(1+1/m)^m</span> por el mismo camino de monotonía y cota. Aquí lo que importa es la consecuencia financiera.</p></div><figure class="fig fig-grafica" id="04-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 366" role="img" aria-label="Curva de uno más uno sobre m, elevado a m, para m de 1 a 10 000 en escala logarítmica. Vale 2 en m igual a 1, 2,25 en m igual a 2, 2,6130 en m igual a 12, 2,7146 en m igual a 365 y se acerca por debajo al número e, 2,71828, sin alcanzarlo.">
+<path d="M70.0 261.1 L710.0 261.1" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 261.1 L70.0 261.1" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="265.1" class="t t-s t-m" text-anchor="end">2,0</text>
+<path d="M70.0 203.3 L710.0 203.3" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 203.3 L70.0 203.3" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="207.3" class="t t-s t-m" text-anchor="end">2,2</text>
+<path d="M70.0 145.6 L710.0 145.6" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 145.6 L70.0 145.6" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="149.6" class="t t-s t-m" text-anchor="end">2,4</text>
+<path d="M70.0 87.8 L710.0 87.8" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 87.8 L70.0 87.8" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="91.8" class="t t-s t-m" text-anchor="end">2,6</text>
+<path d="M70.0 30.0 L710.0 30.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 30.0 L70.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="34.0" class="t t-s t-m" text-anchor="end">2,8</text>
+<path d="M70.0 290.0 L70.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="70.0" y="307.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M230.0 290.0 L230.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="230.0" y="307.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M390.0 290.0 L390.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="390.0" y="307.0" class="t t-s t-m" text-anchor="middle">100</text>
+<path d="M550.0 290.0 L550.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="550.0" y="307.0" class="t t-s t-m" text-anchor="middle">1 000</text>
+<path d="M710.0 290.0 L710.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="710.0" y="307.0" class="t t-s t-m" text-anchor="middle">10 000</text>
+<path d="M70.0 290.0 L710.0 290.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M70.0 290.0 L70.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="710.0" y="323.0" class="t t-s t-m" text-anchor="end">m (escala logarítmica)</text>
+<text x="70.0" y="22.0" class="t t-s t-m" text-anchor="start">(1 + 1/m)<tspan style="baseline-shift:super;font-size:72%">m</tspan></text>
+<path d="M70.0 53.6 L710.0 53.6" class="ln" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:6 4"/>
+<text x="706.0" y="45.6" class="t t-s t-b" text-anchor="end" style="fill:var(--warm)">e = 2,718282</text>
+<path d="M70.0 261.1 L74.0 254.7 L78.0 248.4 L82.0 242.0 L86.0 235.8 L90.0 229.6 L94.0 223.6 L98.0 217.6 L102.0 211.7 L106.0 205.9 L110.0 200.2 L114.0 194.6 L118.0 189.1 L122.0 183.8 L126.0 178.6 L130.0 173.5 L134.0 168.5 L138.0 163.7 L142.0 159.0 L146.0 154.5 L150.0 150.1 L154.0 145.8 L158.0 141.7 L162.0 137.7 L166.0 133.9 L170.0 130.2 L174.0 126.6 L178.0 123.2 L182.0 119.9 L186.0 116.7 L190.0 113.7 L194.0 110.8 L198.0 108.0 L202.0 105.3 L206.0 102.7 L210.0 100.3 L214.0 97.9 L218.0 95.7 L222.0 93.6 L226.0 91.5 L230.0 89.6 L234.0 87.7 L238.0 86.0 L242.0 84.3 L246.0 82.7 L250.0 81.2 L254.0 79.7 L258.0 78.3 L262.0 77.0 L266.0 75.8 L270.0 74.6 L274.0 73.5 L278.0 72.4 L282.0 71.4 L286.0 70.5 L290.0 69.5 L294.0 68.7 L298.0 67.9 L302.0 67.1 L306.0 66.4 L310.0 65.7 L314.0 65.0 L318.0 64.4 L322.0 63.8 L326.0 63.2 L330.0 62.7 L334.0 62.2 L338.0 61.7 L342.0 61.3 L346.0 60.9 L350.0 60.5 L354.0 60.1 L358.0 59.7 L362.0 59.4 L366.0 59.1 L370.0 58.8 L374.0 58.5 L378.0 58.2 L382.0 58.0 L386.0 57.7 L390.0 57.5 L394.0 57.3 L398.0 57.1 L402.0 56.9 L406.0 56.7 L410.0 56.5 L414.0 56.4 L418.0 56.2 L422.0 56.1 L426.0 55.9 L430.0 55.8 L434.0 55.7 L438.0 55.6 L442.0 55.5 L446.0 55.4 L450.0 55.3 L454.0 55.2 L458.0 55.1 L462.0 55.0 L466.0 54.9 L470.0 54.8 L474.0 54.8 L478.0 54.7 L482.0 54.6 L486.0 54.6 L490.0 54.5 L494.0 54.5 L498.0 54.4 L502.0 54.4 L506.0 54.3 L510.0 54.3 L514.0 54.3 L518.0 54.2 L522.0 54.2 L526.0 54.2 L530.0 54.1 L534.0 54.1 L538.0 54.1 L542.0 54.0 L546.0 54.0 L550.0 54.0 L554.0 54.0 L558.0 54.0 L562.0 53.9 L566.0 53.9 L570.0 53.9 L574.0 53.9 L578.0 53.9 L582.0 53.9 L586.0 53.8 L590.0 53.8 L594.0 53.8 L598.0 53.8 L602.0 53.8 L606.0 53.8 L610.0 53.8 L614.0 53.8 L618.0 53.8 L622.0 53.7 L626.0 53.7 L630.0 53.7 L634.0 53.7 L638.0 53.7 L642.0 53.7 L646.0 53.7 L650.0 53.7 L654.0 53.7 L658.0 53.7 L662.0 53.7 L666.0 53.7 L670.0 53.7 L674.0 53.7 L678.0 53.7 L682.0 53.7 L686.0 53.7 L690.0 53.7 L694.0 53.7 L698.0 53.7 L702.0 53.7 L706.0 53.6 L710.0 53.6" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="70.0" cy="261.1" r="4.5" style="fill:var(--ink);stroke:none;stroke-width:2"/>
+<text x="78.0" y="249.1" class="t t-s t-b" text-anchor="start">m = 1: 2</text>
+<circle cx="118.2" cy="188.9" r="4.5" style="fill:var(--ink);stroke:none;stroke-width:2"/>
+<text x="126.2" y="176.9" class="t t-s t-b" text-anchor="start">2,25</text>
+<circle cx="242.7" cy="84.0" r="4.5" style="fill:var(--ink);stroke:none;stroke-width:2"/>
+<text x="250.7" y="110.0" class="t t-s t-b" text-anchor="start">m = 12: 2,6130</text>
+<circle cx="480.0" cy="54.7" r="4.5" style="fill:var(--ink);stroke:none;stroke-width:2"/>
+<text x="480.0" y="74.7" class="t t-s t-b" text-anchor="middle">m = 365: 2,7146</text>
+<circle cx="710.0" cy="53.6" r="4.5" style="fill:var(--ink);stroke:none;stroke-width:2"/>
+<text x="710.0" y="73.6" class="t t-s t-b" text-anchor="end">10 000: 2,71815</text>
+<text x="380.0" y="356.0" class="t t-s t-m" text-anchor="middle">La sucesión crece con m y no pasa de e: por eso tiene límite (se demuestra en la figura siguiente)</text>
+</svg></div><figcaption><b>La sucesión <span class="math">(1+1/m)^m</span>.</b> Con <span class="math">x=1</span> y <span class="math">m</span> en escala logarítmica de 1 a 10 000: vale <span class="math">2</span> con <span class="math">m=1</span>, <span class="math">2{,}25</span> con <span class="math">m=2</span>, <span class="math">2{,}6130</span> con <span class="math">m=12</span>, <span class="math">2{,}7146</span> con <span class="math">m=365</span> y <span class="math">2{,}71815</span> con <span class="math">m=10\,000</span>. Sube sin cruzar la línea punteada, <span class="math">e=2{,}718282</span>.</figcaption></figure><figure class="fig fig-flujo" id="04-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Esquema de la demostración de que uno más x sobre m, elevado a m, converge a e elevado a x. Primero, la desigualdad entre media aritmética y geométrica muestra que la sucesión es creciente en m. Segundo, uno más y es menor o igual que e a la y la acota por e a la x. Una sucesión creciente y acotada converge. Tercero, el logaritmo y la regla de L&#x27;Hôpital identifican el límite como e a la x.">
+<defs><marker id="mf04d2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="380.0" y="28.0" class="t t-b" text-anchor="middle">Por qué (1 + x/m)<tspan style="baseline-shift:super;font-size:72%">m</tspan> tiene límite y vale e<tspan style="baseline-shift:super;font-size:72%">x</tspan>  (x &gt; 0)</text>
+<rect x="20.0" y="70.0" width="168.0" height="150.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="104.0" y="96.0" class="t t-s t-b" text-anchor="middle">1. Crece con m</text>
+<text x="104.0" y="130.0" class="t t-s" text-anchor="middle">AM-GM sobre m números</text>
+<text x="104.0" y="152.0" class="t t-s t-b" text-anchor="middle">(1 + x/m) y un 1:</text>
+<text x="104.0" y="176.0" class="t t-s t-m" text-anchor="middle">(1 + x/m)<tspan style="baseline-shift:super;font-size:72%">m</tspan> ≤ (1 + x/(m+1))<tspan style="baseline-shift:super;font-size:72%">m+1</tspan></text>
+<path d="M188.0 145.0 L202.0 145.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#mf04d2-muted)"/>
+<rect x="202.0" y="70.0" width="168.0" height="150.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="286.0" y="96.0" class="t t-s t-b" text-anchor="middle">2. Está acotada</text>
+<text x="286.0" y="130.0" class="t t-s" text-anchor="middle">1 + y ≤ e<tspan style="baseline-shift:super;font-size:72%">y</tspan>  con y = x/m</text>
+<text x="286.0" y="152.0" class="t t-s t-b" text-anchor="middle">(1 + x/m)<tspan style="baseline-shift:super;font-size:72%">m</tspan> ≤ e<tspan style="baseline-shift:super;font-size:72%">x</tspan></text>
+<path d="M370.0 145.0 L384.0 145.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#mf04d2-muted)"/>
+<rect x="384.0" y="70.0" width="168.0" height="150.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="468.0" y="96.0" class="t t-s t-b" text-anchor="middle">3. Converge</text>
+<text x="468.0" y="130.0" class="t t-s" text-anchor="middle">creciente y acotada ⇒ límite L</text>
+<text x="468.0" y="152.0" class="t t-s t-b" text-anchor="middle">L ≤ e<tspan style="baseline-shift:super;font-size:72%">x</tspan></text>
+<path d="M552.0 145.0 L566.0 145.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#mf04d2-muted)"/>
+<rect x="566.0" y="70.0" width="168.0" height="150.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="650.0" y="96.0" class="t t-s t-b" text-anchor="middle">4. L = e<tspan style="baseline-shift:super;font-size:72%">x</tspan></text>
+<text x="650.0" y="130.0" class="t t-s" text-anchor="middle">ln(1 + x/m)<tspan style="baseline-shift:super;font-size:72%">m</tspan> = m ln(1 + x/m)</text>
+<text x="650.0" y="152.0" class="t t-s t-b" text-anchor="middle">→ x  (derivada de ln en 1)</text>
+<rect x="20.0" y="246.0" width="720.0" height="92.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="270.0" class="t t-s t-b" text-anchor="middle">Ejemplo con x = 1 (el número e)</text>
+<text x="380.0" y="292.0" class="t t-s" text-anchor="middle">m = 1: 2  ·  m = 2: 2,25  ·  m = 3: 2,3704  ·  m = 4: 2,4414  ·  m = 12: 2,6130  ·  m = 365: 2,7146</text>
+<text x="380.0" y="314.0" class="t t-s t-m" text-anchor="middle">cada término es mayor que el anterior y ninguno pasa de 2,7183</text>
+</svg></div><figcaption><b>Por qué la sucesión tiene límite y vale <span class="math">e^x</span>.</b> Cuatro pasos: crece con <span class="math">m</span> (media geométrica menor que aritmética), el logaritmo convierte el exponente en <span class="math">m\ln(1+x/m)</span>, ese producto tiende a <span class="math">x</span> y la exponencial es continua. Abajo, los primeros términos de <span class="math">x=1</span>: <span class="math">2</span>, <span class="math">2{,}25</span>, <span class="math">2{,}3704</span>, <span class="math">2{,}4414</span>, y <span class="math">m=12</span>: <span class="math">2{,}6130</span>.</figcaption></figure><div class="enunciado enunciado-corolario" id="mf04-tope"><p class="enunciado-t"><b>Corolario 4.3</b> <span class="nombre">(la efectiva de una nominal tiene techo)</span></p><p>Para una nominal <span class="math">j&gt;0</span> y todo <span class="math">m\ge1</span>, la tasa efectiva <span class="math">\bigl(1+j/m\bigr)^m-1</span> crece con <span class="math">m</span> y es menor que <span class="math">e^{j}-1</span>; y se acerca a <span class="math">e^j-1</span> tanto como se quiera para <span class="math">m</span> grande.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf04-tope">Corolario 4.3</a></summary><p>Es el <a class="ref" href="#mf04-limite">Teorema 4.2</a> con <span class="math">x=j</span>: la sucesión es estrictamente creciente con supremo <span class="math">e^j</span>. Restando 1 queda el enunciado. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">j=12\,\%</span>, el techo es <span class="math">e^{0{,}12}-1=12{,}7497\,\%</span>. Capitalizar cada segundo (<span class="math">m=31\,536\,000</span>) ya da <span class="math">12{,}7497\,\%</span>, el techo hasta el cuarto decimal, y capitalizar cada día da <span class="math">12{,}7475\,\%</span>: entre uno y otro hay 0,002 puntos. Por eso capitalizar «continuamente» no regala nada espectacular al cliente; lo que sí da es una fórmula limpia.</p></div><div class="lab" id="04-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El límite en vivo: aumenta m y mira (1 + i/m)ᵐ acercarse a la exponencial, con los dígitos que se van estabilizando</h3></div><p class="hint">Elige la tasa <span class="math">i</span> (por defecto 12 %) y mueve <span class="math">m</span> de 1 a 1 000 000 en escala logarítmica, o usa los botones. La lectura muestra <span class="math">(1+i/m)^m</span> con diez decimales; los dígitos en verde son los que ya coinciden con <span class="math">e^i</span>, y los naranjas, los que todavía no. La gráfica sube hacia la línea punteada. Con <span class="math">i=12\,\%</span> y <span class="math">m=12</span> sale <span class="math">1{,}126825</span>, el <span class="math">12{,}6825\,\%</span> efectivo del capítulo anterior.</p><style>
+[id="04-lab-2"] canvas{max-width:760px;margin:0 auto}
+[id="04-lab-2"] .f4b-dig{font-size:1.15rem;letter-spacing:.02em;word-break:break-all}
+[id="04-lab-2"] .f4b-dig b{color:var(--good)}
+[id="04-lab-2"] .f4b-dig span{color:var(--warm)}
+</style>
+<div class="ctls">
+  <label class="ctl">Tasa i = <output id="f4b-i-o"></output><input id="f4b-i" type="range" min="1" max="100" step="1" value="12"></label>
+  <label class="ctl">m = <output id="f4b-m-o"></output><input id="f4b-m" type="range" min="0" max="6" step="0.01" value="1.0792" aria-label="logaritmo de m"></label>
+</div>
+<div class="btns" role="group" aria-label="Valores de m">
+  <button type="button" data-f4b="1">1</button><button type="button" data-f4b="2">2</button><button type="button" data-f4b="12">12</button><button type="button" data-f4b="365">365</button><button type="button" data-f4b="1000">1 000</button><button type="button" data-f4b="1000000">1 000 000</button>
+</div>
+<canvas id="f4b-cv" role="img" aria-label="Valor de uno más i sobre m elevado a m, para m de 1 a un millón en escala logarítmica, acercándose por debajo a la línea punteada e elevado a i. Un punto marca el m elegido."></canvas>
+<p class="hint">El deslizador de m recorre 1 a 1 000 000 en escala logarítmica. Los dígitos en verde ya coinciden con e<sup>i</sup>; los naranjas todavía no.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>(1 + i/m)<sup>m</sup></span><span><i style="background:var(--warm)"></i>e<sup>i</sup></span></div>
+<div class="readout" id="f4b-out" aria-live="polite"></div></div></section>
+<section><h2>La tasa continua y la equivalencia entre tasas efectivas, nominales y continua</h2><div class="enunciado enunciado-definicion" id="mf04-continua"><p class="enunciado-t"><b>Definición 4.4</b> <span class="nombre">(capitalización continua y tasa continua)</span></p><p>La <b>capitalización continua</b> (<i>continuous compounding</i>) es el límite de capitalizar <span class="math">m</span> veces al año cuando <span class="math">m\to\infty</span>. Una nominal <span class="math">\delta</span> <b>capitalizada continuamente</b> (<i>nominal rate compounded continuously</i>), o <b>tasa continua</b>, hace crecer 1 dólar durante <span class="math">t</span> años hasta</p><div class="math-display" id="eq:mf04-exp">a(t)=e^{\delta t}.\tag{4.2}</div></div><div class="prose"><p>Para un año, <span class="math">a(1)=e^\delta</span>. Si la tasa efectiva anual es <span class="math">i</span>, entonces <span class="math">1+i=e^\delta</span>:</p><div class="math-display" id="eq:mf04-conv">\delta=\ln(1+i),\qquad i=e^{\delta}-1.\tag{4.3}</div><p>La tasa continua equivalente a una efectiva de 6 % es <span class="math">\delta=\ln1{,}06=0{,}058269</span>, es decir, <span class="math">5{,}8269\,\%</span>. Y con una nominal continua del 12 %, la efectiva es <span class="math">e^{0{,}12}-1=12{,}7497\,\%</span>.</p><p>La equivalencia con las nominales de <span class="math">m</span> conversiones, que el cap. 3 demostró decrecientes en <span class="math">m</span>, tiene aquí su extremo:</p></div><div class="enunciado enunciado-proposicion" id="mf04-escalera"><p class="enunciado-t"><b>Proposición 4.5</b> <span class="nombre">(las nominales bajan hasta la continua)</span></p><p>Sea <span class="math">i&gt;0</span>. Para <span class="math">m\ge1</span> la nominal equivalente <span class="math">i^{(m)}=m\bigl[(1+i)^{1/m}-1\bigr]</span> cumple</p><div class="math-display">i=i^{(1)}&gt;i^{(2)}&gt;i^{(4)}&gt;\cdots&gt;i^{(m)}&gt;\cdots&gt;\delta,\qquad\lim_{m\to\infty}i^{(m)}=\delta=\ln(1+i).</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf04-escalera">Proposición 4.5</a></summary><p>La sucesión <span class="math">i^{(m)}</span> es estrictamente decreciente en <span class="math">m</span> por la <a href="03-interes-compuesto.html">proposición del cap. 3</a> (pendiente de la secante de una función convexa). Su límite es la derivada en 0 de <span class="math">\varphi(u)=(1+i)^u=e^{u\ln(1+i)}</span>, porque</p><div class="math-display">i^{(m)}=\frac{\varphi(1/m)-\varphi(0)}{1/m-0}\xrightarrow[m\to\infty]{}\varphi'(0)=\ln(1+i)=\delta.</div><p>Una sucesión estrictamente decreciente queda siempre por encima de su límite, así que <span class="math">i^{(m)}&gt;\delta</span> para todo <span class="math">m</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con la tasa de referencia, <span class="math">i=6\,\%</span>:</p><div class="tbl"><table><thead><tr><th><span class="math">m</span></th><th><span class="math">i^{(m)}</span></th></tr></thead><tbody><tr><td>1</td><td>6,0000 %</td></tr><tr><td>2</td><td>5,9126 %</td></tr><tr><td>4</td><td>5,8695 %</td></tr><tr><td>12</td><td>5,8411 %</td></tr><tr><td>365</td><td>5,8274 %</td></tr><tr><td><span class="math">\infty</span></td><td><span class="math">\delta=5{,}8269\,\%</span></td></tr></tbody></table></div></div><figure class="fig fig-comparacion" id="04-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Escalera de tasas equivalentes a un 6 por ciento efectivo anual: la efectiva 6,0000; la nominal convertible semestral 5,9126; trimestral 5,8695; mensual 5,8411; diaria 5,8274; y la tasa continua o fuerza de interés, 5,8269 por ciento. Las nominales bajan y se acercan a la fuerza de interés, que es su límite. El eje empieza en 5,80.">
+<text x="380.0" y="26.0" class="t t-b" text-anchor="middle">Al capitalizar más seguido, la tasa nominal equivalente a un 6 % efectivo baja hasta δ (el eje empieza en 5,80 %)</text>
+<rect x="150.0" y="50.0" width="440.4" height="28.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1;opacity:0.55"/>
+<text x="140.0" y="69.0" class="t t-s t-b" text-anchor="end">i = efectiva</text>
+<text x="598.4" y="69.0" class="t t-s t-b" text-anchor="start">6,0000 %</text>
+<rect x="150.0" y="92.0" width="249.7" height="28.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<text x="140.0" y="111.0" class="t t-s t-b" text-anchor="end">i<tspan style="baseline-shift:super;font-size:72%">(2)</tspan></text>
+<text x="407.7" y="111.0" class="t t-s t-b" text-anchor="start">5,9126 %</text>
+<rect x="150.0" y="134.0" width="155.7" height="28.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<text x="140.0" y="153.0" class="t t-s t-b" text-anchor="end">i<tspan style="baseline-shift:super;font-size:72%">(4)</tspan></text>
+<text x="313.7" y="153.0" class="t t-s t-b" text-anchor="start">5,8695 %</text>
+<rect x="150.0" y="176.0" width="93.6" height="28.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<text x="140.0" y="195.0" class="t t-s t-b" text-anchor="end">i<tspan style="baseline-shift:super;font-size:72%">(12)</tspan></text>
+<text x="251.6" y="195.0" class="t t-s t-b" text-anchor="start">5,8411 %</text>
+<rect x="150.0" y="218.0" width="63.7" height="28.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<text x="140.0" y="237.0" class="t t-s t-b" text-anchor="end">i<tspan style="baseline-shift:super;font-size:72%">(365)</tspan></text>
+<text x="221.7" y="237.0" class="t t-s t-b" text-anchor="start">5,8274 %</text>
+<rect x="150.0" y="260.0" width="62.7" height="28.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.85"/>
+<text x="140.0" y="279.0" class="t t-s t-b" text-anchor="end">δ = ln(1 + i)</text>
+<text x="220.7" y="279.0" class="t t-s t-b" text-anchor="start">5,8269 %</text>
+<path d="M150.0 300.0 L150.0 305.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="150.0" y="320.0" class="t t-s t-m" text-anchor="middle">5,80</text>
+<path d="M259.1 300.0 L259.1 305.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="259.1" y="320.0" class="t t-s t-m" text-anchor="middle">5,85</text>
+<path d="M368.2 300.0 L368.2 305.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="368.2" y="320.0" class="t t-s t-m" text-anchor="middle">5,90</text>
+<path d="M477.3 300.0 L477.3 305.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="477.3" y="320.0" class="t t-s t-m" text-anchor="middle">5,95</text>
+<path d="M586.4 300.0 L586.4 305.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="586.4" y="320.0" class="t t-s t-m" text-anchor="middle">6,00</text>
+<path d="M150.0 300.0 L630.0 300.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+</svg></div><figcaption><b>La escalera de tasas para un 6 % efectivo.</b> De arriba abajo: efectiva 6,0000; nominal semestral 5,9126; trimestral 5,8695; mensual 5,8411; diaria 5,8274 y la tasa continua <span class="math">\delta=5{,}8269</span>. El eje empieza en 5,80: las seis tasas dicen lo mismo, solo cambia cómo se anuncian.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="mf04-ej-oferta"><p class="enunciado-t"><b>Ejemplo 4.6</b> <span class="nombre">(la misma nominal, dos capitalizaciones)</span></p><p>Un depósito a «5,8 % nominal» da, capitalizado mensualmente, <span class="math">5{,}9567\,\%</span> efectivo (cap. 3). Si se capitaliza continuamente, <span class="math">e^{0{,}058}-1=5{,}9715\,\%</span>: apenas 0,015 puntos más. La diferencia entre capitalizar cada mes y hacerlo sin pausa es menor que la que hay entre dos bancos que redondean distinto.</p></div><div class="prose"><p>El resumen práctico es una tabla de tres lenguajes para la misma realidad: efectiva (<span class="math">i</span>), nominal convertible <span class="math">m</span> veces (<span class="math">i^{(m)}</span>) y continua (<span class="math">\delta</span>). Se pasa de una a otra con <span class="math">1+i=(1+i^{(m)}/m)^m=e^{\delta}</span>. La cadena completa, que incluye la <b>tasa de descuento</b> <span class="math">d</span>, se cierra en el <a href="05-descuento-compuesto.html">cap. 5</a>.</p></div></section>
+<section><h2>La fuerza de interés como derivada logarítmica</h2><div class="prose"><p>La tasa continua <span class="math">\delta</span> es constante. Pero el rendimiento de una cuenta puede cambiar con el tiempo, y entonces hace falta una tasa que valga en un instante. Se obtiene midiendo cuánto crece el capital en un intervalo muy corto, en proporción a lo que había.</p></div><div class="enunciado enunciado-definicion" id="mf04-fuerza"><p class="enunciado-t"><b>Definición 4.7</b> <span class="nombre">(fuerza de interés)</span></p><p>Sea <span class="math">a</span> una función de acumulación derivable, con <span class="math">a(t)&gt;0</span>. La <b>fuerza de interés</b> (<i>force of interest</i>) en el instante <span class="math">t</span> es</p><div class="math-display" id="eq:mf04-fuerza">\delta(t)=\frac{a'(t)}{a(t)}.\tag{4.4}</div><p>Como <span class="math">A(t)=A(0)\,a(t)</span>, también <span class="math">\delta(t)=A'(t)/A(t)</span>: no depende del capital inicial.</p></div><div class="prose"><p>Para ver por qué es una tasa instantánea, se mide la tasa efectiva de un intervalo corto y se la expresa por unidad de tiempo:</p><div class="math-display">\frac1h\Bigl(\frac{a(t+h)}{a(t)}-1\Bigr)=\frac{a(t+h)-a(t)}{h\,a(t)}\xrightarrow[h\to0]{}\frac{a'(t)}{a(t)}=\delta(t).</div><p>Es la nominal <span class="math">i^{(m)}</span> con <span class="math">h=1/m</span>, calculada en el instante <span class="math">t</span>, cuando <span class="math">m\to\infty</span>: la tasa nominal con capitalización continua en ese momento.</p></div><div class="enunciado enunciado-proposicion" id="mf04-logaritmo"><p class="enunciado-t"><b>Proposición 4.8</b> <span class="nombre">(la derivada logarítmica)</span></p><p>Si <span class="math">a</span> es derivable y positiva, entonces <span class="math">\ln a</span> es derivable y <span class="math">\delta(t)=\dfrac{d}{dt}\ln a(t)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf04-logaritmo">Proposición 4.8</a></summary><p>Por la regla de la cadena, <span class="math">\dfrac{d}{dt}\ln a(t)=\dfrac1{a(t)}\,a'(t)=\delta(t)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La fuerza de interés es la <b>derivada logarítmica</b> (<i>logarithmic derivative</i>) de <span class="math">a</span>, es decir, la <b>pendiente de <span class="math">\ln a(t)</span></b>. Es la razón por la que <span class="math">\delta</span> se llama también tasa de crecimiento relativo: si <span class="math">\ln a</span> sube con pendiente 0,10, el capital crece un 10 % por año en ese instante, en el sentido de la derivada.</p></div><figure class="fig fig-grafica" id="04-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 350" role="img" aria-label="Gráfica de logaritmo natural de a de t igual a 0,05 t más 0,005 t al cuadrado, de 0 a 10 años. La fuerza de interés en cada instante es la pendiente de esta curva. En t igual a 5 la curva vale 0,375 y la recta tangente tiene pendiente 0,10, que es delta de 5. Un triángulo de base 1 y altura 0,10 lo muestra.">
+<path d="M70.0 300.0 L710.0 300.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 300.0 L70.0 300.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="304.0" class="t t-s t-m" text-anchor="end">0,00</text>
+<path d="M70.0 235.7 L710.0 235.7" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 235.7 L70.0 235.7" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="239.7" class="t t-s t-m" text-anchor="end">0,25</text>
+<path d="M70.0 171.4 L710.0 171.4" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 171.4 L70.0 171.4" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="175.4" class="t t-s t-m" text-anchor="end">0,50</text>
+<path d="M70.0 107.1 L710.0 107.1" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 107.1 L70.0 107.1" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="111.1" class="t t-s t-m" text-anchor="end">0,75</text>
+<path d="M70.0 42.9 L710.0 42.9" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 42.9 L70.0 42.9" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="46.9" class="t t-s t-m" text-anchor="end">1,00</text>
+<path d="M70.0 300.0 L70.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="70.0" y="317.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M198.0 300.0 L198.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="198.0" y="317.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M326.0 300.0 L326.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="326.0" y="317.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M454.0 300.0 L454.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="454.0" y="317.0" class="t t-s t-m" text-anchor="middle">6</text>
+<path d="M582.0 300.0 L582.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="582.0" y="317.0" class="t t-s t-m" text-anchor="middle">8</text>
+<path d="M710.0 300.0 L710.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="710.0" y="317.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M70.0 300.0 L710.0 300.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M70.0 300.0 L70.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="710.0" y="333.0" class="t t-s t-m" text-anchor="end">t (años)</text>
+<text x="70.0" y="22.0" class="t t-s t-m" text-anchor="start">ln a(t)</text>
+<path d="M70.0 300.0 L74.0 299.2 L78.0 298.4 L82.0 297.5 L86.0 296.7 L90.0 295.9 L94.0 295.0 L98.0 294.1 L102.0 293.2 L106.0 292.4 L110.0 291.5 L114.0 290.6 L118.0 289.6 L122.0 288.7 L126.0 287.8 L130.0 286.8 L134.0 285.9 L138.0 284.9 L142.0 283.9 L146.0 282.9 L150.0 281.9 L154.0 280.9 L158.0 279.9 L162.0 278.9 L166.0 277.8 L170.0 276.8 L174.0 275.7 L178.0 274.6 L182.0 273.6 L186.0 272.5 L190.0 271.4 L194.0 270.3 L198.0 269.1 L202.0 268.0 L206.0 266.9 L210.0 265.7 L214.0 264.6 L218.0 263.4 L222.0 262.2 L226.0 261.0 L230.0 259.8 L234.0 258.6 L238.0 257.4 L242.0 256.2 L246.0 254.9 L250.0 253.7 L254.0 252.4 L258.0 251.1 L262.0 249.9 L266.0 248.6 L270.0 247.3 L274.0 246.0 L278.0 244.6 L282.0 243.3 L286.0 242.0 L290.0 240.6 L294.0 239.2 L298.0 237.9 L302.0 236.5 L306.0 235.1 L310.0 233.7 L314.0 232.3 L318.0 230.9 L322.0 229.4 L326.0 228.0 L330.0 226.5 L334.0 225.1 L338.0 223.6 L342.0 222.1 L346.0 220.6 L350.0 219.1 L354.0 217.6 L358.0 216.1 L362.0 214.6 L366.0 213.0 L370.0 211.5 L374.0 209.9 L378.0 208.3 L382.0 206.8 L386.0 205.2 L390.0 203.6 L394.0 202.0 L398.0 200.3 L402.0 198.7 L406.0 197.1 L410.0 195.4 L414.0 193.7 L418.0 192.1 L422.0 190.4 L426.0 188.7 L430.0 187.0 L434.0 185.3 L438.0 183.6 L442.0 181.8 L446.0 180.1 L450.0 178.3 L454.0 176.6 L458.0 174.8 L462.0 173.0 L466.0 171.2 L470.0 169.4 L474.0 167.6 L478.0 165.8 L482.0 164.0 L486.0 162.1 L490.0 160.3 L494.0 158.4 L498.0 156.5 L502.0 154.6 L506.0 152.7 L510.0 150.8 L514.0 148.9 L518.0 147.0 L522.0 145.1 L526.0 143.1 L530.0 141.2 L534.0 139.2 L538.0 137.2 L542.0 135.2 L546.0 133.3 L550.0 131.2 L554.0 129.2 L558.0 127.2 L562.0 125.2 L566.0 123.1 L570.0 121.1 L574.0 119.0 L578.0 116.9 L582.0 114.9 L586.0 112.8 L590.0 110.7 L594.0 108.5 L598.0 106.4 L602.0 104.3 L606.0 102.1 L610.0 100.0 L614.0 97.8 L618.0 95.6 L622.0 93.5 L626.0 91.3 L630.0 89.1 L634.0 86.8 L638.0 84.6 L642.0 82.4 L646.0 80.1 L650.0 77.9 L654.0 75.6 L658.0 73.3 L662.0 71.1 L666.0 68.8 L670.0 66.5 L674.0 64.1 L678.0 61.8 L682.0 59.5 L686.0 57.1 L690.0 54.8 L694.0 52.4 L698.0 50.0 L702.0 47.7 L706.0 45.3 L710.0 42.9" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M198.0 280.7 L594.8 121.3" class="ln" style="stroke:var(--warm);stroke-width:2;fill:none;stroke-dasharray:6 4"/>
+<circle cx="390.0" cy="203.6" r="5.5" style="fill:var(--ink);stroke:none;stroke-width:2"/>
+<path d="M390.0 203.6 L454.0 203.6" class="ln" style="stroke:var(--good);stroke-width:2;fill:none"/>
+<path d="M454.0 203.6 L454.0 177.9" class="ln" style="stroke:var(--good);stroke-width:2;fill:none"/>
+<text x="422.0" y="220.6" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">1</text>
+<text x="462.0" y="194.7" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">0,10</text>
+<text x="380.0" y="187.6" class="t t-s t-b" text-anchor="end">t = 5: ln a(5) = 0,375</text>
+<text x="537.2" y="118.4" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">pendiente = δ(5) = 0,10</text>
+<text x="89.2" y="265.1" class="t t-s" text-anchor="start">δ(0) = 0,05</text>
+<text x="704.0" y="64.9" class="t t-s t-b" text-anchor="end">ln a(10) = 1</text>
+<text x="380.0" y="342.0" class="t t-s t-m" text-anchor="middle">δ(t) = d/dt ln a(t): la fuerza de interés mide a qué ritmo crece, en proporción, el capital en cada instante</text>
+</svg></div><figcaption><b>La fuerza es la pendiente de <span class="math">\ln a(t)</span>.</b> Para <span class="math">\delta(t)=0{,}05+0{,}01t</span>, <span class="math">\ln a(t)=0{,}05t+0{,}005t^2</span>. En <span class="math">t=5</span> la curva vale <span class="math">0{,}375</span> y su tangente tiene pendiente <span class="math">0{,}10=\delta(5)</span>: el triángulo de base 1 tiene altura <span class="math">0{,}10</span>. En <span class="math">t=0</span> la pendiente es <span class="math">0{,}05</span>.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="mf04-ej-fuerzas"><p class="enunciado-t"><b>Ejemplo 4.9</b> <span class="nombre">(tres funciones, tres fuerzas)</span></p><p>(a) <b>Interés compuesto</b>, <span class="math">a(t)=(1+i)^t</span>: <span class="math">a'(t)=\ln(1+i)\,(1+i)^t</span> y <span class="math">\delta(t)=\ln(1+i)</span>, <b>constante</b>. Con 6 % efectivo, <span class="math">\delta=0{,}058269</span>.</p><p>(b) <b>Interés simple</b>, <span class="math">a(t)=1+it</span>: <span class="math">a'(t)=i</span> y <span class="math">\delta(t)=\dfrac i{1+it}</span>, que <b>decrece</b>. Con <span class="math">i=6\,\%</span>: <span class="math">\delta(0)=6\,\%</span>, <span class="math">\delta(1)=5{,}66\,\%</span>, <span class="math">\delta(5)=4{,}62\,\%</span> y <span class="math">\delta(10)=3{,}75\,\%</span>. La explicación es esta: el interés simple paga siempre los mismos 600 dólares, pero el saldo crece, así que cada año esos 600 son una fracción menor del dinero que hay.</p><p>(c) <span class="math">a(t)=e^{0{,}05t+0{,}005t^2}</span>: <span class="math">a'(t)=(0{,}05+0{,}01t)\,a(t)</span> y <span class="math">\delta(t)=0{,}05+0{,}01\,t</span>, <b>creciente</b>.</p></div><figure class="fig fig-mapa" id="04-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Esquema de ida y vuelta entre la función de acumulación y la fuerza de interés. De a a delta se deriva el logaritmo: delta es la derivada de ln a. De delta a a se integra y se aplica la exponencial. Tres ejemplos: a igual a 1 más i al t corresponde delta igual a ln de 1 más i, constante; a igual a 1 más i t corresponde delta igual a i sobre 1 más i t; a igual a e elevado a 0,05 t más 0,005 t al cuadrado corresponde delta igual a 0,05 más 0,01 t.">
+<defs><marker id="mf04d10-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="mf04d10-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="60.0" y="40.0" width="230.0" height="70.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="175.0" y="72.0" class="t t-s t-b" text-anchor="middle">a(t)</text>
+<text x="175.0" y="89.0" class="t t-s" text-anchor="middle">función de acumulación</text>
+<rect x="470.0" y="40.0" width="230.0" height="70.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="585.0" y="72.0" class="t t-s t-b" text-anchor="middle">δ(t)</text>
+<text x="585.0" y="89.0" class="t t-s" text-anchor="middle">fuerza de interés</text>
+<path d="M290.0 64.0 L470.0 64.0" class="ln" style="stroke:var(--accent);stroke-width:2.4;fill:none" marker-end="url(#mf04d10-accent)"/>
+<text x="380.0" y="54.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">derivar ln a</text>
+<path d="M470.0 92.0 L290.0 92.0" class="ln" style="stroke:var(--good);stroke-width:2.4;fill:none" marker-end="url(#mf04d10-good)"/>
+<text x="380.0" y="112.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">exp ∫ δ</text>
+<text x="160.0" y="152.0" class="t t-b" text-anchor="middle">a(t)</text>
+<text x="380.0" y="152.0" class="t t-b" text-anchor="middle">δ(t)</text>
+<text x="620.0" y="152.0" class="t t-b" text-anchor="middle">es el caso de</text>
+<rect x="30.0" y="170.0" width="700.0" height="38.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="160.0" y="194.0" class="t t-s" text-anchor="middle">(1 + i)<tspan style="baseline-shift:super;font-size:72%">t</tspan></text>
+<text x="380.0" y="194.0" class="t t-s" text-anchor="middle">ln(1 + i)  (constante)</text>
+<text x="620.0" y="194.0" class="t t-s t-m" text-anchor="middle">interés compuesto</text>
+<rect x="30.0" y="216.0" width="700.0" height="38.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="160.0" y="240.0" class="t t-s" text-anchor="middle">1 + i t</text>
+<text x="380.0" y="240.0" class="t t-s" text-anchor="middle">i / (1 + i t)  (decrece)</text>
+<text x="620.0" y="240.0" class="t t-s t-m" text-anchor="middle">interés simple</text>
+<rect x="30.0" y="262.0" width="700.0" height="38.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="160.0" y="286.0" class="t t-s" text-anchor="middle">e<tspan style="baseline-shift:super;font-size:72%">0,05 t + 0,005 t²</tspan></text>
+<text x="380.0" y="286.0" class="t t-s" text-anchor="middle">0,05 + 0,01 t  (crece)</text>
+<text x="620.0" y="286.0" class="t t-s t-m" text-anchor="middle">el ejemplo del capítulo</text>
+<text x="380.0" y="330.0" class="t t-s t-m" text-anchor="middle">Conocer a(t) o δ(t) es lo mismo: cada una determina a la otra</text>
+</svg></div><figcaption><b>De <span class="math">a(t)</span> a <span class="math">\delta(t)</span> y de vuelta.</b> Derivar el logaritmo de <span class="math">a</span> da la fuerza; integrar la fuerza y aplicar la exponencial devuelve <span class="math">a</span>. Las tres filas son los ejemplos: <span class="math">(1+i)^t\leftrightarrow\ln(1+i)</span>; <span class="math">1+it\leftrightarrow i/(1+it)</span>; <span class="math">e^{0{,}05t+0{,}005t^2}\leftrightarrow0{,}05+0{,}01t</span>.</figcaption></figure><div class="prose"><p>Una consecuencia inmediata: <span class="math">a</span> es creciente si y solo si <span class="math">\delta\ge0</span>, porque <span class="math">a&gt;0</span> y <span class="math">a'=\delta a</span>. Y <span class="math">\delta</span> se mide en <b>años elevado a menos uno</b>: si el tiempo se mide en meses, <span class="math">\delta</span> se divide entre 12.</p></div></section>
+<section><h2>Teorema: a(t) = exp(∫ δ(s) ds) (demostración)</h2><div class="prose"><p>La definición va de <span class="math">a</span> a <span class="math">\delta</span>. El teorema va en sentido contrario, y es el resultado central del capítulo.</p></div><div class="enunciado enunciado-teorema" id="mf04-exp-int"><p class="enunciado-t"><b>Teorema 4.10</b> <span class="nombre">(a(t) = exp ∫ δ)</span></p><p>Sea <span class="math">a:[0,\infty)\to(0,\infty)</span> derivable, con <span class="math">a(0)=1</span> y <span class="math">\delta=a'/a</span> continua. Entonces para todo <span class="math">t\ge0</span></p><div class="math-display" id="eq:mf04-exp-int">a(t)=\exp\Bigl(\int_0^t\delta(s)\,ds\Bigr).\tag{4.5}</div><p>Recíprocamente, si <span class="math">\delta:[0,\infty)\to\mathbb R</span> es continua, la función definida por <a class="ref" href="#eq:mf04-exp-int">(4.5)</a> es derivable, cumple <span class="math">a(0)=1</span>, <span class="math">a&gt;0</span> y su fuerza de interés es <span class="math">\delta</span>.</p></div><div class="prose"><p>La idea: <span class="math">\delta</span> es la derivada de <span class="math">\ln a</span> (proposición anterior), así que <span class="math">\ln a</span> es una primitiva de <span class="math">\delta</span>, y el teorema fundamental del cálculo las recupera.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf04-exp-int">Teorema 4.10</a></summary><p>Por el <a class="ref" href="#mf04-logaritmo">Proposición 4.8</a>, <span class="math">\ln a</span> es derivable con derivada <span class="math">\delta</span>, continua por hipótesis. Entonces <span class="math">\ln a</span> es de clase <span class="math">C^1</span> y el teorema fundamental del cálculo (<a href="https://aaramirez.github.io/mate-calculo/09-teorema-fundamental.html" target="_blank" rel="noopener">Cálculo, cap. 9</a>) da</p><div class="math-display">\ln a(t)-\ln a(0)=\int_0^t\delta(s)\,ds.</div><p>Como <span class="math">a(0)=1</span>, <span class="math">\ln a(0)=0</span>, y aplicando la exponencial a los dos lados queda <a class="ref" href="#eq:mf04-exp-int">(4.5)</a>.</p><p>Recíprocamente, sea <span class="math">G(t)=\int_0^t\delta(s)\,ds</span>. Por el teorema fundamental, <span class="math">G</span> es derivable con <span class="math">G'=\delta</span> (porque <span class="math">\delta</span> es continua) y <span class="math">G(0)=0</span>. Entonces <span class="math">a=e^{G}</span> cumple <span class="math">a(0)=1</span>, <span class="math">a&gt;0</span> y, por la regla de la cadena, <span class="math">a'=G'e^G=\delta\,a</span>, es decir, <span class="math">a'/a=\delta</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="04-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Esquema de la demostración de que a de t es la exponencial de la integral de delta. De delta igual a a prima sobre a se pasa a que la derivada del logaritmo de a es delta. Se integra de 0 a t con logaritmo de a de 0 igual a cero. Se aplica la exponencial y queda a de t igual a exp de la integral de 0 a t de delta de s.">
+<defs><marker id="mf04d5-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="110.0" y="30.0" width="540.0" height="52.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="54.0" class="t t-b" text-anchor="middle">δ(t) = a′(t)/a(t)</text>
+<text x="380.0" y="73.0" class="t t-s t-m" text-anchor="middle">definición de la fuerza</text>
+<path d="M380.0 82.0 L380.0 102.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#mf04d5-muted)"/>
+<rect x="110.0" y="102.0" width="540.0" height="52.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="126.0" class="t t-b" text-anchor="middle">(ln a)′(t) = δ(t)</text>
+<text x="380.0" y="145.0" class="t t-s t-m" text-anchor="middle">regla de la cadena</text>
+<path d="M380.0 154.0 L380.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#mf04d5-muted)"/>
+<rect x="110.0" y="174.0" width="540.0" height="52.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="198.0" class="t t-b" text-anchor="middle">ln a(t) − ln a(0) = ∫ de 0 a t de δ(s) ds</text>
+<text x="380.0" y="217.0" class="t t-s t-m" text-anchor="middle">teorema fundamental del cálculo</text>
+<path d="M380.0 226.0 L380.0 246.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#mf04d5-muted)"/>
+<rect x="110.0" y="246.0" width="540.0" height="52.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="380.0" y="270.0" class="t t-b" text-anchor="middle">a(t) = exp( ∫ de 0 a t de δ(s) ds )</text>
+<text x="380.0" y="289.0" class="t t-s t-m" text-anchor="middle">a(0) = 1,  se aplica exp</text>
+<text x="380.0" y="322.0" class="t t-s t-m" text-anchor="middle">Condición: δ continua (así a es derivable y positiva). Recíprocamente, toda δ continua define una a(t) con a(0) = 1</text>
+</svg></div><figcaption><b>Esquema de la demostración.</b> <span class="math">\delta=a'/a</span> → <span class="math">(\ln a)'=\delta</span> por la regla de la cadena → <span class="math">\ln a(t)-\ln a(0)=\int_0^t\delta</span> por el teorema fundamental → <span class="math">a(t)=\exp\int_0^t\delta</span> porque <span class="math">a(0)=1</span>. Solo hace falta que <span class="math">\delta</span> sea continua.</figcaption></figure><div class="prose"><p>Dos corolarios que se usan en todo el curso.</p></div><div class="enunciado enunciado-corolario" id="mf04-entre-fechas"><p class="enunciado-t"><b>Corolario 4.11</b> <span class="nombre">(acumulación entre dos fechas)</span></p><p>Si <span class="math">s\le t</span>, un capital <span class="math">C</span> invertido en <span class="math">s</span> vale en <span class="math">t</span></p><div class="math-display">C\,\frac{a(t)}{a(s)}=C\exp\Bigl(\int_s^t\delta(u)\,du\Bigr).</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf04-entre-fechas">Corolario 4.11</a></summary><p>Por la <a class="ref" href="#eq:mf04-exp-int">(4.5)</a>, <span class="math">\dfrac{a(t)}{a(s)}=\exp\Bigl(\int_0^t\delta-\int_0^s\delta\Bigr)=\exp\int_s^t\delta</span>. El capital <span class="math">C</span> en <span class="math">s</span> equivale a <span class="math">C/a(s)</span> en <span class="math">0</span>, que crece a <span class="math">C\,a(t)/a(s)</span> en <span class="math">t</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Este cociente se usa tanto que merece nombre: <span class="math">a(s,t):=a(t)/a(s)</span> es el <b>factor de acumulación</b> (<i>accumulation factor</i>) de la fecha <span class="math">s</span> a la fecha <span class="math">t</span>, de modo que <span class="math">a(0,t)=a(t)</span> y un capital <span class="math">C</span> en <span class="math">s</span> vale <span class="math">C\,a(s,t)</span> en <span class="math">t</span>.</p></div><div class="enunciado enunciado-corolario" id="mf04-constante"><p class="enunciado-t"><b>Corolario 4.12</b> <span class="nombre">(fuerza constante y interés compuesto)</span></p><p>Sea <span class="math">a&gt;0</span> derivable con <span class="math">a(0)=1</span> y <span class="math">\delta</span> continua. Son equivalentes: (a) <span class="math">a(s+t)=a(s)\,a(t)</span> para todo <span class="math">s,t\ge0</span>; (b) <span class="math">\delta</span> es constante; (c) <span class="math">a(t)=e^{\delta t}=(1+i)^t</span> con <span class="math">1+i=e^\delta</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf04-constante">Corolario 4.12</a></summary><p>(a)<span class="math">\Rightarrow</span>(b): derivando <span class="math">a(s+t)=a(s)a(t)</span> respecto de <span class="math">s</span>, <span class="math">a'(s+t)=a'(s)a(t)</span>; con <span class="math">s=0</span>, <span class="math">a'(t)=a'(0)a(t)</span>, es decir, <span class="math">\delta(t)=a'(0)=\delta(0)</span> para todo <span class="math">t</span>. (b)<span class="math">\Rightarrow</span>(c): con <span class="math">\delta</span> constante, <span class="math">\int_0^t\delta=\delta t</span> y el <a class="ref" href="#mf04-exp-int">Teorema 4.10</a> da <span class="math">a(t)=e^{\delta t}</span>. (c)<span class="math">\Rightarrow</span>(a): <span class="math">e^{\delta(s+t)}=e^{\delta s}e^{\delta t}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El <a href="03-interes-compuesto.html">cap. 3</a> había demostrado (a)<span class="math">\Rightarrow</span>(c) sin derivar, solo con monotonía. Este corolario muestra la razón de fondo: la propiedad <span class="math">a(s+t)=a(s)a(t)</span> es exactamente la de una <b>fuerza de interés que no cambia con el tiempo</b>. Cuando <span class="math">\delta</span> cambia, la rentabilidad de un tramo depende de en qué fecha está.</p></div><div class="lab" id="04-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La integral paso a paso: suma rectángulos bajo δ(t) y mira la exponencial de esa suma alcanzar a(t)</h3></div><p class="hint">Con <span class="math">\delta(t)=0{,}05+0{,}01t</span>, elige hasta qué año integrar y cuántos rectángulos usar (y si su altura se toma a la izquierda, a la derecha o en el punto medio). Arriba, los rectángulos bajo <span class="math">\delta</span>; abajo, la curva exacta <span class="math">a(t)</span> y el punto <span class="math">\exp(\text{suma})</span>. Con 5 rectángulos a la izquierda la suma es <span class="math">0{,}35</span> y <span class="math">e^{0{,}35}=1{,}4191</span>; a la derecha, <span class="math">0{,}40</span> y <span class="math">1{,}4918</span>; en el punto medio, <span class="math">0{,}375</span> exactamente y <span class="math">e^{0{,}375}=1{,}454991</span>.</p><style>
+[id="04-lab-3"] canvas{max-width:760px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Regla de los rectángulos
+    <select id="f4c-r">
+      <option value="izq">Altura a la izquierda de cada tramo</option>
+      <option value="der">Altura a la derecha de cada tramo</option>
+      <option value="med" selected>Altura en el punto medio</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Hasta t = <output id="f4c-t-o"></output><input id="f4c-t" type="range" min="1" max="10" step="1" value="5"></label>
+  <label class="ctl">Rectángulos n = <output id="f4c-n-o"></output><input id="f4c-n" type="range" min="1" max="60" step="1" value="5"></label>
+</div>
+<canvas id="f4c-cv1" role="img" aria-label="La fuerza de interés δ(t) igual a 0,05 más 0,01 t de 0 a t, con n rectángulos bajo ella cuya área suma aproximadamente la integral."></canvas>
+<canvas id="f4c-cv2" role="img" aria-label="La función de acumulación exacta a(t) igual a e elevado a 0,05 t más 0,005 t al cuadrado, y un punto con la exponencial de la suma de áreas de los rectángulos en el instante t elegido, que se acerca a la curva al aumentar n."></canvas>
+<p class="hint">δ(t) = 0,05 + 0,01 t. La suma de las áreas de los rectángulos aproxima ∫ δ; su exponencial aproxima a(t). Con el punto medio, δ es una recta y el resultado ya es exacto con un solo rectángulo.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>δ(t)</span><span><i style="background:var(--warm)"></i>rectángulos</span><span><i style="background:var(--good)"></i>a(t) exacta</span><span><i style="background:var(--ink)"></i>exp(suma)</span></div>
+<div class="readout texto" id="f4c-out" aria-live="polite"></div></div></section>
+<section><h2>Fuerzas de interés variables</h2><div class="prose"><p>Con el teorema, basta dar <span class="math">\delta(t)</span> para conocer todo.</p></div><div class="enunciado enunciado-ejemplo" id="mf04-ej-creciente"><p class="enunciado-t"><b>Ejemplo 4.13</b> <span class="nombre">(la fuerza que sube un punto por año)</span></p><p>Con <span class="math">\delta(t)=0{,}05+0{,}01\,t</span> (la cuenta de Emilia):</p><div class="math-display">\int_0^t(0{,}05+0{,}01s)\,ds=0{,}05\,t+0{,}005\,t^2\quad\Longrightarrow\quad a(t)=e^{0{,}05t+0{,}005t^2}.</div><p>A los 5 años, <span class="math">0{,}25+0{,}125=0{,}375</span> y <span class="math">a(5)=e^{0{,}375}=1{,}454991</span>: 10 000 dólares se convierten en <span class="math">14\,549{,}91</span>. A los 10, <span class="math">0{,}50+0{,}50=1</span> y <span class="math">a(10)=e=2{,}718282</span>: 27 182,82 dólares.</p></div><figure class="fig fig-grafica" id="04-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 350" role="img" aria-label="Tres fuerzas de interés de 0 a 10 años. La constante de un 6 por ciento efectivo es 5,8269 por ciento. La del interés simple, i sobre 1 más i t, baja de 6 a 3,75 por ciento. La creciente 0,05 más 0,01 t sube de 5 a 15 por ciento. El área sombreada bajo la creciente entre 0 y 5 es 0,375 y da a de 5 igual a e elevado a 0,375, que es 1,454991.">
+<path d="M70.0 300.0 L710.0 300.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 300.0 L70.0 300.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="304.0" class="t t-s t-m" text-anchor="end">0 %</text>
+<path d="M70.0 232.5 L710.0 232.5" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 232.5 L70.0 232.5" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="236.5" class="t t-s t-m" text-anchor="end">4 %</text>
+<path d="M70.0 165.0 L710.0 165.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 165.0 L70.0 165.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="169.0" class="t t-s t-m" text-anchor="end">8 %</text>
+<path d="M70.0 97.5 L710.0 97.5" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 97.5 L70.0 97.5" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="101.5" class="t t-s t-m" text-anchor="end">12 %</text>
+<path d="M70.0 30.0 L710.0 30.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 30.0 L70.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="34.0" class="t t-s t-m" text-anchor="end">16 %</text>
+<path d="M70.0 300.0 L70.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="70.0" y="317.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M198.0 300.0 L198.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="198.0" y="317.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M326.0 300.0 L326.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="326.0" y="317.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M454.0 300.0 L454.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="454.0" y="317.0" class="t t-s t-m" text-anchor="middle">6</text>
+<path d="M582.0 300.0 L582.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="582.0" y="317.0" class="t t-s t-m" text-anchor="middle">8</text>
+<path d="M710.0 300.0 L710.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="710.0" y="317.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M70.0 300.0 L710.0 300.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M70.0 300.0 L70.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="710.0" y="333.0" class="t t-s t-m" text-anchor="end">t (años)</text>
+<text x="70.0" y="22.0" class="t t-s t-m" text-anchor="start">δ(t)</text>
+<path d="M70.0 300.0 L70.0 215.6 L75.3 214.2 L80.7 212.8 L86.0 211.4 L91.3 210.0 L96.7 208.6 L102.0 207.2 L107.3 205.8 L112.7 204.4 L118.0 203.0 L123.3 201.6 L128.7 200.2 L134.0 198.8 L139.3 197.3 L144.7 195.9 L150.0 194.5 L155.3 193.1 L160.7 191.7 L166.0 190.3 L171.3 188.9 L176.7 187.5 L182.0 186.1 L187.3 184.7 L192.7 183.3 L198.0 181.9 L203.3 180.5 L208.7 179.1 L214.0 177.7 L219.3 176.2 L224.7 174.8 L230.0 173.4 L235.3 172.0 L240.7 170.6 L246.0 169.2 L251.3 167.8 L256.7 166.4 L262.0 165.0 L267.3 163.6 L272.7 162.2 L278.0 160.8 L283.3 159.4 L288.7 158.0 L294.0 156.6 L299.3 155.2 L304.7 153.8 L310.0 152.3 L315.3 150.9 L320.7 149.5 L326.0 148.1 L331.3 146.7 L336.7 145.3 L342.0 143.9 L347.3 142.5 L352.7 141.1 L358.0 139.7 L363.3 138.3 L368.7 136.9 L374.0 135.5 L379.3 134.1 L384.7 132.7 L390.0 131.2 L390.0 300.0 Z" style="stroke:none;stroke-width:0;fill:var(--accent-soft);fill-opacity:0.18"/>
+<path d="M70.0 215.6 L74.0 214.6 L78.0 213.5 L82.0 212.5 L86.0 211.4 L90.0 210.4 L94.0 209.3 L98.0 208.2 L102.0 207.2 L106.0 206.1 L110.0 205.1 L114.0 204.0 L118.0 203.0 L122.0 201.9 L126.0 200.9 L130.0 199.8 L134.0 198.8 L138.0 197.7 L142.0 196.6 L146.0 195.6 L150.0 194.5 L154.0 193.5 L158.0 192.4 L162.0 191.4 L166.0 190.3 L170.0 189.3 L174.0 188.2 L178.0 187.1 L182.0 186.1 L186.0 185.0 L190.0 184.0 L194.0 182.9 L198.0 181.9 L202.0 180.8 L206.0 179.8 L210.0 178.7 L214.0 177.7 L218.0 176.6 L222.0 175.5 L226.0 174.5 L230.0 173.4 L234.0 172.4 L238.0 171.3 L242.0 170.3 L246.0 169.2 L250.0 168.2 L254.0 167.1 L258.0 166.1 L262.0 165.0 L266.0 163.9 L270.0 162.9 L274.0 161.8 L278.0 160.8 L282.0 159.7 L286.0 158.7 L290.0 157.6 L294.0 156.6 L298.0 155.5 L302.0 154.5 L306.0 153.4 L310.0 152.3 L314.0 151.3 L318.0 150.2 L322.0 149.2 L326.0 148.1 L330.0 147.1 L334.0 146.0 L338.0 145.0 L342.0 143.9 L346.0 142.9 L350.0 141.8 L354.0 140.7 L358.0 139.7 L362.0 138.6 L366.0 137.6 L370.0 136.5 L374.0 135.5 L378.0 134.4 L382.0 133.4 L386.0 132.3 L390.0 131.2 L394.0 130.2 L398.0 129.1 L402.0 128.1 L406.0 127.0 L410.0 126.0 L414.0 124.9 L418.0 123.9 L422.0 122.8 L426.0 121.8 L430.0 120.7 L434.0 119.6 L438.0 118.6 L442.0 117.5 L446.0 116.5 L450.0 115.4 L454.0 114.4 L458.0 113.3 L462.0 112.3 L466.0 111.2 L470.0 110.2 L474.0 109.1 L478.0 108.0 L482.0 107.0 L486.0 105.9 L490.0 104.9 L494.0 103.8 L498.0 102.8 L502.0 101.7 L506.0 100.7 L510.0 99.6 L514.0 98.6 L518.0 97.5 L522.0 96.4 L526.0 95.4 L530.0 94.3 L534.0 93.3 L538.0 92.2 L542.0 91.2 L546.0 90.1 L550.0 89.1 L554.0 88.0 L558.0 87.0 L562.0 85.9 L566.0 84.8 L570.0 83.8 L574.0 82.7 L578.0 81.7 L582.0 80.6 L586.0 79.6 L590.0 78.5 L594.0 77.5 L598.0 76.4 L602.0 75.4 L606.0 74.3 L610.0 73.2 L614.0 72.2 L618.0 71.1 L622.0 70.1 L626.0 69.0 L630.0 68.0 L634.0 66.9 L638.0 65.9 L642.0 64.8 L646.0 63.8 L650.0 62.7 L654.0 61.6 L658.0 60.6 L662.0 59.5 L666.0 58.5 L670.0 57.4 L674.0 56.4 L678.0 55.3 L682.0 54.3 L686.0 53.2 L690.0 52.1 L694.0 51.1 L698.0 50.0 L702.0 49.0 L706.0 47.9 L710.0 46.9" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M70.0 198.8 L74.0 199.1 L78.0 199.5 L82.0 199.9 L86.0 200.2 L90.0 200.6 L94.0 201.0 L98.0 201.3 L102.0 201.7 L106.0 202.1 L110.0 202.4 L114.0 202.8 L118.0 203.1 L122.0 203.5 L126.0 203.8 L130.0 204.1 L134.0 204.5 L138.0 204.8 L142.0 205.2 L146.0 205.5 L150.0 205.8 L154.0 206.1 L158.0 206.5 L162.0 206.8 L166.0 207.1 L170.0 207.4 L174.0 207.7 L178.0 208.1 L182.0 208.4 L186.0 208.7 L190.0 209.0 L194.0 209.3 L198.0 209.6 L202.0 209.9 L206.0 210.2 L210.0 210.5 L214.0 210.8 L218.0 211.1 L222.0 211.4 L226.0 211.7 L230.0 212.0 L234.0 212.2 L238.0 212.5 L242.0 212.8 L246.0 213.1 L250.0 213.4 L254.0 213.6 L258.0 213.9 L262.0 214.2 L266.0 214.5 L270.0 214.7 L274.0 215.0 L278.0 215.3 L282.0 215.5 L286.0 215.8 L290.0 216.1 L294.0 216.3 L298.0 216.6 L302.0 216.8 L306.0 217.1 L310.0 217.3 L314.0 217.6 L318.0 217.8 L322.0 218.1 L326.0 218.3 L330.0 218.6 L334.0 218.8 L338.0 219.1 L342.0 219.3 L346.0 219.6 L350.0 219.8 L354.0 220.0 L358.0 220.3 L362.0 220.5 L366.0 220.7 L370.0 221.0 L374.0 221.2 L378.0 221.4 L382.0 221.7 L386.0 221.9 L390.0 222.1 L394.0 222.3 L398.0 222.6 L402.0 222.8 L406.0 223.0 L410.0 223.2 L414.0 223.4 L418.0 223.7 L422.0 223.9 L426.0 224.1 L430.0 224.3 L434.0 224.5 L438.0 224.7 L442.0 224.9 L446.0 225.1 L450.0 225.3 L454.0 225.6 L458.0 225.8 L462.0 226.0 L466.0 226.2 L470.0 226.4 L474.0 226.6 L478.0 226.8 L482.0 227.0 L486.0 227.2 L490.0 227.4 L494.0 227.5 L498.0 227.7 L502.0 227.9 L506.0 228.1 L510.0 228.3 L514.0 228.5 L518.0 228.7 L522.0 228.9 L526.0 229.1 L530.0 229.3 L534.0 229.4 L538.0 229.6 L542.0 229.8 L546.0 230.0 L550.0 230.2 L554.0 230.4 L558.0 230.5 L562.0 230.7 L566.0 230.9 L570.0 231.1 L574.0 231.2 L578.0 231.4 L582.0 231.6 L586.0 231.8 L590.0 231.9 L594.0 232.1 L598.0 232.3 L602.0 232.4 L606.0 232.6 L610.0 232.8 L614.0 232.9 L618.0 233.1 L622.0 233.3 L626.0 233.4 L630.0 233.6 L634.0 233.8 L638.0 233.9 L642.0 234.1 L646.0 234.3 L650.0 234.4 L654.0 234.6 L658.0 234.7 L662.0 234.9 L666.0 235.0 L670.0 235.2 L674.0 235.4 L678.0 235.5 L682.0 235.7 L686.0 235.8 L690.0 236.0 L694.0 236.1 L698.0 236.3 L702.0 236.4 L706.0 236.6 L710.0 236.7" style="stroke:var(--warm);stroke-width:2.4;fill:none"/>
+<path d="M70.0 201.7 L710.0 201.7" class="ln" style="stroke:var(--good);stroke-width:2.4;fill:none"/>
+<text x="704.0" y="76.9" class="t t-s t-b" text-anchor="end" style="fill:var(--accent)">creciente: 5 + t</text>
+<text x="704.0" y="191.7" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">constante: ln 1,06 = 5,8269 %</text>
+<text x="704.0" y="256.7" class="t t-s t-b" text-anchor="end" style="fill:var(--warm)">interés simple: 6/(1 + 0,06 t)</text>
+<text x="230.0" y="256.1" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">área = ∫ δ de 0 a 5 = 0,375</text>
+<text x="230.0" y="279.8" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">a(5) = e<tspan style="baseline-shift:super;font-size:72%">0,375</tspan> = 1,454991</text>
+<text x="380.0" y="342.0" class="t t-s t-m" text-anchor="middle">El área bajo δ entre 0 y t es ln a(t): se acumula igual con cualquiera de las tres formas</text>
+</svg></div><figcaption><b>Tres fuerzas de interés.</b> De 0 a 10 años: la constante del 6 % efectivo, <span class="math">\ln1{,}06=5{,}8269\,\%</span> (verde); la del interés simple, <span class="math">0{,}06/(1+0{,}06t)</span>, que baja de 6 % a 3,75 % (naranja); y la creciente <span class="math">5+t</span> por ciento (azul). El área sombreada bajo la creciente entre 0 y 5 es <span class="math">0{,}375</span> y da <span class="math">a(5)=e^{0{,}375}</span>.</figcaption></figure><div class="prose"><p>Una fuerza variable tiene una <b>tasa efectiva distinta cada año</b>. La del año <span class="math">n</span> es <span class="math">i_n=a(n)/a(n-1)-1=\exp\int_{n-1}^n\delta-1</span>. Para la cuenta de Emilia, <span class="math">\int_{n-1}^{n}\delta=0{,}045+0{,}01\,n</span>, y por tanto <span class="math">i_n=e^{0{,}045+0{,}01n}-1</span>: <span class="math">5{,}65\,\%</span> el primer año, <span class="math">6{,}72\,\%</span> el segundo, <span class="math">7{,}79\,\%</span>, <span class="math">8{,}87\,\%</span>, <span class="math">9{,}97\,\%</span> y así hasta <span class="math">15{,}60\,\%</span> el décimo. La tasa del primer año, <span class="math">5{,}65\,\%</span>, es la que la cuenta «anuncia» al abrirla; el <span class="math">10{,}52\,\%</span> que equivale a todo el período, <span class="math">e^{0{,}10}-1</span>, no coincide con la tasa de ningún año en particular.</p></div><figure class="fig fig-comparacion" id="04-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 350" role="img" aria-label="Barras con la tasa efectiva de cada año cuando la fuerza de interés es 0,05 más 0,01 t: año 1, 5,65 por ciento; año 2, 6,72; año 3, 7,79; año 4, 8,87; año 5, 9,97; año 6, 11,07; año 7, 12,19; año 8, 13,31; año 9, 14,45; año 10, 15,60. Con fuerza variable, la tasa efectiva cambia cada año.">
+<path d="M70.0 290.0 L710.0 290.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 290.0 L70.0 290.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="294.0" class="t t-s t-m" text-anchor="end">0 %</text>
+<path d="M70.0 228.8 L710.0 228.8" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 228.8 L70.0 228.8" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="232.8" class="t t-s t-m" text-anchor="end">4 %</text>
+<path d="M70.0 167.6 L710.0 167.6" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 167.6 L70.0 167.6" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="171.6" class="t t-s t-m" text-anchor="end">8 %</text>
+<path d="M70.0 106.5 L710.0 106.5" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 106.5 L70.0 106.5" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="110.5" class="t t-s t-m" text-anchor="end">12 %</text>
+<path d="M70.0 45.3 L710.0 45.3" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 45.3 L70.0 45.3" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="49.3" class="t t-s t-m" text-anchor="end">16 %</text>
+<path d="M113.1 290.0 L113.1 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="113.1" y="307.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M174.6 290.0 L174.6 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="174.6" y="307.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M236.2 290.0 L236.2 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="236.2" y="307.0" class="t t-s t-m" text-anchor="middle">3</text>
+<path d="M297.7 290.0 L297.7 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="297.7" y="307.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M359.2 290.0 L359.2 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="359.2" y="307.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M420.8 290.0 L420.8 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="420.8" y="307.0" class="t t-s t-m" text-anchor="middle">6</text>
+<path d="M482.3 290.0 L482.3 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="482.3" y="307.0" class="t t-s t-m" text-anchor="middle">7</text>
+<path d="M543.8 290.0 L543.8 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="543.8" y="307.0" class="t t-s t-m" text-anchor="middle">8</text>
+<path d="M605.4 290.0 L605.4 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="605.4" y="307.0" class="t t-s t-m" text-anchor="middle">9</text>
+<path d="M666.9 290.0 L666.9 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="666.9" y="307.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M70.0 290.0 L710.0 290.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M70.0 290.0 L70.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="710.0" y="323.0" class="t t-s t-m" text-anchor="end">año n</text>
+<text x="70.0" y="22.0" class="t t-s t-m" text-anchor="start">i<tspan style="baseline-shift:sub;font-size:72%">n</tspan> = a(n)/a(n−1) − 1</text>
+<rect x="91.1" y="203.5" width="44.0" height="86.5" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<text x="113.1" y="197.5" class="t t-s t-b" text-anchor="middle">5,65</text>
+<rect x="152.6" y="187.3" width="44.0" height="102.7" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<text x="174.6" y="181.3" class="t t-s t-b" text-anchor="middle">6,72</text>
+<rect x="214.2" y="170.9" width="44.0" height="119.1" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<text x="236.2" y="164.9" class="t t-s t-b" text-anchor="middle">7,79</text>
+<rect x="275.7" y="154.3" width="44.0" height="135.7" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<text x="297.7" y="148.3" class="t t-s t-b" text-anchor="middle">8,87</text>
+<rect x="337.2" y="137.6" width="44.0" height="152.4" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<text x="359.2" y="131.6" class="t t-s t-b" text-anchor="middle">9,97</text>
+<rect x="398.8" y="120.7" width="44.0" height="169.3" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<text x="420.8" y="114.7" class="t t-s t-b" text-anchor="middle">11,07</text>
+<rect x="460.3" y="103.6" width="44.0" height="186.4" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<text x="482.3" y="97.6" class="t t-s t-b" text-anchor="middle">12,19</text>
+<rect x="521.8" y="86.4" width="44.0" height="203.6" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<text x="543.8" y="80.4" class="t t-s t-b" text-anchor="middle">13,31</text>
+<rect x="583.4" y="68.9" width="44.0" height="221.1" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<text x="605.4" y="62.9" class="t t-s t-b" text-anchor="middle">14,45</text>
+<rect x="644.9" y="51.4" width="44.0" height="238.6" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.55"/>
+<text x="666.9" y="45.4" class="t t-s t-b" text-anchor="middle">15,60</text>
+<path d="M70.0 129.1 L710.0 129.1" class="ln" style="stroke:var(--good);stroke-width:1.6;fill:none;stroke-dasharray:6 4"/>
+<text x="76.0" y="122.1" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">tasa constante de los 10 años: e<tspan style="baseline-shift:super;font-size:72%">0,1</tspan> − 1 = 10,52 %</text>
+<text x="380.0" y="342.0" class="t t-s t-m" text-anchor="middle">i<tspan style="baseline-shift:sub;font-size:72%">n</tspan> = exp ∫ de n−1 a n de δ  menos 1: la tasa efectiva de un período sale de integrar δ en ese período</text>
+</svg></div><figcaption><b>La tasa efectiva de cada año.</b> Con <span class="math">\delta(t)=0{,}05+0{,}01t</span>, la efectiva del año <span class="math">n</span> es <span class="math">e^{0{,}045+0{,}01n}-1</span>: de <span class="math">5{,}65\,\%</span> en el año 1 a <span class="math">15{,}60\,\%</span> en el año 10. La línea punteada, <span class="math">10{,}52\,\%</span>, es la tasa constante que da el mismo valor final en 10 años.</figcaption></figure><div class="prose"><p>Hay otras formas de comparar. La <b>fuerza media</b> en <span class="math">[0,T]</span> es <span class="math">\bar\delta=\frac1T\int_0^T\delta</span>, y es la fuerza constante que da el mismo valor final: para <span class="math">T=5</span>, <span class="math">\bar\delta=0{,}075</span> y <span class="math">a(5)=e^{0{,}075\cdot5}</span>; para <span class="math">T=10</span>, <span class="math">\bar\delta=0{,}10</span> y <span class="math">a(10)=e^{0{,}10\cdot10}=e</span>. Y una fuerza puede ser discontinua: con <span class="math">\delta=4\,\%</span> hasta el año 5 y <span class="math">8\,\%</span> después, <span class="math">\int_0^{10}\delta=0{,}20+0{,}40=0{,}60</span> y <span class="math">a(10)=e^{0{,}6}=1{,}8221</span>. El teorema se aplica tramo a tramo: en cada tramo <span class="math">\delta</span> es continua y vale <span class="math">a(t)=a(s)\exp\int_s^t\delta</span>; los tramos se empalman porque <span class="math">a</span> es continua en el salto (el dinero no salta, solo cambia la pendiente de <span class="math">\ln a</span>).</p><p>Para comparar con una cuenta de rendimiento constante: la fuerza <span class="math">\ln1{,}06=0{,}058269</span> es el 6 % efectivo de referencia. La cuenta de Emilia empieza <b>por debajo</b> de esa fuerza (5 %), la supera antes de cumplir el primer año (<span class="math">0{,}05+0{,}01t=0{,}058269</span> en <span class="math">t\approx0{,}83</span>) y termina mucho más arriba.</p></div><div class="lab" id="04-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Dibuja una fuerza de interés δ(t) con el ratón y mira la función de acumulación que produce</h3></div><p class="hint">Arrastra sobre el gráfico de arriba para cambiar <span class="math">\delta(t)</span> en los 11 puntos de 0 a 10 años (con el ratón, con el dedo o con los dos deslizadores). La página integra la línea quebrada y dibuja <span class="math">a(t)=\exp\int_0^t\delta</span>. Los modelos de partida incluyen la fuerza del capítulo, la constante de 6 %, la del interés simple y un escalón (con 11 puntos, el escalón queda como una rampa corta). La lectura da <span class="math">a(5)</span>, <span class="math">a(10)</span> y los 10 000 dólares convertidos.</p><style>
+[id="04-lab-1"] canvas{max-width:760px;margin:0 auto}
+[id="04-lab-1"] #f4a-cv1{cursor:crosshair;touch-action:none}
+</style>
+<div class="opciones">
+  <label>Punto de partida
+    <select id="f4a-pre">
+      <option value="cre" selected>Creciente: δ(t) = 0,05 + 0,01 t</option>
+      <option value="con">Constante: δ = ln 1,06 (6 % efectivo)</option>
+      <option value="sim">Del interés simple: δ(t) = 0,06 / (1 + 0,06 t)</option>
+      <option value="esc">Escalón: 4 % hasta el año 5, 8 % después</option>
+      <option value="cero">Todo en 0</option>
+    </select></label>
+</div>
+<canvas id="f4a-cv1" role="img" aria-label="Arriba, la fuerza de interés δ(t) de 0 a 10 años como una línea quebrada con 11 puntos que se arrastran con el ratón o el dedo. Debajo, la función de acumulación a(t), la exponencial de la integral de δ."></canvas>
+<canvas id="f4a-cv2" role="img" aria-label="La función de acumulación a(t) que resulta de la fuerza de interés dibujada: exponencial de la integral de delta, de 0 a 10 años."></canvas>
+<div class="ctls">
+  <label class="ctl">Punto (año) = <output id="f4a-k-o"></output><input id="f4a-k" type="range" min="0" max="10" step="1" value="5"></label>
+  <label class="ctl">δ en ese punto = <output id="f4a-v-o"></output><input id="f4a-v" type="range" min="0" max="20" step="0.1" value="10"></label>
+</div>
+<p class="hint">Arrastra sobre el gráfico de arriba, o elige un año y mueve su valor con los deslizadores. La página integra δ entre los puntos (línea recta de un punto al siguiente) y dibuja a(t) = exp ∫ δ.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>δ(t) en %</span><span><i style="background:var(--good)"></i>a(t)</span></div>
+<div class="readout texto" id="f4a-out" aria-live="polite"></div></div><div class="lab" id="04-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Fuerza constante frente a fuerza creciente con el mismo valor final: compara las dos trayectorias de acumulación</h3></div><p class="hint">La fuerza constante <span class="math">\delta=0{,}10</span> y la variable <span class="math">\delta_0+bt</span> tienen el mismo promedio en 10 años y llegan a <span class="math">a(10)=e</span>. Mueve la pendiente <span class="math">b</span> y el instante <span class="math">t</span>. Con <span class="math">b=0{,}01</span> (<span class="math">\delta_0=0{,}05</span>), en <span class="math">t=5</span> la constante vale <span class="math">1{,}648721</span> y la variable <span class="math">1{,}454991</span>: la variable va por debajo todo el camino hasta alcanzarla en <span class="math">t=10</span>. Con <span class="math">b&lt;0</span> ocurre lo contrario.</p><style>
+[id="04-lab-4"] canvas{max-width:760px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Pendiente b de δ(t) = δ₀ + b t = <output id="f4d-b-o"></output><input id="f4d-b" type="range" min="-0.005" max="0.02" step="0.0005" value="0.01"></label>
+  <label class="ctl">Instante t = <output id="f4d-t-o"></output><input id="f4d-t" type="range" min="0" max="10" step="0.25" value="5"></label>
+</div>
+<canvas id="f4d-cv" role="img" aria-label="Dos trayectorias de acumulación de 0 a 10 años que llegan al mismo valor, e igual a 2,718282. La verde es la de fuerza constante 0,10; la azul es la de fuerza lineal δ cero más b t con el δ cero que hace falta para llegar al mismo valor. Un punto vertical marca el instante elegido."></canvas>
+<p class="hint">Las dos fuerzas tienen el mismo promedio en 10 años, δ̄ = 0,10, así que las dos llegan a a(10) = e. Con pendiente positiva, la fuerza variable empieza más baja y termina más alta: durante el camino va por debajo de la constante.</p>
+<div class="legend"><span><i style="background:var(--good)"></i>constante δ = 0,10</span><span><i style="background:var(--accent)"></i>variable δ₀ + b t</span></div>
+<div class="readout texto" id="f4d-out" aria-live="polite"></div></div><figure class="fig fig-grafica" id="04-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 350" role="img" aria-label="Dos trayectorias de acumulación que llegan al mismo valor, e igual a 2,718282, en t igual a 10. La de fuerza constante 0,10 es e elevado a 0,10 t. La de fuerza creciente 0,05 más 0,01 t es e elevado a 0,05 t más 0,005 t al cuadrado. En t igual a 5 la constante vale 1,6487 y la creciente 1,4550: la creciente va por debajo hasta el final porque gana más tarde.">
+<path d="M70.0 300.0 L710.0 300.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 300.0 L70.0 300.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="304.0" class="t t-s t-m" text-anchor="end">1,0</text>
+<path d="M70.0 228.9 L710.0 228.9" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 228.9 L70.0 228.9" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="232.9" class="t t-s t-m" text-anchor="end">1,5</text>
+<path d="M70.0 157.9 L710.0 157.9" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 157.9 L70.0 157.9" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="161.9" class="t t-s t-m" text-anchor="end">2,0</text>
+<path d="M70.0 86.8 L710.0 86.8" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 86.8 L70.0 86.8" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="90.8" class="t t-s t-m" text-anchor="end">2,5</text>
+<path d="M70.0 300.0 L70.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="70.0" y="317.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M198.0 300.0 L198.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="198.0" y="317.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M326.0 300.0 L326.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="326.0" y="317.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M454.0 300.0 L454.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="454.0" y="317.0" class="t t-s t-m" text-anchor="middle">6</text>
+<path d="M582.0 300.0 L582.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="582.0" y="317.0" class="t t-s t-m" text-anchor="middle">8</text>
+<path d="M710.0 300.0 L710.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="710.0" y="317.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M70.0 300.0 L710.0 300.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M70.0 300.0 L70.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="710.0" y="333.0" class="t t-s t-m" text-anchor="end">t (años)</text>
+<text x="70.0" y="22.0" class="t t-s t-m" text-anchor="start">a(t)</text>
+<path d="M70.0 300.0 L80.7 297.6 L91.3 295.2 L102.0 292.7 L112.7 290.2 L123.3 287.7 L134.0 285.1 L144.7 282.4 L155.3 279.7 L166.0 277.0 L176.7 274.2 L187.3 271.4 L198.0 268.5 L208.7 265.6 L219.3 262.7 L230.0 259.6 L240.7 256.6 L251.3 253.5 L262.0 250.3 L272.7 247.1 L283.3 243.8 L294.0 240.4 L304.7 237.1 L315.3 233.6 L326.0 230.1 L336.7 226.5 L347.3 222.9 L358.0 219.2 L368.7 215.5 L379.3 211.7 L390.0 207.8 L400.7 203.9 L411.3 199.9 L422.0 195.8 L432.7 191.7 L443.3 187.5 L454.0 183.2 L464.7 178.8 L475.3 174.4 L486.0 169.9 L496.7 165.3 L507.3 160.7 L518.0 155.9 L528.7 151.1 L539.3 146.2 L550.0 141.3 L560.7 136.2 L571.3 131.1 L582.0 125.8 L592.7 120.5 L603.3 115.1 L614.0 109.6 L624.7 104.0 L635.3 98.4 L646.0 92.6 L656.7 86.7 L667.3 80.7 L678.0 74.7 L688.7 68.5 L699.3 62.2 L710.0 55.8 L710.0 55.8 L699.3 65.3 L688.7 74.5 L678.0 83.3 L667.3 91.8 L656.7 100.0 L646.0 108.0 L635.3 115.6 L624.7 123.0 L614.0 130.2 L603.3 137.1 L592.7 143.7 L582.0 150.2 L571.3 156.4 L560.7 162.4 L550.0 168.2 L539.3 173.8 L528.7 179.2 L518.0 184.5 L507.3 189.5 L496.7 194.4 L486.0 199.2 L475.3 203.7 L464.7 208.2 L454.0 212.5 L443.3 216.6 L432.7 220.6 L422.0 224.5 L411.3 228.2 L400.7 231.8 L390.0 235.3 L379.3 238.7 L368.7 242.0 L358.0 245.2 L347.3 248.2 L336.7 251.2 L326.0 254.1 L315.3 256.9 L304.7 259.5 L294.0 262.1 L283.3 264.6 L272.7 267.1 L262.0 269.4 L251.3 271.7 L240.7 273.9 L230.0 276.0 L219.3 278.0 L208.7 280.0 L198.0 281.9 L187.3 283.7 L176.7 285.5 L166.0 287.2 L155.3 288.8 L144.7 290.4 L134.0 292.0 L123.3 293.4 L112.7 294.9 L102.0 296.2 L91.3 297.5 L80.7 298.8 L70.0 300.0 Z" style="stroke:none;stroke-width:0;fill:var(--warm-soft);fill-opacity:0.18"/>
+<path d="M70.0 300.0 L74.0 299.1 L78.0 298.2 L82.0 297.3 L86.0 296.4 L90.0 295.5 L94.0 294.6 L98.0 293.6 L102.0 292.7 L106.0 291.8 L110.0 290.8 L114.0 289.9 L118.0 288.9 L122.0 288.0 L126.0 287.0 L130.0 286.0 L134.0 285.1 L138.0 284.1 L142.0 283.1 L146.0 282.1 L150.0 281.1 L154.0 280.1 L158.0 279.1 L162.0 278.0 L166.0 277.0 L170.0 276.0 L174.0 274.9 L178.0 273.9 L182.0 272.8 L186.0 271.8 L190.0 270.7 L194.0 269.6 L198.0 268.5 L202.0 267.4 L206.0 266.4 L210.0 265.3 L214.0 264.1 L218.0 263.0 L222.0 261.9 L226.0 260.8 L230.0 259.6 L234.0 258.5 L238.0 257.3 L242.0 256.2 L246.0 255.0 L250.0 253.8 L254.0 252.7 L258.0 251.5 L262.0 250.3 L266.0 249.1 L270.0 247.9 L274.0 246.7 L278.0 245.4 L282.0 244.2 L286.0 243.0 L290.0 241.7 L294.0 240.4 L298.0 239.2 L302.0 237.9 L306.0 236.6 L310.0 235.3 L314.0 234.0 L318.0 232.7 L322.0 231.4 L326.0 230.1 L330.0 228.8 L334.0 227.4 L338.0 226.1 L342.0 224.7 L346.0 223.4 L350.0 222.0 L354.0 220.6 L358.0 219.2 L362.0 217.8 L366.0 216.4 L370.0 215.0 L374.0 213.6 L378.0 212.2 L382.0 210.7 L386.0 209.3 L390.0 207.8 L394.0 206.3 L398.0 204.9 L402.0 203.4 L406.0 201.9 L410.0 200.4 L414.0 198.9 L418.0 197.3 L422.0 195.8 L426.0 194.3 L430.0 192.7 L434.0 191.1 L438.0 189.6 L442.0 188.0 L446.0 186.4 L450.0 184.8 L454.0 183.2 L458.0 181.5 L462.0 179.9 L466.0 178.3 L470.0 176.6 L474.0 175.0 L478.0 173.3 L482.0 171.6 L486.0 169.9 L490.0 168.2 L494.0 166.5 L498.0 164.7 L502.0 163.0 L506.0 161.3 L510.0 159.5 L514.0 157.7 L518.0 155.9 L522.0 154.1 L526.0 152.3 L530.0 150.5 L534.0 148.7 L538.0 146.9 L542.0 145.0 L546.0 143.1 L550.0 141.3 L554.0 139.4 L558.0 137.5 L562.0 135.6 L566.0 133.7 L570.0 131.7 L574.0 129.8 L578.0 127.8 L582.0 125.8 L586.0 123.9 L590.0 121.9 L594.0 119.9 L598.0 117.8 L602.0 115.8 L606.0 113.8 L610.0 111.7 L614.0 109.6 L618.0 107.5 L622.0 105.4 L626.0 103.3 L630.0 101.2 L634.0 99.1 L638.0 96.9 L642.0 94.8 L646.0 92.6 L650.0 90.4 L654.0 88.2 L658.0 86.0 L662.0 83.7 L666.0 81.5 L670.0 79.2 L674.0 77.0 L678.0 74.7 L682.0 72.4 L686.0 70.0 L690.0 67.7 L694.0 65.4 L698.0 63.0 L702.0 60.6 L706.0 58.2 L710.0 55.8" style="stroke:var(--good);stroke-width:2.6;fill:none"/>
+<path d="M70.0 300.0 L74.0 299.6 L78.0 299.1 L82.0 298.6 L86.0 298.2 L90.0 297.7 L94.0 297.2 L98.0 296.7 L102.0 296.2 L106.0 295.7 L110.0 295.2 L114.0 294.7 L118.0 294.2 L122.0 293.6 L126.0 293.1 L130.0 292.5 L134.0 292.0 L138.0 291.4 L142.0 290.8 L146.0 290.2 L150.0 289.6 L154.0 289.0 L158.0 288.4 L162.0 287.8 L166.0 287.2 L170.0 286.6 L174.0 285.9 L178.0 285.3 L182.0 284.6 L186.0 283.9 L190.0 283.3 L194.0 282.6 L198.0 281.9 L202.0 281.2 L206.0 280.5 L210.0 279.7 L214.0 279.0 L218.0 278.3 L222.0 277.5 L226.0 276.7 L230.0 276.0 L234.0 275.2 L238.0 274.4 L242.0 273.6 L246.0 272.8 L250.0 271.9 L254.0 271.1 L258.0 270.3 L262.0 269.4 L266.0 268.5 L270.0 267.7 L274.0 266.8 L278.0 265.9 L282.0 264.9 L286.0 264.0 L290.0 263.1 L294.0 262.1 L298.0 261.2 L302.0 260.2 L306.0 259.2 L310.0 258.2 L314.0 257.2 L318.0 256.2 L322.0 255.1 L326.0 254.1 L330.0 253.0 L334.0 251.9 L338.0 250.8 L342.0 249.7 L346.0 248.6 L350.0 247.5 L354.0 246.3 L358.0 245.2 L362.0 244.0 L366.0 242.8 L370.0 241.6 L374.0 240.4 L378.0 239.1 L382.0 237.9 L386.0 236.6 L390.0 235.3 L394.0 234.0 L398.0 232.7 L402.0 231.4 L406.0 230.0 L410.0 228.7 L414.0 227.3 L418.0 225.9 L422.0 224.5 L426.0 223.0 L430.0 221.6 L434.0 220.1 L438.0 218.6 L442.0 217.1 L446.0 215.6 L450.0 214.0 L454.0 212.5 L458.0 210.9 L462.0 209.3 L466.0 207.6 L470.0 206.0 L474.0 204.3 L478.0 202.6 L482.0 200.9 L486.0 199.2 L490.0 197.4 L494.0 195.6 L498.0 193.8 L502.0 192.0 L506.0 190.2 L510.0 188.3 L514.0 186.4 L518.0 184.5 L522.0 182.5 L526.0 180.5 L530.0 178.6 L534.0 176.5 L538.0 174.5 L542.0 172.4 L546.0 170.3 L550.0 168.2 L554.0 166.0 L558.0 163.9 L562.0 161.6 L566.0 159.4 L570.0 157.1 L574.0 154.8 L578.0 152.5 L582.0 150.2 L586.0 147.8 L590.0 145.4 L594.0 142.9 L598.0 140.4 L602.0 137.9 L606.0 135.4 L610.0 132.8 L614.0 130.2 L618.0 127.5 L622.0 124.8 L626.0 122.1 L630.0 119.4 L634.0 116.6 L638.0 113.7 L642.0 110.9 L646.0 108.0 L650.0 105.0 L654.0 102.0 L658.0 99.0 L662.0 96.0 L666.0 92.8 L670.0 89.7 L674.0 86.5 L678.0 83.3 L682.0 80.0 L686.0 76.7 L690.0 73.3 L694.0 69.9 L698.0 66.5 L702.0 63.0 L706.0 59.4 L710.0 55.8" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="710.0" cy="55.8" r="5.5" style="fill:var(--ink);stroke:none;stroke-width:2"/>
+<text x="702.0" y="45.8" class="t t-s t-b" text-anchor="end">a(10) = e = 2,7183</text>
+<circle cx="390.0" cy="207.8" r="4.5" style="fill:var(--good);stroke:none;stroke-width:2"/>
+<circle cx="390.0" cy="235.3" r="4.5" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<text x="382.0" y="197.8" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">constante 0,10: 1,6487</text>
+<text x="400.0" y="251.3" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">creciente 0,05 + 0,01 t: 1,4550</text>
+<text x="380.0" y="342.0" class="t t-s t-m" text-anchor="middle">Mismo valor final, distinto camino: con fuerza creciente, el capital gana ritmo al final</text>
+</svg></div><figcaption><b>Dos caminos al mismo valor final.</b> Las dos trayectorias llegan a <span class="math">a(10)=e=2{,}7183</span>. La de fuerza constante <span class="math">0{,}10</span> pasa por <span class="math">1{,}6487</span> en el año 5; la de fuerza creciente <span class="math">0{,}05+0{,}01t</span>, por <span class="math">1{,}4550</span>. El área entre las curvas es lo que la fuerza constante va ganando de más hasta que la creciente la alcanza.</figcaption></figure></section>
+<section><h2>Valor final y valor actual a fuerza de interés</h2><div class="enunciado enunciado-definicion" id="mf04-valor"><p class="enunciado-t"><b>Definición 4.14</b> <span class="nombre">(valor de un capital en otra fecha)</span></p><p>El <b>valor en la fecha <span class="math">t</span></b> de un capital <span class="math">C</span> que está en la fecha <span class="math">s</span> es</p><div class="math-display" id="eq:mf04-valor">V_t=C\,\frac{a(t)}{a(s)}=C\exp\Bigl(\int_s^t\delta(u)\,du\Bigr).\tag{4.6}</div><p>Si <span class="math">t&gt;s</span> es el <b>valor final</b> (<i>accumulated value</i>); si <span class="math">t&lt;s</span>, la integral va hacia atrás y es el <b>valor actual</b> (<i>present value</i>): el de un capital <span class="math">C</span> que vence en <span class="math">T</span> vale hoy <span class="math">C\exp\bigl(-\int_0^T\delta\bigr)</span>.</p></div><div class="enunciado enunciado-ejemplo" id="mf04-ej-final"><p class="enunciado-t"><b>Ejemplo 4.15</b> <span class="nombre">(valor final y valor actual de la cuenta de Emilia)</span></p><p>Con <span class="math">\delta(t)=0{,}05+0{,}01t</span>: 10 000 dólares hoy valen <span class="math">14\,549{,}91</span> dentro de 5 años y <span class="math">27\,182{,}82</span> dentro de 10. En sentido contrario, una promesa de 10 000 dólares que vence en el año 5 vale hoy <span class="math">10\,000\,e^{-0{,}375}=6\,872{,}89</span>.</p></div><figure class="fig fig-linea-de-tiempo" id="04-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 388" role="img" aria-label="Línea de tiempo de 0 a 10 años con la fuerza de interés 0,05 más 0,01 t. Hacia abajo, lo que Emilia paga; hacia arriba, lo que recibe; las flechas punteadas son valores trasladados. El depósito de 10 000 dólares en el año 0 se convierte en 14 549,91 en el año 5, que es 10 000 por 1,454991, y en 27 182,82 en el año 10, que es 10 000 por e. En sentido contrario, el cobro de 10 000 dólares que Emilia espera en el año 5 vale hoy 6 872,89.">
+<defs><marker id="mf04d8-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="mf04d8-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="mf04d8-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="mf04d8-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="380" y="22" class="t t-b" text-anchor="middle">Valor final y valor actual con δ(t) = 0,05 + 0,01 t</text>
+<path d="M60 170 L694 170" class="ln" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#mf04d8-ink)"/>
+<path d="M70 166 L70 174" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="60" y="186" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M192 166 L192 174" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="192" y="190" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M314 166 L314 174" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="314" y="190" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M375 166 L375 174" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="385" y="186" class="t t-s t-m" text-anchor="start">5</text>
+<path d="M436 166 L436 174" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="436" y="190" class="t t-s t-m" text-anchor="middle">6</text>
+<path d="M558 166 L558 174" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="558" y="190" class="t t-s t-m" text-anchor="middle">8</text>
+<path d="M680 166 L680 174" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="690" y="186" class="t t-s t-m" text-anchor="start">10</text>
+<text x="722" y="174" class="t t-s t-m" text-anchor="start">años</text>
+<path d="M375 166 L375 106" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none" marker-end="url(#mf04d8-accent)"/>
+<text x="375" y="98" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">10 000</text>
+<text x="375" y="82" class="t t-s t-m" text-anchor="middle">cobro prometido</text>
+<path d="M70 166 L70 125" class="ln" style="stroke:var(--warm);stroke-width:2.6;fill:none;stroke-dasharray:5 3" marker-end="url(#mf04d8-warm)"/>
+<text x="70" y="117" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">6 872,89</text>
+<text x="70" y="101" class="t t-s t-m" text-anchor="middle">su valor hoy</text>
+<path d="M358 128 Q236 88 100 128" style="stroke:var(--warm);stroke-width:2.2;fill:none;stroke-dasharray:6 4" marker-end="url(#mf04d8-warm)"/>
+<text x="230" y="80" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">÷ 1,454991 (descontar 5 años)</text>
+<path d="M70 174 L70 224" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none" marker-end="url(#mf04d8-accent)"/>
+<text x="70" y="242" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">10 000</text>
+<text x="70" y="258" class="t t-s t-m" text-anchor="middle">depósito</text>
+<path d="M375 174 L375 247" class="ln" style="stroke:var(--good);stroke-width:2.6;fill:none;stroke-dasharray:5 3" marker-end="url(#mf04d8-good)"/>
+<text x="375" y="265" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">14 549,91</text>
+<path d="M680 174 L680 310" class="ln" style="stroke:var(--good);stroke-width:2.6;fill:none;stroke-dasharray:5 3" marker-end="url(#mf04d8-good)"/>
+<text x="680" y="328" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">27 182,82</text>
+<path d="M100 214 Q236 254 358 214" style="stroke:var(--accent);stroke-width:2.2;fill:none" marker-end="url(#mf04d8-accent)"/>
+<text x="230" y="268" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">× 1,454991</text>
+<path d="M394 218 Q535 262 662 218" style="stroke:var(--accent);stroke-width:2.2;fill:none" marker-end="url(#mf04d8-accent)"/>
+<text x="528" y="274" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">× 1,868</text>
+<text x="380" y="352" class="t t-s t-m" text-anchor="middle">Hacia arriba, lo que Emilia recibe; hacia abajo, lo que paga. Punteado: valor trasladado</text>
+<text x="380" y="372" class="t t-s t-m" text-anchor="middle">a(0, 5) = 1,454991;  a(5, 10) = e / 1,454991 = 1,868: lo que gana cada tramo depende de cuándo se invierte</text>
+</svg></div><figcaption><b>Valor final y valor actual con <span class="math">\delta(t)=0{,}05+0{,}01t</span>.</b> Línea de tiempo de 0 a 10 años: 10 000 en el año 0 pasan a 14 549,91 en el año 5 (factor <span class="math">1{,}454991</span>) y a 27 182,82 en el año 10 (otro factor <span class="math">1{,}868</span>). Abajo, 10 000 del año 5 equivalen a <span class="math">6\,872{,}89</span> hoy (se divide entre <span class="math">1{,}454991</span>).</figcaption></figure><div class="prose"><p>Con <b>fuerza constante</b> el valor de <span class="math">C</span> en otra fecha depende solo de la <b>distancia</b> <span class="math">t-s</span>: <span class="math">e^{\delta(t-s)}</span>. Con fuerza variable no. Es una trampa fácil de olvidar:</p></div><div class="enunciado enunciado-ejemplo" id="mf04-ej-fechas"><p class="enunciado-t"><b>Ejemplo 4.16</b> <span class="nombre">(el mismo plazo, otra fecha)</span></p><p>Con la cuenta de Emilia, invertir 10 000 dólares <b>hoy</b> y esperar 5 años da <span class="math">10\,000\cdot a(5)=14\,549{,}91</span>. Invertir los mismos 10 000 en el <b>año 5</b> y esperar otros 5 años da</p><div class="math-display">10\,000\cdot\frac{a(10)}{a(5)}=10\,000\cdot\frac{2{,}718282}{1{,}454991}=18\,682{,}46.</div><p>Mismo plazo, 5 años; resultados muy distintos, porque la fuerza es más alta en los años 5 a 10. Con fuerza constante las dos cantidades serían iguales.</p></div><div class="prose"><p>Una <b>ecuación de valor</b> (<i>equation of value</i>) con fuerza de interés trabaja igual que a tasa fija: cada pago se lleva a la fecha focal con el factor <span class="math">\exp\int\delta</span>. Con flujos de 5 000 dólares en <span class="math">t=2</span> y 7 000 en <span class="math">t=5</span>, el valor actual es la suma de los dos descontados desde su fecha:</p><div class="math-display">VA=5\,000\,e^{-0{,}12}+7\,000\,e^{-0{,}375}=4\,434{,}60+4\,811{,}02\approx9\,245{,}63,</div><p>con <span class="math">\int_0^2\delta=0{,}10+0{,}02=0{,}12</span> y <span class="math">\int_0^5\delta=0{,}375</span>. Como <span class="math">a(t)/a(s)</span> es multiplicativo, plantear la ecuación en otra fecha focal solo multiplica los dos lados por <span class="math">a</span> de esa fecha: la incógnita sale igual (el <a href="05-descuento-compuesto.html">cap. 5</a> lo demuestra con interés compuesto, y el argumento es el mismo). Los flujos de pagos continuos (una renta que se paga todo el tiempo) se integran de la misma manera y son tema del <a href="07-rentas-fraccionadas-y-continuas.html">cap. 7</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La fuerza de interés con SymPy y con integración numérica</h3></div><p>Vas a integrar <span class="math">\delta(t)=0{,}05+0{,}01t</span> con SymPy para obtener <span class="math">a(t)</span> en forma cerrada, compararla con una integración numérica de <code>scipy.integrate.quad</code> y graficarla contra la fuerza constante equivalente. Trabaja en la carpeta <code>matematica-financiera</code> del <a href="01-interes-simple.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\matematica-financiera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/matematica-financiera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>fuerza_de_interes.py</code> dentro de <code>matematica-financiera</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Fuerza de interés δ(t) = 0,05 + 0,01 t: a(t) con SymPy y con integración numérica.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python fuerza_de_interes.py</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import sympy as sp</span>
+<span class="ln">from scipy.integrate import quad</span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln"></span>
+<span class="ln">t, s = sp.symbols("t s", positive=True)</span>
+<span class="ln">delta = sp.Rational(5, 100) + sp.Rational(1, 100) * t          # δ(t) = 0,05 + 0,01 t</span>
+<span class="ln">integral = sp.integrate(delta.subs(t, s), (s, 0, t))           # ∫ de 0 a t de δ(s) ds</span>
+<span class="ln">a = sp.exp(integral)                                           # a(t) = exp ∫ δ</span>
+<span class="ln">print("integral de delta de 0 a t =", sp.expand(integral))</span>
+<span class="ln">print("a(t) =", a)</span>
+<span class="ln"></span>
+<span class="ln">d = sp.lambdify(t, delta, "numpy")</span>
+<span class="ln">for T in (5, 10):</span>
+<span class="ln">    simbolico = float(a.subs(t, T))</span>
+<span class="ln">    numerico = float(np.exp(quad(d, 0, T)[0]))</span>
+<span class="ln">    print(f"a({T}): simbólico {simbolico:.6f} · numérico {numerico:.6f} · diferencia {abs(simbolico - numerico):.1e}")</span>
+<span class="ln"></span>
+<span class="ln">print("10 000 dólares a 5 años:", round(10000 * float(a.subs(t, 5)), 2))</span>
+<span class="ln">print("fuerza constante equivalente a 6 % efectivo:", round(float(np.log(1.06)), 6))</span>
+<span class="ln">print("a(5, 10) = a(10)/a(5) =", round(float(a.subs(t, 10) / a.subs(t, 5)), 6))</span>
+<span class="ln"></span>
+<span class="ln">ts = np.linspace(0, 10, 200)</span>
+<span class="ln">af = sp.lambdify(t, a, "numpy")</span>
+<span class="ln">plt.figure(figsize=(7, 4.2))</span>
+<span class="ln">plt.plot(ts, af(ts), label="δ(t) = 0,05 + 0,01 t")</span>
+<span class="ln">plt.plot(ts, np.exp(0.10 * ts), "--", label="constante δ = 0,10")</span>
+<span class="ln">plt.xlabel("t (años)")</span>
+<span class="ln">plt.ylabel("a(t)")</span>
+<span class="ln">plt.legend()</span>
+<span class="ln">plt.tight_layout()</span>
+<span class="ln">plt.savefig("fuerza_de_interes.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 37 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Ejecútalo:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python fuerza_de_interes.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Mira la terminal y la figura <code>fuerza_de_interes.png</code>.</span></li></ol><p><b>Qué observar:</b> SymPy devuelve la integral <span class="math">t^2/200+t/20</span>, que es <span class="math">0{,}005t^2+0{,}05t</span>, y <span class="math">a(t)=e^{t^2/200+t/20}</span>. Con <span class="math">T=5</span> y <span class="math">T=10</span>, el valor simbólico y el de <code>quad</code> coinciden en las seis cifras impresas (la diferencia es menor que <span class="math">10^{-15}</span>): <span class="math">a(5)=1{,}454991</span> y <span class="math">a(10)=2{,}718282</span>. La fuerza constante equivalente a 6 % es <span class="math">0{,}058269</span>, y <span class="math">a(5,10)=1{,}868246</span>, mayor que <span class="math">a(0,5)=1{,}454991</span>. En la figura, la curva de fuerza creciente queda por debajo de la de fuerza constante <span class="math">0{,}10</span> y las dos se juntan en <span class="math">t=10</span>.</p></div><div class="ml"><b>En la práctica</b><p><b>Dónde vive el interés continuo.</b> En finanzas cuantitativas, las tasas de las curvas de descuento se expresan casi siempre con capitalización continua, y el factor de descuento de un plazo <span class="math">T</span> es <span class="math">e^{-rT}</span>: el mismo <span class="math">\exp(-\int\delta)</span> de este capítulo, con <span class="math">\delta(t)</span> la <b>tasa instantánea</b> (se verá en <a href="https://aaramirez.github.io/finanzas-cuantitativas/temario.html" target="_blank" rel="noopener">Finanzas cuantitativas</a>). Los modelos de valoración de opciones también la usan. QuantLib trae <code>ql.InterestRate(0.06, ql.Actual365Fixed(), ql.Continuous, ql.Annual)</code>, y el método <code>equivalentRate</code> convierte una tasa de un tipo de capitalización a otro. Las hojas de cálculo no tienen una función propia de interés continuo; se escribe con <code>EXP(tasa*t)</code> y <code>LN(1+i)</code>. En Python, <code>np.exp</code>, <code>np.log</code> y <code>scipy.integrate.quad</code> hacen lo mismo cuando la fuerza es una función arbitraria. En la banca, el <b>core bancario</b> (<i>core banking</i>, el sistema central que lleva las cuentas) acredita un interés diario sobre el saldo, que equivale en la práctica a una capitalización casi continua. Las ecuaciones <span class="math">y'=ky</span> del crecimiento exponencial, de la desintegración radiactiva o de una población sin límites tienen la misma estructura que <span class="math">a'=\delta a</span>.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="mf04-ejr-1"><p class="enunciado-t"><b>Ejercicio 4.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Una cuenta tiene fuerza de interés constante <span class="math">\delta=0{,}05</span>. Halla <span class="math">a(10)</span> y la tasa efectiva anual equivalente.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">a(t)=e^{\delta t}</span> y <span class="math">i=e^\delta-1</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">a(10)=e^{0{,}5}=1{,}648721</span>. <span class="math">i=e^{0{,}05}-1=5{,}1271\,\%</span>.</p></details><div class="ejercicio" id="mf04-ejr-2"><p class="enunciado-t"><b>Ejercicio 4.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Un banco paga 8 % efectivo anual. ¿Cuál es su tasa nominal continua <span class="math">\delta</span> y a cuánto equivale con un 8 % nominal convertible mensual?</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\delta=\ln1{,}08</span>. La nominal mensual da <span class="math">(1+0{,}08/12)^{12}-1</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\delta=\ln1{,}08=7{,}6961\,\%</span>. Un 8 % nominal mensual da <span class="math">1{,}006667^{12}-1=8{,}3000\,\%</span> efectivo, que es más que el 8 % efectivo.</p></details><div class="ejercicio" id="mf04-ejr-3"><p class="enunciado-t"><b>Ejercicio 4.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">\delta(t)=\dfrac{0{,}06}{1+0{,}06t}</span> corresponde al interés simple al 6 %, y calcula a qué tasa efectiva anual equivale la fuerza media de los primeros 10 años.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\int\dfrac{0{,}06}{1+0{,}06s}ds=\ln(1+0{,}06s)</span>. La fuerza media es <span class="math">\ln a(10)/10</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\int_0^t\delta=\ln(1+0{,}06t)</span>, así que <span class="math">a(t)=1+0{,}06t</span>. En <span class="math">t=10</span>, <span class="math">a=1{,}6</span> y <span class="math">\bar\delta=\ln1{,}6/10=4{,}7000\,\%</span>; la efectiva anual equivalente es <span class="math">1{,}6^{1/10}-1=4{,}8122\,\%</span>. Es menor que 6 %: el simple rinde menos y menos.</p></details><div class="ejercicio" id="mf04-ejr-4"><p class="enunciado-t"><b>Ejercicio 4.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Halla la función de acumulación cuya fuerza de interés es <span class="math">\delta(t)=\dfrac{2t}{100+t^2}</span> y calcula en cuánto se convierten 1 000 dólares en 10 años.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\dfrac{2t}{100+t^2}=\dfrac d{dt}\ln(100+t^2)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\int_0^t\delta=\ln(100+t^2)-\ln100=\ln(1+t^2/100)</span>, así que <span class="math">a(t)=1+t^2/100</span>. Con <span class="math">t=10</span>, <span class="math">a=2</span> y 1 000 dólares se convierten en 2 000.</p></details><div class="ejercicio" id="mf04-ejr-5"><p class="enunciado-t"><b>Ejercicio 4.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con la fuerza de la cuenta de Emilia, ¿cuánto vale hoy una promesa de 20 000 dólares que vence dentro de 8 años?</p></div><details class="pista"><summary>Pista</summary><p>Calcula <span class="math">\int_0^8(0{,}05+0{,}01s)\,ds</span> y descuenta con <span class="math">\exp(-\cdot)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\int_0^8\delta=0{,}40+0{,}32=0{,}72</span>. <span class="math">VA=20\,000\,e^{-0{,}72}=9\,735{,}05</span> dólares.</p></details><div class="ejercicio" id="mf04-ejr-6"><p class="enunciado-t"><b>Ejercicio 4.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra con la desigualdad <span class="math">\ln(1+y)\le y</span> que <span class="math">\bigl(1+j/m\bigr)^m\le e^j</span> para todo <span class="math">j&gt;0</span> y <span class="math">m\ge1</span>.</p></div><details class="pista"><summary>Pista</summary><p>Toma logaritmos: <span class="math">m\ln(1+j/m)\le j</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Con <span class="math">y=j/m&gt;0</span>, <span class="math">\ln(1+j/m)\le j/m</span>, y multiplicando por <span class="math">m</span>, <span class="math">m\ln(1+j/m)\le j</span>. Aplicando la exponencial, <span class="math">(1+j/m)^m\le e^j</span>. (La desigualdad <span class="math">\ln(1+y)\le y</span> es la concavidad del logaritmo: la recta tangente en 1 queda arriba.)</p></details><div class="ejercicio" id="mf04-ejr-7"><p class="enunciado-t"><b>Ejercicio 4.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">\delta</span> derivable y no decreciente. Demuestra que lo que gana un capital en un plazo fijo <span class="math">h</span> crece con la fecha de inicio: <span class="math">s\mapsto a(s+h)/a(s)</span> es no decreciente. Interpreta con la cuenta de Emilia.</p></div><details class="pista"><summary>Pista</summary><p>Por el <a class="ref" href="#mf04-entre-fechas">Corolario 4.11</a>, <span class="math">a(s+h)/a(s)=\exp\int_s^{s+h}\delta</span>. Deriva el exponente respecto de <span class="math">s</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\dfrac d{ds}\int_s^{s+h}\delta(u)\,du=\delta(s+h)-\delta(s)\ge0</span> si <span class="math">\delta</span> es no decreciente, así que el exponente y su exponencial no decrecen en <span class="math">s</span>. Con la cuenta de Emilia, <span class="math">\delta(s+h)-\delta(s)=0{,}01h&gt;0</span>: invertir más tarde rinde más por el mismo plazo, como mostró el <a class="ref" href="#mf04-ej-fechas">Ejemplo 4.16</a> (14 549,91 contra 18 682,46).</p></details><div class="ejercicio" id="mf04-ejr-8"><p class="enunciado-t"><b>Ejercicio 4.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que si <span class="math">\delta</span> es continua y <span class="math">\delta(t)&gt;0</span> para todo <span class="math">t</span>, la función <span class="math">a</span> es estrictamente creciente, y que <span class="math">a(t)\ge1+\int_0^t\delta(s)\,ds</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">a'=\delta a&gt;0</span>. Para la desigualdad, usa <span class="math">e^x\ge1+x</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">a(t)&gt;0</span> y <span class="math">\delta&gt;0</span> dan <span class="math">a'(t)=\delta(t)a(t)&gt;0</span>: <span class="math">a</span> es estrictamente creciente. Con <span class="math">x=\int_0^t\delta</span>, la desigualdad <span class="math">e^x\ge1+x</span> (convexidad de la exponencial: la tangente en 0 queda por debajo) da <span class="math">a(t)=e^{x}\ge1+x</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Derivar y recuperar</h3></div><div class="code-copia"><pre><code>Dame cinco funciones de acumulación $a(t)$ (simple, compuesta, con exponentes cuadráticos, con raíces) y pídeme que halle la fuerza de interés $\delta(t)$ de cada una. Después dame cinco $\delta(t)$ y pídeme recuperar $a(t)$. Corrígeme cuando olvide que $\delta=\dfrac{d}{dt}\ln a$ o cuando integre mal el exponente, y comprueba cada resultado evaluando $a(0)=1$.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración</h3></div><div class="code-copia"><pre><code>Voy a pegar mi demostración de que $a(t)=\exp\int_0^t\delta(s)\,ds$. Dime qué hipótesis uso (derivabilidad de $a$, positividad, continuidad de $\delta$) y en qué paso, y si la dirección recíproca (dada $\delta$, construir $a$) está justificada. No me des el texto correcto: señala el primer salto sin justificar.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Capitalizar <span class="math">m</span> veces al año con una nominal <span class="math">j</span> da <span class="math">(1+j/m)^m</span>, una sucesión creciente que tiende a <span class="math">e^{j}</span>: la <b>capitalización continua</b> es el techo de todas las capitalizaciones. La tasa continua equivalente a una efectiva <span class="math">i</span> es <span class="math">\delta=\ln(1+i)</span>, y las nominales <span class="math">i^{(m)}</span> bajan hasta ella. Si la tasa puede cambiar con el tiempo, la <b>fuerza de interés</b> <span class="math">\delta(t)=a'(t)/a(t)=\frac d{dt}\ln a(t)</span> es la tasa en cada instante, y el teorema fundamental del cálculo la integra de vuelta: <span class="math">a(t)=\exp\int_0^t\delta</span>. Fuerza constante es exactamente interés compuesto; cualquier otra fuerza hace que el valor del dinero dependa de las fechas y no solo de su distancia. <b>Toda función de acumulación se describe por su fuerza de interés, y se recupera integrándola.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué pasa con <span class="math">(1+j/m)^m</span> cuando <span class="math">m</span> crece y a qué valor tiende?</summary><p>Crece siempre (estrictamente) y tiende a <span class="math">e^{j}</span>, que es su supremo.</p></details><details><summary>¿Cuál es la tasa continua equivalente a un 6 % efectivo anual?</summary><p><span class="math">\delta=\ln1{,}06=0{,}058269</span>, es decir, <span class="math">5{,}8269\,\%</span>.</p></details><details><summary>¿Qué relación hay entre <span class="math">i</span>, <span class="math">i^{(m)}</span> y <span class="math">\delta</span>?</summary><p><span class="math">i&gt;i^{(m)}&gt;\delta</span> para <span class="math">m&gt;1</span>, con <span class="math">i^{(m)}\to\delta</span> cuando <span class="math">m\to\infty</span>, y <span class="math">1+i=(1+i^{(m)}/m)^m=e^\delta</span>.</p></details><details><summary>¿Cuánto vale la fuerza de interés del interés simple?</summary><p><span class="math">\delta(t)=i/(1+it)</span>, que decrece con el tiempo.</p></details><details><summary>¿Qué enuncia el teorema central y qué hipótesis pide?</summary><p><span class="math">a(t)=\exp\int_0^t\delta(s)\,ds</span>, con <span class="math">a</span> derivable, positiva, <span class="math">a(0)=1</span> y <span class="math">\delta</span> continua.</p></details><details><summary>Con <span class="math">\delta(t)=0{,}05+0{,}01t</span>, ¿en cuánto se convierten 10 000 dólares en 5 años?</summary><p><span class="math">\int_0^5\delta=0{,}375</span> y <span class="math">10\,000\,e^{0{,}375}=14\,549{,}91</span>.</p></details><details><summary>¿Por qué con fuerza variable el mismo plazo rinde distinto según la fecha?</summary><p>Porque el valor entre <span class="math">s</span> y <span class="math">t</span> es <span class="math">\exp\int_s^t\delta</span>, que depende de las dos fechas; solo con <span class="math">\delta</span> constante depende de <span class="math">t-s</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo se relaciona el número <span class="math">e</span> con el interés compuesto en la historia, y quién planteó primero el problema de capitalizar cada instante?<small>Pista: busca «Jacob Bernoulli 1683 compound interest e».</small></li><li>¿Qué es la tasa corta (<i>short rate</i>) y qué modelos la describen con una ecuación diferencial estocástica?<small>Pista: busca «short rate model Vasicek CIR».</small></li><li>¿Qué es la tasa a plazo instantánea (<i>instantaneous forward rate</i>) y cómo se relaciona con una curva de factores de descuento?<small>Pista: busca «instantaneous forward rate discount factor derivative».</small></li><li>¿Por qué la valoración de opciones de Black–Scholes descuenta con <span class="math">e^{-rT}</span> y no con <span class="math">(1+r)^{-T}</span>?<small>Pista: busca «Black-Scholes continuously compounded risk-free rate».</small></li><li>¿Cómo se anualiza el rendimiento de un fondo del mercado de dinero (<i>money market fund</i>) que acredita intereses todos los días, y qué diferencia hay entre su rendimiento a 7 días y su rendimiento efectivo?<small>Pista: busca «money market fund 7-day yield vs effective yield compounded».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Compound_interest#Continuous_compounding" target="_blank" rel="noopener">Compound interest: continuous compounding <small>la sección del límite <span class="math">m\to\infty</span> y su fórmula, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/E_(mathematical_constant)" target="_blank" rel="noopener">e (mathematical constant) <small>el número <span class="math">e</span> y sus definiciones, una de ellas el límite de este capítulo, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Force_of_interest" target="_blank" rel="noopener">Force of interest <small>la fuerza de interés y su relación con las demás tasas, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/integrals/integrals.html" target="_blank" rel="noopener">sympy.integrals <small>integrales simbólicas con SymPy, en inglés</small></a><a class="vid" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html" target="_blank" rel="noopener">scipy.integrate.quad <small>integración numérica de una función de una variable, en inglés</small></a><a class="vid" href="https://quantlib-python-docs.readthedocs.io/en/latest/" target="_blank" rel="noopener">QuantLib-Python <small>documentación de QuantLib en Python, incluida la clase <code>InterestRate</code> que convierte entre capitalizaciones, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const fx=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const miles=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  const I=()=>+$('#f4b-i').value/100,Mm=()=>Math.max(1,Math.round(Math.pow(10,+$('#f4b-m').value)));
+  const val=(i,m)=>Math.exp(m*Math.log1p(i/m));
+  const dibujar=canvasWidget($('#f4b-cv'),w=>w<520?0.8:0.5,(ctx,w,h)=>{
+    const i=I(),m=Mm(),L=Math.exp(i);
+    let nl=0;  // frame rotula primero las 7 marcas del eje x y después las del eje y
+    const F=frame(ctx,w,h,{x0:0,x1:6,y0:(1+i)-(L-1-i)*0.35,y1:L+(L-1-i)*0.45+1e-6,sx:1,etiqueta:v=>(nl++<7)?['1','10','10²','10³','10⁴','10⁵','10⁶'][Math.round(v)]:fx(v,3)});
+    ctx.save();ctx.strokeStyle=tok('--warm');ctx.setLineDash([5,4]);ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(F.p.l,F.Y(L));ctx.lineTo(F.p.l+F.pw,F.Y(L));ctx.stroke();ctx.restore();
+    curve(ctx,F,x=>val(i,Math.pow(10,x)),tok('--accent'),2.6);
+    dot(ctx,F.X(Math.log10(m)),F.Y(val(i,m)),tok('--ink'),5.5);
+    ctx.font='600 12px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.textBaseline='top';
+    ctx.fillText('(1 + i/m)^m frente a m (escala log)',F.p.l+6,F.p.t+2);
+    ctx.fillStyle=tok('--warm');ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillText('e^i = '+fx(L,6),F.p.l+F.pw-4,F.Y(L)-3);
+  });
+  function leer(){
+    const i=I(),m=Mm(),v=val(i,m),L=Math.exp(i);
+    $('#f4b-i-o').textContent=fx(i*100,0)+' %';$('#f4b-m-o').textContent=miles(m);
+    const sv=v.toFixed(10),sl=L.toFixed(10);let k=0;while(k<sv.length&&sv[k]===sl[k])k++;
+    const dec=Math.max(0,k-2);
+    let h='<span class="big">m = '+miles(m)+', i = '+fx(i*100,0)+' %: (1 + i/m)^m =</span>';
+    h+='<span class="f4b-dig"><b>'+sv.slice(0,k).replace('.',',')+'</b><span>'+sv.slice(k).replace('.',',')+'</span></span>';
+    h+='<span>e^i = '+sl.replace('.',',')+' · coinciden '+dec+' decimales · diferencia '+(L-v).toExponential(3).replace('.',',').replace('e+','e')+'</span>';
+    h+='<span>Como tasa efectiva anual: '+fx((v-1)*100,4)+' % (el límite es '+fx((L-1)*100,4)+' %).</span>';
+    if(i===0.12&&m===12)h+='<span class="ok">Con i = 12 % y m = 12: 1,126825, el 12,6825 % efectivo del capítulo.</span>';
+    $('#f4b-out').innerHTML=h;dibujar();
+  }
+  $('#f4b-i').addEventListener('input',leer);$('#f4b-m').addEventListener('input',leer);
+  document.querySelectorAll('button[data-f4b]').forEach(b=>b.addEventListener('click',()=>{$('#f4b-m').value=Math.log10(+b.dataset.f4b);leer();}));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const fx=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const dl=t=>0.05+0.01*t,Ie=t=>0.05*t+0.005*t*t,A=t=>Math.exp(Ie(t));
+  const T=()=>+$('#f4c-t').value,Nn=()=>+$('#f4c-n').value,R=()=>$('#f4c-r').value;
+  const alt=(a,b)=>R()==='izq'?dl(a):(R()==='der'?dl(b):dl((a+b)/2));
+  const suma=(t,n)=>{let s=0;const dx=t/n;for(let k=0;k<n;k++)s+=alt(k*dx,(k+1)*dx)*dx;return s;};
+  const d1=canvasWidget($('#f4c-cv1'),w=>w<520?0.6:0.36,(ctx,w,h)=>{
+    const t=T(),n=Nn(),dx=t/n;
+    const F=frame(ctx,w,h,{x0:0,x1:10,y0:0,y1:0.16,sx:1,sy:0.04,etiqueta:v=>fx(v,Number.isInteger(v)?0:2)});
+    ctx.fillStyle=tok('--warm-soft');ctx.strokeStyle=tok('--warm');ctx.lineWidth=n>30?0.5:1.2;
+    for(let k=0;k<n;k++){const a=k*dx,b=a+dx,y=alt(a,b);ctx.fillRect(F.X(a),F.Y(y),F.X(b)-F.X(a),F.Y(0)-F.Y(y));ctx.strokeRect(F.X(a),F.Y(y),F.X(b)-F.X(a),F.Y(0)-F.Y(y));}
+    curve(ctx,F,dl,tok('--accent'),2.6);
+    ctx.save();ctx.strokeStyle=tok('--ink');ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(F.X(t),F.p.t);ctx.lineTo(F.X(t),F.p.t+F.ph);ctx.stroke();ctx.restore();
+    ctx.font='600 12px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('δ(t) y los rectángulos',F.p.l+6,F.p.t+2);
+  });
+  const d2=canvasWidget($('#f4c-cv2'),w=>w<520?0.6:0.36,(ctx,w,h)=>{
+    const t=T(),n=Nn();
+    const F=frame(ctx,w,h,{x0:0,x1:10,y0:1,y1:2.9,sx:1,sy:0.5,etiqueta:v=>fx(v,Number.isInteger(v)?0:1)});
+    curve(ctx,F,A,tok('--good'),2.6);
+    dot(ctx,F.X(t),F.Y(Math.exp(suma(t,n))),tok('--ink'),5.5);dot(ctx,F.X(t),F.Y(A(t)),tok('--good'),4);
+    ctx.font='600 12px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('a(t) = e^(0,05t + 0,005t²) y exp(suma)',F.p.l+6,F.p.t+2);
+  });
+  function leer(){
+    const t=T(),n=Nn();$('#f4c-t-o').textContent=t+' años';$('#f4c-n-o').textContent=n;
+    const S=suma(t,n),I=Ie(t),A_=A(t),E=Math.exp(S);
+    let h='<span class="big">∫ de 0 a '+t+' de δ = '+fx(I,6)+' · suma de '+n+' rectángulos = '+fx(S,6)+'</span>';
+    h+='<span>exp(suma) = '+fx(E,6)+' · a('+t+') exacta = '+fx(A_,6)+' · error '+fx(E-A_,6)+' ('+fx(Math.abs(E/A_-1)*100,4)+' %)</span>';
+    h+='<span>10 000 dólares valen en el año '+t+': '+fx(10000*A_,2).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' (exacto) o '+fx(10000*E,2).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' (con la suma).</span>';
+    if(t===5&&Math.abs(E-A_)<5e-7)h+='<span class="ok">a(5) = e^0,375 = 1,454991: la suma ya alcanzó la integral.</span>';
+    $('#f4c-out').innerHTML=h;d1();d2();
+  }
+  ['#f4c-t','#f4c-n'].forEach(q=>$(q).addEventListener('input',leer));$('#f4c-r').addEventListener('change',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const fx=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const miles=(v,d)=>{const s=Math.abs(v).toFixed(d),p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0?'−':'')+p.join(',');};
+  const N=10,YMAX=20;
+  const D=new Array(N+1).fill(0);   // δ en %, en t = 0..10
+  const PRE={cre:t=>5+t,con:()=>Math.log(1.06)*100,sim:t=>6/(1+0.06*t),esc:t=>t<5?4:(t===5?6:8),cero:()=>0};
+  function pon(k){const f=PRE[k];for(let t=0;t<=N;t++)D[t]=f(t);}
+  const delta=t=>{const k=Math.min(N-1,Math.max(0,Math.floor(t)));return (D[k]+(D[k+1]-D[k])*(t-k))/100;};
+  // integral exacta de la línea quebrada hasta t
+  function integ(t){let s=0;for(let k=0;k<N&&k<t;k++){const b=Math.min(t,k+1),a=k;s+=(delta(a)+delta(b))/2*(b-a);}return s;}
+  const A=t=>Math.exp(integ(t));
+  const c1=$('#f4a-cv1');
+  let F1=null;
+  const d1=canvasWidget(c1,w=>w<520?0.7:0.4,(ctx,w,h)=>{
+    F1=frame(ctx,w,h,{x0:0,x1:N,y0:0,y1:YMAX,sx:1,sy:5,etiqueta:v=>fx(v,0)});
+    ctx.strokeStyle=tok('--accent');ctx.lineWidth=2.6;ctx.beginPath();
+    for(let t=0;t<=N;t++){const x=F1.X(t),y=F1.Y(D[t]);t?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();
+    for(let t=0;t<=N;t++)dot(ctx,F1.X(t),F1.Y(D[t]),t===+$('#f4a-k').value?tok('--warm'):tok('--accent'),t===+$('#f4a-k').value?6:4);
+    ctx.font='600 12px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.textBaseline='top';
+    ctx.fillText('δ(t) en % (arrastra los puntos)',F1.p.l+6,F1.p.t+2);
+  });
+  const d2=canvasWidget($('#f4a-cv2'),w=>w<520?0.7:0.4,(ctx,w,h)=>{
+    const ymax=Math.max(1.5,Math.ceil(A(N)*10)/10+0.05);
+    const F=frame(ctx,w,h,{x0:0,x1:N,y0:1,y1:ymax,sx:1,etiqueta:v=>fx(v,Number.isInteger(v)?0:1)});
+    curve(ctx,F,A,tok('--good'),2.8);
+    [5,10].forEach(t=>dot(ctx,F.X(t),F.Y(A(t)),tok('--ink'),4.5));
+    ctx.font='600 12px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.textBaseline='top';
+    ctx.fillText('a(t) = exp ∫ δ',F.p.l+6,F.p.t+2);
+  });
+  function leer(){
+    const k=+$('#f4a-k').value;$('#f4a-k-o').textContent='año '+k;$('#f4a-v-o').textContent=fx(D[k],1)+' %';
+    if(document.activeElement!==$('#f4a-v'))$('#f4a-v').value=Math.max(0,Math.min(YMAX,D[k]));
+    const a5=A(5),a10=A(10);
+    let h='<span class="big">a(5) = '+fx(a5,6)+' · a(10) = '+fx(a10,6)+' · 10 000 dólares hoy valen '+miles(10000*a5,2)+' en 5 años y '+miles(10000*a10,2)+' en 10</span>';
+    h+='<span>∫ de 0 a 5 de δ = '+fx(integ(5),6)+' · ∫ de 0 a 10 de δ = '+fx(integ(10),6)+' (a(t) = e elevado a esa integral).</span>';
+    h+='<span>δ(0) = '+fx(D[0],2)+' % · δ(5) = '+fx(D[5],2)+' % · δ(10) = '+fx(D[10],2)+' %. Fuerza media de los 10 años: '+fx(integ(10)/10*100,3)+' %, equivale a un '+fx((Math.exp(integ(10)/10)-1)*100,4)+' % efectivo anual constante.</span>';
+    if(document.querySelector('#f4a-pre').value==='cre'&&Math.abs(D[5]-10)<1e-9&&Math.abs(D[0]-5)<1e-9&&Math.abs(D[10]-15)<1e-9&&Math.abs(D[3]-8)<1e-9)h+='<span class="ok">Es la fuerza del capítulo: a(5) = 1,454991 y a(10) = e = 2,718282.</span>';
+    $('#f4a-out').innerHTML=h;d1();d2();
+  }
+  $('#f4a-pre').addEventListener('change',()=>{pon($('#f4a-pre').value);leer();});
+  $('#f4a-k').addEventListener('input',()=>{leer();});
+  $('#f4a-v').addEventListener('input',()=>{D[+$('#f4a-k').value]=+$('#f4a-v').value;leer();});
+  let presionado=false,ult=null;
+  function poner(ev){
+    if(!F1)return;const r=c1.getBoundingClientRect();
+    const px=(ev.clientX-r.left)*(c1.clientWidth/r.width),py=(ev.clientY-r.top)*(c1.clientHeight/r.height);
+    const t=Math.round(Math.max(0,Math.min(N,F1.IX(px)))),v=Math.max(0,Math.min(YMAX,F1.IY(py)));
+    const vv=Math.round(v*10)/10;
+    if(ult!==null&&ult!==t){const a=Math.min(ult,t),b=Math.max(ult,t),va=D[ult];for(let q=a;q<=b;q++)D[q]=va+(vv-va)*((q-ult)/(t-ult));}
+    D[t]=vv;ult=t;$('#f4a-k').value=t;leer();
+  }
+  c1.addEventListener('pointerdown',ev=>{presionado=true;ult=null;c1.setPointerCapture(ev.pointerId);poner(ev);ev.preventDefault();});
+  c1.addEventListener('pointermove',ev=>{if(presionado)poner(ev);});
+  const fin=()=>{presionado=false;ult=null;};
+  c1.addEventListener('pointerup',fin);c1.addEventListener('pointercancel',fin);
+  pon('cre');leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const fx=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const B=()=>+$('#f4d-b').value,T=()=>+$('#f4d-t').value;
+  const d0=b=>0.10-5*b;
+  const ac=t=>Math.exp(0.1*t),av=(t,b)=>Math.exp(d0(b)*t+b*t*t/2);
+  const dibujar=canvasWidget($('#f4d-cv'),w=>w<520?0.8:0.5,(ctx,w,h)=>{
+    const b=B(),t=T();
+    const F=frame(ctx,w,h,{x0:0,x1:10,y0:1,y1:3,sx:1,sy:0.5,etiqueta:v=>fx(v,Number.isInteger(v)?0:1)});
+    curve(ctx,F,ac,tok('--good'),2.6);
+    curve(ctx,F,x=>av(x,b),tok('--accent'),2.6);
+    ctx.save();ctx.strokeStyle=tok('--muted');ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(F.X(t),F.p.t);ctx.lineTo(F.X(t),F.p.t+F.ph);ctx.stroke();ctx.restore();
+    dot(ctx,F.X(t),F.Y(ac(t)),tok('--good'),5);dot(ctx,F.X(t),F.Y(av(t,b)),tok('--accent'),5);
+    dot(ctx,F.X(10),F.Y(Math.E),tok('--ink'),5.5);
+    ctx.font='600 12px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillText('a(10) = e',F.X(10)-8,F.Y(Math.E)-6);
+    ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('a(t) frente a t (años)',F.p.l+6,F.p.t+2);
+  });
+  function leer(){
+    const b=B(),t=T();$('#f4d-b-o').textContent=fx(b,4);$('#f4d-t-o').textContent=fx(t,2)+' años';
+    const c=ac(t),v=av(t,b),dd=d0(b);
+    let h='<span class="big">δ₀ = '+fx(dd,4)+' y b = '+fx(b,4)+': δ(0) = '+fx(dd*100,2)+' %, δ(10) = '+fx((dd+10*b)*100,2)+' %</span>';
+    h+='<span>En t = '+fx(t,2)+': constante '+fx(c,6)+' · variable '+fx(v,6)+' · diferencia '+fx(c-v,6)+' ('+fx((c-v)*10000,2).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' dólares por cada 10 000).</span>';
+    h+='<span>En t = 10 las dos valen e = '+fx(Math.E,6)+': la integral de δ es 1 en las dos.</span>';
+    if(Math.abs(b-0.01)<1e-9&&Math.abs(t-5)<1e-9)h+='<span class="ok">Con δ(t) = 0,05 + 0,01 t: a(5) = 1,454991 frente a 1,648721 de la constante.</span>';
+    else if(b>1e-9)h+='<span>Fuerza creciente: va por debajo de la constante hasta el final.</span>';
+    else if(b<-1e-9)h+='<span class="warn">Fuerza decreciente: va por encima de la constante hasta el final.</span>';
+    else h+='<span>Con b = 0 la variable es la constante: las dos curvas coinciden.</span>';
+    $('#f4d-out').innerHTML=h;dibujar();
+  }
+  $('#f4d-b').addEventListener('input',leer);$('#f4d-t').addEventListener('input',leer);
+  leer();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amortización · Matemática financiera · Matemática financiera</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática del valor del dinero en el tiempo: interés y descuento simple, compuesto y continuo, la fuerza de interés, rentas ciertas constantes, fraccionadas, variables y continuas, amortización, bonos y empréstitos, duración e inmunización, títulos de capitalización y el cálculo de la tasa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="sistemas-de-amortizacion">
+<header class="topbar"><a class="brand" href="index.html">Matemática <b>financiera</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 09 DE 14</span><h1>Sistemas de amortización</h1><p class="lede">Un préstamo se paga con cuotas, y cada cuota hace dos cosas: paga el interés que la deuda generó y, con lo que sobra, reduce la deuda. El **sistema de amortización** es la regla que fija cuánto se paga en cada fecha. Este capítulo parte del saldo, el interés y la amortización de cada período, y construye los cuatro sistemas clásicos: la cuota nivelada o francesa, el capital constante o alemán, la cuota que crece en progresión aritmética y el fondo de amortización. Demuestra que el saldo se puede calcular mirando hacia adelante o hacia atrás con el mismo resultado, arma el cuadro de amortización y decide qué pasa con un abono extraordinario. Todo con la hipoteca de Emilia.</p><p class="descargas"><a href="09-sistemas-de-amortizacion.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>Hasta aquí el curso valoró flujos sueltos y rentas completas. Un préstamo es una renta vista desde el lado del que debe: el banco entrega hoy un capital y recibe una serie de cuotas. El <a href="06-rentas-ciertas.html">cap. 6</a> dio el valor actual de una renta constante y el <a href="08-rentas-variables.html">cap. 8</a>, el de las que crecen; este capítulo les pone una pregunta distinta: en cada cuota, ¿cuánto de lo que se paga es interés y cuánto reduce la deuda? De la respuesta depende cuánto se debe en cada fecha, y eso decide qué pasa si el deudor abona de más, vende la casa o cambia de banco.</p></div><div class="enunciado enunciado-observacion" id="mf09-emilia"><p class="enunciado-t"><b>Observación 9.1</b> <span class="nombre">(Las finanzas de Emilia)</span></p><p>Emilia Tobar, la diseñadora independiente que recorre el curso, quiere comprar un apartamento. Banco Ejemplo le presta <b>US$ 120 000</b> al <b>9 % nominal convertible mensualmente</b> (<i>nominal rate compounded monthly</i>) a <b>20 años</b>, en 240 cuotas mensuales, con el sistema francés y a partir del 1 de abril de 2027. La tasa mensual es <span class="math">j=0{,}09/12=0{,}0075</span>. Todo el capítulo mira esta hipoteca, y un préstamo pequeño de US$ 10 000 al 10 % en cinco años para ver el cuadro completo.</p></div></section>
+<section><h2>Saldo, interés y amortización en cada período</h2><div class="analogia"><b>Imagínalo así</b><p>Una deuda es una cubeta que se llena sola: cada período el nivel sube un poco, lo que cobra el prestamista por tener su dinero ocupado. La cuota es un balde que se saca. La primera parte del balde se va en tapar lo que la cubeta subió; solo lo que sobra baja el nivel. Si el balde es muy chico, el nivel no baja: la cubeta se llena más rápido de lo que se vacía.</p></div><div class="enunciado enunciado-definicion" id="mf09-def-saldo"><p class="enunciado-t"><b>Definición 9.2</b> <span class="nombre">(saldo, interés y amortización)</span></p><p>Un préstamo de <span class="math">S_0</span> se paga con cuotas <span class="math">c_1,\dots,c_n</span> al final de cada período, a la tasa efectiva <span class="math">i</span> por período. Se define, para <span class="math">k=1,\dots,n</span>:</p><ul><li>el <b>saldo</b> (<i>outstanding balance</i>) <span class="math">S_k</span>, lo que se debe justo después de pagar la cuota <span class="math">k</span>, con <span class="math">S_0</span> lo prestado;</li><li>el <b>interés</b> del período (<i>interest</i>) <span class="math">I_k=i\,S_{k-1}</span>, lo que genera el saldo vigente;</li><li>la <b>amortización de capital</b> (<i>principal repayment</i>) <span class="math">Q_k=c_k-I_k</span>, la parte de la cuota que reduce la deuda;</li></ul><p>y el saldo cumple la <b>recurrencia</b></p><div class="math-display" id="eq:mf09-recurrencia">S_k=S_{k-1}(1+i)-c_k=S_{k-1}-Q_k.\tag{9.1}</div></div><figure class="fig fig-esquema" id="09-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Anatomía de un período del préstamo. El saldo inicial S de k menos 1 crece con el interés I de k igual a i por S de k menos 1; se paga la cuota c de k; la parte de la cuota que cubre el interés no reduce la deuda y el resto, Q de k, sí. Con los números de Emilia en el primer mes: saldo 120 000, interés 900,00, cuota 1 079,67, amortización 179,67, saldo final 119 820,33.">
+<defs><marker id="p09d3-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="p09d3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="30.0" y="100.0" width="160.0" height="90.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="110.0" y="130.0" class="t t-s t-m" text-anchor="middle">Saldo inicial</text>
+<text x="110.0" y="156.0" class="t t-b" text-anchor="middle">S_{k−1}</text>
+<text x="110.0" y="178.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">120 000,00</text>
+<rect x="300.0" y="40.0" width="170.0" height="70.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="385.0" y="66.0" class="t t-s t-m" text-anchor="middle">Interés del período</text>
+<text x="385.0" y="88.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">I_k = i · S_{k−1}</text>
+<text x="385.0" y="104.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">900,00</text>
+<rect x="300.0" y="200.0" width="170.0" height="70.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="385.0" y="226.0" class="t t-s t-m" text-anchor="middle">Amortización de capital</text>
+<text x="385.0" y="248.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">Q_k = c_k − I_k</text>
+<text x="385.0" y="264.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">179,67</text>
+<rect x="570.0" y="100.0" width="160.0" height="90.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="650.0" y="130.0" class="t t-s t-m" text-anchor="middle">Saldo final</text>
+<text x="650.0" y="156.0" class="t t-b" text-anchor="middle">S_k = S_{k−1} − Q_k</text>
+<text x="650.0" y="178.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">119 820,33</text>
+<path d="M190.0 125.0 L296.0 80.0" class="ln" style="stroke:var(--warm);stroke-width:1.8;fill:none" marker-end="url(#p09d3-warm)"/>
+<path d="M190.0 165.0 L296.0 225.0" class="ln" style="stroke:var(--good);stroke-width:1.8;fill:none" marker-end="url(#p09d3-good)"/>
+<path d="M470.0 80.0 L566.0 125.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none;stroke-dasharray:4 3"/>
+<path d="M470.0 235.0 L566.0 165.0" class="ln" style="stroke:var(--good);stroke-width:1.8;fill:none" marker-end="url(#p09d3-good)"/>
+<text x="250.0" y="62.0" class="t t-s t-m" text-anchor="middle">el saldo devenga</text>
+<text x="262.0" y="268.0" class="t t-s t-m" text-anchor="middle">lo que baja la deuda</text>
+<rect x="300.0" y="130.0" width="170.0" height="40.0" rx="8" style="fill:var(--grid);stroke:var(--ink);stroke-width:1.4"/>
+<text x="385.0" y="155.0" class="t t-s t-b" text-anchor="middle">cuota c_k = 1 079,67</text>
+<text x="380.0" y="305.0" class="t t-s t-m" text-anchor="middle">La cuota se reparte: primero cubre el interés del período; lo que sobra baja la deuda</text>
+</svg></div><figcaption><b>Anatomía de un período.</b> El saldo <span class="math">S_{k-1}</span> genera el interés <span class="math">I_k=iS_{k-1}</span>, y la cuota <span class="math">c_k</span> se reparte: primero cubre el interés y lo que sobra, <span class="math">Q_k</span>, baja el saldo. Con los números de Emilia en el primer mes: saldo 120 000, interés 900,00, cuota 1 079,67, amortización 179,67, saldo final 119 820,33.</figcaption></figure><div class="prose"><p>Un préstamo está <b>totalmente amortizado</b> cuando <span class="math">S_n=0</span>. La condición no es una regla más: es la ecuación de valor del <a href="01-interes-simple.html">cap. 1</a> puesta en el momento del préstamo.</p></div><div class="enunciado enunciado-proposicion" id="mf09-prop-cierre"><p class="enunciado-t"><b>Proposición 9.3</b> <span class="nombre">(el préstamo se cierra cuando las cuotas valen lo prestado)</span></p><p>Con la recurrencia <a class="ref" href="#eq:mf09-recurrencia">(9.1)</a>, <span class="math">S_n=0</span> si y solo si</p><div class="math-display" id="eq:mf09-cierre">S_0=\sum_{k=1}^{n}c_k\,v^k,\qquad v=(1+i)^{-1},\tag{9.2}</div><p>y entonces <span class="math">\sum_{k=1}^nQ_k=S_0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf09-prop-cierre">Proposición 9.3</a></summary><p>Multiplica la recurrencia por <span class="math">v^k</span>: <span class="math">S_kv^k=S_{k-1}v^{k-1}-c_kv^k</span>. Sumando de <span class="math">k=1</span> a <span class="math">n</span> se cancelan los términos del medio, y queda <span class="math">S_nv^n=S_0-\sum_{k=1}^nc_kv^k</span>. Entonces <span class="math">S_n=0</span> equivale a <a class="ref" href="#eq:mf09-cierre">(9.2)</a>. Para la segunda afirmación, <span class="math">S_n=S_0-\sum Q_k</span> por la segunda forma de la recurrencia, así que <span class="math">S_n=0</span> equivale a <span class="math">\sum Q_k=S_0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Hay una consecuencia útil: <b>cualquier</b> lista de cuotas cuyo valor actual sea <span class="math">S_0</span> amortiza el préstamo. Los sistemas de este capítulo son cuatro formas de elegir esa lista.</p></div><figure class="fig fig-esquema" id="09-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Escalera de saldos del préstamo de 10 000 dólares al 10 % en 5 años con cuota nivelada. El saldo baja de 10 000 a 8 362,03; 6 560,25; 4 578,30; 2 398,16 y 0. Cada escalón es la amortización de capital de la cuota: 1 637,97; 1 801,77; 1 981,95; 2 180,14 y 2 398,16, que crece cada año.">
+<defs><marker id="p09d1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<path d="M80.0 290.0 L720.0 290.0" class="ln" style="stroke:var(--muted);stroke-width:0.6;fill:none;stroke-dasharray:2 4"/>
+<path d="M80.0 227.5 L720.0 227.5" class="ln" style="stroke:var(--muted);stroke-width:0.6;fill:none;stroke-dasharray:2 4"/>
+<path d="M80.0 165.0 L720.0 165.0" class="ln" style="stroke:var(--muted);stroke-width:0.6;fill:none;stroke-dasharray:2 4"/>
+<path d="M80.0 102.5 L720.0 102.5" class="ln" style="stroke:var(--muted);stroke-width:0.6;fill:none;stroke-dasharray:2 4"/>
+<path d="M80.0 40.0 L720.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:0.6;fill:none;stroke-dasharray:2 4"/>
+<path d="M80.0 290.0 L720.0 290.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M80.0 290.0 L80.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M80.0 290.0 L80.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="80.0" y="307.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M208.0 290.0 L208.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="208.0" y="307.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M336.0 290.0 L336.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="336.0" y="307.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M464.0 290.0 L464.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="464.0" y="307.0" class="t t-s t-m" text-anchor="middle">3</text>
+<path d="M592.0 290.0 L592.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="592.0" y="307.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M720.0 290.0 L720.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="720.0" y="307.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M76.0 290.0 L80.0 290.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="294.0" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M76.0 227.5 L80.0 227.5" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="231.5" class="t t-s t-m" text-anchor="end">2 500</text>
+<path d="M76.0 165.0 L80.0 165.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="169.0" class="t t-s t-m" text-anchor="end">5 000</text>
+<path d="M76.0 102.5 L80.0 102.5" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="106.5" class="t t-s t-m" text-anchor="end">7 500</text>
+<path d="M76.0 40.0 L80.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="44.0" class="t t-s t-m" text-anchor="end">10 000</text>
+<text x="720.0" y="324.0" class="t t-s t-m" text-anchor="end">año k</text>
+<text x="80.0" y="22.0" class="t t-s t-m" text-anchor="start">saldo S_k (US$)</text>
+<path d="M80.0 40.0 L208.0 40.0" class="ln" style="stroke:var(--accent);stroke-width:2.4;fill:none"/>
+<path d="M208.0 40.0 L208.0 80.9" class="ln" style="stroke:var(--warm);stroke-width:2.4;fill:none" marker-end="url(#p09d1-warm)"/>
+<rect x="82.0" y="40.0" width="124.00" height="0.00" style="fill:var(--accent);stroke:none"/>
+<text x="216.0" y="64.5" class="t t-s" text-anchor="start" style="fill:var(--warm)">Q₁ = 1 637,97</text>
+<circle cx="208.0" cy="80.9" r="4.5" style="fill:var(--ink);stroke:var(--ink);stroke-width:2"/>
+<text x="200.0" y="96.9" class="t t-s t-b" text-anchor="end">8 362,03</text>
+<path d="M208.0 80.9 L336.0 80.9" class="ln" style="stroke:var(--accent);stroke-width:2.4;fill:none"/>
+<path d="M336.0 80.9 L336.0 126.0" class="ln" style="stroke:var(--warm);stroke-width:2.4;fill:none" marker-end="url(#p09d1-warm)"/>
+<rect x="210.0" y="80.9" width="124.00" height="0.00" style="fill:var(--accent);stroke:none"/>
+<text x="344.0" y="107.5" class="t t-s" text-anchor="start" style="fill:var(--warm)">Q₂ = 1 801,77</text>
+<circle cx="336.0" cy="126.0" r="4.5" style="fill:var(--ink);stroke:var(--ink);stroke-width:2"/>
+<text x="328.0" y="142.0" class="t t-s t-b" text-anchor="end">6 560,25</text>
+<path d="M336.0 126.0 L464.0 126.0" class="ln" style="stroke:var(--accent);stroke-width:2.4;fill:none"/>
+<path d="M464.0 126.0 L464.0 175.5" class="ln" style="stroke:var(--warm);stroke-width:2.4;fill:none" marker-end="url(#p09d1-warm)"/>
+<rect x="338.0" y="126.0" width="124.00" height="0.00" style="fill:var(--accent);stroke:none"/>
+<text x="472.0" y="154.8" class="t t-s" text-anchor="start" style="fill:var(--warm)">Q₃ = 1 981,95</text>
+<circle cx="464.0" cy="175.5" r="4.5" style="fill:var(--ink);stroke:var(--ink);stroke-width:2"/>
+<text x="456.0" y="191.5" class="t t-s t-b" text-anchor="end">4 578,30</text>
+<path d="M464.0 175.5 L592.0 175.5" class="ln" style="stroke:var(--accent);stroke-width:2.4;fill:none"/>
+<path d="M592.0 175.5 L592.0 230.0" class="ln" style="stroke:var(--warm);stroke-width:2.4;fill:none" marker-end="url(#p09d1-warm)"/>
+<rect x="466.0" y="175.5" width="124.00" height="0.00" style="fill:var(--accent);stroke:none"/>
+<text x="600.0" y="206.8" class="t t-s" text-anchor="start" style="fill:var(--warm)">Q₄ = 2 180,14</text>
+<circle cx="592.0" cy="230.0" r="4.5" style="fill:var(--ink);stroke:var(--ink);stroke-width:2"/>
+<text x="584.0" y="246.0" class="t t-s t-b" text-anchor="end">2 398,16</text>
+<path d="M592.0 230.0 L720.0 230.0" class="ln" style="stroke:var(--accent);stroke-width:2.4;fill:none"/>
+<path d="M720.0 230.0 L720.0 290.0" class="ln" style="stroke:var(--warm);stroke-width:2.4;fill:none" marker-end="url(#p09d1-warm)"/>
+<rect x="594.0" y="230.0" width="124.00" height="0.00" style="fill:var(--accent);stroke:none"/>
+<text x="712.0" y="264.0" class="t t-s" text-anchor="end" style="fill:var(--warm)">Q₅ = 2 398,16</text>
+<circle cx="720.0" cy="290.0" r="4.5" style="fill:var(--ink);stroke:var(--ink);stroke-width:2"/>
+<text x="712.0" y="306.0" class="t t-s t-b" text-anchor="end">0,00</text>
+<circle cx="80.0" cy="40.0" r="4.5" style="fill:var(--ink);stroke:var(--ink);stroke-width:2"/>
+<text x="90.0" y="56.0" class="t t-s t-b" text-anchor="start">S₀ = 10 000</text>
+<text x="380.0" y="340.0" class="t t-s t-m" text-anchor="middle">Cada escalón es la amortización Q_k de la cuota; el saldo S_k es lo que se debe después de pagarla</text>
+</svg></div><figcaption><b>La escalera de saldos.</b> El préstamo pequeño de US$ 10 000 al 10 % en cinco años con cuota nivelada. El saldo baja en cada fecha un escalón igual a la amortización <span class="math">Q_k</span> de la cuota: 1 637,97; 1 801,77; 1 981,95; 2 180,14 y 2 398,16. Los escalones crecen: se amortiza cada año más capital que el anterior.</figcaption></figure></section>
+<section><h2>Cuota financiera nivelada (sistema francés)</h2><div class="prose"><p>El sistema <b>francés</b> (<i>level-payment</i> o <i>annuity loan</i>, también «cuota nivelada») fija todas las cuotas iguales. Es el de las hipotecas, los créditos de consumo y la mayoría de los simuladores de la banca en línea. Por <a class="ref" href="#eq:mf09-cierre">(9.2)</a> y el <a href="06-rentas-ciertas.html">cap. 6</a>,</p><div class="math-display" id="eq:mf09-cuota">c=\frac{S_0}{a_{\overline{n}|}},\qquad a_{\overline{n}|}=\frac{1-v^n}{i}.\tag{9.3}</div></div><div class="enunciado enunciado-ejemplo" id="mf09-ej-cuota"><p class="enunciado-t"><b>Ejemplo 9.4</b> <span class="nombre">(la cuota de la hipoteca)</span></p><p>Con <span class="math">j=0{,}0075</span> y <span class="math">n=240</span>: <span class="math">a_{\overline{240}|}=(1-1{,}0075^{-240})/0{,}0075=111{,}144954</span>, y la cuota es <span class="math">c=120\,000/111{,}144954=1\,079{,}67</span>. En 240 cuotas Emilia paga <span class="math">240\cdot1\,079{,}67=259\,121{,}08</span>, de los cuales <span class="math">139\,121{,}08</span> son intereses: el banco cobra, en intereses, un 116 % de lo prestado.</p></div><div class="prose"><p>La forma de las cuotas es lo interesante. El interés es <span class="math">I_1=0{,}0075\cdot120\,000=900{,}00</span> y la amortización es <span class="math">Q_1=1\,079{,}67-900{,}00=179{,}67</span>: de la primera cuota, solo el 16,6 % baja la deuda. Y cada amortización siguiente es un 0,75 % mayor que la anterior.</p></div><div class="enunciado enunciado-teorema" id="mf09-teo-frances"><p class="enunciado-t"><b>Teorema 9.5</b> <span class="nombre">(el cuadro del sistema francés)</span></p><p>Con cuota constante <span class="math">c=S_0/a_{\overline{n}|}</span> se cumple, para <span class="math">k=1,\dots,n</span>:</p><p>(a) <span class="math">Q_1=c\,v^n</span> y <span class="math">Q_{k+1}=Q_k(1+i)</span>, es decir, <span class="math">Q_k=c\,v^{\,n-k+1}</span>.</p><p>(b) <span class="math">I_k=c\,(1-v^{\,n-k+1})</span>.</p><p>(c) <span class="math">S_k=c\,a_{\overline{n-k}|}</span>.</p><p>(d) Los intereses totales son <span class="math">nc-S_0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf09-teo-frances">Teorema 9.5</a></summary><p>(a) <span class="math">Q_1=c-iS_0=c-ic\,a_{\overline{n}|}=c-c(1-v^n)=c\,v^n</span>, porque <span class="math">i\,a_{\overline{n}|}=1-v^n</span>. Para el paso, <span class="math">I_{k+1}=iS_k=i(S_{k-1}-Q_k)=I_k-iQ_k</span>, y como la cuota es constante, <span class="math">Q_{k+1}=c-I_{k+1}=c-I_k+iQ_k=Q_k+iQ_k</span>. Por inducción, <span class="math">Q_k=Q_1(1+i)^{k-1}=c\,v^n(1+i)^{k-1}=c\,v^{n-k+1}</span>.</p><p>(b) <span class="math">I_k=c-Q_k=c(1-v^{n-k+1})</span>.</p><p>(c) Las amortizaciones hasta <span class="math">k</span> son una suma geométrica: <span class="math">\sum_{m=1}^kQ_m=c\,v^n\sum_{m=1}^k(1+i)^{m-1}=c\,v^n\,s_{\overline{k}|}</span>. Entonces <span class="math">S_k=S_0-c\,v^ns_{\overline{k}|}</span>. Como <span class="math">v^n s_{\overline{k}|}=v^n\frac{(1+i)^k-1}{i}=\frac{v^{n-k}-v^n}{i}</span> y <span class="math">S_0=c\,\frac{1-v^n}{i}</span>, resulta <span class="math">S_k=c\,\frac{1-v^{n-k}}{i}=c\,a_{\overline{n-k}|}</span>.</p><p>(d) Suma de <span class="math">I_k=c-Q_k</span> sobre <span class="math">k</span>, con <span class="math">\sum Q_k=S_0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="mf09-ej-60"><p class="enunciado-t"><b>Ejemplo 9.6</b> <span class="nombre">(la cuota 60 de la hipoteca)</span></p><p>Con el teorema: <span class="math">Q_{60}=1\,079{,}67\cdot1{,}0075^{-181}=279{,}21</span> e <span class="math">I_{60}=1\,079{,}67-279{,}21=800{,}46</span>. El saldo tras 60 cuotas, cinco años, es <span class="math">S_{60}=c\,a_{\overline{180}|}=1\,079{,}67\cdot98{,}593409=106\,448{,}46</span>: Emilia ha pagado <span class="math">64\,780{,}27</span> y apenas ha reducido la deuda en <span class="math">13\,551{,}54</span>, el 11,3 %. En la mitad del plazo, <span class="math">S_{120}=c\,a_{\overline{120}|}=85\,231{,}07</span>.</p></div><figure class="fig fig-esquema" id="09-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Reparto de cada cuota de la hipoteca de Emilia entre interés y amortización de capital durante 240 meses. La cuota es constante, 1 079,67. Al principio el interés es 900,00 y el capital 179,67; el interés baja y el capital sube hasta que la última cuota es casi todo capital. Se cruzan alrededor de la cuota 140.">
+<path d="M80.0 290.0 L720.0 290.0" class="ln" style="stroke:var(--muted);stroke-width:0.6;fill:none;stroke-dasharray:2 4"/>
+<path d="M80.0 227.5 L720.0 227.5" class="ln" style="stroke:var(--muted);stroke-width:0.6;fill:none;stroke-dasharray:2 4"/>
+<path d="M80.0 165.0 L720.0 165.0" class="ln" style="stroke:var(--muted);stroke-width:0.6;fill:none;stroke-dasharray:2 4"/>
+<path d="M80.0 102.5 L720.0 102.5" class="ln" style="stroke:var(--muted);stroke-width:0.6;fill:none;stroke-dasharray:2 4"/>
+<path d="M80.0 40.0 L720.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:0.6;fill:none;stroke-dasharray:2 4"/>
+<path d="M80.0 290.0 L720.0 290.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M80.0 290.0 L80.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M80.0 290.0 L80.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="80.0" y="307.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M238.0 290.0 L238.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="238.0" y="307.0" class="t t-s t-m" text-anchor="middle">60</text>
+<path d="M398.7 290.0 L398.7 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="398.7" y="307.0" class="t t-s t-m" text-anchor="middle">120</text>
+<path d="M559.3 290.0 L559.3 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="559.3" y="307.0" class="t t-s t-m" text-anchor="middle">180</text>
+<path d="M720.0 290.0 L720.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="720.0" y="307.0" class="t t-s t-m" text-anchor="middle">240</text>
+<path d="M76.0 290.0 L80.0 290.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="294.0" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M76.0 227.5 L80.0 227.5" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="231.5" class="t t-s t-m" text-anchor="end">275</text>
+<path d="M76.0 165.0 L80.0 165.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="169.0" class="t t-s t-m" text-anchor="end">550</text>
+<path d="M76.0 102.5 L80.0 102.5" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="106.5" class="t t-s t-m" text-anchor="end">825</text>
+<path d="M76.0 40.0 L80.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="44.0" class="t t-s t-m" text-anchor="end">1 100</text>
+<text x="720.0" y="324.0" class="t t-s t-m" text-anchor="end">cuota k</text>
+<text x="80.0" y="32.0" class="t t-s t-m" text-anchor="start">US$ por cuota</text>
+<path d="M80.0 290.0 L80.0 249.2 L82.7 248.9 L85.4 248.6 L88.0 248.2 L90.7 247.9 L93.4 247.6 L96.1 247.3 L98.7 247.0 L101.4 246.7 L104.1 246.3 L106.8 246.0 L109.5 245.7 L112.1 245.3 L114.8 245.0 L117.5 244.7 L120.2 244.3 L122.8 244.0 L125.5 243.6 L128.2 243.3 L130.9 242.9 L133.6 242.6 L136.2 242.2 L138.9 241.9 L141.6 241.5 L144.3 241.1 L146.9 240.8 L149.6 240.4 L152.3 240.0 L155.0 239.7 L157.7 239.3 L160.3 238.9 L163.0 238.5 L165.7 238.1 L168.4 237.7 L171.0 237.4 L173.7 237.0 L176.4 236.6 L179.1 236.2 L181.8 235.8 L184.4 235.4 L187.1 234.9 L189.8 234.5 L192.5 234.1 L195.1 233.7 L197.8 233.3 L200.5 232.8 L203.2 232.4 L205.9 232.0 L208.5 231.5 L211.2 231.1 L213.9 230.7 L216.6 230.2 L219.2 229.8 L221.9 229.3 L224.6 228.9 L227.3 228.4 L230.0 227.9 L232.6 227.5 L235.3 227.0 L238.0 226.5 L240.7 226.1 L243.3 225.6 L246.0 225.1 L248.7 224.6 L251.4 224.1 L254.1 223.6 L256.7 223.1 L259.4 222.6 L262.1 222.1 L264.8 221.6 L267.4 221.1 L270.1 220.6 L272.8 220.1 L275.5 219.5 L278.2 219.0 L280.8 218.5 L283.5 217.9 L286.2 217.4 L288.9 216.9 L291.5 216.3 L294.2 215.8 L296.9 215.2 L299.6 214.6 L302.3 214.1 L304.9 213.5 L307.6 212.9 L310.3 212.4 L313.0 211.8 L315.6 211.2 L318.3 210.6 L321.0 210.0 L323.7 209.4 L326.4 208.8 L329.0 208.2 L331.7 207.6 L334.4 207.0 L337.1 206.3 L339.7 205.7 L342.4 205.1 L345.1 204.4 L347.8 203.8 L350.5 203.1 L353.1 202.5 L355.8 201.8 L358.5 201.2 L361.2 200.5 L363.8 199.8 L366.5 199.2 L369.2 198.5 L371.9 197.8 L374.6 197.1 L377.2 196.4 L379.9 195.7 L382.6 195.0 L385.3 194.3 L387.9 193.6 L390.6 192.8 L393.3 192.1 L396.0 191.4 L398.7 190.6 L401.3 189.9 L404.0 189.1 L406.7 188.4 L409.4 187.6 L412.1 186.9 L414.7 186.1 L417.4 185.3 L420.1 184.5 L422.8 183.7 L425.4 182.9 L428.1 182.1 L430.8 181.3 L433.5 180.5 L436.2 179.7 L438.8 178.9 L441.5 178.0 L444.2 177.2 L446.9 176.3 L449.5 175.5 L452.2 174.6 L454.9 173.8 L457.6 172.9 L460.3 172.0 L462.9 171.1 L465.6 170.2 L468.3 169.3 L471.0 168.4 L473.6 167.5 L476.3 166.6 L479.0 165.7 L481.7 164.7 L484.4 163.8 L487.0 162.9 L489.7 161.9 L492.4 160.9 L495.1 160.0 L497.7 159.0 L500.4 158.0 L503.1 157.0 L505.8 156.0 L508.5 155.0 L511.1 154.0 L513.8 153.0 L516.5 152.0 L519.2 150.9 L521.8 149.9 L524.5 148.8 L527.2 147.8 L529.9 146.7 L532.6 145.6 L535.2 144.6 L537.9 143.5 L540.6 142.4 L543.3 141.3 L545.9 140.1 L548.6 139.0 L551.3 137.9 L554.0 136.8 L556.7 135.6 L559.3 134.4 L562.0 133.3 L564.7 132.1 L567.4 130.9 L570.0 129.7 L572.7 128.5 L575.4 127.3 L578.1 126.1 L580.8 124.9 L583.4 123.6 L586.1 122.4 L588.8 121.1 L591.5 119.9 L594.1 118.6 L596.8 117.3 L599.5 116.0 L602.2 114.7 L604.9 113.4 L607.5 112.0 L610.2 110.7 L612.9 109.4 L615.6 108.0 L618.2 106.6 L620.9 105.3 L623.6 103.9 L626.3 102.5 L629.0 101.1 L631.6 99.7 L634.3 98.2 L637.0 96.8 L639.7 95.4 L642.3 93.9 L645.0 92.4 L647.7 90.9 L650.4 89.5 L653.1 87.9 L655.7 86.4 L658.4 84.9 L661.1 83.4 L663.8 81.8 L666.4 80.3 L669.1 78.7 L671.8 77.1 L674.5 75.5 L677.2 73.9 L679.8 72.3 L682.5 70.6 L685.2 69.0 L687.9 67.3 L690.5 65.7 L693.2 64.0 L695.9 62.3 L698.6 60.6 L701.3 58.9 L703.9 57.1 L706.6 55.4 L709.3 53.6 L712.0 51.8 L714.6 50.1 L717.3 48.3 L720.0 46.4 L720.0 290.0z" style="fill:var(--accent);opacity:0.45;stroke:none"/>
+<path d="M80.0 249.2 L82.7 248.9 L85.4 248.6 L88.0 248.2 L90.7 247.9 L93.4 247.6 L96.1 247.3 L98.7 247.0 L101.4 246.7 L104.1 246.3 L106.8 246.0 L109.5 245.7 L112.1 245.3 L114.8 245.0 L117.5 244.7 L120.2 244.3 L122.8 244.0 L125.5 243.6 L128.2 243.3 L130.9 242.9 L133.6 242.6 L136.2 242.2 L138.9 241.9 L141.6 241.5 L144.3 241.1 L146.9 240.8 L149.6 240.4 L152.3 240.0 L155.0 239.7 L157.7 239.3 L160.3 238.9 L163.0 238.5 L165.7 238.1 L168.4 237.7 L171.0 237.4 L173.7 237.0 L176.4 236.6 L179.1 236.2 L181.8 235.8 L184.4 235.4 L187.1 234.9 L189.8 234.5 L192.5 234.1 L195.1 233.7 L197.8 233.3 L200.5 232.8 L203.2 232.4 L205.9 232.0 L208.5 231.5 L211.2 231.1 L213.9 230.7 L216.6 230.2 L219.2 229.8 L221.9 229.3 L224.6 228.9 L227.3 228.4 L230.0 227.9 L232.6 227.5 L235.3 227.0 L238.0 226.5 L240.7 226.1 L243.3 225.6 L246.0 225.1 L248.7 224.6 L251.4 224.1 L254.1 223.6 L256.7 223.1 L259.4 222.6 L262.1 222.1 L264.8 221.6 L267.4 221.1 L270.1 220.6 L272.8 220.1 L275.5 219.5 L278.2 219.0 L280.8 218.5 L283.5 217.9 L286.2 217.4 L288.9 216.9 L291.5 216.3 L294.2 215.8 L296.9 215.2 L299.6 214.6 L302.3 214.1 L304.9 213.5 L307.6 212.9 L310.3 212.4 L313.0 211.8 L315.6 211.2 L318.3 210.6 L321.0 210.0 L323.7 209.4 L326.4 208.8 L329.0 208.2 L331.7 207.6 L334.4 207.0 L337.1 206.3 L339.7 205.7 L342.4 205.1 L345.1 204.4 L347.8 203.8 L350.5 203.1 L353.1 202.5 L355.8 201.8 L358.5 201.2 L361.2 200.5 L363.8 199.8 L366.5 199.2 L369.2 198.5 L371.9 197.8 L374.6 197.1 L377.2 196.4 L379.9 195.7 L382.6 195.0 L385.3 194.3 L387.9 193.6 L390.6 192.8 L393.3 192.1 L396.0 191.4 L398.7 190.6 L401.3 189.9 L404.0 189.1 L406.7 188.4 L409.4 187.6 L412.1 186.9 L414.7 186.1 L417.4 185.3 L420.1 184.5 L422.8 183.7 L425.4 182.9 L428.1 182.1 L430.8 181.3 L433.5 180.5 L436.2 179.7 L438.8 178.9 L441.5 178.0 L444.2 177.2 L446.9 176.3 L449.5 175.5 L452.2 174.6 L454.9 173.8 L457.6 172.9 L460.3 172.0 L462.9 171.1 L465.6 170.2 L468.3 169.3 L471.0 168.4 L473.6 167.5 L476.3 166.6 L479.0 165.7 L481.7 164.7 L484.4 163.8 L487.0 162.9 L489.7 161.9 L492.4 160.9 L495.1 160.0 L497.7 159.0 L500.4 158.0 L503.1 157.0 L505.8 156.0 L508.5 155.0 L511.1 154.0 L513.8 153.0 L516.5 152.0 L519.2 150.9 L521.8 149.9 L524.5 148.8 L527.2 147.8 L529.9 146.7 L532.6 145.6 L535.2 144.6 L537.9 143.5 L540.6 142.4 L543.3 141.3 L545.9 140.1 L548.6 139.0 L551.3 137.9 L554.0 136.8 L556.7 135.6 L559.3 134.4 L562.0 133.3 L564.7 132.1 L567.4 130.9 L570.0 129.7 L572.7 128.5 L575.4 127.3 L578.1 126.1 L580.8 124.9 L583.4 123.6 L586.1 122.4 L588.8 121.1 L591.5 119.9 L594.1 118.6 L596.8 117.3 L599.5 116.0 L602.2 114.7 L604.9 113.4 L607.5 112.0 L610.2 110.7 L612.9 109.4 L615.6 108.0 L618.2 106.6 L620.9 105.3 L623.6 103.9 L626.3 102.5 L629.0 101.1 L631.6 99.7 L634.3 98.2 L637.0 96.8 L639.7 95.4 L642.3 93.9 L645.0 92.4 L647.7 90.9 L650.4 89.5 L653.1 87.9 L655.7 86.4 L658.4 84.9 L661.1 83.4 L663.8 81.8 L666.4 80.3 L669.1 78.7 L671.8 77.1 L674.5 75.5 L677.2 73.9 L679.8 72.3 L682.5 70.6 L685.2 69.0 L687.9 67.3 L690.5 65.7 L693.2 64.0 L695.9 62.3 L698.6 60.6 L701.3 58.9 L703.9 57.1 L706.6 55.4 L709.3 53.6 L712.0 51.8 L714.6 50.1 L717.3 48.3 L720.0 46.4 L720.0 44.6 L717.3 44.6 L714.6 44.6 L712.0 44.6 L709.3 44.6 L706.6 44.6 L703.9 44.6 L701.3 44.6 L698.6 44.6 L695.9 44.6 L693.2 44.6 L690.5 44.6 L687.9 44.6 L685.2 44.6 L682.5 44.6 L679.8 44.6 L677.2 44.6 L674.5 44.6 L671.8 44.6 L669.1 44.6 L666.4 44.6 L663.8 44.6 L661.1 44.6 L658.4 44.6 L655.7 44.6 L653.1 44.6 L650.4 44.6 L647.7 44.6 L645.0 44.6 L642.3 44.6 L639.7 44.6 L637.0 44.6 L634.3 44.6 L631.6 44.6 L629.0 44.6 L626.3 44.6 L623.6 44.6 L620.9 44.6 L618.2 44.6 L615.6 44.6 L612.9 44.6 L610.2 44.6 L607.5 44.6 L604.9 44.6 L602.2 44.6 L599.5 44.6 L596.8 44.6 L594.1 44.6 L591.5 44.6 L588.8 44.6 L586.1 44.6 L583.4 44.6 L580.8 44.6 L578.1 44.6 L575.4 44.6 L572.7 44.6 L570.0 44.6 L567.4 44.6 L564.7 44.6 L562.0 44.6 L559.3 44.6 L556.7 44.6 L554.0 44.6 L551.3 44.6 L548.6 44.6 L545.9 44.6 L543.3 44.6 L540.6 44.6 L537.9 44.6 L535.2 44.6 L532.6 44.6 L529.9 44.6 L527.2 44.6 L524.5 44.6 L521.8 44.6 L519.2 44.6 L516.5 44.6 L513.8 44.6 L511.1 44.6 L508.5 44.6 L505.8 44.6 L503.1 44.6 L500.4 44.6 L497.7 44.6 L495.1 44.6 L492.4 44.6 L489.7 44.6 L487.0 44.6 L484.4 44.6 L481.7 44.6 L479.0 44.6 L476.3 44.6 L473.6 44.6 L471.0 44.6 L468.3 44.6 L465.6 44.6 L462.9 44.6 L460.3 44.6 L457.6 44.6 L454.9 44.6 L452.2 44.6 L449.5 44.6 L446.9 44.6 L444.2 44.6 L441.5 44.6 L438.8 44.6 L436.2 44.6 L433.5 44.6 L430.8 44.6 L428.1 44.6 L425.4 44.6 L422.8 44.6 L420.1 44.6 L417.4 44.6 L414.7 44.6 L412.1 44.6 L409.4 44.6 L406.7 44.6 L404.0 44.6 L401.3 44.6 L398.7 44.6 L396.0 44.6 L393.3 44.6 L390.6 44.6 L387.9 44.6 L385.3 44.6 L382.6 44.6 L379.9 44.6 L377.2 44.6 L374.6 44.6 L371.9 44.6 L369.2 44.6 L366.5 44.6 L363.8 44.6 L361.2 44.6 L358.5 44.6 L355.8 44.6 L353.1 44.6 L350.5 44.6 L347.8 44.6 L345.1 44.6 L342.4 44.6 L339.7 44.6 L337.1 44.6 L334.4 44.6 L331.7 44.6 L329.0 44.6 L326.4 44.6 L323.7 44.6 L321.0 44.6 L318.3 44.6 L315.6 44.6 L313.0 44.6 L310.3 44.6 L307.6 44.6 L304.9 44.6 L302.3 44.6 L299.6 44.6 L296.9 44.6 L294.2 44.6 L291.5 44.6 L288.9 44.6 L286.2 44.6 L283.5 44.6 L280.8 44.6 L278.2 44.6 L275.5 44.6 L272.8 44.6 L270.1 44.6 L267.4 44.6 L264.8 44.6 L262.1 44.6 L259.4 44.6 L256.7 44.6 L254.1 44.6 L251.4 44.6 L248.7 44.6 L246.0 44.6 L243.3 44.6 L240.7 44.6 L238.0 44.6 L235.3 44.6 L232.6 44.6 L230.0 44.6 L227.3 44.6 L224.6 44.6 L221.9 44.6 L219.2 44.6 L216.6 44.6 L213.9 44.6 L211.2 44.6 L208.5 44.6 L205.9 44.6 L203.2 44.6 L200.5 44.6 L197.8 44.6 L195.1 44.6 L192.5 44.6 L189.8 44.6 L187.1 44.6 L184.4 44.6 L181.8 44.6 L179.1 44.6 L176.4 44.6 L173.7 44.6 L171.0 44.6 L168.4 44.6 L165.7 44.6 L163.0 44.6 L160.3 44.6 L157.7 44.6 L155.0 44.6 L152.3 44.6 L149.6 44.6 L146.9 44.6 L144.3 44.6 L141.6 44.6 L138.9 44.6 L136.2 44.6 L133.6 44.6 L130.9 44.6 L128.2 44.6 L125.5 44.6 L122.8 44.6 L120.2 44.6 L117.5 44.6 L114.8 44.6 L112.1 44.6 L109.5 44.6 L106.8 44.6 L104.1 44.6 L101.4 44.6 L98.7 44.6 L96.1 44.6 L93.4 44.6 L90.7 44.6 L88.0 44.6 L85.4 44.6 L82.7 44.6 L80.0 44.6z" style="fill:var(--warm);opacity:0.4;stroke:none"/>
+<path d="M80.0 249.2 L82.7 248.9 L85.4 248.6 L88.0 248.2 L90.7 247.9 L93.4 247.6 L96.1 247.3 L98.7 247.0 L101.4 246.7 L104.1 246.3 L106.8 246.0 L109.5 245.7 L112.1 245.3 L114.8 245.0 L117.5 244.7 L120.2 244.3 L122.8 244.0 L125.5 243.6 L128.2 243.3 L130.9 242.9 L133.6 242.6 L136.2 242.2 L138.9 241.9 L141.6 241.5 L144.3 241.1 L146.9 240.8 L149.6 240.4 L152.3 240.0 L155.0 239.7 L157.7 239.3 L160.3 238.9 L163.0 238.5 L165.7 238.1 L168.4 237.7 L171.0 237.4 L173.7 237.0 L176.4 236.6 L179.1 236.2 L181.8 235.8 L184.4 235.4 L187.1 234.9 L189.8 234.5 L192.5 234.1 L195.1 233.7 L197.8 233.3 L200.5 232.8 L203.2 232.4 L205.9 232.0 L208.5 231.5 L211.2 231.1 L213.9 230.7 L216.6 230.2 L219.2 229.8 L221.9 229.3 L224.6 228.9 L227.3 228.4 L230.0 227.9 L232.6 227.5 L235.3 227.0 L238.0 226.5 L240.7 226.1 L243.3 225.6 L246.0 225.1 L248.7 224.6 L251.4 224.1 L254.1 223.6 L256.7 223.1 L259.4 222.6 L262.1 222.1 L264.8 221.6 L267.4 221.1 L270.1 220.6 L272.8 220.1 L275.5 219.5 L278.2 219.0 L280.8 218.5 L283.5 217.9 L286.2 217.4 L288.9 216.9 L291.5 216.3 L294.2 215.8 L296.9 215.2 L299.6 214.6 L302.3 214.1 L304.9 213.5 L307.6 212.9 L310.3 212.4 L313.0 211.8 L315.6 211.2 L318.3 210.6 L321.0 210.0 L323.7 209.4 L326.4 208.8 L329.0 208.2 L331.7 207.6 L334.4 207.0 L337.1 206.3 L339.7 205.7 L342.4 205.1 L345.1 204.4 L347.8 203.8 L350.5 203.1 L353.1 202.5 L355.8 201.8 L358.5 201.2 L361.2 200.5 L363.8 199.8 L366.5 199.2 L369.2 198.5 L371.9 197.8 L374.6 197.1 L377.2 196.4 L379.9 195.7 L382.6 195.0 L385.3 194.3 L387.9 193.6 L390.6 192.8 L393.3 192.1 L396.0 191.4 L398.7 190.6 L401.3 189.9 L404.0 189.1 L406.7 188.4 L409.4 187.6 L412.1 186.9 L414.7 186.1 L417.4 185.3 L420.1 184.5 L422.8 183.7 L425.4 182.9 L428.1 182.1 L430.8 181.3 L433.5 180.5 L436.2 179.7 L438.8 178.9 L441.5 178.0 L444.2 177.2 L446.9 176.3 L449.5 175.5 L452.2 174.6 L454.9 173.8 L457.6 172.9 L460.3 172.0 L462.9 171.1 L465.6 170.2 L468.3 169.3 L471.0 168.4 L473.6 167.5 L476.3 166.6 L479.0 165.7 L481.7 164.7 L484.4 163.8 L487.0 162.9 L489.7 161.9 L492.4 160.9 L495.1 160.0 L497.7 159.0 L500.4 158.0 L503.1 157.0 L505.8 156.0 L508.5 155.0 L511.1 154.0 L513.8 153.0 L516.5 152.0 L519.2 150.9 L521.8 149.9 L524.5 148.8 L527.2 147.8 L529.9 146.7 L532.6 145.6 L535.2 144.6 L537.9 143.5 L540.6 142.4 L543.3 141.3 L545.9 140.1 L548.6 139.0 L551.3 137.9 L554.0 136.8 L556.7 135.6 L559.3 134.4 L562.0 133.3 L564.7 132.1 L567.4 130.9 L570.0 129.7 L572.7 128.5 L575.4 127.3 L578.1 126.1 L580.8 124.9 L583.4 123.6 L586.1 122.4 L588.8 121.1 L591.5 119.9 L594.1 118.6 L596.8 117.3 L599.5 116.0 L602.2 114.7 L604.9 113.4 L607.5 112.0 L610.2 110.7 L612.9 109.4 L615.6 108.0 L618.2 106.6 L620.9 105.3 L623.6 103.9 L626.3 102.5 L629.0 101.1 L631.6 99.7 L634.3 98.2 L637.0 96.8 L639.7 95.4 L642.3 93.9 L645.0 92.4 L647.7 90.9 L650.4 89.5 L653.1 87.9 L655.7 86.4 L658.4 84.9 L661.1 83.4 L663.8 81.8 L666.4 80.3 L669.1 78.7 L671.8 77.1 L674.5 75.5 L677.2 73.9 L679.8 72.3 L682.5 70.6 L685.2 69.0 L687.9 67.3 L690.5 65.7 L693.2 64.0 L695.9 62.3 L698.6 60.6 L701.3 58.9 L703.9 57.1 L706.6 55.4 L709.3 53.6 L712.0 51.8 L714.6 50.1 L717.3 48.3 L720.0 46.4" style="stroke:var(--accent);stroke-width:2.2;fill:none"/>
+<path d="M80.0 44.6 L82.7 44.6 L85.4 44.6 L88.0 44.6 L90.7 44.6 L93.4 44.6 L96.1 44.6 L98.7 44.6 L101.4 44.6 L104.1 44.6 L106.8 44.6 L109.5 44.6 L112.1 44.6 L114.8 44.6 L117.5 44.6 L120.2 44.6 L122.8 44.6 L125.5 44.6 L128.2 44.6 L130.9 44.6 L133.6 44.6 L136.2 44.6 L138.9 44.6 L141.6 44.6 L144.3 44.6 L146.9 44.6 L149.6 44.6 L152.3 44.6 L155.0 44.6 L157.7 44.6 L160.3 44.6 L163.0 44.6 L165.7 44.6 L168.4 44.6 L171.0 44.6 L173.7 44.6 L176.4 44.6 L179.1 44.6 L181.8 44.6 L184.4 44.6 L187.1 44.6 L189.8 44.6 L192.5 44.6 L195.1 44.6 L197.8 44.6 L200.5 44.6 L203.2 44.6 L205.9 44.6 L208.5 44.6 L211.2 44.6 L213.9 44.6 L216.6 44.6 L219.2 44.6 L221.9 44.6 L224.6 44.6 L227.3 44.6 L230.0 44.6 L232.6 44.6 L235.3 44.6 L238.0 44.6 L240.7 44.6 L243.3 44.6 L246.0 44.6 L248.7 44.6 L251.4 44.6 L254.1 44.6 L256.7 44.6 L259.4 44.6 L262.1 44.6 L264.8 44.6 L267.4 44.6 L270.1 44.6 L272.8 44.6 L275.5 44.6 L278.2 44.6 L280.8 44.6 L283.5 44.6 L286.2 44.6 L288.9 44.6 L291.5 44.6 L294.2 44.6 L296.9 44.6 L299.6 44.6 L302.3 44.6 L304.9 44.6 L307.6 44.6 L310.3 44.6 L313.0 44.6 L315.6 44.6 L318.3 44.6 L321.0 44.6 L323.7 44.6 L326.4 44.6 L329.0 44.6 L331.7 44.6 L334.4 44.6 L337.1 44.6 L339.7 44.6 L342.4 44.6 L345.1 44.6 L347.8 44.6 L350.5 44.6 L353.1 44.6 L355.8 44.6 L358.5 44.6 L361.2 44.6 L363.8 44.6 L366.5 44.6 L369.2 44.6 L371.9 44.6 L374.6 44.6 L377.2 44.6 L379.9 44.6 L382.6 44.6 L385.3 44.6 L387.9 44.6 L390.6 44.6 L393.3 44.6 L396.0 44.6 L398.7 44.6 L401.3 44.6 L404.0 44.6 L406.7 44.6 L409.4 44.6 L412.1 44.6 L414.7 44.6 L417.4 44.6 L420.1 44.6 L422.8 44.6 L425.4 44.6 L428.1 44.6 L430.8 44.6 L433.5 44.6 L436.2 44.6 L438.8 44.6 L441.5 44.6 L444.2 44.6 L446.9 44.6 L449.5 44.6 L452.2 44.6 L454.9 44.6 L457.6 44.6 L460.3 44.6 L462.9 44.6 L465.6 44.6 L468.3 44.6 L471.0 44.6 L473.6 44.6 L476.3 44.6 L479.0 44.6 L481.7 44.6 L484.4 44.6 L487.0 44.6 L489.7 44.6 L492.4 44.6 L495.1 44.6 L497.7 44.6 L500.4 44.6 L503.1 44.6 L505.8 44.6 L508.5 44.6 L511.1 44.6 L513.8 44.6 L516.5 44.6 L519.2 44.6 L521.8 44.6 L524.5 44.6 L527.2 44.6 L529.9 44.6 L532.6 44.6 L535.2 44.6 L537.9 44.6 L540.6 44.6 L543.3 44.6 L545.9 44.6 L548.6 44.6 L551.3 44.6 L554.0 44.6 L556.7 44.6 L559.3 44.6 L562.0 44.6 L564.7 44.6 L567.4 44.6 L570.0 44.6 L572.7 44.6 L575.4 44.6 L578.1 44.6 L580.8 44.6 L583.4 44.6 L586.1 44.6 L588.8 44.6 L591.5 44.6 L594.1 44.6 L596.8 44.6 L599.5 44.6 L602.2 44.6 L604.9 44.6 L607.5 44.6 L610.2 44.6 L612.9 44.6 L615.6 44.6 L618.2 44.6 L620.9 44.6 L623.6 44.6 L626.3 44.6 L629.0 44.6 L631.6 44.6 L634.3 44.6 L637.0 44.6 L639.7 44.6 L642.3 44.6 L645.0 44.6 L647.7 44.6 L650.4 44.6 L653.1 44.6 L655.7 44.6 L658.4 44.6 L661.1 44.6 L663.8 44.6 L666.4 44.6 L669.1 44.6 L671.8 44.6 L674.5 44.6 L677.2 44.6 L679.8 44.6 L682.5 44.6 L685.2 44.6 L687.9 44.6 L690.5 44.6 L693.2 44.6 L695.9 44.6 L698.6 44.6 L701.3 44.6 L703.9 44.6 L706.6 44.6 L709.3 44.6 L712.0 44.6 L714.6 44.6 L717.3 44.6 L720.0 44.6" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<path d="M476.3 290.0 L476.3 44.6" class="ln" style="stroke:var(--ink);stroke-width:1;fill:none;stroke-dasharray:4 3"/>
+<text x="476.3" y="36.6" class="t t-s t-b" text-anchor="middle">Q = I en la cuota 149</text>
+<text x="157.7" y="187.7" class="t t-b" text-anchor="middle" style="fill:var(--accent)">capital Q_k</text>
+<text x="157.7" y="85.5" class="t t-b" text-anchor="middle" style="fill:var(--warm)">interés I_k</text>
+<text x="86.0" y="265.2" class="t t-s" text-anchor="start">179,67</text>
+<text x="716.0" y="36.6" class="t t-s t-b" text-anchor="end">cuota = 1 079,67</text>
+<text x="380.0" y="340.0" class="t t-s t-m" text-anchor="middle">Apilados, interés y capital suman siempre la misma cuota; solo cambia la proporción</text>
+</svg></div><figcaption><b>Interés y capital en cada cuota.</b> Las 240 cuotas de la hipoteca de Emilia, apiladas: la altura total es siempre 1 079,67, el capital crece geométricamente y el interés cae. Recién en la cuota 149, a los 12 años y 5 meses, la amortización supera al interés.</figcaption></figure><div class="prose"><p>La tasa de la hipoteca es nominal. Su equivalente efectivo anual es <span class="math">(1+0{,}0075)^{12}-1=9{,}3807\,\%</span>, que es lo que Emilia paga en realidad si se mira cada año (<a href="03-interes-compuesto.html">cap. 3</a>).</p></div><div class="lab" id="09-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mueve tasa, plazo y sistema y mira el cuadro de amortización y el reparto entre interés y capital en cada cuota</h3></div><p class="hint">El préstamo es siempre de US$ 120 000, con cuotas mensuales. Elige el sistema, la tasa nominal y el plazo; en la progresión aritmética mueve también la razón <span class="math">d</span>. Cada barra es una cuota: abajo el capital, arriba el interés. Con el francés, 9 % y 20 años aparece la hipoteca de Emilia: cuota 1 079,67, primera cuota con 900,00 de interés y 179,67 de capital, intereses totales 139 121,08. El deslizador de <span class="math">k</span> mueve una línea y la lectura da el renglón de esa cuota del cuadro. Baja el plazo a 10 años: la cuota sube a 1 520,11 y los intereses bajan a 62 413,11.</p><style>
+[id="09-lab-1"] canvas{max-width:760px;margin:0 auto}
+</style>
+
+<div class="opciones">
+  <label>Sistema
+    <select id="f9a-s"><option value="fr" selected>Francés (cuota nivelada)</option><option value="al">Alemán (capital constante)</option><option value="ar">Progresión aritmética creciente</option></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Tasa nominal anual (mensual) = <output id="f9a-t-o"></output><input id="f9a-t" type="range" min="1" max="20" step="0.25" value="9"></label>
+  <label class="ctl">Plazo en años = <output id="f9a-n-o"></output><input id="f9a-n" type="range" min="1" max="30" step="1" value="20"></label>
+  <label class="ctl">Razón d de la progresión (US$ por mes) = <output id="f9a-d-o"></output><input id="f9a-d" type="range" min="0" max="10" step="0.5" value="2"></label>
+  <label class="ctl">Cuota que miras, k = <output id="f9a-k-o"></output><input id="f9a-k" type="range" min="1" max="240" step="1" value="1"></label>
+</div>
+<canvas id="f9a-cv" role="img" aria-label="Barras apiladas, una por cuota del préstamo de 120 000 dólares: abajo la amortización de capital, arriba el interés. La altura total es la cuota. Una línea vertical marca la cuota k elegida."></canvas>
+<p class="hint">Préstamo fijo de US$ 120 000, cuotas mensuales. Con el sistema francés y 9 % nominal a 20 años sale la hipoteca de Emilia.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>capital Q</span><span><i style="background:var(--warm)"></i>interés I</span><span><i style="background:var(--ink)"></i>cuota k</span></div>
+<div class="readout texto" id="f9a-out" aria-live="polite"></div></div></section>
+<section><h2>Cuota variable con amortización constante (sistema alemán)</h2><div class="prose"><p>El sistema <b>alemán</b> (<i>constant principal repayment</i>) fija la amortización: <span class="math">Q_k=S_0/n</span> en cada período. Como el saldo baja siempre lo mismo, es fácil calcularlo todo.</p></div><div class="enunciado enunciado-proposicion" id="mf09-prop-aleman"><p class="enunciado-t"><b>Proposición 9.7</b> <span class="nombre">(el cuadro del sistema alemán)</span></p><p>Con <span class="math">Q_k=S_0/n</span>: (a) <span class="math">S_k=S_0\,\dfrac{n-k}{n}</span>; (b) <span class="math">I_k=\dfrac{iS_0}{n}(n-k+1)</span>; (c) <span class="math">c_k=\dfrac{S_0}{n}\bigl(1+i(n-k+1)\bigr)</span>, que forman una progresión aritmética decreciente de razón <span class="math">-iS_0/n</span>; (d) los intereses totales son <span class="math">\dfrac{iS_0(n+1)}{2}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf09-prop-aleman">Proposición 9.7</a></summary><p>(a) Es <span class="math">S_0</span> menos <span class="math">k</span> veces <span class="math">S_0/n</span>. (b) <span class="math">I_k=iS_{k-1}=iS_0\frac{n-k+1}{n}</span>. (c) <span class="math">c_k=Q_k+I_k</span>, y <span class="math">c_{k+1}-c_k=I_{k+1}-I_k=-iS_0/n</span>. (d) <span class="math">\sum_{k=1}^n(n-k+1)=\frac{n(n+1)}2</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El préstamo pequeño (US$ 10 000, 10 %, cinco años) da las cuotas 3 000; 2 800; 2 600; 2 400 y 2 200, con la amortización de 2 000 en todas, y los intereses 1 000; 800; 600; 400 y 200, que suman 3 000. Con la fórmula (d): <span class="math">0{,}1\cdot10\,000\cdot6/2=3\,000</span>. El francés paga en total 3 189,87 de intereses: <b>más</b> que el alemán.</p></div><div class="enunciado enunciado-ejemplo" id="mf09-ej-aleman"><p class="enunciado-t"><b>Ejemplo 9.8</b> <span class="nombre">(la hipoteca de Emilia a la alemana)</span></p><p>Con <span class="math">S_0=120\,000</span> y 240 cuotas: <span class="math">Q=500</span> al mes. La primera cuota es <span class="math">500+900=1\,400{,}00</span>; la última, <span class="math">500+0{,}0075\cdot500=503{,}75</span>. Los intereses totales son <span class="math">0{,}0075\cdot120\,000\cdot241/2=108\,450{,}00</span>, contra 139 121,08 del francés: 30 671,08 menos. A cambio, la cuota inicial es casi un 30 % más alta, y Emilia necesitaría ingresos para sostenerla desde el primer mes.</p></div><div class="prose"><p>¿Por qué el alemán paga menos interés? Porque amortiza capital más temprano: en cada fecha su saldo es menor o igual que el del francés, y el interés es proporcional al saldo. Esa desigualdad se demuestra con la forma del saldo francés, <span class="math">S^{\text{fr}}_k=S_0\,\dfrac{1-v^{n-k}}{1-v^n}</span> (teorema del cuadro francés, parte (c), y ejercicio 6). Como <span class="math">v^{n-k}=v^n(1+i)^k</span> es convexa en <span class="math">k</span>, el saldo francés es <b>cóncavo</b> en <span class="math">k</span>; vale <span class="math">S_0</span> en <span class="math">k=0</span> y <span class="math">0</span> en <span class="math">k=n</span>, así que queda por encima de la cuerda que une esos dos puntos, que es justo el saldo alemán <span class="math">S_0(n-k)/n</span>. Con saldos alemanes menores o iguales en cada fecha, los intereses <span class="math">iS_{k-1}</span> también lo son, y la suma de intereses del alemán es menor.</p></div></section>
+<section><h2>Cuota variable en progresión aritmética</h2><div class="prose"><p>Una persona con ingresos que crecen, como una diseñadora independiente que espera más clientes cada año, puede preferir cuotas bajas al inicio y mayores después. Una forma sencilla es la <b>progresión aritmética</b> (<i>arithmetic progression</i>): <span class="math">c_k=c_1+(k-1)d</span>. Con <span class="math">d&gt;0</span> las cuotas crecen; con <span class="math">d&lt;0</span> decrecen, y el alemán es el caso <span class="math">d=-iS_0/n</span>.</p></div><div class="enunciado enunciado-teorema" id="mf09-teo-progresion"><p class="enunciado-t"><b>Teorema 9.9</b> <span class="nombre">(la cuota inicial de la progresión aritmética)</span></p><p>Para que las cuotas <span class="math">c_k=c_1+(k-1)d</span> amorticen <span class="math">S_0</span> en <span class="math">n</span> períodos a la tasa <span class="math">i</span> se necesita</p><div class="math-display" id="eq:mf09-progresion">S_0=(c_1-d)\,a_{\overline{n}|}+d\,\frac{\ddot a_{\overline{n}|}-nv^n}{i},\qquad\text{es decir}\qquad c_1=\frac{S_0-d\Bigl(\dfrac{\ddot a_{\overline{n}|}-nv^n}{i}-a_{\overline{n}|}\Bigr)}{a_{\overline{n}|}}.\tag{9.4}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf09-teo-progresion">Teorema 9.9</a></summary><p>Por <a class="ref" href="#eq:mf09-cierre">(9.2)</a>, <span class="math">S_0=\sum_kc_kv^k=c_1\,a_{\overline{n}|}+d\sum_{k=1}^n(k-1)v^k</span>. Aparece la renta creciente <span class="math">(Ia)_{\overline{n}|}=\sum_kk\,v^k</span> del <a href="08-rentas-variables.html">cap. 8</a>, que vale <span class="math">(\ddot a_{\overline{n}|}-nv^n)/i</span>. Como <span class="math">\sum(k-1)v^k=(Ia)_{\overline{n}|}-a_{\overline{n}|}</span>, queda <span class="math">S_0=c_1a_{\overline{n}|}+d\bigl((Ia)_{\overline{n}|}-a_{\overline{n}|}\bigr)</span>, que es la primera igualdad. Despejar <span class="math">c_1</span> da la segunda. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="mf09-ej-progresion"><p class="enunciado-t"><b>Ejemplo 9.10</b> <span class="nombre">(cuotas que suben 100 por año)</span></p><p>Para US$ 10 000 al 10 % en cinco años, con <span class="math">d=100</span>: <span class="math">a_{\overline{5}|}=3{,}790787</span>, <span class="math">\ddot a_{\overline{5}|}=4{,}169865</span>, <span class="math">nv^n=3{,}104607</span>, y <span class="math">(Ia)_{\overline{5}|}=(4{,}169865-3{,}104607)/0{,}1=10{,}652588</span>. Entonces <span class="math">c_1=(10\,000-100\cdot(10{,}652588-3{,}790787))/3{,}790787=2\,456{,}96</span> y las cuotas son 2 456,96; 2 556,96; 2 656,96; 2 756,96 y 2 856,96. Los intereses son 1 000,00; 854,30; 684,04; 486,75 y 259,72: suman 3 284,81. La cuota inicial es unos 181 menos que la francesa (2 637,97), pero se paga más interés en total, porque se amortiza más tarde.</p></div><figure class="fig fig-comparacion" id="09-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Tres sistemas para el mismo préstamo de 10 000 dólares al 10 % en 5 años. Francés: cuota constante de 2 637,97. Alemán: cuota decreciente de 3 000 a 2 200 con amortización constante de 2 000. Progresión aritmética creciente: de 2 456,96 a 2 856,96, con razón 100. En cada barra, el interés va arriba y el capital abajo.">
+<path d="M30.0 270.0 L240.0 270.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="135.0" y="32.0" class="t t-b" text-anchor="middle">Francés</text>
+<text x="135.0" y="48.0" class="t t-s t-m" text-anchor="middle">cuota constante</text>
+<rect x="38.0" y="162.5" width="30.00" height="107.49" style="fill:var(--accent);stroke:none;opacity:0.8"/>
+<rect x="38.0" y="96.9" width="30.00" height="65.62" style="fill:var(--warm);stroke:none;opacity:0.85"/>
+<text x="53.0" y="91.9" class="t t-xs" text-anchor="middle">2 638</text>
+<text x="53.0" y="285.0" class="t t-s t-m" text-anchor="middle">1</text>
+<rect x="78.0" y="151.8" width="30.00" height="118.24" style="fill:var(--accent);stroke:none;opacity:0.8"/>
+<rect x="78.0" y="96.9" width="30.00" height="54.88" style="fill:var(--warm);stroke:none;opacity:0.85"/>
+<text x="93.0" y="91.9" class="t t-xs" text-anchor="middle">2 638</text>
+<text x="93.0" y="285.0" class="t t-s t-m" text-anchor="middle">2</text>
+<rect x="118.0" y="139.9" width="30.00" height="130.07" style="fill:var(--accent);stroke:none;opacity:0.8"/>
+<rect x="118.0" y="96.9" width="30.00" height="43.05" style="fill:var(--warm);stroke:none;opacity:0.85"/>
+<text x="133.0" y="91.9" class="t t-xs" text-anchor="middle">2 638</text>
+<text x="133.0" y="285.0" class="t t-s t-m" text-anchor="middle">3</text>
+<rect x="158.0" y="126.9" width="30.00" height="143.07" style="fill:var(--accent);stroke:none;opacity:0.8"/>
+<rect x="158.0" y="96.9" width="30.00" height="30.05" style="fill:var(--warm);stroke:none;opacity:0.85"/>
+<text x="173.0" y="91.9" class="t t-xs" text-anchor="middle">2 638</text>
+<text x="173.0" y="285.0" class="t t-s t-m" text-anchor="middle">4</text>
+<rect x="198.0" y="112.6" width="30.00" height="157.38" style="fill:var(--accent);stroke:none;opacity:0.8"/>
+<rect x="198.0" y="96.9" width="30.00" height="15.74" style="fill:var(--warm);stroke:none;opacity:0.85"/>
+<text x="213.0" y="91.9" class="t t-xs" text-anchor="middle">2 638</text>
+<text x="213.0" y="285.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M275.0 270.0 L485.0 270.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="380.0" y="32.0" class="t t-b" text-anchor="middle">Alemán</text>
+<text x="380.0" y="48.0" class="t t-s t-m" text-anchor="middle">capital constante</text>
+<rect x="283.0" y="138.8" width="30.00" height="131.25" style="fill:var(--accent);stroke:none;opacity:0.8"/>
+<rect x="283.0" y="73.1" width="30.00" height="65.62" style="fill:var(--warm);stroke:none;opacity:0.85"/>
+<text x="298.0" y="68.1" class="t t-xs" text-anchor="middle">3 000</text>
+<text x="298.0" y="285.0" class="t t-s t-m" text-anchor="middle">1</text>
+<rect x="323.0" y="138.8" width="30.00" height="131.25" style="fill:var(--accent);stroke:none;opacity:0.8"/>
+<rect x="323.0" y="86.2" width="30.00" height="52.50" style="fill:var(--warm);stroke:none;opacity:0.85"/>
+<text x="338.0" y="81.2" class="t t-xs" text-anchor="middle">2 800</text>
+<text x="338.0" y="285.0" class="t t-s t-m" text-anchor="middle">2</text>
+<rect x="363.0" y="138.8" width="30.00" height="131.25" style="fill:var(--accent);stroke:none;opacity:0.8"/>
+<rect x="363.0" y="99.4" width="30.00" height="39.38" style="fill:var(--warm);stroke:none;opacity:0.85"/>
+<text x="378.0" y="94.4" class="t t-xs" text-anchor="middle">2 600</text>
+<text x="378.0" y="285.0" class="t t-s t-m" text-anchor="middle">3</text>
+<rect x="403.0" y="138.8" width="30.00" height="131.25" style="fill:var(--accent);stroke:none;opacity:0.8"/>
+<rect x="403.0" y="112.5" width="30.00" height="26.25" style="fill:var(--warm);stroke:none;opacity:0.85"/>
+<text x="418.0" y="107.5" class="t t-xs" text-anchor="middle">2 400</text>
+<text x="418.0" y="285.0" class="t t-s t-m" text-anchor="middle">4</text>
+<rect x="443.0" y="138.8" width="30.00" height="131.25" style="fill:var(--accent);stroke:none;opacity:0.8"/>
+<rect x="443.0" y="125.6" width="30.00" height="13.12" style="fill:var(--warm);stroke:none;opacity:0.85"/>
+<text x="458.0" y="120.6" class="t t-xs" text-anchor="middle">2 200</text>
+<text x="458.0" y="285.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M520.0 270.0 L730.0 270.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="625.0" y="32.0" class="t t-b" text-anchor="middle">Progresión aritmética</text>
+<text x="625.0" y="48.0" class="t t-s t-m" text-anchor="middle">cuota +100 cada año</text>
+<rect x="528.0" y="174.4" width="30.00" height="95.61" style="fill:var(--accent);stroke:none;opacity:0.8"/>
+<rect x="528.0" y="108.8" width="30.00" height="65.62" style="fill:var(--warm);stroke:none;opacity:0.85"/>
+<text x="543.0" y="103.8" class="t t-xs" text-anchor="middle">2 457</text>
+<text x="543.0" y="285.0" class="t t-s t-m" text-anchor="middle">1</text>
+<rect x="568.0" y="158.3" width="30.00" height="111.74" style="fill:var(--accent);stroke:none;opacity:0.8"/>
+<rect x="568.0" y="102.2" width="30.00" height="56.06" style="fill:var(--warm);stroke:none;opacity:0.85"/>
+<text x="583.0" y="97.2" class="t t-xs" text-anchor="middle">2 557</text>
+<text x="583.0" y="285.0" class="t t-s t-m" text-anchor="middle">2</text>
+<rect x="608.0" y="140.5" width="30.00" height="129.47" style="fill:var(--accent);stroke:none;opacity:0.8"/>
+<rect x="608.0" y="95.6" width="30.00" height="44.89" style="fill:var(--warm);stroke:none;opacity:0.85"/>
+<text x="623.0" y="90.6" class="t t-xs" text-anchor="middle">2 657</text>
+<text x="623.0" y="285.0" class="t t-s t-m" text-anchor="middle">3</text>
+<rect x="648.0" y="121.0" width="30.00" height="148.98" style="fill:var(--accent);stroke:none;opacity:0.8"/>
+<rect x="648.0" y="89.1" width="30.00" height="31.94" style="fill:var(--warm);stroke:none;opacity:0.85"/>
+<text x="663.0" y="84.1" class="t t-xs" text-anchor="middle">2 757</text>
+<text x="663.0" y="285.0" class="t t-s t-m" text-anchor="middle">4</text>
+<rect x="688.0" y="99.6" width="30.00" height="170.44" style="fill:var(--accent);stroke:none;opacity:0.8"/>
+<rect x="688.0" y="82.5" width="30.00" height="17.04" style="fill:var(--warm);stroke:none;opacity:0.85"/>
+<text x="703.0" y="77.5" class="t t-xs" text-anchor="middle">2 857</text>
+<text x="703.0" y="285.0" class="t t-s t-m" text-anchor="middle">5</text>
+<rect x="250.0" y="300.0" width="14.0" height="14.0" rx="2" style="fill:var(--accent);stroke:var(--accent);stroke-width:0"/>
+<text x="270.0" y="312.0" class="t t-s" text-anchor="start">capital Q_k</text>
+<rect x="390.0" y="300.0" width="14.0" height="14.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0"/>
+<text x="410.0" y="312.0" class="t t-s" text-anchor="start">interés I_k</text>
+<text x="380.0" y="340.0" class="t t-s t-m" text-anchor="middle">Mismo préstamo y misma tasa: cambia cuándo se paga el capital, y con él cuánto interés se acumula</text>
+</svg></div><figcaption><b>Tres sistemas para el mismo préstamo.</b> US$ 10 000 al 10 % en cinco años: francés (cuota constante), alemán (cuota decreciente, capital constante) y progresión aritmética creciente. Cada barra es una cuota con su interés arriba y su capital abajo.</figcaption></figure><figure class="fig fig-comparacion" id="09-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 320" role="img" aria-label="Intereses totales pagados por el mismo préstamo de 10 000 dólares al 10 % en 5 años, en cinco esquemas: alemán 3 000,00; progresión decreciente 3 094,94; francés 3 189,87; progresión creciente 3 284,81; fondo de amortización con depósitos al 7 %, 3 694,53. Mientras más tarde se paga el capital, más interés.">
+<text x="250.0" y="52.0" class="t t-s" text-anchor="end">Alemán (capital constante)</text>
+<rect x="260.0" y="34.0" width="324.80" height="30.00" style="fill:var(--good);stroke:none;opacity:0.85"/>
+<text x="592.8" y="54.0" class="t t-s t-b" text-anchor="start">3 000,00</text>
+<text x="250.0" y="102.0" class="t t-s" text-anchor="end">Progresión decreciente (−100)</text>
+<rect x="260.0" y="84.0" width="335.08" height="30.00" style="fill:var(--good);stroke:none;opacity:0.85"/>
+<text x="603.1" y="104.0" class="t t-s t-b" text-anchor="start">3 094,94</text>
+<text x="250.0" y="152.0" class="t t-s" text-anchor="end">Francés (cuota nivelada)</text>
+<rect x="260.0" y="134.0" width="345.36" height="30.00" style="fill:var(--accent);stroke:none;opacity:0.85"/>
+<text x="613.4" y="154.0" class="t t-s t-b" text-anchor="start">3 189,87</text>
+<text x="250.0" y="202.0" class="t t-s" text-anchor="end">Progresión creciente (+100)</text>
+<rect x="260.0" y="184.0" width="355.64" height="30.00" style="fill:var(--warm);stroke:none;opacity:0.85"/>
+<text x="623.6" y="204.0" class="t t-s t-b" text-anchor="start">3 284,81</text>
+<text x="250.0" y="252.0" class="t t-s" text-anchor="end">Fondo de amortización al 7 %</text>
+<rect x="260.0" y="234.0" width="400.00" height="30.00" style="fill:var(--warm);stroke:none;opacity:0.85"/>
+<text x="668.0" y="254.0" class="t t-s t-b" text-anchor="start">3 694,53</text>
+<text x="380.0" y="300.0" class="t t-s t-m" text-anchor="middle">Intereses totales en dólares: el orden sigue a cuánto capital queda debiéndose en cada año</text>
+</svg></div><figcaption><b>Intereses totales por sistema.</b> Alemán 3 000,00; progresión decreciente (razón −100) 3 094,94; francés 3 189,87; progresión creciente (razón +100) 3 284,81; y, al final, el fondo de amortización con depósitos al 7 %, que se verá en la próxima sección, 3 694,53. Mientras más tarde se paga el capital, más interés se acumula.</figcaption></figure><div class="lab" id="09-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mismo préstamo, tres sistemas: compara el total de intereses pagados</h3></div><p class="hint">Elige el préstamo, la tasa efectiva anual y el plazo en años. Arriba, la cuota de cada año en el francés (recta), el alemán (decreciente) y la progresión aritmética (con la razón que mueves). Abajo, las barras de intereses totales. Con US$ 10 000, 10 % y cinco años salen 3 189,87; 3 000,00 y 3 284,81. Pon <span class="math">d=-200</span>: la progresión se vuelve alemana y la tercera barra iguala a la segunda.</p><style>
+[id="09-lab-2"] canvas{max-width:760px;margin:0 auto}
+</style>
+
+<div class="ctls">
+  <label class="ctl">Préstamo S₀ (US$) = <output id="f9b-s-o"></output><input id="f9b-s" type="range" min="1000" max="50000" step="500" value="10000"></label>
+  <label class="ctl">Tasa efectiva anual i = <output id="f9b-i-o"></output><input id="f9b-i" type="range" min="1" max="30" step="0.25" value="10"></label>
+  <label class="ctl">Plazo n (años) = <output id="f9b-n-o"></output><input id="f9b-n" type="range" min="2" max="20" step="1" value="5"></label>
+  <label class="ctl">Razón d de la progresión (US$) = <output id="f9b-d-o"></output><input id="f9b-d" type="range" min="-300" max="300" step="10" value="100"></label>
+</div>
+<canvas id="f9b-cv" role="img" aria-label="Arriba, la cuota de cada año en los tres sistemas: constante en el francés, decreciente en el alemán, y lineal con la razón d en la progresión aritmética. Abajo, barras con los intereses totales de cada sistema."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>francés</span><span><i style="background:var(--good)"></i>alemán</span><span><i style="background:var(--warm)"></i>progresión aritmética</span></div>
+<div class="readout texto" id="f9b-out" aria-live="polite"></div></div><figure class="fig fig-flujo" id="09-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Diagrama de decisión para elegir el sistema de amortización. Si se necesita una cuota estable y fácil de presupuestar, francés. Si se quiere pagar menos intereses y se soportan cuotas altas al inicio, alemán. Si los ingresos crecen, cuota en progresión aritmética creciente. Si el deudor puede ahorrar a una tasa igual o mayor que la del préstamo, el fondo de amortización iguala o mejora al francés.">
+<defs><marker id="p09d6-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="280.0" y="16.0" width="200.0" height="46.0" rx="8" style="fill:var(--grid);stroke:var(--ink);stroke-width:1.4"/>
+<text x="380.0" y="44.0" class="t t-b" text-anchor="middle">¿Qué prioriza el deudor?</text>
+<path d="M380.0 62.0 L105.0 112.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#p09d6-muted)"/>
+<text x="105.0" y="106.0" class="t t-s t-b" text-anchor="middle">Cuota estable</text>
+<rect x="30.0" y="118.0" width="150.0" height="110.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="105.0" y="148.0" class="t t-b" text-anchor="middle">Francés</text>
+<text x="105.0" y="172.0" class="t t-s t-mono" text-anchor="middle">c = S₀ / a_{n|}</text>
+<path d="M380.0 62.0 L285.0 112.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#p09d6-muted)"/>
+<text x="285.0" y="106.0" class="t t-s t-b" text-anchor="middle">Menos intereses</text>
+<rect x="210.0" y="118.0" width="150.0" height="110.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="285.0" y="148.0" class="t t-b" text-anchor="middle">Alemán</text>
+<text x="285.0" y="172.0" class="t t-s t-mono" text-anchor="middle">Q = S₀ / n constante</text>
+<path d="M380.0 62.0 L465.0 112.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#p09d6-muted)"/>
+<text x="465.0" y="106.0" class="t t-s t-b" text-anchor="middle">Ingresos que crecen</text>
+<rect x="390.0" y="118.0" width="150.0" height="110.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="465.0" y="148.0" class="t t-b" text-anchor="middle">Progresión aritmética</text>
+<text x="465.0" y="172.0" class="t t-s t-mono" text-anchor="middle">c_k = c₁ + (k−1)d</text>
+<path d="M380.0 62.0 L645.0 112.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#p09d6-muted)"/>
+<text x="645.0" y="106.0" class="t t-s t-b" text-anchor="middle">Ahorrar por su cuenta</text>
+<rect x="570.0" y="118.0" width="150.0" height="110.0" rx="8" style="fill:var(--grid);stroke:var(--muted);stroke-width:1.4"/>
+<text x="645.0" y="148.0" class="t t-b" text-anchor="middle">Fondo de amortización</text>
+<text x="645.0" y="172.0" class="t t-s t-mono" text-anchor="middle">depósito D = S₀ / s_{n|i′}</text>
+<text x="105.0" y="200.0" class="t t-s" text-anchor="middle">c igual todo el período</text>
+<text x="105.0" y="250.0" class="t" text-anchor="middle"></text>
+<text x="105.0" y="250.0" class="t t-s t-m" text-anchor="middle">cuota fácil de</text>
+<text x="105.0" y="265.0" class="t t-s t-m" text-anchor="middle">presupuestar; al inicio</text>
+<text x="105.0" y="280.0" class="t t-s t-m" text-anchor="middle">casi todo es interés</text>
+<text x="285.0" y="200.0" class="t t-s" text-anchor="middle">primera cuota la más alta</text>
+<text x="285.0" y="250.0" class="t" text-anchor="middle"></text>
+<text x="285.0" y="250.0" class="t t-s t-m" text-anchor="middle">intereses mínimos entre</text>
+<text x="285.0" y="265.0" class="t t-s t-m" text-anchor="middle">los tres; cuesta más el</text>
+<text x="285.0" y="280.0" class="t t-s t-m" text-anchor="middle">arranque</text>
+<text x="465.0" y="200.0" class="t t-s" text-anchor="middle">el deudor espera ganar más</text>
+<text x="465.0" y="250.0" class="t" text-anchor="middle"></text>
+<text x="465.0" y="250.0" class="t t-s t-m" text-anchor="middle">cuota inicial menor; se</text>
+<text x="465.0" y="265.0" class="t t-s t-m" text-anchor="middle">paga más interés que en</text>
+<text x="465.0" y="280.0" class="t t-s t-m" text-anchor="middle">el francés</text>
+<text x="645.0" y="200.0" class="t t-s" text-anchor="middle">rinde i′ ≥ i</text>
+<text x="645.0" y="250.0" class="t" text-anchor="middle"></text>
+<text x="645.0" y="250.0" class="t t-s t-m" text-anchor="middle">si i′ = i cuesta igual</text>
+<text x="645.0" y="265.0" class="t t-s t-m" text-anchor="middle">que el francés; si i′ &lt;</text>
+<text x="645.0" y="280.0" class="t t-s t-m" text-anchor="middle">i, más caro</text>
+<text x="380.0" y="350.0" class="t t-s t-m" text-anchor="middle">Los cuatro llevan el mismo saldo inicial y la misma tasa: lo que cambia es el calendario de los pagos</text>
+<text x="380.0" y="375.0" class="t t-s t-m" text-anchor="middle">La condición en todos: el valor actual de las cuotas al tipo del préstamo debe ser igual a S₀</text>
+</svg></div><figcaption><b>Elegir el sistema de amortización.</b> Cuatro caminos según lo que el deudor necesita: cuota estable, menos intereses, cuotas que acompañan ingresos crecientes o ahorrar por su cuenta con un fondo. Todos amortizan el mismo préstamo a la misma tasa; solo cambia el calendario.</figcaption></figure></section>
+<section><h2>Método del fondo de amortización</h2><div class="prose"><p>En el <b>método del fondo de amortización</b> (<i>sinking fund method</i>) el deudor no devuelve capital en cada cuota: paga <b>solo el interés</b> <span class="math">iS_0</span> y, aparte, deposita cada período una cantidad <span class="math">D</span> en un fondo que rinde la tasa <span class="math">i'</span>, de modo que al final el fondo valga justo <span class="math">S_0</span>.</p></div><div class="enunciado enunciado-proposicion" id="mf09-prop-fondo"><p class="enunciado-t"><b>Proposición 9.11</b> <span class="nombre">(el fondo de amortización)</span></p><p>El depósito es <span class="math">D=S_0/s_{\overline{n}|i'}</span> y el desembolso periódico total es <span class="math">iS_0+S_0/s_{\overline{n}|i'}</span>. Si <span class="math">i'=i</span>, el desembolso es exactamente la cuota del sistema francés. Si <span class="math">i'&lt;i</span> es mayor, y si <span class="math">i'&gt;i</span>, menor.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf09-prop-fondo">Proposición 9.11</a></summary><p>Los depósitos <span class="math">D</span> al final de cada período acumulan <span class="math">D\,s_{\overline{n}|i'}</span>, y esto debe ser <span class="math">S_0</span>. Para comparar, a la misma tasa <span class="math">i</span> se cumple <span class="math">s_{\overline{n}|}=(1+i)^na_{\overline{n}|}</span>, de modo que</p><div class="math-display">\frac1{a_{\overline{n}|}}-\frac1{s_{\overline{n}|}}=\frac1{a_{\overline{n}|}}\bigl(1-v^n\bigr)=\frac{i\,a_{\overline{n}|}}{a_{\overline{n}|}}=i.</div><p>Multiplicando por <span class="math">S_0</span>: <span class="math">S_0/a_{\overline{n}|}=iS_0+S_0/s_{\overline{n}|}</span>. Para <span class="math">i'</span> distinto, <span class="math">s_{\overline{n}|i'}</span> es creciente en <span class="math">i'</span> (cada término <span class="math">(1+i')^m</span> lo es), así que <span class="math">D</span> decrece al subir <span class="math">i'</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="mf09-ej-fondo"><p class="enunciado-t"><b>Ejemplo 9.12</b> <span class="nombre">(el fondo al 7 %)</span></p><p>Con US$ 10 000 al 10 % en cinco años y un fondo al 7 %: <span class="math">s_{\overline{5}|0{,}07}=5{,}750739</span>, el depósito es <span class="math">D=10\,000/5{,}750739=1\,738{,}91</span> y el desembolso anual es <span class="math">1\,000+1\,738{,}91=2\,738{,}91</span>, contra 2 637,97 del francés: 100,94 más cada año, o 504,70 en total. El fondo no se justifica por costo, sino cuando el deudor no puede o no quiere pagar capital durante el préstamo, y consigue una inversión que rinda más que la deuda. Los intereses totales «de bolsillo» son 3 694,53 (la suma de los desembolsos menos lo prestado).</p></div><figure class="fig fig-esquema" id="09-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Fondo de amortización con el préstamo de 10 000 dólares al 10 % y depósitos al 7 % en 5 años. Cada año el deudor paga 1 000,00 de interés al prestamista y deposita 1 738,91 en un fondo. El fondo crece hasta 10 000,00 al final del año 5, con que se paga el capital. Desembolso anual total: 2 738,91.">
+<path d="M80.0 270.0 L720.0 270.0" class="ln" style="stroke:var(--muted);stroke-width:0.6;fill:none;stroke-dasharray:2 4"/>
+<path d="M80.0 212.5 L720.0 212.5" class="ln" style="stroke:var(--muted);stroke-width:0.6;fill:none;stroke-dasharray:2 4"/>
+<path d="M80.0 155.0 L720.0 155.0" class="ln" style="stroke:var(--muted);stroke-width:0.6;fill:none;stroke-dasharray:2 4"/>
+<path d="M80.0 97.5 L720.0 97.5" class="ln" style="stroke:var(--muted);stroke-width:0.6;fill:none;stroke-dasharray:2 4"/>
+<path d="M80.0 40.0 L720.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:0.6;fill:none;stroke-dasharray:2 4"/>
+<path d="M80.0 270.0 L720.0 270.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M80.0 270.0 L80.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M80.0 270.0 L80.0 274.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="80.0" y="287.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M208.0 270.0 L208.0 274.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="208.0" y="287.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M336.0 270.0 L336.0 274.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="336.0" y="287.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M464.0 270.0 L464.0 274.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="464.0" y="287.0" class="t t-s t-m" text-anchor="middle">3</text>
+<path d="M592.0 270.0 L592.0 274.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="592.0" y="287.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M720.0 270.0 L720.0 274.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="720.0" y="287.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M76.0 270.0 L80.0 270.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="274.0" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M76.0 212.5 L80.0 212.5" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="216.5" class="t t-s t-m" text-anchor="end">2 500</text>
+<path d="M76.0 155.0 L80.0 155.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="159.0" class="t t-s t-m" text-anchor="end">5 000</text>
+<path d="M76.0 97.5 L80.0 97.5" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="101.5" class="t t-s t-m" text-anchor="end">7 500</text>
+<path d="M76.0 40.0 L80.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="44.0" class="t t-s t-m" text-anchor="end">10 000</text>
+<text x="720.0" y="304.0" class="t t-s t-m" text-anchor="end">año</text>
+<text x="80.0" y="22.0" class="t t-s t-m" text-anchor="start">saldo del fondo (US$)</text>
+<rect x="182.0" y="230.0" width="52.00" height="39.99" style="fill:var(--good);stroke:none;opacity:0.75"/>
+<text x="208.0" y="224.0" class="t t-s t-b" text-anchor="middle">1 738,91</text>
+<path d="M208.0 270.0 L208.0 270.0" class="ln" style="stroke:var(--muted);stroke-width:0;fill:none"/>
+<rect x="310.0" y="187.2" width="52.00" height="82.79" style="fill:var(--good);stroke:none;opacity:0.75"/>
+<text x="336.0" y="181.2" class="t t-s t-b" text-anchor="middle">3 599,54</text>
+<path d="M336.0 270.0 L336.0 270.0" class="ln" style="stroke:var(--muted);stroke-width:0;fill:none"/>
+<rect x="438.0" y="141.4" width="52.00" height="128.58" style="fill:var(--good);stroke:none;opacity:0.75"/>
+<text x="464.0" y="135.4" class="t t-s t-b" text-anchor="middle">5 590,41</text>
+<path d="M464.0 270.0 L464.0 270.0" class="ln" style="stroke:var(--muted);stroke-width:0;fill:none"/>
+<rect x="566.0" y="92.4" width="52.00" height="177.57" style="fill:var(--good);stroke:none;opacity:0.75"/>
+<text x="592.0" y="86.4" class="t t-s t-b" text-anchor="middle">7 720,65</text>
+<path d="M592.0 270.0 L592.0 270.0" class="ln" style="stroke:var(--muted);stroke-width:0;fill:none"/>
+<rect x="694.0" y="40.0" width="52.00" height="230.00" style="fill:var(--good);stroke:none;opacity:0.75"/>
+<text x="720.0" y="34.0" class="t t-s t-b" text-anchor="middle">10 000,00</text>
+<path d="M720.0 270.0 L720.0 270.0" class="ln" style="stroke:var(--muted);stroke-width:0;fill:none"/>
+<path d="M80.0 40.0 L720.0 40.0" class="ln" style="stroke:var(--warm);stroke-width:1.2;fill:none;stroke-dasharray:5 4"/>
+<text x="400.0" y="34.0" class="t t-s" text-anchor="middle" style="fill:var(--warm)">deuda S₀ = 10 000: se paga con el fondo</text>
+<text x="380.0" y="322.0" class="t t-s t-m" text-anchor="middle">Cada año: 1 000,00 de interés + 1 738,91 al fondo = 2 738,91. El fondo rinde 7 %, la deuda cuesta 10 %</text>
+<text x="380.0" y="344.0" class="t t-s t-m" text-anchor="middle">Si el fondo rindiera 10 %, el desembolso sería igual a la cuota del sistema francés (2 637,97)</text>
+</svg></div><figcaption><b>El fondo de amortización.</b> Cada año el deudor paga 1 000,00 de interés y deposita 1 738,91 en un fondo al 7 %. El fondo crece a 1 738,91; 3 599,54; 5 590,41; 7 720,65 y 10 000,00, y con él se paga el capital de golpe al final del año 5.</figcaption></figure><figure class="fig fig-comparacion" id="09-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Desembolso anual del deudor con fondo de amortización en función de la tasa a la que rinde el fondo, para el préstamo de 10 000 al 10 % en 5 años. Con fondo al 0 % el desembolso es 3 000; al 7 %, 2 738,91; al 10 % iguala la cuota francesa de 2 637,97; al 12 %, 2 574,10. Por debajo del 10 % el fondo es más caro que el sistema francés; por encima, más barato.">
+<path d="M80.0 280.0 L720.0 280.0" class="ln" style="stroke:var(--muted);stroke-width:0.6;fill:none;stroke-dasharray:2 4"/>
+<path d="M80.0 214.5 L720.0 214.5" class="ln" style="stroke:var(--muted);stroke-width:0.6;fill:none;stroke-dasharray:2 4"/>
+<path d="M80.0 149.1 L720.0 149.1" class="ln" style="stroke:var(--muted);stroke-width:0.6;fill:none;stroke-dasharray:2 4"/>
+<path d="M80.0 83.6 L720.0 83.6" class="ln" style="stroke:var(--muted);stroke-width:0.6;fill:none;stroke-dasharray:2 4"/>
+<path d="M80.0 40.0 L720.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:0.6;fill:none;stroke-dasharray:2 4"/>
+<path d="M80.0 280.0 L720.0 280.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M80.0 280.0 L80.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M80.0 280.0 L80.0 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="80.0" y="297.0" class="t t-s t-m" text-anchor="middle">0 %</text>
+<path d="M171.4 280.0 L171.4 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="171.4" y="297.0" class="t t-s t-m" text-anchor="middle">2 %</text>
+<path d="M262.9 280.0 L262.9 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="262.9" y="297.0" class="t t-s t-m" text-anchor="middle">4 %</text>
+<path d="M354.3 280.0 L354.3 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="354.3" y="297.0" class="t t-s t-m" text-anchor="middle">6 %</text>
+<path d="M445.7 280.0 L445.7 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="445.7" y="297.0" class="t t-s t-m" text-anchor="middle">8 %</text>
+<path d="M537.1 280.0 L537.1 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="537.1" y="297.0" class="t t-s t-m" text-anchor="middle">10 %</text>
+<path d="M628.6 280.0 L628.6 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="628.6" y="297.0" class="t t-s t-m" text-anchor="middle">12 %</text>
+<path d="M720.0 280.0 L720.0 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="720.0" y="297.0" class="t t-s t-m" text-anchor="middle">14 %</text>
+<path d="M76.0 280.0 L80.0 280.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="284.0" class="t t-s t-m" text-anchor="end">2 500</text>
+<path d="M76.0 214.5 L80.0 214.5" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="218.5" class="t t-s t-m" text-anchor="end">2 650</text>
+<path d="M76.0 149.1 L80.0 149.1" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="153.1" class="t t-s t-m" text-anchor="end">2 800</text>
+<path d="M76.0 83.6 L80.0 83.6" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="87.6" class="t t-s t-m" text-anchor="end">2 950</text>
+<path d="M76.0 40.0 L80.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="44.0" class="t t-s t-m" text-anchor="end">3 050</text>
+<text x="720.0" y="314.0" class="t t-s t-m" text-anchor="end">tasa i′ del fondo</text>
+<text x="80.0" y="22.0" class="t t-s t-m" text-anchor="start">desembolso anual (US$)</text>
+<path d="M84.6 63.6 L89.1 65.3 L93.7 67.0 L98.3 68.8 L102.9 70.5 L107.4 72.2 L112.0 74.0 L116.6 75.7 L121.1 77.4 L125.7 79.1 L130.3 80.8 L134.9 82.5 L139.4 84.2 L144.0 85.9 L148.6 87.6 L153.1 89.3 L157.7 91.0 L162.3 92.7 L166.9 94.4 L171.4 96.0 L176.0 97.7 L180.6 99.4 L185.1 101.1 L189.7 102.7 L194.3 104.4 L198.9 106.0 L203.4 107.7 L208.0 109.3 L212.6 111.0 L217.1 112.6 L221.7 114.3 L226.3 115.9 L230.9 117.5 L235.4 119.2 L240.0 120.8 L244.6 122.4 L249.1 124.1 L253.7 125.7 L258.3 127.3 L262.9 128.9 L267.4 130.5 L272.0 132.1 L276.6 133.7 L281.1 135.3 L285.7 136.9 L290.3 138.5 L294.9 140.1 L299.4 141.7 L304.0 143.3 L308.6 144.8 L313.1 146.4 L317.7 148.0 L322.3 149.6 L326.9 151.1 L331.4 152.7 L336.0 154.2 L340.6 155.8 L345.1 157.4 L349.7 158.9 L354.3 160.5 L358.9 162.0 L363.4 163.5 L368.0 165.1 L372.6 166.6 L377.1 168.1 L381.7 169.7 L386.3 171.2 L390.9 172.7 L395.4 174.2 L400.0 175.7 L404.6 177.3 L409.1 178.8 L413.7 180.3 L418.3 181.8 L422.9 183.3 L427.4 184.8 L432.0 186.3 L436.6 187.8 L441.1 189.3 L445.7 190.7 L450.3 192.2 L454.9 193.7 L459.4 195.2 L464.0 196.6 L468.6 198.1 L473.1 199.6 L477.7 201.0 L482.3 202.5 L486.9 204.0 L491.4 205.4 L496.0 206.9 L500.6 208.3 L505.1 209.8 L509.7 211.2 L514.3 212.6 L518.9 214.1 L523.4 215.5 L528.0 216.9 L532.6 218.4 L537.1 219.8 L541.7 221.2 L546.3 222.6 L550.9 224.0 L555.4 225.5 L560.0 226.9 L564.6 228.3 L569.1 229.7 L573.7 231.1 L578.3 232.5 L582.9 233.9 L587.4 235.3 L592.0 236.7 L596.6 238.0 L601.1 239.4 L605.7 240.8 L610.3 242.2 L614.9 243.6 L619.4 244.9 L624.0 246.3 L628.6 247.7 L633.1 249.0 L637.7 250.4 L642.3 251.7 L646.9 253.1 L651.4 254.5 L656.0 255.8 L660.6 257.2 L665.1 258.5 L669.7 259.8 L674.3 261.2 L678.9 262.5 L683.4 263.8 L688.0 265.2 L692.6 266.5 L697.1 267.8 L701.7 269.1 L706.3 270.5 L710.9 271.8 L715.4 273.1 L720.0 274.4" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M80.0 219.8 L720.0 219.8" class="ln" style="stroke:var(--good);stroke-width:1.6;fill:none;stroke-dasharray:6 4"/>
+<text x="716.0" y="212.8" class="t t-s" text-anchor="end" style="fill:var(--good)">francés: 2 637,97</text>
+<circle cx="537.1" cy="219.8" r="6" style="fill:var(--ink);stroke:var(--ink);stroke-width:2"/>
+<text x="545.1" y="193.8" class="t t-s t-b" text-anchor="start">i′ = i = 10 %: iguales</text>
+<circle cx="400.0" cy="175.7" r="5" style="fill:var(--warm);stroke:var(--warm);stroke-width:2"/>
+<text x="410.0" y="163.7" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">7 %: 2 738,91</text>
+<text x="129.7" y="48.7" class="t t-s t-m" text-anchor="start">fondo más caro que el francés</text>
+<text x="628.6" y="233.7" class="t t-s t-m" text-anchor="middle">fondo más barato</text>
+<text x="380.0" y="342.0" class="t t-s t-m" text-anchor="middle">El sistema francés es el fondo cuyo ahorro rinde exactamente la tasa de la deuda</text>
+</svg></div><figcaption><b>El desembolso del fondo en función de su tasa.</b> Con <span class="math">i'=0</span> el deudor guarda el dinero «en el colchón» y paga 3 000 al año; con <span class="math">i'=7\,\%</span>, 2 738,91; con <span class="math">i'=i=10\,\%</span> iguala al francés; por encima del 10 % es más barato. El sistema francés es el fondo cuyo ahorro rinde exactamente la tasa de la deuda.</figcaption></figure><div class="lab" id="09-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Fondo de amortización frente a sistema francés: cambia la tasa del fondo y mira cuándo conviene cada uno</h3></div><p class="hint">Elige préstamo, tasa y plazo, y mueve la tasa <span class="math">i'</span> del fondo. La curva es el desembolso anual (interés más depósito) en función de <span class="math">i'</span>; la recta, la cuota francesa; el punto naranja, tu tasa. Con 10 000, 10 %, cinco años y fondo al 7 % sale 2 738,91 contra 2 637,97. Lleva <span class="math">i'</span> al 10 %: los dos coinciden. Súbela: el fondo gana. La lectura dice cuánto cuesta o ahorra cada año y en total.</p><style>
+[id="09-lab-4"] canvas{max-width:760px;margin:0 auto}
+</style>
+
+<div class="ctls">
+  <label class="ctl">Préstamo S₀ (US$) = <output id="f9d-s-o"></output><input id="f9d-s" type="range" min="1000" max="50000" step="500" value="10000"></label>
+  <label class="ctl">Tasa del préstamo i = <output id="f9d-i-o"></output><input id="f9d-i" type="range" min="1" max="20" step="0.25" value="10"></label>
+  <label class="ctl">Plazo n (años) = <output id="f9d-n-o"></output><input id="f9d-n" type="range" min="2" max="20" step="1" value="5"></label>
+  <label class="ctl">Tasa del fondo i′ = <output id="f9d-f-o"></output><input id="f9d-f" type="range" min="0" max="20" step="0.25" value="7"></label>
+</div>
+<canvas id="f9d-cv" role="img" aria-label="Curva del desembolso anual del deudor con fondo de amortización en función de la tasa del fondo, con una recta horizontal para la cuota del sistema francés y un punto en la tasa elegida. Los dos se cruzan cuando la tasa del fondo es igual a la del préstamo."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>fondo: interés + depósito</span><span><i style="background:var(--good)"></i>cuota francesa</span><span><i style="background:var(--warm)"></i>tasa elegida</span></div>
+<div class="readout texto" id="f9d-out" aria-live="polite"></div></div></section>
+<section><h2>Saldo prospectivo y retrospectivo: dos fórmulas que coinciden (demostración)</h2><div class="prose"><p>Cuando el deudor quiere cancelar la deuda, o el banco la vende, hace falta el saldo en una fecha cualquiera, sin construir el cuadro entero. Hay dos maneras de calcularlo, y mirarlas juntas muestra qué es un saldo.</p></div><div class="enunciado enunciado-definicion" id="mf09-def-saldo-pr"><p class="enunciado-t"><b>Definición 9.13</b> <span class="nombre">(saldo retrospectivo y prospectivo)</span></p><p>El <b>saldo retrospectivo</b> (<i>retrospective balance</i>) en <span class="math">k</span> es lo prestado acumulado menos lo pagado acumulado, ambos llevados a <span class="math">k</span>:</p><div class="math-display" id="eq:mf09-retro">S_k^{\text{retro}}=S_0(1+i)^k-\sum_{m=1}^kc_m(1+i)^{k-m}.\tag{9.5}</div><p>El <b>saldo prospectivo</b> (<i>prospective balance</i>) es el valor actual en <span class="math">k</span> de las cuotas que faltan:</p><div class="math-display" id="eq:mf09-pro">S_k^{\text{pro}}=\sum_{m=k+1}^nc_m\,v^{\,m-k}.\tag{9.6}</div></div><div class="enunciado enunciado-teorema" id="mf09-teo-saldo"><p class="enunciado-t"><b>Teorema 9.14</b> <span class="nombre">(el saldo prospectivo es el retrospectivo)</span></p><p>Si las cuotas amortizan el préstamo, para <span class="math">k=0,1,\dots,n</span> el saldo de la recurrencia <a class="ref" href="#eq:mf09-recurrencia">(9.1)</a> es</p><div class="math-display">S_k=S_k^{\text{retro}}=S_k^{\text{pro}}.</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf09-teo-saldo">Teorema 9.14</a></summary><p><i>Retrospectivo.</i> Desarrolla la recurrencia: <span class="math">S_1=S_0(1+i)-c_1</span>, <span class="math">S_2=S_1(1+i)-c_2=S_0(1+i)^2-c_1(1+i)-c_2</span>, y por inducción <span class="math">S_k=S_0(1+i)^k-\sum_{m\le k}c_m(1+i)^{k-m}</span>. Esto no usa que el préstamo cierre.</p><p><i>Prospectivo.</i> Despeja la recurrencia hacia atrás: <span class="math">S_{k-1}=(S_k+c_k)v</span>. Con <span class="math">S_n=0</span> por inducción hacia atrás, <span class="math">S_{n-1}=c_nv</span>, <span class="math">S_{n-2}=(c_nv+c_{n-1})v=c_{n-1}v+c_nv^2</span>, y en general <span class="math">S_k=\sum_{m=k+1}^nc_mv^{m-k}</span>.</p><p><i>Que coincidan.</i> Multiplica la ecuación de cierre <a class="ref" href="#eq:mf09-cierre">(9.2)</a> por <span class="math">(1+i)^k</span>:</p><div class="math-display">S_0(1+i)^k=\sum_{m\le k}c_m(1+i)^{k-m}+\sum_{m&gt;k}c_mv^{m-k}.</div><p>Pasa la primera suma al otro lado: es exactamente <span class="math">S_k^{\text{retro}}=S_k^{\text{pro}}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La igualdad es la ecuación de valor con <b>fecha focal en <span class="math">k</span></b>: lo prestado, llevado a <span class="math">k</span>, vale lo mismo que las cuotas pagadas y las por pagar, todas en <span class="math">k</span>. Como la fecha focal no importa a interés compuesto (<a href="05-descuento-compuesto.html">cap. 5</a>), se puede elegir <span class="math">k</span>.</p></div><figure class="fig fig-esquema" id="09-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Dos caminos hacia el mismo saldo. La línea vertical es la fecha de valoración k. Retrospectivo, a la izquierda: lo prestado acumulado hasta k menos las cuotas pagadas, también acumuladas hasta k. Prospectivo, a la derecha: las cuotas que faltan, descontadas hasta k. Los dos dan S de k porque el valor actual de todas las cuotas es el préstamo.">
+<defs><marker id="p09d8-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="p09d8-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="p09d8-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<path d="M50.0 190.0 L710.0 190.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#p09d8-muted)"/>
+<path d="M70.0 190.0 L70.0 195.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="70.0" y="210.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M173.3 190.0 L173.3 195.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="173.3" y="210.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M276.7 190.0 L276.7 195.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="276.7" y="210.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M380.0 190.0 L380.0 195.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="380.0" y="210.0" class="t t-s t-m" text-anchor="middle">3</text>
+<path d="M483.3 190.0 L483.3 195.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="483.3" y="210.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M586.7 190.0 L586.7 195.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="586.7" y="210.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M690.0 190.0 L690.0 195.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="690.0" y="210.0" class="t t-s t-m" text-anchor="middle">6</text>
+<path d="M70.0 190.0 L70.0 120.0" class="ln" style="stroke:var(--accent);stroke-width:3;fill:none" marker-end="url(#p09d8-accent)"/>
+<text x="70.0" y="110.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">S₀</text>
+<path d="M173.3 186.0 L173.3 190.0" class="ln" style="stroke:var(--muted);stroke-width:0;fill:none"/>
+<path d="M173.3 190.0 L173.3 190.0" class="ln" style="stroke:var(--muted);stroke-width:0;fill:none"/>
+<path d="M173.3 198.0 L173.3 246.0" class="ln" style="stroke:var(--warm);stroke-width:3;fill:none"/>
+<text x="173.3" y="262.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">c₁</text>
+<path d="M276.7 186.0 L276.7 190.0" class="ln" style="stroke:var(--muted);stroke-width:0;fill:none"/>
+<path d="M276.7 190.0 L276.7 190.0" class="ln" style="stroke:var(--muted);stroke-width:0;fill:none"/>
+<path d="M276.7 198.0 L276.7 246.0" class="ln" style="stroke:var(--warm);stroke-width:3;fill:none"/>
+<text x="276.7" y="262.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">c₂</text>
+<path d="M380.0 186.0 L380.0 190.0" class="ln" style="stroke:var(--muted);stroke-width:0;fill:none"/>
+<path d="M380.0 190.0 L380.0 190.0" class="ln" style="stroke:var(--muted);stroke-width:0;fill:none"/>
+<path d="M380.0 198.0 L380.0 246.0" class="ln" style="stroke:var(--warm);stroke-width:3;fill:none"/>
+<text x="370.0" y="262.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">c₃</text>
+<path d="M483.3 186.0 L483.3 190.0" class="ln" style="stroke:var(--muted);stroke-width:0;fill:none"/>
+<path d="M483.3 190.0 L483.3 190.0" class="ln" style="stroke:var(--muted);stroke-width:0;fill:none"/>
+<path d="M483.3 198.0 L483.3 246.0" class="ln" style="stroke:var(--good);stroke-width:3;fill:none"/>
+<text x="483.3" y="262.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">c₄</text>
+<path d="M586.7 186.0 L586.7 190.0" class="ln" style="stroke:var(--muted);stroke-width:0;fill:none"/>
+<path d="M586.7 190.0 L586.7 190.0" class="ln" style="stroke:var(--muted);stroke-width:0;fill:none"/>
+<path d="M586.7 198.0 L586.7 246.0" class="ln" style="stroke:var(--good);stroke-width:3;fill:none"/>
+<text x="586.7" y="262.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">c₅</text>
+<path d="M690.0 186.0 L690.0 190.0" class="ln" style="stroke:var(--muted);stroke-width:0;fill:none"/>
+<path d="M690.0 190.0 L690.0 190.0" class="ln" style="stroke:var(--muted);stroke-width:0;fill:none"/>
+<path d="M690.0 198.0 L690.0 246.0" class="ln" style="stroke:var(--good);stroke-width:3;fill:none"/>
+<text x="690.0" y="262.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">c₆</text>
+<path d="M380.0 50.0 L380.0 270.0" class="ln" style="stroke:var(--ink);stroke-width:2;fill:none;stroke-dasharray:5 4"/>
+<text x="380.0" y="38.0" class="t t-b" text-anchor="middle">fecha de valoración k</text>
+<path d="M80.0 90.0 L372.0 90.0" class="ln" style="stroke:var(--accent);stroke-width:1.8;fill:none" marker-end="url(#p09d8-accent)"/>
+<text x="225.0" y="80.0" class="t t-s" text-anchor="middle" style="fill:var(--accent)">acumular hasta k</text>
+<path d="M686.0 90.0 L388.0 90.0" class="ln" style="stroke:var(--good);stroke-width:1.8;fill:none" marker-end="url(#p09d8-good)"/>
+<text x="535.0" y="80.0" class="t t-s" text-anchor="middle" style="fill:var(--good)">descontar hasta k</text>
+<rect x="60.0" y="270.0" width="300.0" height="52.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="210.0" y="292.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">Retrospectivo</text>
+<text x="210.0" y="312.0" class="t t-s t-mono" text-anchor="middle">S_k = S₀(1+i)^k − c₁(1+i)^{k−1} − … − c_k</text>
+<rect x="400.0" y="270.0" width="300.0" height="52.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="550.0" y="292.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">Prospectivo</text>
+<text x="550.0" y="312.0" class="t t-s t-mono" text-anchor="middle">S_k = c_{k+1}v + c_{k+2}v² + … + c_n v^{n−k}</text>
+</svg></div><figcaption><b>Dos caminos al mismo saldo.</b> La línea vertical es la fecha de valoración <span class="math">k</span>. A la izquierda, el camino retrospectivo acumula hasta <span class="math">k</span> el préstamo y las cuotas ya pagadas; a la derecha, el prospectivo descuenta hasta <span class="math">k</span> las cuotas que faltan. Los dos dan <span class="math">S_k</span> porque el préstamo es el valor actual de todas las cuotas.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="mf09-ej-saldo-60"><p class="enunciado-t"><b>Ejemplo 9.15</b> <span class="nombre">(el saldo de Emilia, de las dos maneras)</span></p><p>Prospectivo: <span class="math">S_{60}=c\,a_{\overline{180}|}=1\,079{,}67\cdot98{,}593409=106\,448{,}46</span>. Retrospectivo: <span class="math">120\,000\cdot1{,}0075^{60}=187\,881{,}72</span> menos las 60 cuotas acumuladas, <span class="math">c\,s_{\overline{60}|}=1\,079{,}67\cdot75{,}424137=81\,433{,}26</span>, que deja <span class="math">106\,448{,}46</span>. Para un banco, el prospectivo es el natural: el sistema central solo necesita la tasa y las cuotas que faltan. Para el deudor que revisa su estado de cuenta, el retrospectivo es el que reconstruye con sus recibos.</p></div><div class="prose"><p>Con la cuota nivelada la fórmula se simplifica: <span class="math">S_k=c\,a_{\overline{n-k}|}</span>, y dividiendo entre <span class="math">S_0=c\,a_{\overline{n}|}</span>, <span class="math">S_k=S_0\,\dfrac{1-v^{n-k}}{1-v^n}</span>, la fracción de lo prestado que aún se debe.</p></div><div class="lab" id="09-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Saldo prospectivo y retrospectivo: elige un período y mira las dos fórmulas llegar al mismo saldo</h3></div><p class="hint">La línea de tiempo muestra un préstamo francés: arriba, lo recibido en 0; abajo, cada cuota como una flecha, naranja si ya se pagó y verde si falta. Arrastra la línea vertical, o usa el deslizador, para elegir la fecha <span class="math">k</span>. La lectura calcula el saldo retrospectivo, con lo prestado acumulado menos las cuotas acumuladas, y el prospectivo, con las cuotas que faltan descontadas. Cambia tasa, plazo y monto: las dos cifras coinciden siempre, y la diferencia es cero salvo el redondeo del computador. Con <span class="math">k=0</span> el saldo es lo prestado; con <span class="math">k=n</span>, cero.</p><style>
+[id="09-lab-3"] canvas{max-width:760px;margin:0 auto}
+</style>
+
+<div class="ctls">
+  <label class="ctl">Préstamo S₀ (US$) = <output id="f9c-s-o"></output><input id="f9c-s" type="range" min="1000" max="50000" step="500" value="10000"></label>
+  <label class="ctl">Tasa efectiva i = <output id="f9c-i-o"></output><input id="f9c-i" type="range" min="1" max="30" step="0.25" value="10"></label>
+  <label class="ctl">Plazo n = <output id="f9c-n-o"></output><input id="f9c-n" type="range" min="3" max="12" step="1" value="5"></label>
+  <label class="ctl">Fecha de valoración k = <output id="f9c-k-o"></output><input id="f9c-k" type="range" min="0" max="12" step="1" value="2"></label>
+</div>
+<canvas id="f9c-cv" role="img" aria-label="Línea de tiempo del préstamo con sistema francés: arriba, el préstamo recibido en el período 0; abajo, las cuotas pagadas. Una línea vertical, que se arrastra con el ratón o el dedo, marca la fecha k; las cuotas a su izquierda se acumulan y las de su derecha se descuentan hasta k."></canvas>
+<p class="hint">Arrastra la línea vertical, o usa el deslizador, para elegir k. Verde: lo que falta pagar (prospectivo). Naranja: lo ya pagado (retrospectivo).</p>
+<div class="readout texto" id="f9c-out" aria-live="polite"></div></div></section>
+<section><h2>El cuadro de amortización</h2><div class="prose"><p>El <b>cuadro de amortización</b> (<i>amortization schedule</i>) es la tabla que lista, período a período, la cuota, el interés, la amortización y el saldo. Es la salida de cualquiera de los sistemas, y el documento que el banco entrega al cliente.</p><div class="tbl"><table><thead><tr><th><span class="math">k</span></th><th>cuota <span class="math">c_k</span></th><th>interés <span class="math">I_k</span></th><th>amortización <span class="math">Q_k</span></th><th>saldo <span class="math">S_k</span></th></tr></thead><tbody><tr><td>0</td><td></td><td></td><td></td><td>120 000,00</td></tr><tr><td>1</td><td>1 079,67</td><td>900,00</td><td>179,67</td><td>119 820,33</td></tr><tr><td>2</td><td>1 079,67</td><td>898,65</td><td>181,02</td><td>119 639,31</td></tr><tr><td>3</td><td>1 079,67</td><td>897,29</td><td>182,38</td><td>119 456,93</td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr><tr><td>60</td><td>1 079,67</td><td>800,46</td><td>279,21</td><td>106 448,46</td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr><tr><td>240</td><td>1 079,67</td><td>8,04</td><td>1 071,63</td><td>0,00</td></tr></tbody></table></div><p>Un cuadro bien armado se verifica con cuatro controles: el saldo inicial es lo prestado; cada saldo es el anterior menos la amortización; la suma de las amortizaciones es <span class="math">S_0</span> y el último saldo es cero; y la suma de las cuotas es la suma de los intereses más <span class="math">S_0</span>. En un banco real las cuotas se redondean al centavo, y la última se ajusta para que el saldo final sea exactamente cero.</p></div><div class="enunciado enunciado-observacion" id="mf09-obs-anual"><p class="enunciado-t"><b>Observación 9.16</b> <span class="nombre">(el primer año de Emilia)</span></p><p>En los 12 primeros meses Emilia paga <span class="math">12\cdot1\,079{,}67=12\,956{,}05</span>, de los cuales <span class="math">10\,708{,}80</span> son intereses y solo <span class="math">2\,247{,}25</span> amortizan: el saldo baja a <span class="math">117\,752{,}75</span>. Esto importa al comparar bancos: con una cuota casi idéntica, una diferencia pequeña en la tasa se nota casi toda en el interés de los primeros años, porque el saldo todavía es grande.</p></div><div class="prose"><h3>El abono extraordinario</h3><p>Si Emilia recibe un pago grande de un cliente, puede <b>abonar</b> de más a su hipoteca, un <b>abono extraordinario</b> (<i>prepayment</i>) <span class="math">A</span> justo después de la cuota <span class="math">m</span>. El saldo baja a <span class="math">S_m-A</span> y el banco ofrece, en general, dos caminos:</p><ol class="steps"><li><span><b>Reducir la cuota</b> y mantener la fecha final: la nueva cuota es la de un préstamo de <span class="math">S_m-A</span> a <span class="math">n-m</span> períodos, <span class="math">c'=(S_m-A)/a_{\overline{n-m}|}</span>.</span></li><li><span><b>Reducir el plazo</b> y mantener la cuota: el plazo restante <span class="math">n'</span> resuelve <span class="math">c\,a_{\overline{n'}|}=S_m-A</span>, de donde <span class="math">v^{n'}=1-j(S_m-A)/c</span> y</span></li></ol><div class="math-display" id="eq:mf09-plazo">n'=\frac{-\ln\bigl(1-j(S_m-A)/c\bigr)}{\ln(1+j)}.\tag{9.7}</div></div><div class="enunciado enunciado-ejemplo" id="mf09-ej-abono"><p class="enunciado-t"><b>Ejemplo 9.17</b> <span class="nombre">(10 000 dólares extra tras la cuota 60)</span></p><p>El saldo es <span class="math">S_{60}=106\,448{,}46</span> y el abono lo baja a <span class="math">96\,448{,}46</span>.</p><ul><li><b>Reducir la cuota:</b> <span class="math">c'=96\,448{,}46/a_{\overline{180}|}=978{,}24</span> hasta la cuota 240. Intereses totales: <span class="math">130\,864{,}28</span>, un ahorro de <span class="math">8\,256{,}80</span>.</li><li><b>Reducir el plazo:</b> con <a class="ref" href="#eq:mf09-plazo">(9.7)</a>, <span class="math">v^{n'}=1-0{,}0075\cdot96\,448{,}46/1\,079{,}67=0{,}330</span> y <span class="math">n'=148{,}37</span> meses restantes tras la cuota 60: 148 cuotas completas de <span class="math">1\,079{,}67</span> (hasta la cuota 208, es decir, el «mes 208,37» del cuadro) y una última, parcial, de <span class="math">399{,}59</span>, la cuota 209. Termina 31 meses antes, y los intereses totales son <span class="math">114\,971{,}18</span>: un ahorro de <span class="math">24\,149{,}89</span>.</li></ul></div><figure class="fig fig-comparacion" id="09-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="El abono extraordinario de 10 000 dólares tras la cuota 60 de la hipoteca de Emilia, con tres calendarios. Sin abono: cuota de 1 079,67 hasta la cuota 240. Con abono y la misma fecha final: cuota de 978,24 hasta la cuota 240. Con abono y la misma cuota: 148,37 meses restantes tras la cuota 60, hasta el mes 208,37, con la cuota 209 parcial. Los intereses totales son 139 121,08; 130 864,28 y 114 971,18.">
+<path d="M190.0 300.0 L710.0 300.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<path d="M190.0 300.0 L190.0 305.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="190.0" y="320.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M320.0 300.0 L320.0 305.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="320.0" y="320.0" class="t t-s t-m" text-anchor="middle">60</text>
+<path d="M450.0 300.0 L450.0 305.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="450.0" y="320.0" class="t t-s t-m" text-anchor="middle">120</text>
+<path d="M580.0 300.0 L580.0 305.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="580.0" y="320.0" class="t t-s t-m" text-anchor="middle">180</text>
+<path d="M710.0 300.0 L710.0 305.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="710.0" y="320.0" class="t t-s t-m" text-anchor="middle">240</text>
+<text x="720.0" y="338.0" class="t t-s t-m" text-anchor="end">cuotas mensuales</text>
+<text x="180.0" y="94.0" class="t t-s t-b" text-anchor="end">Sin abono</text>
+<rect x="190.0" y="60.0" width="130.00" height="60.00" style="fill:var(--muted);stroke:none;opacity:0.55"/>
+<rect x="320.0" y="60.0" width="390.00" height="60.00" style="fill:var(--muted);stroke:none;opacity:0.55"/>
+<text x="515.0" y="94.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--ink)">1 079,67 por mes</text>
+<text x="180.0" y="174.0" class="t t-s t-b" text-anchor="end">Abono, misma fecha final</text>
+<rect x="190.0" y="140.0" width="130.00" height="60.00" style="fill:var(--muted);stroke:none;opacity:0.55"/>
+<rect x="320.0" y="145.6" width="390.00" height="54.36" style="fill:var(--good);stroke:none;opacity:0.8"/>
+<text x="515.0" y="174.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--ink)">978,24 por mes</text>
+<text x="180.0" y="254.0" class="t t-s t-b" text-anchor="end">Abono, misma cuota</text>
+<rect x="190.0" y="220.0" width="130.00" height="60.00" style="fill:var(--muted);stroke:none;opacity:0.55"/>
+<rect x="320.0" y="220.0" width="321.47" height="60.00" style="fill:var(--accent);stroke:none;opacity:0.8"/>
+<text x="480.7" y="254.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--ink)">1 079,67 por mes</text>
+<text x="647.5" y="254.0" class="t t-s" text-anchor="start">→ mes 208,37</text>
+<path d="M320.0 40.0 L320.0 300.0" class="ln" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:5 4"/>
+<text x="320.0" y="32.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">abono de 10 000 tras la cuota 60</text>
+<text x="326.0" y="54.0" class="t" text-anchor="middle"></text>
+<text x="326.0" y="134.0" class="t" text-anchor="middle"></text>
+<text x="326.0" y="214.0" class="t" text-anchor="middle"></text>
+<text x="380.0" y="350.0" class="t t-s t-m" text-anchor="middle">Intereses totales: 139 121,08 · 130 864,28 · 114 971,18 (dólares)</text>
+</svg></div><figcaption><b>Tres calendarios para la hipoteca de Emilia.</b> Sin abono; con el abono de 10 000 tras la cuota 60 y la misma fecha final (cuota de 978,24); y con el abono y la misma cuota (148,37 meses restantes tras la cuota 60). Las barras grises son las 60 cuotas ya pagadas.</figcaption></figure><div class="prose"><p>Reducir el plazo ahorra casi el triple de interés, porque cada cuota sigue pagando tanto capital como antes y el saldo se vacía antes. Reducir la cuota ahorra menos pero libera 101,43 al mes, que puede ser lo que Emilia necesita si sus ingresos son irregulares. La decisión es de presupuesto, no de matemática: la matemática dice cuánto cuesta cada una.</p></div><div class="lab" id="09-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Abono extraordinario: adelanta un pago y compara reducir la cuota con reducir el plazo</h3></div><p class="hint">Elige la tasa, la cuota después de la cual abonas, el monto del abono y qué reduces. La curva gris es el saldo sin abono; la azul, con abono: cae de golpe en la cuota elegida y después, si reduces el plazo, baja más rápido; si reduces la cuota, baja más despacio pero llega a cero en la misma fecha. Con 9 %, abono de 10 000 tras la cuota 60: cuota nueva 978,24 o plazo de 148,37 meses más, con intereses totales de 130 864,28 y de 114 971,18. Prueba abonar muy temprano y muy tarde: el ahorro es mucho mayor cuando se abona al principio.</p><style>
+[id="09-lab-5"] canvas{max-width:760px;margin:0 auto}
+</style>
+
+<div class="opciones">
+  <label>Qué se reduce con el abono
+    <select id="f9e-m"><option value="cuota" selected>La cuota (misma fecha final)</option><option value="plazo">El plazo (misma cuota)</option></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Tasa nominal anual = <output id="f9e-t-o"></output><input id="f9e-t" type="range" min="1" max="20" step="0.25" value="9"></label>
+  <label class="ctl">Abono tras la cuota k = <output id="f9e-k-o"></output><input id="f9e-k" type="range" min="1" max="239" step="1" value="60"></label>
+  <label class="ctl">Monto del abono (US$) = <output id="f9e-a-o"></output><input id="f9e-a" type="range" min="0" max="60000" step="500" value="10000"></label>
+</div>
+<canvas id="f9e-cv" role="img" aria-label="Saldo del préstamo de 120 000 dólares a 20 años en el tiempo: una curva sin abono y otra con el abono extraordinario en la cuota elegida. En la cuota k el saldo con abono cae de golpe y después la curva baja más rápido o más tarde termina, según lo que se haya elegido reducir."></canvas>
+<div class="legend"><span><i style="background:var(--muted)"></i>sin abono</span><span><i style="background:var(--accent)"></i>con abono</span></div>
+<div class="readout texto" id="f9e-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El cuadro de amortización con <code>pandas</code> y <code>numpy-financial</code></h3></div><p>Vas a construir el cuadro de la hipoteca de Emilia con <code>npf.pmt</code>, <code>npf.ipmt</code> y <code>npf.ppmt</code>, y a comprobar que el saldo final es cero. Trabaja en la carpeta <code>matematica-financiera</code> del <a href="01-interes-simple.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\matematica-financiera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/matematica-financiera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>cuadro_amortizacion.py</code>. <code>numpy_financial</code> usa la convención de signos de flujo de caja: lo que se paga es negativo y lo que se recibe, positivo; por eso <code>pmt</code> devuelve la cuota con signo menos.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Cuadro de amortización de la hipoteca de Emilia (sistema francés) con numpy-financial y pandas.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python cuadro_amortizacion.py</span>
+<span class="ln">numpy_financial usa la convención de signos de flujo de caja: lo que se paga es negativo.</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import numpy_financial as npf</span>
+<span class="ln">import pandas as pd</span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln"></span>
+<span class="ln">capital = 120_000          # lo prestado, US$</span>
+<span class="ln">tasa_nominal = 0.09        # nominal anual convertible mensual</span>
+<span class="ln">n = 240                    # cuotas mensuales</span>
+<span class="ln">j = tasa_nominal / 12      # tasa por mes</span>
+<span class="ln"></span>
+<span class="ln">cuota = npf.pmt(j, n, capital)             # negativo: es un pago</span>
+<span class="ln">k = np.arange(1, n + 1)</span>
+<span class="ln">interes = npf.ipmt(j, k, n, capital)       # interés de cada cuota (negativo)</span>
+<span class="ln">amortizacion = npf.ppmt(j, k, n, capital)  # amortización de cada cuota (negativa)</span>
+<span class="ln"></span>
+<span class="ln">cuadro = pd.DataFrame({</span>
+<span class="ln">    "cuota": -np.full(n, cuota),</span>
+<span class="ln">    "interes": -interes,</span>
+<span class="ln">    "amortizacion": -amortizacion,</span>
+<span class="ln">})</span>
+<span class="ln">cuadro.index = k</span>
+<span class="ln">cuadro.index.name = "k"</span>
+<span class="ln">cuadro["saldo"] = capital - cuadro["amortizacion"].cumsum()</span>
+<span class="ln"></span>
+<span class="ln">print(cuadro.round(2).head(3))</span>
+<span class="ln">print(cuadro.round(2).iloc[[59, 239]])</span>
+<span class="ln">print(f"cuota = {-cuota:.2f}")</span>
+<span class="ln">print(f"suma de las amortizaciones = {cuadro['amortizacion'].sum():.2f}")</span>
+<span class="ln">print(f"saldo final = {cuadro['saldo'].iloc[-1]:.6f}")</span>
+<span class="ln">print(f"intereses totales = {cuadro['interes'].sum():.2f}")</span>
+<span class="ln"></span>
+<span class="ln"># el saldo tras 60 cuotas por la fórmula prospectiva: cuota * a_{180}</span>
+<span class="ln">saldo_60 = -cuota * (1 - (1 + j) ** -(n - 60)) / j</span>
+<span class="ln">print(f"saldo tras 60 cuotas (prospectivo) = {saldo_60:.2f}")</span>
+<span class="ln"></span>
+<span class="ln">ax = cuadro[["amortizacion", "interes"]].plot.area(stacked=True, figsize=(7, 4.2), color=["#2a4fd6", "#d4492f"])</span>
+<span class="ln">ax.set_xlabel("cuota k")</span>
+<span class="ln">ax.set_ylabel("US$ por cuota")</span>
+<span class="ln">ax.set_title("Interés y capital en cada cuota")</span>
+<span class="ln">plt.tight_layout()</span>
+<span class="ln">plt.savefig("cuadro_amortizacion.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 47 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Ejecútalo:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python cuadro_amortizacion.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Mira la terminal y la figura <code>cuadro_amortizacion.png</code>.</span></li></ol><p><b>Qué observar:</b> la cuota es 1 079,67; las tres primeras filas muestran el interés bajando de 900,00 a 898,65 y la amortización subiendo de 179,67 a 181,02; la fila 60 muestra el saldo 106 448,46 y la 240 un interés de solo 8,04. La suma de las amortizaciones es 120 000,00, el saldo final es cero y los intereses totales son 139 121,08. El saldo de la fila 60 coincide con el prospectivo <span class="math">c\,a_{\overline{180}|}</span>. En la figura, el área roja (interés) se encoge y la azul (capital) crece mientras la suma, la cuota, queda plana.</p></div><div class="ml"><b>En la práctica</b><p><b>El saldo de cada noche.</b> El <b>core bancario</b> (<i>core banking</i>), el sistema que lleva las cuentas del banco, guarda por cada crédito la tasa, el plazo y el sistema, y cada noche calcula el interés del día, actualiza el saldo y genera la cuota del mes: el saldo que ve el cliente en la banca en línea es el prospectivo o el retrospectivo, que coinciden. Los <b>simuladores de crédito</b> de las páginas de los bancos hacen exactamente esta tabla antes de que el cliente firme. En una hoja de cálculo, <code>PAGO</code> da la cuota, <code>PAGOINT</code> el interés y <code>PAGOPRIN</code> la amortización de la cuota <span class="math">k</span>, y <code>VA</code> el saldo prospectivo; en Python, los espejos son <code>npf.pmt</code>, <code>npf.ipmt</code>, <code>npf.ppmt</code> y <code>npf.pv</code>. Los reguladores de protección al consumidor financiero exigen informar el costo total del crédito con comisiones y seguros, que es el cálculo del <a href="14-depreciacion-y-calculo-de-la-tasa.html">cap. 14</a>. Cuando el cliente adelanta pagos, el core aplica el abono y recalcula, con las dos opciones de la sección anterior. El sistema alemán se usa sobre todo en créditos comerciales, por la facilidad de gestionar un capital fijo.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="mf09-ejr-1"><p class="enunciado-t"><b>Ejercicio 9.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Emilia pide un crédito para equipos: US$ 20 000 al 12 % nominal convertible mensualmente, en 36 cuotas, sistema francés. Calcula la cuota y el saldo tras la cuota 12.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">j=0{,}01</span>. Usa <a class="ref" href="#eq:mf09-cuota">(9.3)</a> y luego <span class="math">S_{12}=c\,a_{\overline{24}|}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">a_{\overline{36}|}=30{,}107505</span>, así que <span class="math">c=20\,000/30{,}107505=664{,}29</span>. <span class="math">S_{12}=664{,}29\,a_{\overline{24}|}=664{,}29\cdot21{,}243387=14\,111{,}69</span>. Con el retrospectivo: <span class="math">20\,000\cdot1{,}01^{12}-664{,}29\,s_{\overline{12}|}=22\,536{,}50-8\,424{,}81=14\,111{,}69</span>.</p></details><div class="ejercicio" id="mf09-ejr-2"><p class="enunciado-t"><b>Ejercicio 9.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>En la hipoteca de Emilia, ¿cuánto vale la amortización de la cuota 2 y cuánto el interés de la cuota 2? Verifícalo con el teorema del sistema francés.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">Q_2=Q_1(1+j)</span> y <span class="math">I_2=c-Q_2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">Q_2=179{,}67\cdot1{,}0075=181{,}02</span> e <span class="math">I_2=1\,079{,}67-181{,}02=898{,}65</span>. Directo: <span class="math">I_2=0{,}0075\cdot119\,820{,}33=898{,}65</span>.</p></details><div class="ejercicio" id="mf09-ejr-3"><p class="enunciado-t"><b>Ejercicio 9.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que en un préstamo amortizado con cuota constante, la amortización de capital es creciente, y que si la cuota fuera menor que <span class="math">iS_0</span> el saldo crecería.</p></div><details class="pista"><summary>Pista</summary><p>Usa <span class="math">Q_{k+1}=Q_k(1+i)</span> y el signo de <span class="math">Q_1=c-iS_0</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Con cuota constante <span class="math">c</span>, <span class="math">Q_{k+1}-Q_k=iQ_k</span> (teorema francés, o directamente <span class="math">I_k-I_{k+1}=iQ_k</span>). Si <span class="math">Q_1&gt;0</span>, todas las <span class="math">Q_k</span> son positivas y crecen. Si <span class="math">c&lt;iS_0</span>, <span class="math">Q_1&lt;0</span>, y entonces <span class="math">Q_k=Q_1(1+i)^{k-1}</span> es negativa y cada vez más: el saldo sube sin límite, y el préstamo no se amortiza nunca.</p></details><div class="ejercicio" id="mf09-ejr-4"><p class="enunciado-t"><b>Ejercicio 9.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula, para la hipoteca de Emilia con sistema alemán, la cuota 120 y la cuota 121, y verifica que difieren en <span class="math">iS_0/n=3{,}75</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">c_k=\frac{S_0}{n}\bigl(1+i(n-k+1)\bigr)</span> con <span class="math">S_0/n=500</span> e <span class="math">i=0{,}0075</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">c_{120}=500(1+0{,}0075\cdot121)=500\cdot1{,}9075=953{,}75</span> y <span class="math">c_{121}=500(1+0{,}0075\cdot120)=950{,}00</span>. La diferencia es <span class="math">3{,}75=0{,}0075\cdot500</span>.</p></details><div class="ejercicio" id="mf09-ejr-5"><p class="enunciado-t"><b>Ejercicio 9.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con el abono de 10 000 tras la cuota 60 de la hipoteca de Emilia, comprueba la cuota nueva de 978,24 con la fórmula del abono y calcula cuánto menos paga cada mes que antes.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">c'=(S_{60}-10\,000)/a_{\overline{180}|}</span>, con <span class="math">a_{\overline{180}|}=98{,}5934</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">c'=96\,448{,}46/98{,}5934=978{,}24</span>. Paga <span class="math">1\,079{,}67-978{,}24=101{,}43</span> menos al mes durante 180 meses, <span class="math">18\,256{,}80</span> en cuotas; como el abono fue de 10 000, el ahorro neto en intereses es <span class="math">8\,256{,}80</span>.</p></details><div class="ejercicio" id="mf09-ejr-6"><p class="enunciado-t"><b>Ejercicio 9.6</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que en el sistema francés <span class="math">S_k=S_0\,\dfrac{1-v^{n-k}}{1-v^n}</span>, y deduce que a mitad del plazo se debe más de la mitad del préstamo.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">S_k=c\,a_{\overline{n-k}|}</span> y <span class="math">S_0=c\,a_{\overline{n}|}</span>; luego compara <span class="math">v^{n/2}</span> con <span class="math">v^n</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Dividiendo, <span class="math">S_k/S_0=a_{\overline{n-k}|}/a_{\overline{n}|}=(1-v^{n-k})/(1-v^n)</span>. Para <span class="math">k=n/2</span>, la fracción es <span class="math">(1-v^{n/2})/(1-v^n)=1/(1+v^{n/2})&gt;1/2</span> porque <span class="math">1-v^n=(1-v^{n/2})(1+v^{n/2})</span> y <span class="math">v^{n/2}&lt;1</span>. Con la hipoteca: <span class="math">S_{120}/S_0=85\,231{,}07/120\,000=71{,}0\,\%</span>.</p></details><div class="ejercicio" id="mf09-ejr-7"><p class="enunciado-t"><b>Ejercicio 9.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que si <span class="math">i'=i</span>, el fondo de amortización tiene el mismo costo que el sistema francés y que el saldo «neto» <span class="math">S_0-D\,s_{\overline{k}|}</span> coincide con el saldo francés <span class="math">S_k</span> en cada fecha.</p></div><details class="pista"><summary>Pista</summary><p>Con <span class="math">i'=i</span>, <span class="math">D=c-iS_0</span> es la amortización <span class="math">Q_1</span> del francés. ¿Qué es <span class="math">D\,s_{\overline{k}|}</span>?</p></details><details class="solucion"><summary>Solución</summary><p>Por la proposición del fondo, <span class="math">D+iS_0=c</span>, así que <span class="math">D=c-iS_0=Q_1</span>. El fondo acumula <span class="math">Q_1s_{\overline{k}|}=Q_1\sum_{m=1}^k(1+i)^{m-1}</span> hasta <span class="math">k</span>, y esa suma es exactamente <span class="math">\sum_{m\le k}Q_m</span> por el teorema francés (a). Entonces la deuda neta es <span class="math">S_0-Q_1s_{\overline{k}|}=S_0-\sum_{m\le k}Q_m=S_k</span>.</p></details><div class="ejercicio" id="mf09-ejr-8"><p class="enunciado-t"><b>Ejercicio 9.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Comprueba con <span class="math">S_0=10\,000</span>, <span class="math">i=0{,}1</span> y <span class="math">n=5</span> que la ecuación <a class="ref" href="#eq:mf09-progresion">(9.4)</a> con <span class="math">d=-iS_0/n</span> devuelve la primera cuota del sistema alemán, <span class="math">c_1=\frac{S_0}{n}(1+in)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Aquí <span class="math">d=-200</span>. Evalúa <span class="math">\bigl((\ddot a_{\overline{5}|}-5v^5)/i-a_{\overline{5}|}\bigr)</span> con los valores del ejemplo de la progresión.</p></details><details class="solucion"><summary>Solución</summary><p>La primera cuota del alemán es <span class="math">2\,000\cdot1{,}5=3\,000</span>. Con la fórmula, <span class="math">(Ia)_{\overline{5}|}-a_{\overline{5}|}=10{,}652588-3{,}790787=6{,}861801</span>, y <span class="math">c_1=(10\,000+200\cdot6{,}861801)/3{,}790787=11\,372{,}36/3{,}790787=3\,000{,}00</span>. Coincide.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi cuadro de amortización</h3></div><div class="code-copia"><pre><code>Te voy a pasar las primeras filas de un cuadro de amortización de un préstamo en sistema francés, con la tasa y el plazo. Revisa que cada interés sea la tasa por el saldo anterior, que la amortización sea la cuota menos el interés, que el saldo baje en la amortización y que la última fila deje saldo cero. Señala la primera fila donde algo falla sin darme el cuadro corregido, y dime si el error es de redondeo o de concepto.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Elige el sistema por mí</h3></div><div class="code-copia"><pre><code>Te describo a una persona con sus ingresos, su estabilidad y cuánto puede pagar al mes. Pídeme las preguntas que necesites para elegir entre francés, alemán, progresión aritmética y fondo de amortización, y luego dame un cuadro para cada uno con un préstamo de 10 000 a 10 %. Explica con el interés total y con la primera cuota por qué uno conviene más, sin recomendar nada sobre un banco real.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Cada cuota paga primero el interés <span class="math">I_k=iS_{k-1}</span> y con lo que sobra reduce el saldo; el préstamo se cierra cuando el valor actual de las cuotas es lo prestado. Con cuota constante (francés) el capital amortizado crece geométricamente y la mayor parte de las primeras cuotas es interés; con capital constante (alemán) las cuotas bajan en progresión aritmética y el interés total es el menor; con cuotas crecientes se paga más interés; y el fondo de amortización iguala al francés solo si el fondo rinde la tasa de la deuda. El saldo se calcula igual mirando atrás o adelante, y un abono extraordinario se destina a reducir la cuota o el plazo. <b>El saldo de una deuda es el valor actual de lo que falta pagar, o lo prestado acumulado menos lo pagado acumulado.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué parte de la primera cuota de la hipoteca de Emilia baja la deuda?</summary><p>179,67 de 1 079,67: el resto, 900,00, paga el interés del primer mes.</p></details><details><summary>¿Cómo crece la amortización de capital en el sistema francés?</summary><p>En progresión geométrica de razón <span class="math">1+i</span>: <span class="math">Q_{k+1}=Q_k(1+i)</span>.</p></details><details><summary>¿Qué sistema paga menos intereses y por qué?</summary><p>El alemán: amortiza más capital al comienzo y el interés es proporcional al saldo.</p></details><details><summary>¿Cuándo el fondo de amortización cuesta lo mismo que el francés?</summary><p>Cuando el fondo rinde la misma tasa que el préstamo, <span class="math">i'=i</span>.</p></details><details><summary>¿Por qué coinciden el saldo prospectivo y el retrospectivo?</summary><p>Porque lo prestado vale lo mismo que todas las cuotas, y esa ecuación de valor se puede plantear con cualquier fecha focal a interés compuesto.</p></details><details><summary>¿Qué ahorra más, reducir la cuota o el plazo tras un abono?</summary><p>Reducir el plazo (24 149,89 contra 8 256,80 en el ejemplo de Emilia), a costa de seguir pagando la misma cuota.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo se calculan el interés y la cuota de un crédito cuando las fechas de pago no son exactamente mensuales y el banco cuenta los días con actual/360?<small>Pista: busca «loan amortization day count actual/360 interest accrual».</small></li><li>¿Qué es un crédito con cuota balón (<i>balloon payment</i>) y cómo cambia la fórmula de la cuota?<small>Pista: busca «balloon loan payment formula residual value».</small></li><li>¿Qué es la indexación de un crédito a la inflación y qué pasa con el cuadro de amortización?<small>Pista: busca «inflation indexed mortgage amortization».</small></li><li>¿Cómo se calcula la tasa efectiva de un crédito con comisión de apertura y seguros incluidos?<small>Pista: busca «annual percentage rate APR calculation fees» (el <a href="14-depreciacion-y-calculo-de-la-tasa.html">cap. 14</a> lo calcula).</small></li><li>¿Cómo regulan los supervisores las hipotecas de tasa variable para evitar que la cuota quede por debajo del interés (topes de cuota, recálculo periódico)?<small>Pista: busca «adjustable-rate mortgage payment cap recast regulation».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Amortization_schedule" target="_blank" rel="noopener">Amortization schedule <small>el cuadro de amortización y sus variantes, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Sinking_fund" target="_blank" rel="noopener">Sinking fund <small>el fondo de amortización y su historia, en inglés</small></a><a class="vid" href="https://numpy.org/numpy-financial/latest/" target="_blank" rel="noopener">numpy-financial <small>documentación de <code>pmt</code>, <code>ipmt</code>, <code>ppmt</code> y <code>pv</code>, en inglés</small></a><a class="vid" href="https://pandas.pydata.org/docs/" target="_blank" rel="noopener">pandas: documentación <small>tablas y gráficos para el cuadro, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const fm=(v,d=2)=>{const s=Math.abs(v).toFixed(d);let [a,b]=s.split('.');a=a.replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+s!==0?'−':'')+a+(b?','+b:'');};
+  const us=(v,d=2)=>'US$ '+fm(v,d);
+  const pc=(v,d=2)=>fm(v*100,d)+' %';
+  const sub=n=>String(n).split('').map(c=>'₀₁₂₃₄₅₆₇₈₉'[+c]).join('');
+  function sched(S0,j,n,sis,d){
+    const v=1/(1+j),a=(1-Math.pow(v,n))/j;const rows=[];let S=S0,c1=0;
+    if(sis==='fr')c1=S0/a;
+    else if(sis==='ar'){const ad=a*(1+j);c1=(S0-d*((ad-n*Math.pow(v,n))/j-a))/a;}
+    for(let k=1;k<=n;k++){const I=S*j;let c;
+      if(sis==='al'){c=S0/n+I;}else if(sis==='fr'){c=c1;}else{c=c1+(k-1)*d;}
+      const Q=c-I;S-=Q;rows.push({k,c,I,Q,S:Math.abs(S)<1e-7?0:S});}
+    return rows;
+  }
+  function pointer(cv,fn){let on=false;const f=e=>{const r=cv.getBoundingClientRect();fn(e.clientX-r.left,r.width);};
+    cv.addEventListener('pointerdown',e=>{on=true;cv.setPointerCapture(e.pointerId);f(e);});
+    cv.addEventListener('pointermove',e=>{if(on)f(e);});cv.addEventListener('pointerup',()=>{on=false;});cv.style.touchAction='pan-y';}
+
+
+  const S0=120000;
+  function datos(){const t=+$('#f9a-t').value/100,n=+$('#f9a-n').value*12,j=t/12,sis=$('#f9a-s').value,d=+$('#f9a-d').value;return {t,n,j,sis,d,rows:sched(S0,j,n,sis,d)};}
+  const dibujar=canvasWidget($('#f9a-cv'),w=>w<520?0.8:0.5,(ctx,w,h)=>{
+    const D=datos(),k=Math.min(+$('#f9a-k').value,D.n);const cmax=Math.max(...D.rows.map(r=>r.c))*1.1;
+    const F=frame(ctx,w,h,{x0:0,x1:D.n,y0:0,y1:cmax,etiqueta:v=>String(Math.round(v))});
+    const bw=F.pw/D.n;
+    D.rows.forEach(r=>{const x=F.X(r.k-1);
+      ctx.fillStyle=tok('--accent');ctx.fillRect(x,F.Y(Math.max(r.Q,0)),Math.max(bw-0.4,0.6),F.Y(0)-F.Y(Math.max(r.Q,0)));
+      ctx.fillStyle=tok('--warm');ctx.fillRect(x,F.Y(r.c),Math.max(bw-0.4,0.6),F.Y(Math.max(r.Q,0))-F.Y(r.c));});
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.6;ctx.setLineDash([4,3]);const xk=F.X(k-0.5);ctx.beginPath();ctx.moveTo(xk,F.p.t);ctx.lineTo(xk,F.p.t+F.ph);ctx.stroke();ctx.setLineDash([]);
+  });
+  function leer(){
+    const D=datos();const kel=$('#f9a-k');kel.max=D.n;if(+kel.value>D.n)kel.value=D.n;const k=+kel.value;
+    $('#f9a-t-o').textContent=fm(D.t*100,2)+' %';$('#f9a-n-o').textContent=D.n/12+' años ('+D.n+' cuotas)';$('#f9a-d-o').textContent=fm(D.d,1);$('#f9a-k-o').textContent=k;
+    $('#f9a-d').disabled=D.sis!=='ar';
+    const r=D.rows[k-1],r1=D.rows[0],tot=D.rows.reduce((a,x)=>a+x.I,0),sQ=D.rows.reduce((a,x)=>a+x.Q,0);
+    let h='<span class="big">Cuota 1 = '+us(r1.c)+' · interés '+us(r1.I)+' · amortización '+us(r1.Q)+'</span>';
+    h+='<span>Cuota '+k+': '+us(r.c)+' = interés '+us(r.I)+' + capital '+us(r.Q)+'; saldo tras pagarla '+us(r.S)+'.</span>';
+    h+='<span>Intereses totales: '+us(tot)+' ('+pc(tot/S0,1)+' de lo prestado). Suma de las amortizaciones: '+us(sQ)+'. Saldo final: '+us(D.rows[D.n-1].S)+'.</span>';
+    if(D.sis==='ar'&&D.rows[0].Q<0)h+='<span class="warn">Con esa razón la primera cuota no cubre ni el interés: el saldo crece al principio (amortización negativa).</span>';
+    if(D.sis==='ar'&&D.rows[0].c<=0)h+='<span class="warn">Con esa razón la cuota inicial sale negativa: baja d.</span>';
+    $('#f9a-out').innerHTML=h;dibujar();
+  }
+  ['#f9a-t','#f9a-n','#f9a-d','#f9a-k'].forEach(s=>$(s).addEventListener('input',leer));$('#f9a-s').addEventListener('change',leer);leer();
+
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const fm=(v,d=2)=>{const s=Math.abs(v).toFixed(d);let [a,b]=s.split('.');a=a.replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+s!==0?'−':'')+a+(b?','+b:'');};
+  const us=(v,d=2)=>'US$ '+fm(v,d);
+  const pc=(v,d=2)=>fm(v*100,d)+' %';
+  const sub=n=>String(n).split('').map(c=>'₀₁₂₃₄₅₆₇₈₉'[+c]).join('');
+  function sched(S0,j,n,sis,d){
+    const v=1/(1+j),a=(1-Math.pow(v,n))/j;const rows=[];let S=S0,c1=0;
+    if(sis==='fr')c1=S0/a;
+    else if(sis==='ar'){const ad=a*(1+j);c1=(S0-d*((ad-n*Math.pow(v,n))/j-a))/a;}
+    for(let k=1;k<=n;k++){const I=S*j;let c;
+      if(sis==='al'){c=S0/n+I;}else if(sis==='fr'){c=c1;}else{c=c1+(k-1)*d;}
+      const Q=c-I;S-=Q;rows.push({k,c,I,Q,S:Math.abs(S)<1e-7?0:S});}
+    return rows;
+  }
+  function pointer(cv,fn){let on=false;const f=e=>{const r=cv.getBoundingClientRect();fn(e.clientX-r.left,r.width);};
+    cv.addEventListener('pointerdown',e=>{on=true;cv.setPointerCapture(e.pointerId);f(e);});
+    cv.addEventListener('pointermove',e=>{if(on)f(e);});cv.addEventListener('pointerup',()=>{on=false;});cv.style.touchAction='pan-y';}
+
+
+  const COL=['--accent','--good','--warm'],NOM=['Francés','Alemán','Progresión'];
+  function datos(){const S0=+$('#f9b-s').value,i=+$('#f9b-i').value/100,n=+$('#f9b-n').value,d=+$('#f9b-d').value;
+    const R=[sched(S0,i,n,'fr',0),sched(S0,i,n,'al',0),sched(S0,i,n,'ar',d)];
+    return {S0,i,n,d,R,tot:R.map(r=>r.reduce((a,x)=>a+x.I,0))};}
+  const dibujar=canvasWidget($('#f9b-cv'),w=>w<520?1.1:0.7,(ctx,w,h)=>{
+    const D=datos(),h1=Math.round(h*0.62);
+    const cmax=Math.max(...D.R.flat().map(x=>x.c))*1.1,cmin=Math.min(0,...D.R.flat().map(x=>x.c));
+    const F=frame(ctx,w,h1,{x0:1,x1:D.n,y0:cmin,y1:cmax,sx:Math.max(1,Math.ceil(D.n/10)),etiqueta:v=>String(Math.round(v))});
+    D.R.forEach((r,q)=>{ctx.strokeStyle=tok(COL[q]);ctx.lineWidth=2.6;ctx.beginPath();r.forEach((x,i)=>{const px=F.X(x.k),py=F.Y(x.c);i?ctx.lineTo(px,py):ctx.moveTo(px,py);});ctx.stroke();r.forEach(x=>dot(ctx,F.X(x.k),F.Y(x.c),tok(COL[q]),3.4));});
+    ctx.font='600 12px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('cuota por año (US$)',F.p.l+6,F.p.t);
+    ctx.save();ctx.translate(0,h1+10);const h2=h-h1-10;const mx=Math.max(...D.tot)*1.05;
+    D.tot.forEach((t,q)=>{const y=6+q*(h2/3),bh=h2/3-10,L=34,wmax=w-L-130;
+      ctx.fillStyle=tok(COL[q]);ctx.globalAlpha=.85;ctx.fillRect(L,y,Math.max(0,t/mx*wmax),bh);ctx.globalAlpha=1;
+      ctx.fillStyle=tok('--ink');ctx.font='600 12px '+tok('--f-mono');ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(NOM[q]+' '+fm(t,2),L+Math.max(0,t/mx*wmax)+6,y+bh/2);});
+    ctx.restore();
+  });
+  function leer(){
+    const D=datos();$('#f9b-s-o').textContent=us(D.S0,0);$('#f9b-i-o').textContent=pc(D.i);$('#f9b-n-o').textContent=D.n;$('#f9b-d-o').textContent=us(D.d,0);
+    const [a,b,c]=D.tot;
+    let h='<span class="big">Intereses: francés '+us(a)+' · alemán '+us(b)+' · progresión '+us(c)+'</span>';
+    h+='<span>Primera cuota: '+us(D.R[0][0].c)+' · '+us(D.R[1][0].c)+' · '+us(D.R[2][0].c)+'. Última: '+us(D.R[0][D.n-1].c)+' · '+us(D.R[1][D.n-1].c)+' · '+us(D.R[2][D.n-1].c)+'.</span>';
+    const ord=[['francés',a],['alemán',b],['progresión',c]].sort((x,y)=>x[1]-y[1]);
+    h+='<span>El que menos interés paga es el '+ord[0][0]+'; el que más, el '+ord[2][0]+', con '+us(ord[2][1]-ord[0][1])+' de diferencia.</span>';
+    if(D.R[2][0].c<=0)h+='<span class="warn">Con esa razón la cuota inicial de la progresión sale negativa.</span>';
+    h+='<span>Con d = −i·S₀/n = '+us(-D.i*D.S0/D.n)+' la progresión es el sistema alemán.</span>';
+    $('#f9b-out').innerHTML=h;dibujar();
+  }
+  ['#f9b-s','#f9b-i','#f9b-n','#f9b-d'].forEach(s=>$(s).addEventListener('input',leer));leer();
+
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const fm=(v,d=2)=>{const s=Math.abs(v).toFixed(d);let [a,b]=s.split('.');a=a.replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+s!==0?'−':'')+a+(b?','+b:'');};
+  const us=(v,d=2)=>'US$ '+fm(v,d);
+  const pc=(v,d=2)=>fm(v*100,d)+' %';
+  const sub=n=>String(n).split('').map(c=>'₀₁₂₃₄₅₆₇₈₉'[+c]).join('');
+  function sched(S0,j,n,sis,d){
+    const v=1/(1+j),a=(1-Math.pow(v,n))/j;const rows=[];let S=S0,c1=0;
+    if(sis==='fr')c1=S0/a;
+    else if(sis==='ar'){const ad=a*(1+j);c1=(S0-d*((ad-n*Math.pow(v,n))/j-a))/a;}
+    for(let k=1;k<=n;k++){const I=S*j;let c;
+      if(sis==='al'){c=S0/n+I;}else if(sis==='fr'){c=c1;}else{c=c1+(k-1)*d;}
+      const Q=c-I;S-=Q;rows.push({k,c,I,Q,S:Math.abs(S)<1e-7?0:S});}
+    return rows;
+  }
+  function pointer(cv,fn){let on=false;const f=e=>{const r=cv.getBoundingClientRect();fn(e.clientX-r.left,r.width);};
+    cv.addEventListener('pointerdown',e=>{on=true;cv.setPointerCapture(e.pointerId);f(e);});
+    cv.addEventListener('pointermove',e=>{if(on)f(e);});cv.addEventListener('pointerup',()=>{on=false;});cv.style.touchAction='pan-y';}
+
+
+  const sN=(r,n)=>r===0?n:(Math.pow(1+r,n)-1)/r;
+  function datos(){const S0=+$('#f9d-s').value,i=+$('#f9d-i').value/100,n=+$('#f9d-n').value,ip=+$('#f9d-f').value/100;
+    const fr=S0*i/(1-Math.pow(1+i,-n)),dep=S0/sN(ip,n);return {S0,i,n,ip,fr,dep,des:S0*i+dep,desf:ip2=>S0*i+S0/sN(ip2,n)};}
+  const dibujar=canvasWidget($('#f9d-cv'),w=>w<520?0.85:0.5,(ctx,w,h)=>{
+    const D=datos(),ymax=D.desf(0)*1.05,ymin=Math.min(D.fr,D.desf(0.2))*0.95;
+    const F=frame(ctx,w,h,{x0:0,x1:0.2,y0:ymin,y1:ymax,sx:0.02,etiqueta:v=>v<1?fm(v*100,0)+'%':String(Math.round(v))});
+    curve(ctx,F,x=>D.desf(Math.max(x,1e-6)),tok('--accent'),2.8);
+    ctx.strokeStyle=tok('--good');ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(F.X(0),F.Y(D.fr));ctx.lineTo(F.X(0.2),F.Y(D.fr));ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle=tok('--warm');ctx.lineWidth=1.4;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(F.X(D.ip),F.p.t);ctx.lineTo(F.X(D.ip),F.p.t+F.ph);ctx.stroke();ctx.setLineDash([]);
+    dot(ctx,F.X(D.ip),F.Y(D.des),tok('--warm'),6);dot(ctx,F.X(Math.min(D.i,0.2)),F.Y(D.fr),tok('--ink'),5);
+  });
+  function leer(){
+    const D=datos();$('#f9d-s-o').textContent=us(D.S0,0);$('#f9d-i-o').textContent=pc(D.i);$('#f9d-n-o').textContent=D.n;$('#f9d-f-o').textContent=pc(D.ip);
+    const df=D.des-D.fr;
+    let h='<span class="big">Fondo: depósito '+us(D.dep)+' + interés '+us(D.S0*D.i)+' = '+us(D.des)+' al año · francés: '+us(D.fr)+'</span>';
+    h+=df>0.005?'<span class="warn">El fondo cuesta '+us(df)+' más cada año ('+us(df*D.n)+' en total): rinde menos que la deuda.</span>':(df<-0.005?'<span class="ok">El fondo ahorra '+us(-df)+' cada año ('+us(-df*D.n)+' en total): rinde más que la deuda.</span>':'<span class="ok">Cuestan lo mismo: el fondo rinde exactamente la tasa de la deuda.</span>');
+    h+='<span>El fondo llega a '+us(D.dep*sN(D.ip,D.n))+' en el año '+D.n+', que es el préstamo. Sus intereses ganados: '+us(D.S0-D.dep*D.n)+'.</span>';
+    $('#f9d-out').innerHTML=h;dibujar();
+  }
+  ['#f9d-s','#f9d-i','#f9d-n','#f9d-f'].forEach(s=>$(s).addEventListener('input',leer));leer();
+
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const fm=(v,d=2)=>{const s=Math.abs(v).toFixed(d);let [a,b]=s.split('.');a=a.replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+s!==0?'−':'')+a+(b?','+b:'');};
+  const us=(v,d=2)=>'US$ '+fm(v,d);
+  const pc=(v,d=2)=>fm(v*100,d)+' %';
+  const sub=n=>String(n).split('').map(c=>'₀₁₂₃₄₅₆₇₈₉'[+c]).join('');
+  function sched(S0,j,n,sis,d){
+    const v=1/(1+j),a=(1-Math.pow(v,n))/j;const rows=[];let S=S0,c1=0;
+    if(sis==='fr')c1=S0/a;
+    else if(sis==='ar'){const ad=a*(1+j);c1=(S0-d*((ad-n*Math.pow(v,n))/j-a))/a;}
+    for(let k=1;k<=n;k++){const I=S*j;let c;
+      if(sis==='al'){c=S0/n+I;}else if(sis==='fr'){c=c1;}else{c=c1+(k-1)*d;}
+      const Q=c-I;S-=Q;rows.push({k,c,I,Q,S:Math.abs(S)<1e-7?0:S});}
+    return rows;
+  }
+  function pointer(cv,fn){let on=false;const f=e=>{const r=cv.getBoundingClientRect();fn(e.clientX-r.left,r.width);};
+    cv.addEventListener('pointerdown',e=>{on=true;cv.setPointerCapture(e.pointerId);f(e);});
+    cv.addEventListener('pointermove',e=>{if(on)f(e);});cv.addEventListener('pointerup',()=>{on=false;});cv.style.touchAction='pan-y';}
+
+
+  function datos(){const S0=+$('#f9c-s').value,i=+$('#f9c-i').value/100,n=+$('#f9c-n').value;const kel=$('#f9c-k');kel.max=n;if(+kel.value>n)kel.value=n;const k=+kel.value;return {S0,i,n,k,rows:sched(S0,i,n,'fr',0)};}
+  const dibujar=canvasWidget($('#f9c-cv'),w=>w<520?0.8:0.42,(ctx,w,h)=>{
+    const D=datos(),L=40,R=w-30,X=t=>L+(R-L)*t/D.n,ya=h*0.5,cmax=D.rows[0].c,sc=(h*0.32)/D.S0*0+((h*0.3)/D.S0);
+    ctx.clearRect(0,0,w,h);ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(L-14,ya);ctx.lineTo(R+14,ya);ctx.stroke();
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    for(let t=0;t<=D.n;t++){ctx.beginPath();ctx.moveTo(X(t),ya-3);ctx.lineTo(X(t),ya+3);ctx.stroke();ctx.fillText(String(t),X(t),ya+6);}
+    // préstamo recibido: flecha hacia arriba
+    const ah=h*0.36;window.Lab.arrow(ctx,X(0),ya,X(0),ya-ah,tok('--accent'),4);
+    ctx.fillStyle=tok('--accent');ctx.font='600 12px '+tok('--f-body');ctx.textAlign='left';ctx.textBaseline='bottom';ctx.fillText('S₀ '+fm(D.S0,0),X(0)+6,ya-ah+10);
+    const ch=h*0.3;
+    D.rows.forEach(r=>{const col=r.k<=D.k?tok('--warm'):tok('--good');window.Lab.arrow(ctx,X(r.k),ya,X(r.k),ya+ch*r.c/cmax,col,3);
+      ctx.fillStyle=col;ctx.font='600 11px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText('c'+sub(r.k),X(r.k),ya+ch*r.c/cmax+4);});
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(X(D.k),10);ctx.lineTo(X(D.k),h-4);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=tok('--ink');ctx.beginPath();ctx.arc(X(D.k),12,6,0,7);ctx.fill();
+    ctx.font='600 12px '+tok('--f-body');ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('k = '+D.k,X(D.k)+9,6);
+  });
+  pointer($('#f9c-cv'),(x,wd)=>{const D=datos(),L=40,R=wd-30;const k=Math.max(0,Math.min(D.n,Math.round((x-L)/(R-L)*D.n)));$('#f9c-k').value=k;leer();});
+  function leer(){
+    const D=datos();$('#f9c-s-o').textContent=us(D.S0,0);$('#f9c-i-o').textContent=pc(D.i);$('#f9c-n-o').textContent=D.n;$('#f9c-k-o').textContent=D.k;
+    const c=D.rows[0].c,g=1+D.i;
+    let retro=D.S0*Math.pow(g,D.k),pag=0;for(let j=1;j<=D.k;j++)pag+=c*Math.pow(g,D.k-j);
+    let pros=0;for(let j=D.k+1;j<=D.n;j++)pros+=c*Math.pow(g,-(j-D.k));
+    let h='<span class="big">Cuota c = '+us(c)+' · saldo tras la cuota '+D.k+': S = '+us(pros)+'</span>';
+    h+='<span>Retrospectivo: lo prestado acumulado '+us(retro)+' − cuotas pagadas acumuladas '+us(pag)+' = <b>'+us(retro-pag)+'</b>.</span>';
+    h+='<span>Prospectivo: valor actual en k de las '+(D.n-D.k)+' cuotas que faltan = <b>'+us(pros)+'</b>.</span>';
+    h+='<span class="ok">Diferencia entre las dos fórmulas: '+fm(Math.abs(retro-pag-pros),8)+' (cero salvo el redondeo del computador).</span>';
+    const ck=D.k>0?D.rows[D.k-1].S:D.S0;h+='<span>Del cuadro de amortización: S'+sub(D.k)+' = '+us(ck)+'.</span>';
+    $('#f9c-out').innerHTML=h;dibujar();
+  }
+  ['#f9c-s','#f9c-i','#f9c-n','#f9c-k'].forEach(s=>$(s).addEventListener('input',leer));leer();
+
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const fm=(v,d=2)=>{const s=Math.abs(v).toFixed(d);let [a,b]=s.split('.');a=a.replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+s!==0?'−':'')+a+(b?','+b:'');};
+  const us=(v,d=2)=>'US$ '+fm(v,d);
+  const pc=(v,d=2)=>fm(v*100,d)+' %';
+  const sub=n=>String(n).split('').map(c=>'₀₁₂₃₄₅₆₇₈₉'[+c]).join('');
+  function sched(S0,j,n,sis,d){
+    const v=1/(1+j),a=(1-Math.pow(v,n))/j;const rows=[];let S=S0,c1=0;
+    if(sis==='fr')c1=S0/a;
+    else if(sis==='ar'){const ad=a*(1+j);c1=(S0-d*((ad-n*Math.pow(v,n))/j-a))/a;}
+    for(let k=1;k<=n;k++){const I=S*j;let c;
+      if(sis==='al'){c=S0/n+I;}else if(sis==='fr'){c=c1;}else{c=c1+(k-1)*d;}
+      const Q=c-I;S-=Q;rows.push({k,c,I,Q,S:Math.abs(S)<1e-7?0:S});}
+    return rows;
+  }
+  function pointer(cv,fn){let on=false;const f=e=>{const r=cv.getBoundingClientRect();fn(e.clientX-r.left,r.width);};
+    cv.addEventListener('pointerdown',e=>{on=true;cv.setPointerCapture(e.pointerId);f(e);});
+    cv.addEventListener('pointermove',e=>{if(on)f(e);});cv.addEventListener('pointerup',()=>{on=false;});cv.style.touchAction='pan-y';}
+
+
+  const S0=120000,N=240;
+  function corre(j,k,A,modo){
+    const c=S0*j/(1-Math.pow(1+j,-N));let S=S0,paid=0;const sin=[S0],con=[S0];
+    for(let m=1;m<=N;m++){S=S*(1+j)-c;sin.push(Math.abs(S)<1e-6?0:S);}
+    S=S0;for(let m=1;m<=k;m++){S=S*(1+j)-c;paid+=c;con.push(S);}
+    const Ae=Math.min(A,S);S=S-Ae;paid+=Ae;con[k]=S;let c2=c,fin=N,ult=c;
+    if(modo==='cuota'){c2=S>0?S*j/(1-Math.pow(1+j,-(N-k))):0;for(let m=k+1;m<=N;m++){S=S*(1+j)-c2;paid+=c2;con.push(Math.abs(S)<1e-6?0:S);}fin=N;ult=c2;}
+    else{let m=k;while(S>1e-9&&m<1000){m++;const I=S*j,p=Math.min(c,S+I);paid+=p;S=S+I-p;ult=p;con.push(Math.abs(S)<1e-6?0:S);}fin=m;}
+    return {c,c2,fin,ult,paid,tot:paid-S0,con,sin,sinTot:c*N-S0};
+  }
+  function datos(){const j=+$('#f9e-t').value/1200,k=+$('#f9e-k').value,A=+$('#f9e-a').value,m=$('#f9e-m').value;return {j,k,A,m,R:corre(j,k,A,m)};}
+  const dibujar=canvasWidget($('#f9e-cv'),w=>w<520?0.8:0.5,(ctx,w,h)=>{
+    const D=datos();const F=frame(ctx,w,h,{x0:0,x1:N,y0:0,y1:S0*1.05,sx:60,etiqueta:v=>v>=1000?(Math.round(v/1000))+' mil':String(Math.round(v))});
+    const lin=(arr,col,lw)=>{ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();arr.forEach((v,i)=>{const x=F.X(i),y=F.Y(v);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();};
+    lin(D.R.sin,tok('--muted'),2.2);lin(D.R.con,tok('--accent'),2.8);
+    ctx.strokeStyle=tok('--warm');ctx.setLineDash([4,3]);ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(F.X(D.k),F.p.t);ctx.lineTo(F.X(D.k),F.p.t+F.ph);ctx.stroke();ctx.setLineDash([]);
+  });
+  function leer(){
+    const D=datos(),R=D.R;$('#f9e-t-o').textContent=fm(D.j*1200,2)+' %';$('#f9e-k-o').textContent=D.k;$('#f9e-a-o').textContent=us(D.A,0);
+    let h;
+    if(D.m==='cuota')h='<span class="big">Cuota nueva '+us(R.c2)+' (antes '+us(R.c)+') hasta la cuota 240</span>';
+    else h='<span class="big">Misma cuota '+us(R.c)+': el préstamo termina en la cuota '+R.fin+' ('+fm((R.fin-D.k-1)+R.ult/R.c,2)+' cuotas más tras la k)</span>';
+    h+='<span>Saldo tras la cuota '+D.k+' sin abono: '+us(R.sin[D.k])+'; con abono de '+us(D.A)+': '+us(R.con[D.k])+'.</span>';
+    h+='<span>Intereses totales: sin abono '+us(R.sinTot)+'; con abono '+us(R.tot)+'; ahorro <b>'+us(R.sinTot-R.tot)+'</b>.</span>';
+    if(D.m==='plazo')h+='<span>La última cuota es de '+us(R.ult)+'. Termina '+(N-R.fin)+' meses antes.</span>';
+    h+='<span>Reducir el plazo ahorra más interés; reducir la cuota alivia el presupuesto mensual y deja el mismo calendario.</span>';
+    $('#f9e-out').innerHTML=h;dibujar();
+  }
+  ['#f9e-t','#f9e-k','#f9e-a'].forEach(s=>$(s).addEventListener('input',leer));$('#f9e-m').addEventListener('change',leer);leer();
+
+})();
+</script>
+</body>
+</html>

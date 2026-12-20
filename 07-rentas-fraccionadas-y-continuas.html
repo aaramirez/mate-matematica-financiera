@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rentas fraccionadas y continuas · Matemática financiera · Matemática financiera</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática del valor del dinero en el tiempo: interés y descuento simple, compuesto y continuo, la fuerza de interés, rentas ciertas constantes, fraccionadas, variables y continuas, amortización, bonos y empréstitos, duración e inmunización, títulos de capitalización y el cálculo de la tasa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="rentas-fraccionadas-y-continuas">
+<header class="topbar"><a class="brand" href="index.html">Matemática <b>financiera</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 07 DE 14</span><h1>Rentas fraccionadas y rentas continuas</h1><p class="lede">El banco no cobra una vez al año: cobra cada mes, y la tasa viene en años. ¿Cuánto vale un plan de ahorro de 300 dólares mensuales si el banco promete «6 %»? Depende de qué significa ese 6 %, y esa diferencia es de cientos de dólares. Este capítulo extiende las rentas del capítulo 6 a pagos que llegan $m$ veces al año: define $a^{(m)}_{\overline{n}|}$ y $\ddot a^{(m)}_{\overline{n}|}$, demuestra que son $a_{\overline{n}|}$ multiplicada por una razón de tasas, resuelve el caso en que pagos y capitalización tienen distinta frecuencia y lleva $m$ al infinito: un flujo que corre sin interrupción es una integral, $\bar a_{\overline{n}|}=\int_0^n v^t\,dt$, y vale $(i/\delta)\,a_{\overline{n}|}$.</p><p class="descargas"><a href="07-rentas-fraccionadas-y-continuas.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>En el <a href="06-rentas-ciertas.html">cap. 6</a> cada pago llegaba una vez por período de la tasa: una cuota al año con una tasa anual. La vida real no es así. Las cuotas del banco, el alquiler, la cuota de un seguro y el sueldo son mensuales; las tasas se publican en años. Este capítulo resuelve ese desajuste, y después empuja la idea hasta el límite en que los pagos son tan frecuentes que forman un flujo continuo, que se calcula con una integral del <a href="https://aaramirez.github.io/mate-calculo/09-teorema-fundamental.html" target="_blank" rel="noopener">curso de Cálculo</a> en lugar de una suma.</p></div></section>
+<section><h2>Pagos m veces al año con tasa anual efectiva o nominal</h2><div class="analogia"><b>Imagínalo así</b><p>Pagar un alquiler de 1 200 dólares al año o de 100 dólares al mes no es lo mismo para quien cobra: con la cuota mensual, el dueño recibe y reinvierte la plata varios meses antes. La suma de lo pagado es igual; el valor del dinero en el tiempo, no. Una <b>renta fraccionada</b> hace esa diferencia visible: el mismo total anual, repartido en más pagos, vale más.</p></div><div class="prose"><p>Una <b>renta fraccionada</b> (<i>annuity payable <span class="math">m</span> thly</i>, <i>fractional annuity</i>) es una renta cuyos pagos llegan <span class="math">m</span> veces por año con <span class="math">m&gt;1</span>: <span class="math">m=2</span> semestral, <span class="math">m=4</span> trimestral, <span class="math">m=12</span> mensual. El período de pago dura <span class="math">1/m</span> de año, y la pregunta es cuál es la tasa que corresponde a ese período.</p></div><div class="enunciado enunciado-observacion" id="mf07-emilia"><p class="enunciado-t"><b>Observación 7.1</b> <span class="nombre">(Las finanzas de Emilia)</span></p><p><b>Emilia Tobar</b>, la diseñadora independiente que recorre el curso, tiene en <b>Banco Ejemplo</b> un plan de ahorro para la universidad de su hija Lara: <span class="math">3\,600</span> dólares al año durante 10 años, con una tasa de referencia del 6 % efectivo anual. En el <a href="06-rentas-ciertas.html">cap. 6</a> los depositaba de una vez, al final de cada año, y acumulaba <span class="math">47\,450{,}86</span>. Ahora Banco Ejemplo le permite depositar <span class="math">300</span> dólares cada mes: el total anual es el mismo, <span class="math">12\times300=3\,600</span>, pero ¿cuánto acumula en 10 años? Y si el contrato dice «6 % nominal convertible mensualmente», ¿es la misma tasa?</p></div><div class="prose"><p>La respuesta depende de qué dice el banco con su «6 %». El <a href="03-interes-compuesto.html">cap. 3</a> distingue la tasa <b>efectiva</b> (<i>effective rate</i>), la que rinde un año completo, de la <b>nominal convertible</b> <span class="math">m</span> veces (<i>nominal rate convertible <span class="math">m</span> times a year</i>), que se divide en <span class="math">m</span> partes iguales. Recordemos solo lo que se usa aquí: una tasa efectiva anual <span class="math">i</span> equivale a la tasa por período <span class="math">j=(1+i)^{1/m}-1</span>, y una nominal <span class="math">i^{(m)}</span> da <span class="math">j=i^{(m)}/m</span> por período, con <span class="math">(1+i^{(m)}/m)^m=1+i</span>.</p></div><figure class="fig fig-esquema" id="07-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Dos líneas de tiempo de 10 años con el mismo plan de ahorro de Emilia. Arriba, diez depósitos anuales de 3 600 dólares al final de cada año. Abajo, 120 depósitos mensuales de 300 dólares. Un recuadro amplía el primer año: 12 depósitos de 300 que suman los mismos 3 600.">
+<defs><marker id="p07d1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="p07d1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<path d="M50.0 95.0 L714.0 95.0" class="ln" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#p07d1-ink)"/>
+<path d="M60.0 91.0 L60.0 99.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="60.0" y="115.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M124.0 91.0 L124.0 99.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="124.0" y="115.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M188.0 91.0 L188.0 99.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="188.0" y="115.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M252.0 91.0 L252.0 99.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="252.0" y="115.0" class="t t-s t-m" text-anchor="middle">3</text>
+<path d="M316.0 91.0 L316.0 99.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="316.0" y="115.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M380.0 91.0 L380.0 99.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="380.0" y="115.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M444.0 91.0 L444.0 99.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="444.0" y="115.0" class="t t-s t-m" text-anchor="middle">6</text>
+<path d="M508.0 91.0 L508.0 99.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="508.0" y="115.0" class="t t-s t-m" text-anchor="middle">7</text>
+<path d="M572.0 91.0 L572.0 99.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="572.0" y="115.0" class="t t-s t-m" text-anchor="middle">8</text>
+<path d="M636.0 91.0 L636.0 99.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="636.0" y="115.0" class="t t-s t-m" text-anchor="middle">9</text>
+<path d="M700.0 91.0 L700.0 99.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="700.0" y="115.0" class="t t-s t-m" text-anchor="middle">10</text>
+<text x="722.0" y="99.0" class="t t-s t-m" text-anchor="start">años</text>
+<text x="60.0" y="30.0" class="t t-b" text-anchor="start">Anual: 3 600 al final de cada año</text>
+<path d="M124.0 95.0 L124.0 129.0" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none" marker-end="url(#p07d1-accent)"/>
+<text x="124.0" y="144.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">3 600</text>
+<path d="M188.0 95.0 L188.0 129.0" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none" marker-end="url(#p07d1-accent)"/>
+<text x="188.0" y="144.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)"></text>
+<path d="M252.0 95.0 L252.0 129.0" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none" marker-end="url(#p07d1-accent)"/>
+<text x="252.0" y="144.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)"></text>
+<path d="M316.0 95.0 L316.0 129.0" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none" marker-end="url(#p07d1-accent)"/>
+<text x="316.0" y="144.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)"></text>
+<path d="M380.0 95.0 L380.0 129.0" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none" marker-end="url(#p07d1-accent)"/>
+<text x="380.0" y="144.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">3 600</text>
+<path d="M444.0 95.0 L444.0 129.0" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none" marker-end="url(#p07d1-accent)"/>
+<text x="444.0" y="144.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)"></text>
+<path d="M508.0 95.0 L508.0 129.0" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none" marker-end="url(#p07d1-accent)"/>
+<text x="508.0" y="144.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)"></text>
+<path d="M572.0 95.0 L572.0 129.0" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none" marker-end="url(#p07d1-accent)"/>
+<text x="572.0" y="144.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)"></text>
+<path d="M636.0 95.0 L636.0 129.0" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none" marker-end="url(#p07d1-accent)"/>
+<text x="636.0" y="144.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)"></text>
+<path d="M700.0 95.0 L700.0 129.0" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none" marker-end="url(#p07d1-accent)"/>
+<text x="700.0" y="144.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">3 600</text>
+<path d="M50.0 245.0 L714.0 245.0" class="ln" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#p07d1-ink)"/>
+<path d="M60.0 241.0 L60.0 249.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="60.0" y="265.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M124.0 241.0 L124.0 249.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="124.0" y="265.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M188.0 241.0 L188.0 249.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="188.0" y="265.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M252.0 241.0 L252.0 249.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="252.0" y="265.0" class="t t-s t-m" text-anchor="middle">3</text>
+<path d="M316.0 241.0 L316.0 249.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="316.0" y="265.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M380.0 241.0 L380.0 249.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="380.0" y="265.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M444.0 241.0 L444.0 249.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="444.0" y="265.0" class="t t-s t-m" text-anchor="middle">6</text>
+<path d="M508.0 241.0 L508.0 249.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="508.0" y="265.0" class="t t-s t-m" text-anchor="middle">7</text>
+<path d="M572.0 241.0 L572.0 249.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="572.0" y="265.0" class="t t-s t-m" text-anchor="middle">8</text>
+<path d="M636.0 241.0 L636.0 249.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="636.0" y="265.0" class="t t-s t-m" text-anchor="middle">9</text>
+<path d="M700.0 241.0 L700.0 249.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="700.0" y="265.0" class="t t-s t-m" text-anchor="middle">10</text>
+<text x="722.0" y="249.0" class="t t-s t-m" text-anchor="start">años</text>
+<text x="60.0" y="175.0" class="t t-b" text-anchor="start">Mensual: 300 al final de cada mes (120 depósitos)</text>
+<path d="M65.3 245.0 L65.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M70.7 245.0 L70.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M76.0 245.0 L76.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M81.3 245.0 L81.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M86.7 245.0 L86.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M92.0 245.0 L92.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M97.3 245.0 L97.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M102.7 245.0 L102.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M108.0 245.0 L108.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M113.3 245.0 L113.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M118.7 245.0 L118.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M124.0 245.0 L124.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M129.3 245.0 L129.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M134.7 245.0 L134.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M140.0 245.0 L140.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M145.3 245.0 L145.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M150.7 245.0 L150.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M156.0 245.0 L156.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M161.3 245.0 L161.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M166.7 245.0 L166.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M172.0 245.0 L172.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M177.3 245.0 L177.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M182.7 245.0 L182.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M188.0 245.0 L188.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M193.3 245.0 L193.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M198.7 245.0 L198.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M204.0 245.0 L204.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M209.3 245.0 L209.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M214.7 245.0 L214.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M220.0 245.0 L220.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M225.3 245.0 L225.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M230.7 245.0 L230.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M236.0 245.0 L236.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M241.3 245.0 L241.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M246.7 245.0 L246.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M252.0 245.0 L252.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M257.3 245.0 L257.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M262.7 245.0 L262.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M268.0 245.0 L268.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M273.3 245.0 L273.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M278.7 245.0 L278.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M284.0 245.0 L284.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M289.3 245.0 L289.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M294.7 245.0 L294.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M300.0 245.0 L300.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M305.3 245.0 L305.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M310.7 245.0 L310.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M316.0 245.0 L316.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M321.3 245.0 L321.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M326.7 245.0 L326.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M332.0 245.0 L332.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M337.3 245.0 L337.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M342.7 245.0 L342.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M348.0 245.0 L348.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M353.3 245.0 L353.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M358.7 245.0 L358.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M364.0 245.0 L364.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M369.3 245.0 L369.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M374.7 245.0 L374.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M380.0 245.0 L380.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M385.3 245.0 L385.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M390.7 245.0 L390.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M396.0 245.0 L396.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M401.3 245.0 L401.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M406.7 245.0 L406.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M412.0 245.0 L412.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M417.3 245.0 L417.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M422.7 245.0 L422.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M428.0 245.0 L428.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M433.3 245.0 L433.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M438.7 245.0 L438.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M444.0 245.0 L444.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M449.3 245.0 L449.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M454.7 245.0 L454.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M460.0 245.0 L460.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M465.3 245.0 L465.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M470.7 245.0 L470.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M476.0 245.0 L476.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M481.3 245.0 L481.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M486.7 245.0 L486.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M492.0 245.0 L492.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M497.3 245.0 L497.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M502.7 245.0 L502.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M508.0 245.0 L508.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M513.3 245.0 L513.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M518.7 245.0 L518.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M524.0 245.0 L524.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M529.3 245.0 L529.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M534.7 245.0 L534.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M540.0 245.0 L540.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M545.3 245.0 L545.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M550.7 245.0 L550.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M556.0 245.0 L556.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M561.3 245.0 L561.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M566.7 245.0 L566.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M572.0 245.0 L572.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M577.3 245.0 L577.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M582.7 245.0 L582.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M588.0 245.0 L588.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M593.3 245.0 L593.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M598.7 245.0 L598.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M604.0 245.0 L604.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M609.3 245.0 L609.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M614.7 245.0 L614.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M620.0 245.0 L620.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M625.3 245.0 L625.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M630.7 245.0 L630.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M636.0 245.0 L636.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M641.3 245.0 L641.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M646.7 245.0 L646.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M652.0 245.0 L652.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M657.3 245.0 L657.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M662.7 245.0 L662.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M668.0 245.0 L668.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M673.3 245.0 L673.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M678.7 245.0 L678.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M684.0 245.0 L684.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M689.3 245.0 L689.3 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M694.7 245.0 L694.7 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M700.0 245.0 L700.0 267.0" class="ln" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<text x="700.0" y="305.0" class="t" text-anchor="middle"></text>
+<rect x="56.0" y="254.0" width="74.0" height="26.0" rx="4" style="fill:none;stroke:var(--warm);stroke-width:1.4;stroke-dasharray:4 3"/>
+<text x="95.0" y="300.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">el primer año: 12 × 300 = 3 600</text>
+<text x="700.0" y="322.0" class="t t-s t-m" text-anchor="end">Los dos planes depositan 36 000 en total; el mensual deposita antes y acumula más.</text>
+</svg></div><figcaption><b>El mismo plan, anual y mensual.</b> Arriba, los diez depósitos anuales de 3 600 dólares de <a href="06-rentas-ciertas.html">cap. 6</a>; abajo, los 120 depósitos mensuales de 300. Los dos suman 36 000 dólares, pero el mensual deposita cada pedazo de año antes: el recuadro naranja amplía el primer año, con 12 depósitos que juntan los mismos 3 600.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="mf07-ej-plan"><p class="enunciado-t"><b>Ejemplo 7.2</b> <span class="nombre">(el plan mensual de Emilia)</span></p><p>Con <span class="math">6\,\%</span> efectivo, la tasa mensual es <span class="math">j=1{,}06^{1/12}-1=0{,}486755\,\%</span>. Los 120 depósitos de 300 son una renta de 120 pagos a esa tasa, y su valor final es</p><div class="math-display" id="eq:mf07-plan-efectivo">300\cdot s_{\overline{120}|j}=300\cdot\frac{(1+j)^{120}-1}{j}=48\,742{,}03\ \text{dólares}.\tag{7.1}</div><p>Es <span class="math">1\,291{,}17</span> más que con depósitos anuales (<span class="math">47\,450{,}86</span>), y lo único que cambió fue la frecuencia. Si el banco hubiera dicho «6 % nominal convertible mensualmente», la tasa mensual sería <span class="math">0{,}06/12=0{,}5\,\%</span> y la acumulación, <span class="math">300\cdot s_{\overline{120}|0{,}005}=49\,163{,}80</span>: otros <span class="math">421{,}77</span>. La tasa efectiva de esa oferta no es 6 %, sino <span class="math">1{,}005^{12}-1=6{,}1678\,\%</span>.</p></div><figure class="fig fig-flujo" id="07-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 350" role="img" aria-label="Diagrama de decisión: el banco dice 6 por ciento. Si es efectivo anual, la tasa mensual es 1,06 a la un doceavo menos 1, igual a 0,486755 por ciento, y 300 al mes durante 120 meses acumulan 48 742,03. Si es nominal convertible mensualmente, la tasa mensual es 0,5 por ciento, la efectiva anual es 6,1678 por ciento y se acumulan 49 163,80.">
+<defs><marker id="p07d2-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="p07d2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="p07d2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="270.0" y="18.0" width="220.0" height="50.0" rx="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="380.0" y="40.0" class="t t-s t-b" text-anchor="middle">El banco dice «6 %»</text>
+<text x="380.0" y="57.0" class="t t-s" text-anchor="middle">¿efectivo o nominal?</text>
+<path d="M330.0 68.0 L185.0 118.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#p07d2-muted)"/>
+<path d="M430.0 68.0 L575.0 118.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#p07d2-muted)"/>
+<rect x="40.0" y="118.0" width="290.0" height="56.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="185.0" y="143.0" class="t t-s t-b" text-anchor="middle">6 % efectivo anual</text>
+<text x="185.0" y="160.0" class="t t-s" text-anchor="middle">i = 0,06</text>
+<rect x="430.0" y="118.0" width="290.0" height="56.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="575.0" y="143.0" class="t t-s t-b" text-anchor="middle">6 % nominal, m = 12</text>
+<text x="575.0" y="160.0" class="t t-s" text-anchor="middle">i⁽¹²⁾ = 0,06</text>
+<path d="M185.0 174.0 L185.0 204.0" class="ln" style="stroke:var(--accent);stroke-width:1.8;fill:none" marker-end="url(#p07d2-accent)"/>
+<path d="M575.0 174.0 L575.0 204.0" class="ln" style="stroke:var(--warm);stroke-width:1.8;fill:none" marker-end="url(#p07d2-warm)"/>
+<rect x="40.0" y="204.0" width="290.0" height="56.0" rx="8" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="185.0" y="229.0" class="t t-s t-b" text-anchor="middle">j = 1,06^(1/12) − 1</text>
+<text x="185.0" y="246.0" class="t t-s" text-anchor="middle">j = 0,486755 %</text>
+<rect x="430.0" y="204.0" width="290.0" height="56.0" rx="8" style="fill:var(--card);stroke:var(--warm);stroke-width:1.4"/>
+<text x="575.0" y="229.0" class="t t-s t-b" text-anchor="middle">j = 0,06 / 12</text>
+<text x="575.0" y="246.0" class="t t-s" text-anchor="middle">j = 0,5 % (efectiva anual 6,1678 %)</text>
+<path d="M185.0 260.0 L185.0 288.0" class="ln" style="stroke:var(--accent);stroke-width:1.8;fill:none" marker-end="url(#p07d2-accent)"/>
+<path d="M575.0 260.0 L575.0 288.0" class="ln" style="stroke:var(--warm);stroke-width:1.8;fill:none" marker-end="url(#p07d2-warm)"/>
+<rect x="40.0" y="288.0" width="290.0" height="48.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="185.0" y="309.0" class="t t-s t-b" text-anchor="middle">300 · s₁₂₀|j = 48 742,03</text>
+<text x="185.0" y="326.0" class="t t-s" text-anchor="middle"></text>
+<rect x="430.0" y="288.0" width="290.0" height="48.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="575.0" y="309.0" class="t t-s t-b" text-anchor="middle">300 · s₁₂₀|j = 49 163,80</text>
+<text x="575.0" y="326.0" class="t t-s" text-anchor="middle"></text>
+<text x="380.0" y="308.0" class="t t-s t-m" text-anchor="middle">diferencia</text>
+<text x="380.0" y="326.0" class="t t-b" text-anchor="middle" style="fill:var(--ink)">+ 421,77</text>
+</svg></div><figcaption><b>Dos lecturas de «6 %».</b> El banco dice 6 % y hay que preguntar si es efectivo o nominal. Por la izquierda: tasa efectiva, tasa mensual <span class="math">0{,}486755\,\%</span> y <span class="math">48\,742{,}03</span>. Por la derecha: nominal mensual, tasa mensual <span class="math">0{,}5\,\%</span> y <span class="math">49\,163{,}80</span>. La diferencia, <span class="math">421{,}77</span> dólares en 10 años, sale solo de leer una palabra del contrato.</figcaption></figure><figure class="fig fig-esquema" id="07-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Saldo del plan de Emilia en tres casos: depósito anual de 3 600 al final de cada año, que acumula 47 450,86; depósito mensual de 300 con 6 por ciento efectivo, que acumula 48 742,03; y depósito mensual de 300 con 6 por ciento nominal convertible mensualmente, que acumula 49 163,80. A la izquierda los 10 años completos, donde las curvas casi se pegan; a la derecha, una ampliación de los últimos dos años donde se separan.">
+<path d="M70.0 290.0 L360.0 290.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 290.0 L70.0 290.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="294.0" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M70.0 241.9 L360.0 241.9" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 241.9 L70.0 241.9" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="245.9" class="t t-s t-m" text-anchor="end">10 000</text>
+<path d="M70.0 193.8 L360.0 193.8" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 193.8 L70.0 193.8" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="197.8" class="t t-s t-m" text-anchor="end">20 000</text>
+<path d="M70.0 145.8 L360.0 145.8" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 145.8 L70.0 145.8" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="149.8" class="t t-s t-m" text-anchor="end">30 000</text>
+<path d="M70.0 97.7 L360.0 97.7" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 97.7 L70.0 97.7" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="101.7" class="t t-s t-m" text-anchor="end">40 000</text>
+<path d="M70.0 49.6 L360.0 49.6" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M66.0 49.6 L70.0 49.6" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="53.6" class="t t-s t-m" text-anchor="end">50 000</text>
+<path d="M70.0 290.0 L70.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="70.0" y="307.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M128.0 290.0 L128.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="128.0" y="307.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M186.0 290.0 L186.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="186.0" y="307.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M244.0 290.0 L244.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="244.0" y="307.0" class="t t-s t-m" text-anchor="middle">6</text>
+<path d="M302.0 290.0 L302.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="302.0" y="307.0" class="t t-s t-m" text-anchor="middle">8</text>
+<path d="M360.0 290.0 L360.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="360.0" y="307.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M70.0 290.0 L360.0 290.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M70.0 290.0 L70.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="360.0" y="323.0" class="t t-s t-m" text-anchor="end">años</text>
+<text x="70.0" y="32.0" class="t t-s t-m" text-anchor="start">US$</text>
+<text x="70.0" y="14.0" class="t t-s t-b" text-anchor="start">Los 10 años</text>
+<path d="M70.0 290.0 L72.4 288.6 L74.8 287.1 L77.2 285.7 L79.7 284.2 L82.1 282.7 L84.5 281.2 L86.9 279.8 L89.3 278.3 L91.8 276.8 L94.2 275.2 L96.6 273.7 L99.0 272.2 L101.4 270.7 L103.8 269.1 L106.2 267.6 L108.7 266.0 L111.1 264.5 L113.5 262.9 L115.9 261.3 L118.3 259.7 L120.8 258.1 L123.2 256.5 L125.6 254.9 L128.0 253.3 L130.4 251.7 L132.8 250.1 L135.2 248.4 L137.7 246.8 L140.1 245.1 L142.5 243.4 L144.9 241.8 L147.3 240.1 L149.8 238.4 L152.2 236.7 L154.6 235.0 L157.0 233.3 L159.4 231.5 L161.8 229.8 L164.2 228.1 L166.7 226.3 L169.1 224.5 L171.5 222.8 L173.9 221.0 L176.3 219.2 L178.8 217.4 L181.2 215.6 L183.6 213.8 L186.0 212.0 L188.4 210.1 L190.8 208.3 L193.2 206.4 L195.7 204.6 L198.1 202.7 L200.5 200.8 L202.9 199.0 L205.3 197.1 L207.8 195.1 L210.2 193.2 L212.6 191.3 L215.0 189.4 L217.4 187.4 L219.8 185.5 L222.2 183.5 L224.7 181.5 L227.1 179.5 L229.5 177.6 L231.9 175.5 L234.3 173.5 L236.8 171.5 L239.2 169.5 L241.6 167.4 L244.0 165.4 L246.4 163.3 L248.8 161.2 L251.2 159.1 L253.7 157.0 L256.1 154.9 L258.5 152.8 L260.9 150.7 L263.3 148.6 L265.8 146.4 L268.2 144.2 L270.6 142.1 L273.0 139.9 L275.4 137.7 L277.8 135.5 L280.2 133.3 L282.7 131.1 L285.1 128.8 L287.5 126.6 L289.9 124.3 L292.3 122.0 L294.8 119.8 L297.2 117.5 L299.6 115.2 L302.0 112.8 L304.4 110.5 L306.8 108.2 L309.2 105.8 L311.7 103.5 L314.1 101.1 L316.5 98.7 L318.9 96.3 L321.3 93.9 L323.8 91.5 L326.2 89.0 L328.6 86.6 L331.0 84.1 L333.4 81.7 L335.8 79.2 L338.2 76.7 L340.7 74.2 L343.1 71.6 L345.5 69.1 L347.9 66.6 L350.3 64.0 L352.8 61.4 L355.2 58.8 L357.6 56.2 L360.0 53.6" style="stroke:var(--warm);stroke-width:2.2;fill:none"/>
+<path d="M70.0 290.0 L72.4 288.6 L74.8 287.1 L77.2 285.7 L79.7 284.2 L82.1 282.7 L84.5 281.2 L86.9 279.8 L89.3 278.3 L91.8 276.8 L94.2 275.3 L96.6 273.7 L99.0 272.2 L101.4 270.7 L103.8 269.2 L106.2 267.6 L108.7 266.1 L111.1 264.5 L113.5 262.9 L115.9 261.4 L118.3 259.8 L120.8 258.2 L123.2 256.6 L125.6 255.0 L128.0 253.4 L130.4 251.8 L132.8 250.1 L135.2 248.5 L137.7 246.8 L140.1 245.2 L142.5 243.5 L144.9 241.9 L147.3 240.2 L149.8 238.5 L152.2 236.8 L154.6 235.1 L157.0 233.4 L159.4 231.7 L161.8 230.0 L164.2 228.2 L166.7 226.5 L169.1 224.7 L171.5 223.0 L173.9 221.2 L176.3 219.4 L178.8 217.6 L181.2 215.8 L183.6 214.0 L186.0 212.2 L188.4 210.4 L190.8 208.6 L193.2 206.7 L195.7 204.9 L198.1 203.0 L200.5 201.2 L202.9 199.3 L205.3 197.4 L207.8 195.5 L210.2 193.6 L212.6 191.7 L215.0 189.8 L217.4 187.8 L219.8 185.9 L222.2 184.0 L224.7 182.0 L227.1 180.0 L229.5 178.1 L231.9 176.1 L234.3 174.1 L236.8 172.1 L239.2 170.1 L241.6 168.0 L244.0 166.0 L246.4 163.9 L248.8 161.9 L251.2 159.8 L253.7 157.7 L256.1 155.7 L258.5 153.6 L260.9 151.5 L263.3 149.3 L265.8 147.2 L268.2 145.1 L270.6 142.9 L273.0 140.8 L275.4 138.6 L277.8 136.4 L280.2 134.2 L282.7 132.0 L285.1 129.8 L287.5 127.6 L289.9 125.4 L292.3 123.1 L294.8 120.9 L297.2 118.6 L299.6 116.3 L302.0 114.0 L304.4 111.7 L306.8 109.4 L309.2 107.1 L311.7 104.8 L314.1 102.4 L316.5 100.1 L318.9 97.7 L321.3 95.3 L323.8 92.9 L326.2 90.5 L328.6 88.1 L331.0 85.7 L333.4 83.3 L335.8 80.8 L338.2 78.4 L340.7 75.9 L343.1 73.4 L345.5 70.9 L347.9 68.4 L350.3 65.9 L352.8 63.3 L355.2 60.8 L357.6 58.2 L360.0 55.7" style="stroke:var(--good);stroke-width:2.2;fill:none"/>
+<path d="M70.0 290.0 L72.4 288.6 L74.8 287.2 L77.2 285.8 L79.7 284.3 L82.1 282.9 L84.5 281.5 L86.9 280.0 L89.3 278.6 L91.8 277.1 L94.2 275.6 L96.6 274.2 L99.0 272.7 L101.4 271.2 L103.8 269.7 L106.2 268.2 L108.7 266.7 L111.1 265.2 L113.5 263.7 L115.9 262.1 L118.3 260.6 L120.8 259.0 L123.2 257.5 L125.6 255.9 L128.0 254.3 L130.4 252.8 L132.8 251.2 L135.2 249.6 L137.7 248.0 L140.1 246.4 L142.5 244.8 L144.9 243.1 L147.3 241.5 L149.8 239.9 L152.2 238.2 L154.6 236.6 L157.0 234.9 L159.4 233.2 L161.8 231.5 L164.2 229.9 L166.7 228.2 L169.1 226.5 L171.5 224.7 L173.9 223.0 L176.3 221.3 L178.8 219.6 L181.2 217.8 L183.6 216.0 L186.0 214.3 L188.4 212.5 L190.8 210.7 L193.2 208.9 L195.7 207.1 L198.1 205.3 L200.5 203.5 L202.9 201.7 L205.3 199.9 L207.8 198.0 L210.2 196.2 L212.6 194.3 L215.0 192.4 L217.4 190.6 L219.8 188.7 L222.2 186.8 L224.7 184.9 L227.1 182.9 L229.5 181.0 L231.9 179.1 L234.3 177.1 L236.8 175.2 L239.2 173.2 L241.6 171.3 L244.0 169.3 L246.4 167.3 L248.8 165.3 L251.2 163.3 L253.7 161.2 L256.1 159.2 L258.5 157.2 L260.9 155.1 L263.3 153.1 L265.8 151.0 L268.2 148.9 L270.6 146.8 L273.0 144.7 L275.4 142.6 L277.8 140.5 L280.2 138.4 L282.7 136.2 L285.1 134.1 L287.5 131.9 L289.9 129.7 L292.3 127.5 L294.8 125.3 L297.2 123.1 L299.6 120.9 L302.0 118.7 L304.4 116.5 L306.8 114.2 L309.2 112.0 L311.7 109.7 L314.1 107.4 L316.5 105.1 L318.9 102.8 L321.3 100.5 L323.8 98.2 L326.2 95.8 L328.6 93.5 L331.0 91.1 L333.4 88.7 L335.8 86.4 L338.2 84.0 L340.7 81.6 L343.1 79.1 L345.5 76.7 L347.9 74.3 L350.3 71.8 L352.8 69.3 L355.2 66.9 L357.6 64.4 L360.0 61.9" style="stroke:var(--accent);stroke-width:2.2;fill:none;stroke-dasharray:6 4"/>
+<rect x="302.0" y="49.6" width="58.0" height="81.7" rx="2" style="fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 3"/>
+<path d="M470.0 290.0 L720.0 290.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M466.0 290.0 L470.0 290.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="463.0" y="294.0" class="t t-s t-m" text-anchor="end">35 000</text>
+<path d="M470.0 206.7 L720.0 206.7" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M466.0 206.7 L470.0 206.7" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="463.0" y="210.7" class="t t-s t-m" text-anchor="end">40 000</text>
+<path d="M470.0 123.3 L720.0 123.3" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M466.0 123.3 L470.0 123.3" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="463.0" y="127.3" class="t t-s t-m" text-anchor="end">45 000</text>
+<path d="M470.0 40.0 L720.0 40.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M466.0 40.0 L470.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="463.0" y="44.0" class="t t-s t-m" text-anchor="end">50 000</text>
+<path d="M470.0 290.0 L470.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="470.0" y="307.0" class="t t-s t-m" text-anchor="middle">8</text>
+<path d="M595.0 290.0 L595.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="595.0" y="307.0" class="t t-s t-m" text-anchor="middle">9</text>
+<path d="M720.0 290.0 L720.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="720.0" y="307.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M470.0 290.0 L720.0 290.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M470.0 290.0 L470.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="720.0" y="323.0" class="t t-s t-m" text-anchor="end">años</text>
+<text x="470.0" y="14.0" class="t t-s t-b" text-anchor="start">Ampliación: años 8 a 10</text>
+<path d="M470.0 259.2 L474.2 256.0 L478.3 252.7 L482.5 249.5 L486.7 246.3 L490.8 243.0 L495.0 239.8 L499.2 236.5 L503.3 233.2 L507.5 229.9 L511.7 226.7 L515.8 223.4 L520.0 220.1 L524.2 216.8 L528.3 213.5 L532.5 210.2 L536.7 206.8 L540.8 203.5 L545.0 200.2 L549.2 196.8 L553.3 193.5 L557.5 190.1 L561.7 186.8 L565.8 183.4 L570.0 180.0 L574.2 176.6 L578.3 173.3 L582.5 169.9 L586.7 166.5 L590.8 163.0 L595.0 159.6 L599.2 156.2 L603.3 152.8 L607.5 149.3 L611.7 145.9 L615.8 142.5 L620.0 139.0 L624.2 135.5 L628.3 132.1 L632.5 128.6 L636.7 125.1 L640.8 121.6 L645.0 118.1 L649.2 114.6 L653.3 111.1 L657.5 107.6 L661.7 104.0 L665.8 100.5 L670.0 97.0 L674.2 93.4 L678.3 89.9 L682.5 86.3 L686.7 82.7 L690.8 79.2 L695.0 75.6 L699.2 72.0 L703.3 68.4 L707.5 64.8 L711.7 61.2 L715.8 57.6 L720.0 53.9" style="stroke:var(--warm);stroke-width:2.4;fill:none"/>
+<path d="M470.0 263.3 L474.2 260.1 L478.3 257.0 L482.5 253.8 L486.7 250.6 L490.8 247.3 L495.0 244.1 L499.2 240.9 L503.3 237.7 L507.5 234.5 L511.7 231.2 L515.8 228.0 L520.0 224.7 L524.2 221.5 L528.3 218.2 L532.5 214.9 L536.7 211.6 L540.8 208.4 L545.0 205.1 L549.2 201.8 L553.3 198.5 L557.5 195.2 L561.7 191.9 L565.8 188.5 L570.0 185.2 L574.2 181.9 L578.3 178.5 L582.5 175.2 L586.7 171.8 L590.8 168.5 L595.0 165.1 L599.2 161.7 L603.3 158.3 L607.5 155.0 L611.7 151.6 L615.8 148.2 L620.0 144.8 L624.2 141.3 L628.3 137.9 L632.5 134.5 L636.7 131.1 L640.8 127.6 L645.0 124.2 L649.2 120.7 L653.3 117.3 L657.5 113.8 L661.7 110.3 L665.8 106.8 L670.0 103.3 L674.2 99.9 L678.3 96.4 L682.5 92.8 L686.7 89.3 L690.8 85.8 L695.0 82.3 L699.2 78.7 L703.3 75.2 L707.5 71.7 L711.7 68.1 L715.8 64.5 L720.0 61.0" style="stroke:var(--good);stroke-width:2.4;fill:none"/>
+<path d="M470.0 279.5 L474.2 276.4 L478.3 273.3 L482.5 270.2 L486.7 267.1 L490.8 263.9 L495.0 260.8 L499.2 257.7 L503.3 254.5 L507.5 251.4 L511.7 248.2 L515.8 245.1 L520.0 241.9 L524.2 238.7 L528.3 235.6 L532.5 232.4 L536.7 229.2 L540.8 226.0 L545.0 222.8 L549.2 219.6 L553.3 216.4 L557.5 213.1 L561.7 209.9 L565.8 206.7 L570.0 203.4 L574.2 200.2 L578.3 196.9 L582.5 193.7 L586.7 190.4 L590.8 187.1 L595.0 183.9 L599.2 180.6 L603.3 177.3 L607.5 174.0 L611.7 170.7 L615.8 167.4 L620.0 164.1 L624.2 160.7 L628.3 157.4 L632.5 154.1 L636.7 150.7 L640.8 147.4 L645.0 144.0 L649.2 140.7 L653.3 137.3 L657.5 133.9 L661.7 130.5 L665.8 127.1 L670.0 123.7 L674.2 120.3 L678.3 116.9 L682.5 113.5 L686.7 110.1 L690.8 106.7 L695.0 103.2 L699.2 99.8 L703.3 96.3 L707.5 92.9 L711.7 89.4 L715.8 86.0 L720.0 82.5" style="stroke:var(--accent);stroke-width:2.4;fill:none;stroke-dasharray:6 4"/>
+<text x="500.0" y="45.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">▬ nominal mensual: 49 163,80</text>
+<text x="500.0" y="56.7" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">▬ efectivo mensual: 48 742,03</text>
+<text x="500.0" y="68.3" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">┅ anual vencido: 47 450,86</text>
+<text x="380.0" y="340.0" class="t t-s t-m" text-anchor="middle">Finales: 49 163,80 (6 % nominal mensual) · 48 742,03 (6 % efectivo, mensual) · 47 450,86 (3 600 al año).</text>
+<text x="380.0" y="360.0" class="t t-s t-m" text-anchor="middle">Pagar cada mes acumula 1 291,17 más que pagar al final del año; leer «6 %» como nominal suma 421,77 más.</text>
+</svg></div><figcaption><b>Cómo se acumula el plan.</b> A la izquierda, el saldo de los 10 años bajo las tres reglas (depósito anual, mensual con 6 % efectivo y mensual con 6 % nominal): casi no se distinguen. A la derecha, la ampliación de los años 8 a 10: la curva de arriba es la nominal, la del medio la efectiva y la discontinua el depósito anual.</figcaption></figure><div class="lab" id="07-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Pagos mensuales con tasa efectiva o nominal: cambia la convención y mira la cuota mensual y la tasa mensual equivalente</h3></div><p class="hint">Elige si el banco dice «6 % efectivo anual» o «6 % nominal convertible mensualmente», y mueve la tasa, la cuota, los años y la meta. La gráfica muestra el saldo mes a mes bajo las dos convenciones, junto con el plan de depositar los 12 meses juntos al final del año; la línea naranja es la fecha de valoración (arrástrala con el ratón o el dedo, o usa el deslizador). La lectura da la tasa mensual de cada convención, lo acumulado, la diferencia y la cuota mensual que se necesita para llegar a la meta.</p><style>
+[id="07-lab-2"] canvas{max-width:760px;margin:0 auto;touch-action:pan-y}
+</style>
+<div class="opciones">
+  <label>Qué significa la tasa del banco
+    <select id="f7b-c">
+      <option value="ef" selected>Tasa efectiva anual</option>
+      <option value="nom">Tasa nominal convertible mensualmente</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Tasa del banco = <output id="f7b-i-o"></output><input id="f7b-i" type="range" min="1" max="15" step="0.1" value="6"></label>
+  <label class="ctl">Cuota mensual = <output id="f7b-p-o"></output><input id="f7b-p" type="range" min="50" max="1000" step="10" value="300"></label>
+  <label class="ctl">Años = <output id="f7b-n-o"></output><input id="f7b-n" type="range" min="1" max="30" step="1" value="10"></label>
+  <label class="ctl">Meta = <output id="f7b-g-o"></output><input id="f7b-g" type="range" min="5000" max="200000" step="1000" value="50000"></label>
+  <label class="ctl">Fecha t (años) = <output id="f7b-t-o"></output><input id="f7b-t" type="range" min="0" max="10" step="0.0833333" value="10"></label>
+</div>
+<canvas id="f7b-cv" role="img" aria-label="Saldo mes a mes de un plan de ahorro con cuotas mensuales bajo las dos convenciones de tasa: efectiva anual y nominal convertible mensualmente, más el saldo si se depositara la suma anual al final de cada año. Una línea vertical, que se arrastra, marca la fecha de valoración, y una recta horizontal marca la meta. Debajo, las líneas de los depósitos."></canvas>
+<p class="hint">Arrastra la línea naranja para valorar el plan en otra fecha. La recta punteada es la meta: la curva que la cruza antes llega antes.</p>
+<div class="legend"><span><i style="background:var(--good)"></i>efectiva anual</span><span><i style="background:var(--warm)"></i>nominal mensual</span><span><i style="background:var(--accent)"></i>anual vencido (12 cuotas juntas)</span><span><i style="background:var(--muted)"></i>meta</span></div>
+<div class="readout texto" id="f7b-out" aria-live="polite"></div></div><div class="ml"><b>En la práctica</b><p><b>«Tasa nominal» y «tasa efectiva anual» en el simulador del banco.</b> Los simuladores de crédito y de ahorro de la banca en línea convierten la tasa que se publica en la tasa por período de pago con las dos fórmulas de arriba; muchas normativas de protección al consumidor financiero obligan a publicar la tasa efectiva anual junto a la nominal justamente porque «6 %» puede significar dos cosas. Una hoja de cálculo hace la cuenta con <code>VF(tasa; nper; pago)</code>, donde <code>tasa</code> es la tasa <b>mensual</b> y <code>nper</code> es 120; en Python, <code>numpy_financial.fv(j, 120, -300, 0)</code> hace lo mismo. Las dos usan la <b>convención de signos de flujo de caja</b>: lo que se paga es negativo y lo que se recibe es positivo, por eso el pago se escribe <span class="math">-300</span> y el resultado sale positivo.</p></div></section>
+<section><h2>Los símbolos a⁽ᵐ⁾ y ä⁽ᵐ⁾ y su relación con aₙ</h2><div class="prose"><p>Es cómodo medir las rentas fraccionadas en una unidad común: una renta cuyo <b>total anual</b> es 1, repartido en <span class="math">m</span> pagos iguales de <span class="math">1/m</span>. Así se comparan con <span class="math">a_{\overline{n}|}</span>, que paga 1 al año.</p></div><div class="enunciado enunciado-definicion" id="mf07-def-am"><p class="enunciado-t"><b>Definición 7.3</b> <span class="nombre">(renta fraccionada unitaria)</span></p><p>Con <span class="math">n</span> años y <span class="math">m</span> pagos por año, <span class="math">a^{(m)}_{\overline{n}|}</span> es el valor actual de <span class="math">mn</span> pagos de <span class="math">1/m</span> hechos al final de cada <span class="math">m</span>-ésimo de año, y <span class="math">\ddot a^{(m)}_{\overline{n}|}</span> el de los mismos pagos al comienzo de cada <span class="math">m</span>-ésimo de año. Sus valores finales son <span class="math">s^{(m)}_{\overline{n}|}</span> y <span class="math">\ddot s^{(m)}_{\overline{n}|}</span>. Así, la renta de Emilia de 300 al mes es <span class="math">3\,600\cdot s^{(12)}_{\overline{10}|}</span>.</p></div><div class="prose"><p>El símbolo <span class="math">m</span> arriba entre paréntesis es el mismo de <span class="math">i^{(m)}</span> y <span class="math">d^{(m)}</span> del <a href="05-descuento-compuesto.html">cap. 5</a>: la fórmula de la renta lleva la tasa nominal que corresponde.</p></div><div class="enunciado enunciado-teorema" id="mf07-teo-am"><p class="enunciado-t"><b>Teorema 7.4</b> <span class="nombre">(fórmulas de la renta fraccionada)</span></p><p>Si <span class="math">i^{(m)}</span> y <span class="math">d^{(m)}</span> son las tasas nominales de interés y de descuento convertibles <span class="math">m</span> veces al año equivalentes a <span class="math">i</span>, entonces</p><div class="math-display" id="eq:mf07-am">a^{(m)}_{\overline{n}|}=\frac{1-v^n}{i^{(m)}},\qquad \ddot a^{(m)}_{\overline{n}|}=\frac{1-v^n}{d^{(m)}},\tag{7.2}</div><div class="math-display">s^{(m)}_{\overline{n}|}=\frac{(1+i)^n-1}{i^{(m)}},\qquad \ddot s^{(m)}_{\overline{n}|}=\frac{(1+i)^n-1}{d^{(m)}}.</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf07-teo-am">Teorema 7.4</a></summary><p>Sea <span class="math">j=i^{(m)}/m</span> la tasa por <span class="math">m</span>-ésimo de año, que cumple <span class="math">(1+j)^m=1+i</span>, de modo que <span class="math">(1+j)^{-mn}=v^n</span>. Los <span class="math">mn</span> pagos de <span class="math">1/m</span> al final de cada período forman una renta unitaria constante de <span class="math">mn</span> períodos a la tasa <span class="math">j</span>, multiplicada por <span class="math">1/m</span>:</p><div class="math-display">a^{(m)}_{\overline{n}|}=\frac1m\,a_{\overline{mn}|j}=\frac1m\cdot\frac{1-(1+j)^{-mn}}{j}=\frac{1-v^n}{m\,j}=\frac{1-v^n}{i^{(m)}}.</div><p>Para la anticipada, la tasa de descuento por período es <span class="math">d_j=j/(1+j)</span>, y <span class="math">d^{(m)}=m\,d_j</span> cumple <span class="math">(1-d^{(m)}/m)^m=v</span>; la renta anticipada vale <span class="math">\frac1m\ddot a_{\overline{mn}|j}=\frac1m\cdot\frac{1-(1+j)^{-mn}}{d_j}=\frac{1-v^n}{d^{(m)}}</span>. Los valores finales salen de multiplicar por <span class="math">(1+i)^n</span>: <span class="math">s^{(m)}_{\overline{n}|}=(1+i)^n a^{(m)}_{\overline{n}|}</span> y <span class="math">(1+i)^n(1-v^n)=(1+i)^n-1</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="07-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Esquema de la demostración de la fórmula de la renta fraccionada. Una renta de m pagos de 1 sobre m al año durante n años es una renta de m n pagos de 1 sobre m a la tasa j igual a i^(m) sobre m. Su valor actual es (1 menos v a la n) sobre i^(m). Como 1 menos v a la n es i por a de n, queda a^(m) igual a i sobre i^(m) por a de n.">
+<defs><marker id="p07d4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="30.0" y="24.0" width="330.0" height="60.0" rx="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="195.0" y="51.0" class="t t-s t-b" text-anchor="middle">m pagos de 1/m por año</text>
+<text x="195.0" y="68.0" class="t t-s" text-anchor="middle">durante n años = m·n pagos</text>
+<rect x="400.0" y="24.0" width="330.0" height="60.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="565.0" y="51.0" class="t t-s t-b" text-anchor="middle">tasa por subperíodo</text>
+<text x="565.0" y="68.0" class="t t-s" text-anchor="middle">j = i⁽ᵐ⁾/m,  (1 + j)ᵐ = 1 + i</text>
+<path d="M360.0 54.0 L396.0 54.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#p07d4-muted)"/>
+<rect x="30.0" y="118.0" width="330.0" height="64.0" rx="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="195.0" y="147.0" class="t t-s t-b" text-anchor="middle">a⁽ᵐ⁾ₙ = (1/m) · aₘₙ|j</text>
+<text x="195.0" y="164.0" class="t t-s" text-anchor="middle">renta de mn pagos a la tasa j</text>
+<path d="M195.0 84.0 L195.0 114.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#p07d4-muted)"/>
+<rect x="400.0" y="118.0" width="330.0" height="64.0" rx="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="565.0" y="147.0" class="t t-s t-b" text-anchor="middle">(1/m) · (1 − (1+j)^(−mn)) / j</text>
+<text x="565.0" y="164.0" class="t t-s" text-anchor="middle">(1+j)^(−mn) = vⁿ</text>
+<path d="M360.0 150.0 L396.0 150.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#p07d4-muted)"/>
+<rect x="215.0" y="216.0" width="330.0" height="56.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="380.0" y="241.0" class="t t-s t-b" text-anchor="middle">a⁽ᵐ⁾ₙ = (1 − vⁿ) / i⁽ᵐ⁾</text>
+<text x="380.0" y="258.0" class="t t-s" text-anchor="middle">m·j = i⁽ᵐ⁾</text>
+<path d="M565.0 182.0 L430.0 212.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#p07d4-muted)"/>
+<path d="M195.0 182.0 L330.0 212.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#p07d4-muted)"/>
+<rect x="30.0" y="282.0" width="330.0" height="40.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="195.0" y="299.0" class="t t-s t-b" text-anchor="middle">1 − vⁿ = i·aₙ  ⇒  a⁽ᵐ⁾ₙ = (i/i⁽ᵐ⁾)·aₙ</text>
+<text x="195.0" y="316.0" class="t t-s" text-anchor="middle"></text>
+<rect x="400.0" y="282.0" width="330.0" height="40.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="565.0" y="299.0" class="t t-s t-b" text-anchor="middle">ä⁽ᵐ⁾ₙ = (1 − vⁿ)/d⁽ᵐ⁾ = (i/d⁽ᵐ⁾)·aₙ</text>
+<text x="565.0" y="316.0" class="t t-s" text-anchor="middle"></text>
+<path d="M380.0 272.0 L195.0 280.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#p07d4-muted)"/>
+<path d="M380.0 272.0 L565.0 280.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#p07d4-muted)"/>
+</svg></div><figcaption><b>De dónde sale la fórmula.</b> Una renta de <span class="math">m</span> pagos de <span class="math">1/m</span> al año es una renta ordinaria de <span class="math">mn</span> pagos a la tasa <span class="math">j=i^{(m)}/m</span>, dividida entre <span class="math">m</span>. Como <span class="math">(1+j)^{-mn}=v^n</span>, queda <span class="math">(1-v^n)/i^{(m)}</span>. Como <span class="math">1-v^n=i\,a_{\overline{n}|}</span>, aparece la razón <span class="math">i/i^{(m)}</span>; la rama de la derecha hace lo mismo con la anticipada y <span class="math">d^{(m)}</span>.</figcaption></figure><div class="prose"><p>De esa fórmula sale la relación con <span class="math">a_{\overline{n}|}</span>, que es lo que más se usa: no hace falta una tabla nueva, solo multiplicar por una razón de tasas.</p></div><div class="enunciado enunciado-corolario" id="mf07-cor-razon"><p class="enunciado-t"><b>Corolario 7.5</b> <span class="nombre">(relación con la renta anual)</span></p><div class="math-display" id="eq:mf07-razon">a^{(m)}_{\overline{n}|}=\frac{i}{i^{(m)}}\,a_{\overline{n}|},\qquad \ddot a^{(m)}_{\overline{n}|}=\frac{i}{d^{(m)}}\,a_{\overline{n}|}=(1+i)^{1/m}\,a^{(m)}_{\overline{n}|},\qquad s^{(m)}_{\overline{n}|}=\frac{i}{i^{(m)}}\,s_{\overline{n}|}.\tag{7.3}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf07-cor-razon">Corolario 7.5</a></summary><p>Como <span class="math">a_{\overline{n}|}=(1-v^n)/i</span>, se tiene <span class="math">1-v^n=i\,a_{\overline{n}|}</span>, y al dividir entre <span class="math">i^{(m)}</span> o <span class="math">d^{(m)}</span> sale la razón. Para el factor <span class="math">(1+i)^{1/m}</span>: <span class="math">\ddot a^{(m)}_{\overline{n}|}/a^{(m)}_{\overline{n}|}=i^{(m)}/d^{(m)}</span>, y como <span class="math">d^{(m)}=m(1-v^{1/m})</span> e <span class="math">i^{(m)}=m((1+i)^{1/m}-1)</span>, el cociente es <span class="math">\dfrac{(1+i)^{1/m}-1}{1-(1+i)^{-1/m}}=(1+i)^{1/m}</span>. La tercera igualdad es <span class="math">s^{(m)}=(1+i)^na^{(m)}</span> con <span class="math">s_{\overline{n}|}=(1+i)^na_{\overline{n}|}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Dicho en palabras: pagar anticipado en <span class="math">m</span>-ésimos cuesta un <span class="math">m</span>-ésimo de año de interés más que pagar vencido. Con los datos de Emilia (<span class="math">i=6\,\%</span>, <span class="math">n=10</span>, <span class="math">m=12</span>):</p></div><div class="enunciado enunciado-ejemplo" id="mf07-ej-razon"><p class="enunciado-t"><b>Ejemplo 7.6</b> <span class="nombre">(a⁽¹²⁾ con los datos de Emilia)</span></p><p>Con <span class="math">i^{(12)}=0{,}058411</span> y <span class="math">d^{(12)}=0{,}058128</span> (valores de la tabla del <a href="05-descuento-compuesto.html">cap. 5</a>),</p><div class="math-display">a^{(12)}_{\overline{10}|}=\frac{0{,}441605}{0{,}058411}\approx7{,}560360\approx\frac{0{,}06}{0{,}058411}\cdot7{,}360087,</div><p>y <span class="math">i/i^{(12)}=1{,}027211</span>. El valor actual de los depósitos de 300 al mes es <span class="math">3\,600\cdot7{,}560360=27\,217{,}30</span> dólares, frente a <span class="math">26\,496{,}31</span> de los depósitos anuales, y el valor final es <span class="math">3\,600\cdot s^{(12)}_{\overline{10}|}=3\,600\cdot1{,}027211\cdot13{,}180795\approx48\,742{,}03</span>: la misma cifra de la <a class="ref" href="#mf07-ej-plan">Ejemplo 7.2</a>, por otro camino. Si los 300 se depositaran al inicio de cada mes, la renta sería anticipada: <span class="math">\ddot a^{(12)}_{\overline{10}|}=7{,}597161</span> y el valor final, <span class="math">48\,979{,}29</span>.</p></div><div class="enunciado enunciado-observacion" id="mf07-obs-aprox"><p class="enunciado-t"><b>Observación 7.7</b> <span class="nombre">(una regla de bolsillo)</span></p><p>Para <span class="math">i</span> pequeña, <span class="math">i^{(m)}=i-\frac{m-1}{2m}i^2+\cdots</span>, de modo que <span class="math">i/i^{(m)}\approx1+\frac{m-1}{2m}\,i</span>. Con <span class="math">m=12</span> e <span class="math">i=0{,}06</span> da <span class="math">1+\frac{11}{24}\cdot0{,}06=1{,}0275</span>, contra <span class="math">1{,}027211</span> exacto. En palabras: pagar en <span class="math">m</span> partes durante el año es casi como pagar todo a mitad de año, cuando el factor sería <span class="math">\approx1+i/2</span>.</p></div><div class="prose"><p>Dos consecuencias inmediatas. Primero, la perpetuidad fraccionada: haciendo <span class="math">n\to\infty</span>, <span class="math">v^n\to0</span> y <span class="math">a^{(m)}_{\overline{\infty}|}=1/i^{(m)}</span> y <span class="math">\ddot a^{(m)}_{\overline{\infty}|}=1/d^{(m)}</span>. Segundo, la diferencia entre la renta anticipada y la vencida es constante y simple: como <span class="math">\dfrac1{d^{(m)}}-\dfrac1{i^{(m)}}=\dfrac1m</span> (de la identidad <span class="math">i^{(m)}-d^{(m)}=i^{(m)}d^{(m)}/m</span> del <a href="05-descuento-compuesto.html">cap. 5</a>), resulta <span class="math">\ddot a^{(m)}_{\overline{n}|}-a^{(m)}_{\overline{n}|}=(1-v^n)/m</span>; con los datos de arriba, <span class="math">0{,}441605/12=0{,}036800</span>, que es <span class="math">7{,}597161-7{,}560360</span>.</p></div><figure class="fig fig-comparacion" id="07-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 320" role="img" aria-label="Cinco barras con el valor actual de una renta de 1 al año durante 10 años al 6 por ciento efectivo, de menor a mayor: anual vencida 7,360087; mensual vencida 7,560360; continua 7,578745; mensual anticipada 7,597161; anual anticipada 7,801692. El eje empieza en 7,2 para que se vea la diferencia.">
+<path d="M250.0 40.0 L250.0 262.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<text x="250.0" y="282.0" class="t t-s t-m" text-anchor="middle">7,2</text>
+<path d="M384.3 40.0 L384.3 262.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<text x="384.3" y="282.0" class="t t-s t-m" text-anchor="middle">7,4</text>
+<path d="M518.6 40.0 L518.6 262.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<text x="518.6" y="282.0" class="t t-s t-m" text-anchor="middle">7,6</text>
+<path d="M652.9 40.0 L652.9 262.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<text x="652.9" y="282.0" class="t t-s t-m" text-anchor="middle">7,8</text>
+<text x="240.0" y="70.0" class="t t-s" text-anchor="end">aₙ  (anual vencida)</text>
+<rect x="250.0" y="50.0" width="107.5" height="30.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="365.5" y="70.0" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">7,360087</text>
+<text x="240.0" y="112.0" class="t t-s" text-anchor="end">a⁽¹²⁾ₙ  (mensual vencida)</text>
+<rect x="250.0" y="92.0" width="242.0" height="30.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="500.0" y="112.0" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">7,560360</text>
+<text x="240.0" y="154.0" class="t t-s" text-anchor="end">āₙ  (continua)</text>
+<rect x="250.0" y="134.0" width="254.3" height="30.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="512.3" y="154.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">7,578745</text>
+<text x="240.0" y="196.0" class="t t-s" text-anchor="end">ä⁽¹²⁾ₙ  (mensual anticipada)</text>
+<rect x="250.0" y="176.0" width="266.7" height="30.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="524.7" y="196.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">7,597161</text>
+<text x="240.0" y="238.0" class="t t-s" text-anchor="end">äₙ  (anual anticipada)</text>
+<rect x="250.0" y="218.0" width="404.0" height="30.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="662.0" y="238.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">7,801692</text>
+<text x="380.0" y="308.0" class="t t-s t-m" text-anchor="middle">Eje desde 7,2: la renta continua cae entre la mensual vencida y la mensual anticipada.</text>
+</svg></div><figcaption><b>Cinco rentas, el mismo total anual.</b> El valor actual de una renta de 1 al año durante 10 años al 6 % efectivo, de menor a mayor: anual vencida (<span class="math">7{,}360087</span>), mensual vencida (<span class="math">7{,}560360</span>), continua (<span class="math">7{,}578745</span>, que se define más abajo), mensual anticipada (<span class="math">7{,}597161</span>) y anual anticipada (<span class="math">7{,}801692</span>). El eje empieza en 7,2 para que se vean las diferencias.</figcaption></figure></section>
+<section><h2>Pagos y capitalización de distinta frecuencia</h2><div class="prose"><p>Hasta ahora el pago y la capitalización iban a la par: pagos mensuales con tasa mensual. Pero un contrato puede decir «pagos trimestrales con una tasa nominal del 6 % convertible mensualmente»: el pago llega <span class="math">p</span> veces al año y los intereses se capitalizan <span class="math">m</span> veces, con <span class="math">p\ne m</span>. La regla es siempre la misma: <b>reducir todo a una tasa por período de pago</b> y usar la renta constante de <span class="math">np</span> pagos.</p></div><div class="enunciado enunciado-teorema" id="mf07-teo-frec"><p class="enunciado-t"><b>Teorema 7.8</b> <span class="nombre">(tasa por período de pago)</span></p><p>Sea <span class="math">J</span> una tasa nominal anual convertible <span class="math">m</span> veces al año, y los pagos se hacen <span class="math">p</span> veces al año. La tasa efectiva por período de pago es</p><div class="math-display" id="eq:mf07-frec">j=\Bigl(1+\frac Jm\Bigr)^{m/p}-1,\tag{7.4}</div><p>y la renta de <span class="math">np</span> pagos de <span class="math">R</span> vale <span class="math">R\,a_{\overline{np}|j}</span> (o <span class="math">R\,s_{\overline{np}|j}</span> al final). Si se da la tasa efectiva anual <span class="math">i</span>, entonces <span class="math">j=(1+i)^{1/p}-1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf07-teo-frec">Teorema 7.8</a></summary><p>En un año los intereses se capitalizan <span class="math">m</span> veces, y un dólar crece hasta <span class="math">(1+J/m)^m=1+i</span>. Un período de pago dura <span class="math">1/p</span> de año; en ese tiempo ocurren <span class="math">m/p</span> capitalizaciones (un número no necesariamente entero: la fórmula de interés compuesto vale para exponentes reales), así que el factor de crecimiento entre dos pagos consecutivos es <span class="math">(1+J/m)^{m/p}</span>. Esa es <span class="math">1+j</span>. Con la tasa efectiva, <span class="math">(1+j)^p=1+i</span>. Una vez conocida <span class="math">j</span>, los <span class="math">np</span> pagos forman una renta constante cuyos valores salen del <a href="06-rentas-ciertas.html">cap. 6</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Es la misma idea de las <b>tasas equivalentes</b> (<i>equivalent rates</i>) del <a href="03-interes-compuesto.html">cap. 3</a>: dos tasas son equivalentes si en el mismo tiempo producen el mismo crecimiento. Lo nuevo es aplicarla a cada período de pago.</p></div><div class="enunciado enunciado-ejemplo" id="mf07-ej-frec"><p class="enunciado-t"><b>Ejemplo 7.9</b> <span class="nombre">(tres combinaciones de frecuencias)</span></p><p>Con el plan de 3 600 dólares al año durante 10 años, un nominal del 6 % convertible mensualmente (<span class="math">m=12</span>, <span class="math">J/m=0{,}005</span>):</p><ul><li><b>Pagos mensuales</b> (<span class="math">p=12</span>): <span class="math">j=0{,}5\,\%</span> y el valor final es <span class="math">300\cdot s_{\overline{120}|0{,}005}=49\,163{,}80</span>.</li><li><b>Pagos trimestrales</b> de <span class="math">900</span> (<span class="math">p=4</span>): <span class="math">j=1{,}005^3-1=1{,}5075\,\%</span>, con 40 pagos: <span class="math">900\cdot s_{\overline{40}|0{,}015075}=48\,918{,}80</span>. Menos que el mensual, porque cada depósito llega más tarde.</li><li><b>Pagos anuales</b> de <span class="math">3\,600</span> (<span class="math">p=1</span>): <span class="math">j=1{,}005^{12}-1=6{,}1678\,\%</span> y <span class="math">3\,600\cdot s_{\overline{10}|0{,}061678}=47\,826{,}41</span>.</li></ul><p>Y con pagos semestrales y una tasa nominal del 8 % convertible trimestralmente (<span class="math">m=4</span>, <span class="math">p=2</span>), la tasa por semestre es <span class="math">1{,}02^2-1=4{,}04\,\%</span> (figura siguiente).</p></div><figure class="fig fig-esquema" id="07-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 352" role="img" aria-label="Línea de tiempo de 2 años con capitalización trimestral al 8 por ciento nominal y pagos semestrales de Emilia, flechas que cuelgan bajo el eje, con los años y las marcas de capitalización sobre él. Cada trimestre la tasa es 2 por ciento; en cada semestre capitalizan dos trimestres, así que la tasa por período de pago es 1,02 al cuadrado menos 1, igual a 4,04 por ciento.">
+<defs><marker id="p07d7-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="p07d7-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<path d="M50.0 160.0 L714.0 160.0" class="ln" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#p07d7-ink)"/>
+<text x="722.0" y="164.0" class="t t-s t-m" text-anchor="start">años</text>
+<path d="M60.0 156.0 L60.0 164.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="60.0" y="118.0" class="t t-s t-m" text-anchor="middle">0,0</text>
+<path d="M220.0 156.0 L220.0 164.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="220.0" y="118.0" class="t t-s t-m" text-anchor="middle">0,5</text>
+<path d="M380.0 156.0 L380.0 164.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="380.0" y="118.0" class="t t-s t-m" text-anchor="middle">1,0</text>
+<path d="M540.0 156.0 L540.0 164.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="540.0" y="118.0" class="t t-s t-m" text-anchor="middle">1,5</text>
+<path d="M700.0 156.0 L700.0 164.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="700.0" y="118.0" class="t t-s t-m" text-anchor="middle">2,0</text>
+<path d="M140.0 160.0 L140.0 146.0" class="ln" style="stroke:var(--warm);stroke-width:2;fill:none"/>
+<text x="140.0" y="140.0" class="t t-s" text-anchor="middle" style="fill:var(--warm)">2 %</text>
+<path d="M220.0 160.0 L220.0 146.0" class="ln" style="stroke:var(--warm);stroke-width:2;fill:none"/>
+<text x="220.0" y="140.0" class="t t-s" text-anchor="middle" style="fill:var(--warm)">2 %</text>
+<path d="M300.0 160.0 L300.0 146.0" class="ln" style="stroke:var(--warm);stroke-width:2;fill:none"/>
+<text x="300.0" y="140.0" class="t t-s" text-anchor="middle" style="fill:var(--warm)">2 %</text>
+<path d="M380.0 160.0 L380.0 146.0" class="ln" style="stroke:var(--warm);stroke-width:2;fill:none"/>
+<text x="380.0" y="140.0" class="t t-s" text-anchor="middle" style="fill:var(--warm)">2 %</text>
+<path d="M460.0 160.0 L460.0 146.0" class="ln" style="stroke:var(--warm);stroke-width:2;fill:none"/>
+<text x="460.0" y="140.0" class="t t-s" text-anchor="middle" style="fill:var(--warm)">2 %</text>
+<path d="M540.0 160.0 L540.0 146.0" class="ln" style="stroke:var(--warm);stroke-width:2;fill:none"/>
+<text x="540.0" y="140.0" class="t t-s" text-anchor="middle" style="fill:var(--warm)">2 %</text>
+<path d="M620.0 160.0 L620.0 146.0" class="ln" style="stroke:var(--warm);stroke-width:2;fill:none"/>
+<text x="620.0" y="140.0" class="t t-s" text-anchor="middle" style="fill:var(--warm)">2 %</text>
+<path d="M700.0 160.0 L700.0 146.0" class="ln" style="stroke:var(--warm);stroke-width:2;fill:none"/>
+<text x="700.0" y="140.0" class="t t-s" text-anchor="middle" style="fill:var(--warm)">2 %</text>
+<path d="M220.0 160.0 L220.0 206.0" class="ln" style="stroke:var(--accent);stroke-width:2.8;fill:none" marker-end="url(#p07d7-accent)"/>
+<text x="220.0" y="224.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">pago</text>
+<path d="M380.0 160.0 L380.0 206.0" class="ln" style="stroke:var(--accent);stroke-width:2.8;fill:none" marker-end="url(#p07d7-accent)"/>
+<text x="380.0" y="224.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">pago</text>
+<path d="M540.0 160.0 L540.0 206.0" class="ln" style="stroke:var(--accent);stroke-width:2.8;fill:none" marker-end="url(#p07d7-accent)"/>
+<text x="540.0" y="224.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">pago</text>
+<path d="M700.0 160.0 L700.0 206.0" class="ln" style="stroke:var(--accent);stroke-width:2.8;fill:none" marker-end="url(#p07d7-accent)"/>
+<text x="700.0" y="224.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">pago</text>
+<text x="60.0" y="30.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">Capitalización trimestral: i⁽⁴⁾ = 8 % ⇒ 2 % por trimestre (marcas naranja, sobre el eje)</text>
+<text x="60.0" y="50.0" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">Pagos semestrales de Emilia (flechas azules, bajo el eje)</text>
+<rect x="60.0" y="238.0" width="160.0" height="30.0" rx="4" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<text x="140.0" y="258.0" class="t t-s t-b" text-anchor="middle">1,02 · 1,02</text>
+<text x="230.0" y="258.0" class="t t-s t-b" text-anchor="start">= 1,0404  ⇒  j = 4,04 % por semestre</text>
+<text x="380.0" y="310.0" class="t t-b" text-anchor="middle">j = (1 + i⁽ᵐ⁾/m)^(m/p) − 1 con m = 4 y p = 2</text>
+<text x="380.0" y="332.0" class="t t-s t-m" text-anchor="middle">Después se usa la renta de np pagos a la tasa j: cualquier combinación se reduce a una tasa por período de pago.</text>
+</svg></div><figcaption><b>Dos capitalizaciones por cada pago.</b> Línea de tiempo de 2 años con <span class="math">i^{(4)}=8\,\%</span>: cada trimestre se capitaliza 2 % (marcas naranja, sobre el eje) y los pagos de Emilia son semestrales (flechas azules, bajo el eje). Entre dos pagos hay <span class="math">m/p=2</span> capitalizaciones, así que el factor es <span class="math">1{,}02\cdot1{,}02=1{,}0404</span> y la tasa por semestre, <span class="math">4{,}04\,\%</span>.</figcaption></figure><div class="prose"><p>Cuando <span class="math">m/p</span> no es entero, por ejemplo pagos cada 2 meses con capitalización trimestral, el exponente es fraccionario y la fórmula sigue valiendo, siempre que la capitalización sea compuesta. Algunos bancos usan interés simple entre capitalizaciones; en ese caso la regla ya no es la de este capítulo y hay que leer el contrato.</p></div><figure class="fig fig-flujo" id="07-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Diagrama de flujo para valorar una renta con pagos p veces al año y capitalización m veces al año. Si se conoce la tasa efectiva anual i, la tasa por período de pago es j igual a 1 más i elevado a 1 sobre p, menos 1. Si se da una nominal convertible m veces, j es 1 más J sobre m elevado a m sobre p, menos 1. Después se valora una renta de n por p pagos a la tasa j. Si los pagos fluyen sin interrupción se usa la renta continua con delta.">
+<defs><marker id="p07d8-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="280.0" y="16.0" width="200.0" height="46.0" rx="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="380.0" y="36.0" class="t t-s t-b" text-anchor="middle">Renta de np pagos</text>
+<text x="380.0" y="53.0" class="t t-s" text-anchor="middle">¿qué tasa me dan?</text>
+<path d="M330.0 62.0 L150.0 100.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#p07d8-muted)"/>
+<path d="M380.0 62.0 L380.0 100.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#p07d8-muted)"/>
+<path d="M430.0 62.0 L610.0 100.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#p07d8-muted)"/>
+<rect x="30.0" y="100.0" width="230.0" height="52.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="145.0" y="123.0" class="t t-s t-b" text-anchor="middle">efectiva anual i</text>
+<text x="145.0" y="140.0" class="t t-s" text-anchor="middle">j = (1+i)^(1/p) − 1</text>
+<rect x="265.0" y="100.0" width="230.0" height="52.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="380.0" y="123.0" class="t t-s t-b" text-anchor="middle">nominal J, m veces al año</text>
+<text x="380.0" y="140.0" class="t t-s" text-anchor="middle">j = (1 + J/m)^(m/p) − 1</text>
+<rect x="500.0" y="100.0" width="230.0" height="52.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="615.0" y="123.0" class="t t-s t-b" text-anchor="middle">fuerza de interés δ</text>
+<text x="615.0" y="140.0" class="t t-s" text-anchor="middle">j = e^(δ/p) − 1</text>
+<path d="M150.0 152.0 L330.0 196.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#p07d8-muted)"/>
+<path d="M380.0 152.0 L380.0 196.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#p07d8-muted)"/>
+<path d="M610.0 152.0 L430.0 196.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#p07d8-muted)"/>
+<rect x="230.0" y="196.0" width="300.0" height="52.0" rx="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="380.0" y="219.0" class="t t-s t-b" text-anchor="middle">tasa j por período de pago</text>
+<text x="380.0" y="236.0" class="t t-s" text-anchor="middle">(un solo número)</text>
+<path d="M380.0 248.0 L380.0 282.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#p07d8-muted)"/>
+<rect x="110.0" y="282.0" width="540.0" height="52.0" rx="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="380.0" y="305.0" class="t t-s t-b" text-anchor="middle">V = R · (1 − (1+j)^(−np)) / j     o     F = R · ((1+j)^(np) − 1) / j</text>
+<text x="380.0" y="322.0" class="t t-s" text-anchor="middle">R = pago de cada período; vencida: así; anticipada: multiplica por (1 + j)</text>
+<text x="380.0" y="364.0" class="t t-s t-m" text-anchor="middle">Si p crece sin límite, j → 0 y la suma se vuelve ∫ vᵗ dt = āₙ.</text>
+</svg></div><figcaption><b>Qué tasa uso.</b> Según la tasa que da el contrato (efectiva anual, nominal convertible o <b>fuerza de interés</b>, <i>force of interest</i>, la tasa continua <span class="math">\delta</span>), se calcula siempre un solo número, la tasa <span class="math">j</span> por período de pago, y con él se aplican las fórmulas de la renta constante. El último paso, con <span class="math">p</span> creciendo sin límite, lleva a la renta continua.</figcaption></figure><div class="lab" id="07-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Frecuencias distintas: elige la frecuencia de pago y la de capitalización y mira la tasa equivalente que las concilia en la línea de tiempo</h3></div><p class="hint">Con la tasa anual <span class="math">J</span>, elige cuántos pagos hay por año (<span class="math">p</span>) y cuántas capitalizaciones (<span class="math">m</span>). La línea de tiempo muestra los pagos de Emilia como líneas azules bajo el eje y las capitalizaciones como marcas naranja sobre él; la línea verde es la fecha de valoración (arrástrala o usa el deslizador). La lectura da la tasa por período de pago <span class="math">j=(1+J/m)^{m/p}-1</span>, la tasa efectiva anual, el acumulado y el valor actual. El valor inicial (<span class="math">p=12</span>, <span class="math">m=1</span>, <span class="math">J=6\,\%</span>) es el plan de Emilia con 6 % efectivo.</p><style>
+[id="07-lab-3"] canvas{max-width:760px;margin:0 auto;touch-action:pan-y}
+</style>
+<div class="opciones">
+  <label>Pagos por año (p)
+    <select id="f7c-p"><option value="1">1 (anual)</option><option value="2">2 (semestral)</option><option value="4">4 (trimestral)</option><option value="12" selected>12 (mensual)</option></select></label>
+  <label>Capitalizaciones por año (m)
+    <select id="f7c-m"><option value="1" selected>1 (anual)</option><option value="2">2 (semestral)</option><option value="4">4 (trimestral)</option><option value="12">12 (mensual)</option><option value="365">365 (diaria)</option></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Tasa anual J = <output id="f7c-j-o"></output><input id="f7c-j" type="range" min="1" max="20" step="0.1" value="6"></label>
+  <label class="ctl">Total anual R = <output id="f7c-r-o"></output><input id="f7c-r" type="range" min="600" max="12000" step="100" value="3600"></label>
+  <label class="ctl">Años n = <output id="f7c-n-o"></output><input id="f7c-n" type="range" min="1" max="30" step="1" value="10"></label>
+  <label class="ctl">Fecha de valoración (años) = <output id="f7c-t-o"></output><input id="f7c-t" type="range" min="0" max="3" step="0.05" value="0"></label>
+</div>
+<canvas id="f7c-cv" role="img" aria-label="Línea de tiempo de los primeros años con las marcas de capitalización (naranja, m por año) sobre el eje, los pagos de Emilia (líneas azules, p por año) que cuelgan bajo el eje y una línea vertical de valoración que se arrastra. Cada período de pago agrupa m sobre p capitalizaciones, y de ahí sale la tasa por período de pago."></canvas>
+<p class="hint">J es la tasa nominal anual con m capitalizaciones; con m = 1 es una tasa efectiva anual. La línea de tiempo muestra los primeros 3 años (o menos si n es menor).</p>
+<div class="legend"><span><i style="background:var(--warm)"></i>capitalización</span><span><i style="background:var(--accent)"></i>pago</span><span><i style="background:var(--good)"></i>fecha de valoración</span></div>
+<div class="readout texto" id="f7c-out" aria-live="polite"></div></div></section>
+<section><h2>La renta continua āₙ como integral</h2><div class="analogia"><b>Imagínalo así</b><p>Una llave que gotea una vez por segundo y una llave que corre sin parar llenan el balde casi igual: la segunda es el límite de la primera cuando las gotas se hacen más y más chicas y más y más seguidas. Una <b>renta continua</b> (<i>continuously payable annuity</i>) es el límite de una renta fraccionada cuando <span class="math">m\to\infty</span>: el dinero no llega en pagos sino en un flujo, como los ingresos de un negocio que vende a toda hora.</p></div><div class="prose"><p>Supón que se paga a una <b>tasa de flujo</b> (<i>rate of flow</i>) de 1 dólar por año, de modo que en el instante <span class="math">t</span> el pago diferencial es <span class="math">dt</span>. Cada pedacito <span class="math">dt</span> vale hoy <span class="math">v^t\,dt</span>, y la suma de todos es una integral.</p></div><div class="enunciado enunciado-definicion" id="mf07-def-abar"><p class="enunciado-t"><b>Definición 7.10</b> <span class="nombre">(renta continua)</span></p><p>El valor actual de una renta continua de tasa de flujo 1 por año durante <span class="math">n</span> años es</p><div class="math-display" id="eq:mf07-abar-def">\bar a_{\overline{n}|}=\int_0^n v^t\,dt,\tag{7.5}</div><p>y su valor final, <span class="math">\bar s_{\overline{n}|}=\int_0^n(1+i)^{n-t}\,dt=(1+i)^n\bar a_{\overline{n}|}</span>.</p></div><div class="enunciado enunciado-proposicion" id="mf07-prop-abar"><p class="enunciado-t"><b>Proposición 7.11</b> <span class="nombre">(fórmula de la renta continua)</span></p><p>Sea <span class="math">\delta=\ln(1+i)</span> la fuerza de interés del <a href="04-fuerza-de-interes.html">cap. 4</a>. Entonces</p><div class="math-display" id="eq:mf07-abar">\bar a_{\overline{n}|}=\frac{1-v^n}{\delta},\qquad \bar s_{\overline{n}|}=\frac{(1+i)^n-1}{\delta},\qquad \bar a_{\overline{\infty}|}=\frac1\delta.\tag{7.6}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf07-prop-abar">Proposición 7.11</a></summary><p>Como <span class="math">v^t=e^{-\delta t}</span>, el teorema fundamental del cálculo (<a href="https://aaramirez.github.io/mate-calculo/09-teorema-fundamental.html" target="_blank" rel="noopener">Cálculo, cap. 9</a>) da <span class="math">\int_0^ne^{-\delta t}\,dt=\bigl[-e^{-\delta t}/\delta\bigr]_0^n=(1-e^{-\delta n})/\delta=(1-v^n)/\delta</span>. El valor final es <span class="math">(1+i)^n</span> veces eso, <span class="math">((1+i)^n-1)/\delta</span>. Para <span class="math">n\to\infty</span>, <span class="math">v^n\to0</span> (integral impropia, <a href="https://aaramirez.github.io/mate-calculo/12-integrales-impropias.html" target="_blank" rel="noopener">Cálculo, cap. 12</a>) y queda <span class="math">1/\delta</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Es la fórmula de <span class="math">a_{\overline{n}|}</span> con <span class="math">\delta</span> en el lugar de <span class="math">i</span>. El teorema siguiente justifica la palabra «límite» y ordena todas las rentas de este capítulo.</p></div><div class="enunciado enunciado-lema" id="mf07-lema-lim"><p class="enunciado-t"><b>Lema 7.12</b> <span class="nombre">(i⁽ᵐ⁾ y d⁽ᵐ⁾ tienden a δ)</span></p><p><span class="math">\displaystyle\lim_{m\to\infty}i^{(m)}=\lim_{m\to\infty}d^{(m)}=\delta</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf07-lema-lim">Lema 7.12</a></summary><p>Es la proposición de la tasa continua del <a href="05-descuento-compuesto.html">cap. 5</a>, que demuestra los dos límites con la derivada de la exponencial en 0. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="mf07-teo-orden"><p class="enunciado-t"><b>Teorema 7.13</b> <span class="nombre">(la renta continua es el límite)</span></p><p>Para <span class="math">i&gt;0</span> y <span class="math">m&gt;1</span>:</p><div class="math-display" id="eq:mf07-orden">a_{\overline{n}|}&lt;a^{(m)}_{\overline{n}|}&lt;\bar a_{\overline{n}|}&lt;\ddot a^{(m)}_{\overline{n}|}&lt;\ddot a_{\overline{n}|},\qquad \lim_{m\to\infty}a^{(m)}_{\overline{n}|}=\lim_{m\to\infty}\ddot a^{(m)}_{\overline{n}|}=\bar a_{\overline{n}|}.\tag{7.7}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf07-teo-orden">Teorema 7.13</a></summary><p>La cadena <span class="math">i&gt;i^{(m)}&gt;\delta&gt;d^{(m)}&gt;d</span> del <a href="05-descuento-compuesto.html">cap. 5</a> y la positividad de <span class="math">1-v^n</span> dan, al invertir y multiplicar por <span class="math">1-v^n</span>: <span class="math">\dfrac{1-v^n}{i}&lt;\dfrac{1-v^n}{i^{(m)}}&lt;\dfrac{1-v^n}{\delta}&lt;\dfrac{1-v^n}{d^{(m)}}&lt;\dfrac{1-v^n}{d}</span>, que es la cadena de las cinco rentas por las <a class="ref" href="#eq:mf07-am">(7.2)</a>, <a class="ref" href="#eq:mf07-abar">(7.6)</a> y las fórmulas de <span class="math">a_{\overline{n}|}</span> y <span class="math">\ddot a_{\overline{n}|}</span>. Los límites salen del <a class="ref" href="#mf07-lema-lim">Lema 7.12</a>: <span class="math">a^{(m)}_{\overline{n}|}=(1-v^n)/i^{(m)}\to(1-v^n)/\delta=\bar a_{\overline{n}|}</span>, e igual la anticipada. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Hay otra lectura, geométrica. Como <span class="math">v^t</span> decrece, <span class="math">a^{(m)}_{\overline{n}|}=\sum_{k=1}^{mn}\frac1m v^{k/m}</span> es una <b>suma de Riemann</b> (<i>Riemann sum</i>) con altura en el extremo derecho de cada subintervalo de ancho <span class="math">1/m</span>, y <span class="math">\ddot a^{(m)}_{\overline{n}|}=\sum_{k=0}^{mn-1}\frac1m v^{k/m}</span> la de altura en el extremo izquierdo. La integral queda entre las dos, y las dos se aprietan contra ella: es la definición de la integral de Riemann (<a href="https://aaramirez.github.io/mate-calculo/08-integral-definida.html" target="_blank" rel="noopener">Cálculo, cap. 8</a>).</p></div><figure class="fig fig-esquema" id="07-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 370" role="img" aria-label="La curva v elevada a t de 0 a 3 con tasa ilustrativa de 30 por ciento. Rectángulos de ancho un cuarto de año con la altura en el extremo derecho dan la renta fraccionada vencida; con la altura en el extremo izquierdo dan la anticipada. El área bajo la curva es la renta continua y queda entre las dos.">
+<path d="M80.0 290.0 L700.0 290.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M76.0 290.0 L80.0 290.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="294.0" class="t t-s t-m" text-anchor="end">0,00</text>
+<path d="M80.0 228.1 L700.0 228.1" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M76.0 228.1 L80.0 228.1" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="232.1" class="t t-s t-m" text-anchor="end">0,25</text>
+<path d="M80.0 166.2 L700.0 166.2" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M76.0 166.2 L80.0 166.2" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="170.2" class="t t-s t-m" text-anchor="end">0,50</text>
+<path d="M80.0 104.3 L700.0 104.3" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M76.0 104.3 L80.0 104.3" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="108.3" class="t t-s t-m" text-anchor="end">0,75</text>
+<path d="M80.0 42.4 L700.0 42.4" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M76.0 42.4 L80.0 42.4" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="46.4" class="t t-s t-m" text-anchor="end">1,00</text>
+<path d="M80.0 290.0 L80.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="80.0" y="307.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M286.7 290.0 L286.7 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="286.7" y="307.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M493.3 290.0 L493.3 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="493.3" y="307.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M700.0 290.0 L700.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="700.0" y="307.0" class="t t-s t-m" text-anchor="middle">3</text>
+<path d="M80.0 290.0 L700.0 290.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M80.0 290.0 L80.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="700.0" y="323.0" class="t t-s t-m" text-anchor="end">t (años)</text>
+<text x="80.0" y="22.0" class="t t-s t-m" text-anchor="start">v<tspan style="baseline-shift:super;font-size:72%">t</tspan></text>
+<rect x="80.0" y="58.1" width="51.7" height="231.9" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.8;opacity:0.55"/>
+<rect x="80.0" y="42.4" width="51.7" height="15.7" rx="0" style="fill:none;stroke:var(--warm);stroke-width:1;stroke-dasharray:3 2"/>
+<rect x="131.7" y="72.8" width="51.7" height="217.2" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.8;opacity:0.55"/>
+<rect x="131.7" y="58.1" width="51.7" height="14.7" rx="0" style="fill:none;stroke:var(--warm);stroke-width:1;stroke-dasharray:3 2"/>
+<rect x="183.3" y="86.6" width="51.7" height="203.4" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.8;opacity:0.55"/>
+<rect x="183.3" y="72.8" width="51.7" height="13.8" rx="0" style="fill:none;stroke:var(--warm);stroke-width:1;stroke-dasharray:3 2"/>
+<rect x="235.0" y="99.5" width="51.7" height="190.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.8;opacity:0.55"/>
+<rect x="235.0" y="86.6" width="51.7" height="12.9" rx="0" style="fill:none;stroke:var(--warm);stroke-width:1;stroke-dasharray:3 2"/>
+<rect x="286.7" y="111.6" width="51.7" height="178.4" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.8;opacity:0.55"/>
+<rect x="286.7" y="99.5" width="51.7" height="12.1" rx="0" style="fill:none;stroke:var(--warm);stroke-width:1;stroke-dasharray:3 2"/>
+<rect x="338.3" y="122.9" width="51.7" height="167.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.8;opacity:0.55"/>
+<rect x="338.3" y="111.6" width="51.7" height="11.3" rx="0" style="fill:none;stroke:var(--warm);stroke-width:1;stroke-dasharray:3 2"/>
+<rect x="390.0" y="133.5" width="51.7" height="156.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.8;opacity:0.55"/>
+<rect x="390.0" y="122.9" width="51.7" height="10.6" rx="0" style="fill:none;stroke:var(--warm);stroke-width:1;stroke-dasharray:3 2"/>
+<rect x="441.7" y="143.5" width="51.7" height="146.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.8;opacity:0.55"/>
+<rect x="441.7" y="133.5" width="51.7" height="9.9" rx="0" style="fill:none;stroke:var(--warm);stroke-width:1;stroke-dasharray:3 2"/>
+<rect x="493.3" y="152.8" width="51.7" height="137.2" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.8;opacity:0.55"/>
+<rect x="493.3" y="143.5" width="51.7" height="9.3" rx="0" style="fill:none;stroke:var(--warm);stroke-width:1;stroke-dasharray:3 2"/>
+<rect x="545.0" y="161.5" width="51.7" height="128.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.8;opacity:0.55"/>
+<rect x="545.0" y="152.8" width="51.7" height="8.7" rx="0" style="fill:none;stroke:var(--warm);stroke-width:1;stroke-dasharray:3 2"/>
+<rect x="596.7" y="169.7" width="51.7" height="120.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.8;opacity:0.55"/>
+<rect x="596.7" y="161.5" width="51.7" height="8.2" rx="0" style="fill:none;stroke:var(--warm);stroke-width:1;stroke-dasharray:3 2"/>
+<rect x="648.3" y="177.3" width="51.7" height="112.7" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.8;opacity:0.55"/>
+<rect x="648.3" y="169.7" width="51.7" height="7.6" rx="0" style="fill:none;stroke:var(--warm);stroke-width:1;stroke-dasharray:3 2"/>
+<path d="M80.0 42.4 L86.2 44.3 L92.4 46.2 L98.6 48.2 L104.8 50.1 L111.0 51.9 L117.2 53.8 L123.4 55.7 L129.6 57.5 L135.8 59.3 L142.0 61.1 L148.2 62.9 L154.4 64.7 L160.6 66.5 L166.8 68.2 L173.0 70.0 L179.2 71.7 L185.4 73.4 L191.6 75.1 L197.8 76.8 L204.0 78.4 L210.2 80.1 L216.4 81.8 L222.6 83.4 L228.8 85.0 L235.0 86.6 L241.2 88.2 L247.4 89.8 L253.6 91.4 L259.8 92.9 L266.0 94.5 L272.2 96.0 L278.4 97.5 L284.6 99.0 L290.8 100.5 L297.0 102.0 L303.2 103.5 L309.4 104.9 L315.6 106.4 L321.8 107.8 L328.0 109.3 L334.2 110.7 L340.4 112.1 L346.6 113.5 L352.8 114.9 L359.0 116.2 L365.2 117.6 L371.4 118.9 L377.6 120.3 L383.8 121.6 L390.0 122.9 L396.2 124.3 L402.4 125.6 L408.6 126.8 L414.8 128.1 L421.0 129.4 L427.2 130.6 L433.4 131.9 L439.6 133.1 L445.8 134.4 L452.0 135.6 L458.2 136.8 L464.4 138.0 L470.6 139.2 L476.8 140.4 L483.0 141.5 L489.2 142.7 L495.4 143.9 L501.6 145.0 L507.8 146.1 L514.0 147.3 L520.2 148.4 L526.4 149.5 L532.6 150.6 L538.8 151.7 L545.0 152.8 L551.2 153.9 L557.4 154.9 L563.6 156.0 L569.8 157.0 L576.0 158.1 L582.2 159.1 L588.4 160.1 L594.6 161.2 L600.8 162.2 L607.0 163.2 L613.2 164.2 L619.4 165.1 L625.6 166.1 L631.8 167.1 L638.0 168.1 L644.2 169.0 L650.4 170.0 L656.6 170.9 L662.8 171.8 L669.0 172.8 L675.2 173.7 L681.4 174.6 L687.6 175.5 L693.8 176.4 L700.0 177.3" style="stroke:var(--ink);stroke-width:2.4;fill:none"/>
+<text x="380.0" y="340.0" class="t t-s t-b" text-anchor="middle">azul: Σ (1/m) vᵏ/ᵐ = a⁽ᵐ⁾  ·  contorno naranja: lo que se añade para llegar a ä⁽ᵐ⁾  ·  curva: ∫ vᵗ dt = ā</text>
+<text x="380.0" y="360.0" class="t t-s t-m" text-anchor="middle">Con m = 4 hay 12 rectángulos; al crecer m, los dos escalones se aprietan contra la curva.</text>
+</svg></div><figcaption><b>Las rentas como sumas de Riemann.</b> La curva <span class="math">v^t</span> (con una tasa ilustrativa del 30 % para que se vea) y rectángulos de ancho <span class="math">1/4</span>. Los azules, de altura en el extremo derecho, suman <span class="math">a^{(4)}</span>; el contorno naranja añade lo que falta para llegar a <span class="math">\ddot a^{(4)}</span>. El área bajo la curva, <span class="math">\bar a</span>, queda entre las dos; con <span class="math">m</span> mayor los escalones se pegan a la curva.</figcaption></figure><figure class="fig fig-comparacion" id="07-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 350" role="img" aria-label="Curvas en función de m, con eje logarítmico de 1 a 365. La razón i sobre i^(m) sube desde 1,0000 para m igual a 1 y se acerca a 1,029709 por abajo; la razón i sobre d^(m) baja desde 1,06 y se acerca al mismo límite por arriba. El límite es i sobre delta. Con m igual a 12 valen 1,027211 y 1,032211.">
+<path d="M90.0 262.1 L690.0 262.1" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M86.0 262.1 L90.0 262.1" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="83.0" y="266.1" class="t t-s t-m" text-anchor="end">1,00</text>
+<path d="M90.0 190.7 L690.0 190.7" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M86.0 190.7 L90.0 190.7" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="83.0" y="194.7" class="t t-s t-m" text-anchor="end">1,02</text>
+<path d="M90.0 119.3 L690.0 119.3" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M86.0 119.3 L90.0 119.3" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="83.0" y="123.3" class="t t-s t-m" text-anchor="end">1,04</text>
+<path d="M90.0 47.9 L690.0 47.9" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M86.0 47.9 L90.0 47.9" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="83.0" y="51.9" class="t t-s t-m" text-anchor="end">1,06</text>
+<path d="M90.0 280.0 L90.0 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="90.0" y="297.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M160.5 280.0 L160.5 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="160.5" y="297.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M231.0 280.0 L231.0 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="231.0" y="297.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M342.7 280.0 L342.7 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="342.7" y="297.0" class="t t-s t-m" text-anchor="middle">12</text>
+<path d="M491.8 280.0 L491.8 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="491.8" y="297.0" class="t t-s t-m" text-anchor="middle">52</text>
+<path d="M690.0 280.0 L690.0 284.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="690.0" y="297.0" class="t t-s t-m" text-anchor="middle">365</text>
+<path d="M90.0 280.0 L690.0 280.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M90.0 280.0 L90.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="690.0" y="313.0" class="t t-s t-m" text-anchor="end">m (pagos por año)</text>
+<text x="90.0" y="22.0" class="t t-s t-m" text-anchor="start">razón</text>
+<path d="M90.0 262.1 L95.0 257.1 L100.0 252.3 L105.0 247.7 L110.0 243.3 L115.0 239.2 L120.0 235.2 L125.0 231.4 L130.0 227.9 L135.0 224.4 L140.0 221.2 L145.0 218.1 L150.0 215.1 L155.0 212.3 L160.0 209.6 L165.0 207.0 L170.0 204.6 L175.0 202.3 L180.0 200.1 L185.0 198.0 L190.0 196.0 L195.0 194.1 L200.0 192.2 L205.0 190.5 L210.0 188.9 L215.0 187.3 L220.0 185.8 L225.0 184.4 L230.0 183.0 L235.0 181.7 L240.0 180.5 L245.0 179.3 L250.0 178.2 L255.0 177.1 L260.0 176.1 L265.0 175.2 L270.0 174.3 L275.0 173.4 L280.0 172.6 L285.0 171.8 L290.0 171.0 L295.0 170.3 L300.0 169.6 L305.0 169.0 L310.0 168.3 L315.0 167.8 L320.0 167.2 L325.0 166.7 L330.0 166.1 L335.0 165.7 L340.0 165.2 L345.0 164.8 L350.0 164.3 L355.0 163.9 L360.0 163.6 L365.0 163.2 L370.0 162.9 L375.0 162.5 L380.0 162.2 L385.0 161.9 L390.0 161.6 L395.0 161.4 L400.0 161.1 L405.0 160.9 L410.0 160.6 L415.0 160.4 L420.0 160.2 L425.0 160.0 L430.0 159.8 L435.0 159.6 L440.0 159.5 L445.0 159.3 L450.0 159.1 L455.0 159.0 L460.0 158.9 L465.0 158.7 L470.0 158.6 L475.0 158.5 L480.0 158.4 L485.0 158.2 L490.0 158.1 L495.0 158.0 L500.0 157.9 L505.0 157.9 L510.0 157.8 L515.0 157.7 L520.0 157.6 L525.0 157.5 L530.0 157.5 L535.0 157.4 L540.0 157.3 L545.0 157.3 L550.0 157.2 L555.0 157.1 L560.0 157.1 L565.0 157.0 L570.0 157.0 L575.0 156.9 L580.0 156.9 L585.0 156.9 L590.0 156.8 L595.0 156.8 L600.0 156.8 L605.0 156.7 L610.0 156.7 L615.0 156.7 L620.0 156.6 L625.0 156.6 L630.0 156.6 L635.0 156.5 L640.0 156.5 L645.0 156.5 L650.0 156.5 L655.0 156.5 L660.0 156.4 L665.0 156.4 L670.0 156.4 L675.0 156.4 L680.0 156.4 L685.0 156.3 L690.0 156.3" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M90.0 47.9 L95.0 53.1 L100.0 58.1 L105.0 62.8 L110.0 67.3 L115.0 71.6 L120.0 75.7 L125.0 79.6 L130.0 83.3 L135.0 86.8 L140.0 90.1 L145.0 93.3 L150.0 96.3 L155.0 99.2 L160.0 102.0 L165.0 104.6 L170.0 107.0 L175.0 109.4 L180.0 111.7 L185.0 113.8 L190.0 115.8 L195.0 117.8 L200.0 119.6 L205.0 121.4 L210.0 123.0 L215.0 124.6 L220.0 126.1 L225.0 127.6 L230.0 128.9 L235.0 130.2 L240.0 131.5 L245.0 132.7 L250.0 133.8 L255.0 134.9 L260.0 135.9 L265.0 136.8 L270.0 137.8 L275.0 138.6 L280.0 139.5 L285.0 140.3 L290.0 141.0 L295.0 141.8 L300.0 142.4 L305.0 143.1 L310.0 143.7 L315.0 144.3 L320.0 144.9 L325.0 145.4 L330.0 145.9 L335.0 146.4 L340.0 146.9 L345.0 147.3 L350.0 147.7 L355.0 148.1 L360.0 148.5 L365.0 148.9 L370.0 149.2 L375.0 149.5 L380.0 149.9 L385.0 150.1 L390.0 150.4 L395.0 150.7 L400.0 151.0 L405.0 151.2 L410.0 151.4 L415.0 151.7 L420.0 151.9 L425.0 152.1 L430.0 152.3 L435.0 152.4 L440.0 152.6 L445.0 152.8 L450.0 152.9 L455.0 153.1 L460.0 153.2 L465.0 153.4 L470.0 153.5 L475.0 153.6 L480.0 153.7 L485.0 153.8 L490.0 153.9 L495.0 154.0 L500.0 154.1 L505.0 154.2 L510.0 154.3 L515.0 154.4 L520.0 154.5 L525.0 154.6 L530.0 154.6 L535.0 154.7 L540.0 154.8 L545.0 154.8 L550.0 154.9 L555.0 154.9 L560.0 155.0 L565.0 155.0 L570.0 155.1 L575.0 155.1 L580.0 155.2 L585.0 155.2 L590.0 155.3 L595.0 155.3 L600.0 155.3 L605.0 155.4 L610.0 155.4 L615.0 155.4 L620.0 155.5 L625.0 155.5 L630.0 155.5 L635.0 155.5 L640.0 155.6 L645.0 155.6 L650.0 155.6 L655.0 155.6 L660.0 155.6 L665.0 155.7 L670.0 155.7 L675.0 155.7 L680.0 155.7 L685.0 155.7 L690.0 155.7" style="stroke:var(--warm);stroke-width:2.6;fill:none"/>
+<path d="M90.0 156.0 L690.0 156.0" class="ln" style="stroke:var(--good);stroke-width:1.6;fill:none;stroke-dasharray:6 4"/>
+<text x="690.0" y="148.0" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">límite i/δ = 1,029709</text>
+<text x="120.0" y="252.1" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">i/i⁽ᵐ⁾ (vencida)</text>
+<text x="130.0" y="56.1" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">i/d⁽ᵐ⁾ (anticipada)</text>
+<circle cx="342.7" cy="165.0" r="4.5" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<circle cx="342.7" cy="147.1" r="4.5" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<text x="350.7" y="183.0" class="t t-s" text-anchor="start">m = 12: 1,027211</text>
+<text x="350.7" y="139.1" class="t t-s" text-anchor="start">m = 12: 1,032211</text>
+<text x="380.0" y="336.0" class="t t-s t-m" text-anchor="middle">Multiplica aₙ por la razón y obtienes la renta fraccionada: con m = 12, 7,360087 · 1,027211 = 7,560360.</text>
+</svg></div><figcaption><b>La razón <span class="math">i/i^{(m)}</span> crece hacia <span class="math">i/\delta</span>.</b> Con eje logarítmico en <span class="math">m</span>: la razón de la renta vencida sube desde 1 (con <span class="math">m=1</span>) y la de la anticipada, <span class="math">i/d^{(m)}</span>, baja desde <span class="math">1{,}06</span> (con <span class="math">m=1</span>, <span class="math">\ddot a_{\overline{n}|}/a_{\overline{n}|}=1+i</span>); las dos se encuentran en <span class="math">i/\delta=1{,}029709</span>. Con <span class="math">m=12</span> valen <span class="math">1{,}027211</span> y <span class="math">1{,}032211</span>.</figcaption></figure><div class="lab" id="07-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mueve m y mira el valor de la renta fraccionada acercarse a la continua</h3></div><p class="hint">Elige cuántos pagos por año (<span class="math">m</span> de 1 a 365) y mueve la tasa, los años y el total anual. La línea de tiempo muestra los <span class="math">mn</span> pagos de <span class="math">R/m</span> y la fecha de valoración, que arrastras con el ratón o el dedo; abajo, la curva de <span class="math">a^{(m)}_{\overline{n}|}</span> en función de <span class="math">m</span> queda siempre entre <span class="math">a_{\overline{n}|}</span> y <span class="math">\ddot a_{\overline{n}|}</span> y se acerca a la recta de <span class="math">\bar a_{\overline{n}|}</span>. Con <span class="math">m=12</span>, <span class="math">i=6\,\%</span> y <span class="math">n=10</span> la lectura da <span class="math">7{,}560360</span> contra <span class="math">7{,}578745</span>.</p><style>
+[id="07-lab-1"] canvas{max-width:760px;margin:0 auto;touch-action:pan-y}
+</style>
+<div class="opciones">
+  <label>Pagos por año (m)
+    <select id="f7a-m">
+      <option value="1">1 (anual)</option>
+      <option value="2">2 (semestral)</option>
+      <option value="4">4 (trimestral)</option>
+      <option value="12" selected>12 (mensual)</option>
+      <option value="52">52 (semanal)</option>
+      <option value="365">365 (diario)</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Tasa efectiva i = <output id="f7a-i-o"></output><input id="f7a-i" type="range" min="0.5" max="20" step="0.1" value="6"></label>
+  <label class="ctl">Años n = <output id="f7a-n-o"></output><input id="f7a-n" type="range" min="1" max="30" step="1" value="10"></label>
+  <label class="ctl">Total anual R = <output id="f7a-r-o"></output><input id="f7a-r" type="range" min="600" max="12000" step="100" value="3600"></label>
+  <label class="ctl">Fecha de valoración t = <output id="f7a-t-o"></output><input id="f7a-t" type="range" min="0" max="10" step="0.05" value="0"></label>
+</div>
+<canvas id="f7a-cv1" role="img" aria-label="Línea de tiempo en años con los pagos de la renta (líneas que cuelgan hacia abajo del eje, cada una de R sobre m) y una línea vertical de valoración que se arrastra con el ratón o el dedo. Bajo ella, el valor actual de la renta fraccionada en función de m, entre la renta anual vencida y la anticipada, con el límite de la renta continua."></canvas>
+<canvas id="f7a-cv2" role="img" aria-label="Curva del valor actual de una renta de 1 al año según el número de pagos por año m, en escala logarítmica, entre aₙ y äₙ, con la recta de la renta continua y un punto en el m elegido."></canvas>
+<p class="hint">Arrastra la línea naranja de la línea de tiempo (o usa el deslizador) para cambiar la fecha de valoración: el valor en t es el valor actual multiplicado por (1 + i)^t, porque los pagos ya hechos se acumulan y los futuros se descuentan.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>pagos R/m</span><span><i style="background:var(--warm)"></i>fecha de valoración</span><span><i style="background:var(--good)"></i>renta continua ā</span><span><i style="background:var(--muted)"></i>aₙ y äₙ</span></div>
+<div class="readout texto" id="f7a-out" aria-live="polite"></div></div><div class="prose"><p>La fuerza de interés puede variar con el tiempo, y entonces ya no hay fórmula cerrada simple. Lo que sigue valiendo es la definición como integral, con el factor de descuento general del <a href="04-fuerza-de-interes.html">cap. 4</a>, <span class="math">v(t)=\exp\bigl(-\int_0^t\delta(s)\,ds\bigr)</span>.</p></div><div class="enunciado enunciado-ejemplo" id="mf07-ej-variable"><p class="enunciado-t"><b>Ejemplo 7.14</b> <span class="nombre">(fuerza de interés que sube)</span></p><p>Con la fuerza <span class="math">\delta(t)=0{,}05+0{,}01t</span> del <a href="04-fuerza-de-interes.html">cap. 4</a>, <span class="math">v(t)=e^{-0{,}05t-0{,}005t^2}</span> y</p><div class="math-display" id="eq:mf07-abar-var">\bar a_{\overline{10}|}=\int_0^{10}e^{-0{,}05t-0{,}005t^2}\,dt=6{,}866065,\tag{7.8}</div><p>calculado numéricamente (no hay primitiva elemental: es una integral de error). Es menor que los <span class="math">7{,}578745</span> de la fuerza constante <span class="math">\ln1{,}06</span> porque el descuento crece más rápido.</p></div><figure class="fig fig-comparacion" id="07-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 350" role="img" aria-label="Dos curvas de descuento de 0 a 10 años. Con fuerza constante delta igual a 0,058269 la curva es e a la menos delta t y el área vale 7,578745. Con la fuerza variable 0,05 más 0,01 t, la curva es e a la menos 0,05 t menos 0,005 t al cuadrado y el área, que es la renta continua, vale 6,866065.">
+<path d="M80.0 290.0 L700.0 290.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M76.0 290.0 L80.0 290.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="294.0" class="t t-s t-m" text-anchor="end">0,00</text>
+<path d="M80.0 228.1 L700.0 228.1" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M76.0 228.1 L80.0 228.1" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="232.1" class="t t-s t-m" text-anchor="end">0,25</text>
+<path d="M80.0 166.2 L700.0 166.2" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M76.0 166.2 L80.0 166.2" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="170.2" class="t t-s t-m" text-anchor="end">0,50</text>
+<path d="M80.0 104.3 L700.0 104.3" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M76.0 104.3 L80.0 104.3" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="108.3" class="t t-s t-m" text-anchor="end">0,75</text>
+<path d="M80.0 42.4 L700.0 42.4" class="ln" style="stroke:var(--line);stroke-width:1;fill:none"/>
+<path d="M76.0 42.4 L80.0 42.4" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="46.4" class="t t-s t-m" text-anchor="end">1,00</text>
+<path d="M80.0 290.0 L80.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="80.0" y="307.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M204.0 290.0 L204.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="204.0" y="307.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M328.0 290.0 L328.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="328.0" y="307.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M452.0 290.0 L452.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="452.0" y="307.0" class="t t-s t-m" text-anchor="middle">6</text>
+<path d="M576.0 290.0 L576.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="576.0" y="307.0" class="t t-s t-m" text-anchor="middle">8</text>
+<path d="M700.0 290.0 L700.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="700.0" y="307.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M80.0 290.0 L700.0 290.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M80.0 290.0 L80.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="700.0" y="323.0" class="t t-s t-m" text-anchor="end">t (años)</text>
+<text x="80.0" y="22.0" class="t t-s t-m" text-anchor="start">descuento</text>
+<path d="M80.0 42.4 L86.2 43.8 L92.4 45.2 L98.6 46.7 L104.8 48.1 L111.0 49.5 L117.2 50.9 L123.4 52.3 L129.6 53.7 L135.8 55.0 L142.0 56.4 L148.2 57.8 L154.4 59.1 L160.6 60.4 L166.8 61.8 L173.0 63.1 L179.2 64.4 L185.4 65.7 L191.6 67.0 L197.8 68.3 L204.0 69.6 L210.2 70.9 L216.4 72.2 L222.6 73.4 L228.8 74.7 L235.0 75.9 L241.2 77.2 L247.4 78.4 L253.6 79.7 L259.8 80.9 L266.0 82.1 L272.2 83.3 L278.4 84.5 L284.6 85.7 L290.8 86.9 L297.0 88.1 L303.2 89.2 L309.4 90.4 L315.6 91.6 L321.8 92.7 L328.0 93.9 L334.2 95.0 L340.4 96.1 L346.6 97.3 L352.8 98.4 L359.0 99.5 L365.2 100.6 L371.4 101.7 L377.6 102.8 L383.8 103.9 L390.0 105.0 L396.2 106.0 L402.4 107.1 L408.6 108.2 L414.8 109.2 L421.0 110.3 L427.2 111.3 L433.4 112.4 L439.6 113.4 L445.8 114.4 L452.0 115.4 L458.2 116.5 L464.4 117.5 L470.6 118.5 L476.8 119.5 L483.0 120.5 L489.2 121.4 L495.4 122.4 L501.6 123.4 L507.8 124.4 L514.0 125.3 L520.2 126.3 L526.4 127.2 L532.6 128.2 L538.8 129.1 L545.0 130.0 L551.2 131.0 L557.4 131.9 L563.6 132.8 L569.8 133.7 L576.0 134.6 L582.2 135.5 L588.4 136.4 L594.6 137.3 L600.8 138.2 L607.0 139.1 L613.2 140.0 L619.4 140.9 L625.6 141.7 L631.8 142.6 L638.0 143.4 L644.2 144.3 L650.4 145.1 L656.6 146.0 L662.8 146.8 L669.0 147.6 L675.2 148.5 L681.4 149.3 L687.6 150.1 L693.8 150.9 L700.0 151.7" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M80.0 42.4 L86.2 43.6 L92.4 44.9 L98.6 46.2 L104.8 47.5 L111.0 48.8 L117.2 50.1 L123.4 51.5 L129.6 52.9 L135.8 54.2 L142.0 55.6 L148.2 57.0 L154.4 58.5 L160.6 59.9 L166.8 61.4 L173.0 62.8 L179.2 64.3 L185.4 65.8 L191.6 67.3 L197.8 68.8 L204.0 70.4 L210.2 71.9 L216.4 73.5 L222.6 75.0 L228.8 76.6 L235.0 78.2 L241.2 79.8 L247.4 81.4 L253.6 83.0 L259.8 84.6 L266.0 86.3 L272.2 87.9 L278.4 89.5 L284.6 91.2 L290.8 92.8 L297.0 94.5 L303.2 96.1 L309.4 97.8 L315.6 99.5 L321.8 101.2 L328.0 102.9 L334.2 104.5 L340.4 106.2 L346.6 107.9 L352.8 109.6 L359.0 111.3 L365.2 113.0 L371.4 114.7 L377.6 116.4 L383.8 118.1 L390.0 119.8 L396.2 121.5 L402.4 123.2 L408.6 124.9 L414.8 126.6 L421.0 128.3 L427.2 130.0 L433.4 131.7 L439.6 133.4 L445.8 135.1 L452.0 136.8 L458.2 138.5 L464.4 140.1 L470.6 141.8 L476.8 143.5 L483.0 145.2 L489.2 146.8 L495.4 148.5 L501.6 150.1 L507.8 151.8 L514.0 153.4 L520.2 155.1 L526.4 156.7 L532.6 158.3 L538.8 159.9 L545.0 161.5 L551.2 163.1 L557.4 164.7 L563.6 166.3 L569.8 167.9 L576.0 169.5 L582.2 171.0 L588.4 172.6 L594.6 174.1 L600.8 175.7 L607.0 177.2 L613.2 178.7 L619.4 180.2 L625.6 181.7 L631.8 183.2 L638.0 184.7 L644.2 186.2 L650.4 187.6 L656.6 189.1 L662.8 190.5 L669.0 191.9 L675.2 193.4 L681.4 194.8 L687.6 196.2 L693.8 197.5 L700.0 198.9" style="stroke:var(--warm);stroke-width:2.6;fill:none"/>
+<path d="M80.0 290.0 L80.0 42.4 L87.8 43.9 L95.5 45.5 L103.2 47.2 L111.0 48.8 L118.8 50.5 L126.5 52.2 L134.2 53.9 L142.0 55.6 L149.8 57.4 L157.5 59.2 L165.2 61.0 L173.0 62.8 L180.8 64.7 L188.5 66.6 L196.2 68.5 L204.0 70.4 L211.8 72.3 L219.5 74.3 L227.2 76.2 L235.0 78.2 L242.8 80.2 L250.5 82.2 L258.2 84.2 L266.0 86.3 L273.8 88.3 L281.5 90.3 L289.2 92.4 L297.0 94.5 L304.8 96.6 L312.5 98.7 L320.2 100.8 L328.0 102.9 L335.8 105.0 L343.5 107.1 L351.2 109.2 L359.0 111.3 L366.8 113.4 L374.5 115.6 L382.2 117.7 L390.0 119.8 L397.8 121.9 L405.5 124.1 L413.2 126.2 L421.0 128.3 L428.8 130.4 L436.5 132.6 L444.2 134.7 L452.0 136.8 L459.8 138.9 L467.5 141.0 L475.2 143.1 L483.0 145.2 L490.8 147.2 L498.5 149.3 L506.2 151.4 L514.0 153.4 L521.8 155.5 L529.5 157.5 L537.2 159.5 L545.0 161.5 L552.8 163.5 L560.5 165.5 L568.2 167.5 L576.0 169.5 L583.8 171.4 L591.5 173.4 L599.2 175.3 L607.0 177.2 L614.8 179.1 L622.5 181.0 L630.2 182.8 L638.0 184.7 L645.8 186.5 L653.5 188.3 L661.2 190.1 L669.0 191.9 L676.8 193.7 L684.5 195.5 L692.2 197.2 L700.0 198.9 L700.0 290.0 Z" style="stroke:none;stroke-width:0;fill:var(--warm-soft);fill-opacity:0.18"/>
+<text x="414.8" y="97.2" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">δ = ln 1,06 constante: ā₁₀ = 7,578745</text>
+<text x="297.0" y="154.5" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">δ(t) = 0,05 + 0,01t: ā₁₀ = 6,866065</text>
+<text x="380.0" y="342.0" class="t t-s t-m" text-anchor="middle">En ambos casos ā = ∫₀ⁿ exp(−∫₀ᵗ δ) dt; la fórmula (1 − vⁿ)/δ solo vale con δ constante.</text>
+</svg></div><figcaption><b>Rentas continuas con fuerza constante y variable.</b> Las dos curvas de descuento de 0 a 10 años; el área bajo cada una es <span class="math">\bar a_{\overline{10}|}</span>. La constante da <span class="math">7{,}578745</span> y la creciente, <span class="math">6{,}866065</span>. En ambos casos <span class="math">\bar a=\int_0^n\exp(-\int_0^t\delta)\,dt</span>; la fórmula <span class="math">(1-v^n)/\delta</span> sirve solo si <span class="math">\delta</span> es constante.</figcaption></figure><div class="prose"><p>Si el flujo no es constante sino una función <span class="math">\rho(t)</span> de dólares por año, el valor actual es <span class="math">\int_0^n\rho(t)\,v^t\,dt</span>. El <a href="08-rentas-variables.html">cap. 8</a> calcula los casos <span class="math">\rho(t)=t</span> y similares. Para integrar numéricamente cuando no hay primitiva, la herramienta es <code>scipy.integrate.quad</code>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La renta continua como integral con SciPy</h3></div><p>Vas a integrar <span class="math">v^t</span> de 0 a <span class="math">n</span> con <code>scipy.integrate.quad</code>, a compararla con <span class="math">(1-v^n)/\delta</span> y con las rentas fraccionadas, y a calcular con <code>numpy-financial</code> el plan mensual de Emilia. Trabaja en la carpeta <code>matematica-financiera</code> del <a href="01-interes-simple.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\matematica-financiera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/matematica-financiera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>rentas_continuas.py</code> dentro de <code>matematica-financiera</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""La renta continua como integral, las rentas fraccionadas y el plan de Emilia.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python rentas_continuas.py</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import numpy_financial as npf</span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln">from scipy.integrate import quad</span>
+<span class="ln"></span>
+<span class="ln">i = 0.06</span>
+<span class="ln">n = 10</span>
+<span class="ln">v = 1 / (1 + i)</span>
+<span class="ln">delta = np.log(1 + i)</span>
+<span class="ln"></span>
+<span class="ln"># 1. La renta continua como integral de v^t, contra la fórmula cerrada</span>
+<span class="ln">integral, error = quad(lambda t: v**t, 0, n)</span>
+<span class="ln">cerrada = (1 - v**n) / delta</span>
+<span class="ln">a_n = (1 - v**n) / i</span>
+<span class="ln">print(f"quad: {integral:.6f}  (error estimado {error:.1e})")</span>
+<span class="ln">print(f"(1 - v^n)/delta: {cerrada:.6f}")</span>
+<span class="ln">print(f"a_n: {a_n:.6f}   i/delta: {i / delta:.6f}   a_n * i/delta: {a_n * i / delta:.6f}")</span>
+<span class="ln"></span>
+<span class="ln"># 2. Las rentas fraccionadas se acercan a la continua</span>
+<span class="ln">ms = [1, 2, 4, 12, 52, 365]</span>
+<span class="ln">am = []</span>
+<span class="ln">for m in ms:</span>
+<span class="ln">    im = m * ((1 + i) ** (1 / m) - 1)</span>
+<span class="ln">    am.append((1 - v**n) / im)</span>
+<span class="ln">    print(f"m = {m:3d}  a^(m) = {am[-1]:.6f}  i/i^(m) = {i / im:.6f}")</span>
+<span class="ln"></span>
+<span class="ln"># 3. El plan de Emilia: 300 al mes. numpy-financial usa signos de flujo de caja:</span>
+<span class="ln"># lo que se paga es negativo, así que pmt = -300 y el resultado sale positivo.</span>
+<span class="ln">j = (1 + i) ** (1 / 12) - 1</span>
+<span class="ln">print(f"j mensual = {100 * j:.6f} %  fv = {npf.fv(j, 120, -300, 0):.2f}")</span>
+<span class="ln">print(f"nominal mensual: fv = {npf.fv(0.06 / 12, 120, -300, 0):.2f}")</span>
+<span class="ln"></span>
+<span class="ln"># 4. Figura</span>
+<span class="ln">plt.figure(figsize=(7, 4.2))</span>
+<span class="ln">plt.semilogx(ms, am, "o-", label="a^(m)")</span>
+<span class="ln">plt.axhline(cerrada, color="green", linestyle="--", label="renta continua")</span>
+<span class="ln">plt.axhline(a_n, color="gray", linestyle=":", label="a_n (anual)")</span>
+<span class="ln">plt.xlabel("m (pagos por año)")</span>
+<span class="ln">plt.ylabel("valor actual de una renta de 1 al año")</span>
+<span class="ln">plt.title("a^(m) tiende a la renta continua (i = 6 %, n = 10)")</span>
+<span class="ln">plt.legend()</span>
+<span class="ln">plt.tight_layout()</span>
+<span class="ln">plt.savefig("rentas_continuas.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 48 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Ejecútalo:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python rentas_continuas.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Mira la terminal y la figura <code>rentas_continuas.png</code>.</span></li></ol><p><b>Qué observar:</b> <code>quad</code> da <span class="math">7{,}578745</span> con un error estimado del orden de <span class="math">10^{-13}</span>, el mismo valor de <span class="math">(1-v^n)/\delta</span>, y <span class="math">a_{\overline{10}|}\cdot i/\delta=7{,}360087\cdot1{,}029709</span> vuelve a dar <span class="math">7{,}578745</span>. Las rentas fraccionadas suben con <span class="math">m</span>: <span class="math">7{,}360087</span> para <span class="math">m=1</span>, <span class="math">7{,}560360</span> para 12 y <span class="math">7{,}578141</span> para 365, siempre por debajo de la continua, y la razón <span class="math">i/i^{(m)}</span> pasa de <span class="math">1</span> a <span class="math">1{,}029626</span> sin llegar a <span class="math">i/\delta=1{,}029709</span>. Las dos últimas líneas confirman el plan de Emilia: <span class="math">48\,742{,}03</span> con 6 % efectivo y <span class="math">49\,163{,}80</span> con 6 % nominal mensual. En la figura, la curva de <span class="math">a^{(m)}</span> se pega a la recta verde.</p></div></section>
+<section><h2>Relación āₙ = (i/δ) aₙ y su lectura</h2><div class="enunciado enunciado-proposicion" id="mf07-prop-razon"><p class="enunciado-t"><b>Proposición 7.15</b> <span class="nombre">(la renta continua es aₙ por i/δ)</span></p><div class="math-display" id="eq:mf07-razon-cont">\bar a_{\overline{n}|}=\frac i\delta\,a_{\overline{n}|}=\frac d\delta\,\ddot a_{\overline{n}|},\qquad \bar s_{\overline{n}|}=\frac i\delta\,s_{\overline{n}|}.\tag{7.9}</div><p>La razón <span class="math">i/\delta=i/\ln(1+i)</span> cumple <span class="math">i/\delta=1+\frac i2-\frac{i^2}{12}+\cdots&gt;1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf07-prop-razon">Proposición 7.15</a></summary><p>De <span class="math">\bar a_{\overline{n}|}=(1-v^n)/\delta</span> y <span class="math">1-v^n=i\,a_{\overline{n}|}=d\,\ddot a_{\overline{n}|}</span> salen las dos primeras igualdades; la del valor final se obtiene multiplicando por <span class="math">(1+i)^n</span>. Para el desarrollo, con <span class="math">x=i</span>: <span class="math">\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\cdots</span>, así que <span class="math">\dfrac{\ln(1+x)}x=1-\frac x2+\frac{x^2}3-\cdots</span> y su inverso es <span class="math">1+\frac x2-\frac{x^2}{12}+\cdots</span> (se verifica multiplicando las dos series término a término). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Lo que dice la razón <span class="math">i/\delta</span>: con <span class="math">i=6\,\%</span>, <span class="math">\delta=0{,}058269</span> y <span class="math">i/\delta=1{,}029709</span>. Un flujo continuo de 1 dólar al año por 10 años vale <span class="math">2{,}97\,\%</span> más que el mismo dólar pagado al final de cada año: <span class="math">\bar a_{\overline{10}|}=7{,}578745</span> contra <span class="math">a_{\overline{10}|}=7{,}360087</span>. Como <span class="math">1+i/2</span> es el factor de pagar a mitad de año, <b>un flujo continuo se comporta casi como un pago anual hecho a mitad de cada año</b>: <span class="math">a_{\overline{10}|}(1+i)^{1/2}=7{,}5777</span>, a <span class="math">0{,}001</span> del valor exacto. Esa es la regla práctica: si un ingreso llega parejo todo el año, se puede descontar como si llegara a mitad de año.</p></div><div class="enunciado enunciado-ejemplo" id="mf07-ej-cont"><p class="enunciado-t"><b>Ejemplo 7.16</b> <span class="nombre">(el plan de Emilia como flujo)</span></p><p>Si los <span class="math">3\,600</span> dólares anuales se depositaran sin interrupción durante 10 años (como un descuento diario del sueldo), el valor actual sería <span class="math">3\,600\cdot7{,}578745=27\,283{,}48</span> y el valor final, <span class="math">3\,600\cdot\bar s_{\overline{10}|}=3\,600\cdot\frac{0{,}06}{0{,}058269}\cdot13{,}180795=48\,860{,}56</span>. Quedan en orden: anual <span class="math">47\,450{,}86</span>, mensual <span class="math">48\,742{,}03</span>, continuo <span class="math">48\,860{,}56</span>. De mensual a continuo hay <span class="math">118{,}53</span> dólares; de anual a mensual, <span class="math">1\,291{,}17</span>. Pasar de 12 pagos por año a infinitos aporta casi 11 veces menos que pasar de 1 a 12.</p></div><div class="lab" id="07-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>āₙ = (i/δ) aₙ: mueve i y mira el cociente i/δ y la distancia entre la renta continua y la anual</h3></div><p class="hint">Mueve la tasa <span class="math">i</span> (de 0,5 % a 40 %) y los años <span class="math">n</span>. Arriba, la curva <span class="math">v^t</span>, el área bajo ella (<span class="math">\bar a_{\overline{n}|}</span>) y los rectángulos de la renta fraccionada con el <span class="math">m</span> que elijas. Abajo, las razones <span class="math">i/\delta</span> y <span class="math">d/\delta</span> en función de <span class="math">i</span>, con un punto en la tasa elegida. La lectura da <span class="math">i/\delta</span>, <span class="math">\bar a</span>, <span class="math">a_{\overline{n}|}</span> y la distancia entre ellas. Con <span class="math">i=6\,\%</span> y <span class="math">n=10</span>: <span class="math">1{,}029709</span>, <span class="math">7{,}578745</span> y <span class="math">7{,}360087</span>.</p><style>
+[id="07-lab-4"] canvas{max-width:760px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Rectángulos con m pagos por año
+    <select id="f7d-m"><option value="1" selected>1</option><option value="2">2</option><option value="4">4</option><option value="12">12</option></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Tasa efectiva i = <output id="f7d-i-o"></output><input id="f7d-i" type="range" min="0.5" max="40" step="0.1" value="6"></label>
+  <label class="ctl">Años n = <output id="f7d-n-o"></output><input id="f7d-n" type="range" min="1" max="20" step="1" value="10"></label>
+</div>
+<canvas id="f7d-cv1" role="img" aria-label="La curva v elevada a t de 0 a n. Los rectángulos de altura vᵏ sobre m forman la renta fraccionada vencida; el área bajo la curva es la renta continua ā. La diferencia entre las dos áreas es el hueco que se ve entre los escalones y la curva."></canvas>
+<canvas id="f7d-cv2" role="img" aria-label="La razón i sobre delta en función de i, de 0,5 por ciento a 40 por ciento, y la razón d sobre delta, con un punto en el i elegido. La primera es mayor que 1 y crece; la segunda es menor que 1 y decrece."></canvas>
+<p class="hint">Con tasas bajas i/δ es casi 1: la renta continua casi no se distingue de la anual. Con tasas altas la diferencia es notable.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>rectángulos: a⁽ᵐ⁾ₙ</span><span><i style="background:var(--good)"></i>curva y área: āₙ</span><span><i style="background:var(--warm)"></i>i/δ</span><span><i style="background:var(--muted)"></i>d/δ</span></div>
+<div class="readout texto" id="f7d-out" aria-live="polite"></div></div><div class="ml"><b>En la práctica</b><p><b>Flujos continuos en la tesorería y en las hojas de cálculo.</b> Los ingresos de un comercio, los intereses que devenga una cuenta cada día o el consumo de un servicio de suscripción se modelan como flujo continuo cuando el período de pago es muy chico frente al horizonte; el <a href="04-fuerza-de-interes.html">cap. 4</a> muestra que el <b>devengo diario</b> (<i>daily accrual</i>, el interés que se va causando cada día) de un core bancario es, en la práctica, una fuerza de interés. Las hojas de cálculo no tienen una función para la renta continua, pero la regla <span class="math">\bar a_{\overline{n}|}=(i/\delta)\,a_{\overline{n}|}</span> la reduce a una multiplicación: <code>VA(tasa; nper; -1)*tasa/LN(1+tasa)</code>. Los sistemas de tesorería valoran los flujos con convenciones de conteo de días (actual/365, 30/360, actual/actual) que cambian <span class="math">j</span> en las cifras decimales: el motivo por el que el mismo contrato da diferencias de centavos entre dos sistemas. En Python, <code>scipy.integrate.quad</code> hace la integral cuando la fuerza de interés es una función cualquiera, y <code>numpy_financial.fv</code> y <code>pv</code> resuelven las rentas fraccionadas con la tasa por período.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="mf07-ejr-1"><p class="enunciado-t"><b>Ejercicio 7.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Emilia deposita <span class="math">250</span> dólares cada mes durante 8 años en una cuenta de <span class="math">5\,\%</span> efectivo anual. ¿Cuánto acumula? Compáralo con depositar <span class="math">3\,000</span> al final de cada año.</p></div><details class="pista"><summary>Pista</summary><p>La tasa mensual es <span class="math">1{,}05^{1/12}-1</span> y hay 96 depósitos. Usa <span class="math">s_{\overline{n}|}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">j=1{,}05^{1/12}-1=0{,}407412\,\%</span>, y <span class="math">250\cdot s_{\overline{96}|j}=29\,298{,}04</span> dólares. Con <span class="math">3\,000</span> anuales: <span class="math">3\,000\cdot s_{\overline{8}|0{,}05}=28\,647{,}33</span>. Pagar mensual da <span class="math">650{,}71</span> más.</p></details><div class="ejercicio" id="mf07-ejr-2"><p class="enunciado-t"><b>Ejercicio 7.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Demuestra que <span class="math">\ddot a^{(m)}_{\overline{n}|}=(1+i)^{1/m}\,a^{(m)}_{\overline{n}|}</span> sin usar fórmulas cerradas, solo mirando los pagos.</p></div><details class="pista"><summary>Pista</summary><p>Cada pago de la renta anticipada llega un <span class="math">m</span>-ésimo de año antes que el de la vencida.</p></details><details class="solucion"><summary>Solución</summary><p>Los pagos de la anticipada están en <span class="math">0,\frac1m,\dots,n-\frac1m</span> y los de la vencida en <span class="math">\frac1m,\dots,n</span>: cada uno de la anticipada es el de la vencida adelantado <span class="math">1/m</span> de año. Valer algo un <span class="math">m</span>-ésimo de año antes lo multiplica por <span class="math">(1+i)^{1/m}</span>. Por lo tanto el valor de la anticipada es <span class="math">(1+i)^{1/m}</span> por el de la vencida. <span class="math">\blacksquare</span></p></details><div class="ejercicio" id="mf07-ejr-3"><p class="enunciado-t"><b>Ejercicio 7.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Un banco ofrece una renta de <span class="math">200</span> dólares al mes durante 3 años con una tasa nominal del <span class="math">8\,\%</span> convertible trimestralmente. Calcula su valor actual y su valor final.</p></div><details class="pista"><summary>Pista</summary><p>La capitalización es trimestral y el pago, mensual: <span class="math">j=(1+0{,}08/4)^{4/12}-1=1{,}02^{1/3}-1</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">j=0{,}662271\,\%</span> por mes. Valor actual: <span class="math">200\cdot a_{\overline{36}|j}=6\,387{,}32</span>; valor final: <span class="math">200\cdot s_{\overline{36}|j}=8\,100{,}67</span> dólares. Comprobación: <span class="math">6\,387{,}32\cdot1{,}02^{12}=8\,100{,}67</span>.</p></details><div class="ejercicio" id="mf07-ejr-4"><p class="enunciado-t"><b>Ejercicio 7.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">\bar s_{\overline{n}|}=\frac i\delta s_{\overline{n}|}</span> y calcula cuánto acumula Emilia si deposita <span class="math">3\,600</span> al año en flujo continuo durante 10 años al <span class="math">6\,\%</span> efectivo.</p></div><details class="pista"><summary>Pista</summary><p>Parte de <span class="math">\bar s=(1+i)^n\bar a</span> y de la <a class="ref" href="#eq:mf07-razon-cont">(7.9)</a>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\bar s_{\overline{n}|}=(1+i)^n\bar a_{\overline{n}|}=(1+i)^n\frac i\delta a_{\overline{n}|}=\frac i\delta s_{\overline{n}|}</span>. Con <span class="math">n=10</span>: <span class="math">\bar s_{\overline{10}|}=1{,}029709\cdot13{,}180795=13{,}572379</span> y <span class="math">3\,600\cdot13{,}572379=48\,860{,}56</span> dólares.</p></details><div class="ejercicio" id="mf07-ejr-5"><p class="enunciado-t"><b>Ejercicio 7.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Un contrato con tasa nominal del <span class="math">6\,\%</span> convertible trimestralmente permite depositar <span class="math">300</span> mensuales durante 10 años. Calcula el valor final y compáralo con el de la oferta de <span class="math">6\,\%</span> nominal mensual (<span class="math">49\,163{,}80</span>).</p></div><details class="pista"><summary>Pista</summary><p><span class="math">j=1{,}015^{1/3}-1</span>. Hay 120 depósitos.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">j=0{,}497521\,\%</span> por mes y <span class="math">300\cdot s_{\overline{120}|j}=49\,084{,}50</span>. Menos que el nominal mensual (<span class="math">49\,163{,}80</span>) porque la efectiva del trimestral, <span class="math">6{,}1364\,\%</span>, es menor que la del mensual, <span class="math">6{,}1678\,\%</span>.</p></details><div class="ejercicio" id="mf07-ejr-6"><p class="enunciado-t"><b>Ejercicio 7.6</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">\ddot a^{(m)}_{\overline{n}|}-a^{(m)}_{\overline{n}|}=\dfrac{1-v^n}m</span> y deduce la cota <span class="math">0&lt;\bar a_{\overline{n}|}-a^{(m)}_{\overline{n}|}&lt;\dfrac{1-v^n}m</span>. ¿Qué <span class="math">m</span> garantiza un error menor que <span class="math">0{,}001</span> con <span class="math">i=6\,\%</span> y <span class="math">n=10</span>? ¿Es la cota ajustada?</p></div><details class="pista"><summary>Pista</summary><p>Para la primera parte, <span class="math">\dfrac1{d^{(m)}}-\dfrac1{i^{(m)}}=\dfrac{i^{(m)}-d^{(m)}}{i^{(m)}d^{(m)}}</span> y la identidad <span class="math">i^{(m)}-d^{(m)}=i^{(m)}d^{(m)}/m</span>. Para la cota, usa el <a class="ref" href="#mf07-teo-orden">Teorema 7.13</a>.</p></details><details class="solucion"><summary>Solución</summary><p>De <span class="math">(1+i^{(m)}/m)(1-d^{(m)}/m)=1</span> se obtiene <span class="math">i^{(m)}-d^{(m)}=i^{(m)}d^{(m)}/m</span>, así que <span class="math">\frac1{d^{(m)}}-\frac1{i^{(m)}}=\frac1m</span> y multiplicando por <span class="math">1-v^n</span> sale la igualdad. Por el <a class="ref" href="#mf07-teo-orden">Teorema 7.13</a>, <span class="math">a^{(m)}&lt;\bar a&lt;\ddot a^{(m)}</span>, luego <span class="math">0&lt;\bar a-a^{(m)}&lt;\ddot a^{(m)}-a^{(m)}=(1-v^n)/m</span>. Con <span class="math">1-v^{10}=0{,}441605</span> la cota exige <span class="math">m&gt;441{,}6</span>, es decir <span class="math">m\ge442</span>. No es ajustada: con <span class="math">m=12</span> la cota es <span class="math">0{,}0368</span> y el error real es <span class="math">0{,}018385</span>; la cota es del orden del doble, porque <span class="math">\bar a</span> queda casi en la mitad entre <span class="math">a^{(m)}</span> y <span class="math">\ddot a^{(m)}</span> (y la regla del punto medio acierta mucho más).</p></details><div class="ejercicio" id="mf07-ejr-7"><p class="enunciado-t"><b>Ejercicio 7.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Un negocio recibe ingresos de <span class="math">2\,000</span> dólares al año de manera continua durante 5 años. Con una fuerza de interés constante <span class="math">\delta=5\,\%</span>, calcula su valor actual, y el de una perpetuidad continua del mismo flujo.</p></div><details class="pista"><summary>Pista</summary><p>Con <span class="math">\delta</span> dada no hace falta <span class="math">i</span>: <span class="math">\bar a_{\overline{n}|}=(1-e^{-\delta n})/\delta</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">2\,000\cdot\dfrac{1-e^{-0{,}25}}{0{,}05}=8\,847{,}97</span> dólares. La perpetuidad vale <span class="math">2\,000/0{,}05=40\,000</span>: los primeros 5 años aportan el <span class="math">22{,}1\,\%</span>.</p></details><div class="ejercicio" id="mf07-ejr-8"><p class="enunciado-t"><b>Ejercicio 7.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">a^{(m)}_{\overline{n}|}</span> es creciente en <span class="math">m</span> y que <span class="math">\ddot a^{(m)}_{\overline{n}|}</span> es decreciente en <span class="math">m</span>, y que ambas convergen a <span class="math">\bar a_{\overline{n}|}</span>. Puedes usar que <span class="math">i^{(m)}</span> decrece en <span class="math">m</span> (<a href="03-interes-compuesto.html">cap. 3</a>).</p></div><details class="pista"><summary>Pista</summary><p><span class="math">a^{(m)}=(1-v^n)/i^{(m)}</span>. Para la anticipada, <span class="math">\ddot a^{(m)}=a^{(m)}+(1-v^n)/m</span> y recuerda el <a class="ref" href="#mf07-lema-lim">Lema 7.12</a>.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">i^{(m)}</span> decrece, <span class="math">1/i^{(m)}</span> crece, y <span class="math">a^{(m)}=(1-v^n)/i^{(m)}</span> crece con <span class="math">m</span>. Para la anticipada, <span class="math">d^{(m)}</span> crece con <span class="math">m</span> (por la cadena del <a href="05-descuento-compuesto.html">cap. 5</a>, <span class="math">d^{(m)}\uparrow\delta</span>), así que <span class="math">1/d^{(m)}</span> decrece, y también <span class="math">\ddot a^{(m)}</span>. Los dos límites valen <span class="math">(1-v^n)/\delta=\bar a_{\overline{n}|}</span> por el <a class="ref" href="#mf07-lema-lim">Lema 7.12</a>. Como <span class="math">a^{(m)}\uparrow</span> y <span class="math">\ddot a^{(m)}\downarrow</span> con la misma diferencia <span class="math">(1-v^n)/m\to0</span>, se aprietan sobre <span class="math">\bar a</span> como una sucesión de intervalos encajados. <span class="math">\blacksquare</span></p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi tasa por período de pago</h3></div><div class="code-copia"><pre><code>Te voy a dar un contrato con una tasa nominal $J$ convertible $m$ veces al año y pagos $p$ veces al año. Dime cuál es la tasa por período de pago y revisa que yo no haya dividido $J$ entre $p$ cuando debía usar $(1+J/m)^{m/p}-1$. Después calcula el valor final con la fórmula de la renta y con una tabla mes a mes, y señala el primer paso en que mis números se separan de los tuyos.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>De suma a integral</h3></div><div class="code-copia"><pre><code>Explícame con un ejemplo distinto del de Emilia por qué una renta con pagos cada vez más frecuentes se convierte en una integral. Muéstrame la suma de Riemann de la renta vencida y la de la anticipada, y qué pasa con el error cuando $m$ se duplica. Pídeme que yo calcule con $m=2,4,8$ antes de darme las respuestas.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Cuando los pagos son más frecuentes que la tasa, se convierte la tasa a una tasa por período de pago, <span class="math">j=(1+J/m)^{m/p}-1</span>, y se usa la renta constante. Medida en una unidad común (1 al año), la renta de <span class="math">m</span> pagos vale <span class="math">a^{(m)}_{\overline{n}|}=(i/i^{(m)})\,a_{\overline{n}|}</span>, siempre más que la anual, y la anticipada, <span class="math">(i/d^{(m)})\,a_{\overline{n}|}</span>, más aún. Al crecer <span class="math">m</span> las dos se aprietan sobre el valor de un flujo continuo, <span class="math">\bar a_{\overline{n}|}=\int_0^nv^t\,dt=(1-v^n)/\delta=(i/\delta)\,a_{\overline{n}|}</span>. Con la tasa de referencia del 6 %, la razón es <span class="math">1{,}029709</span>: pagar parejo todo el año equivale a pagar anualmente a mitad de año. <b>Una renta continua es una integral, y la mayoría de sus fórmulas son las discretas con i cambiada por δ.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué «6 % nominal mensual» y «6 % efectivo» dan acumulados distintos para los mismos depósitos de 300 al mes?</summary><p>Porque la tasa mensual es <span class="math">0{,}5\,\%</span> en la primera (<span class="math">49\,163{,}80</span> en 10 años) y <span class="math">0{,}486755\,\%</span> en la segunda (<span class="math">48\,742{,}03</span>): la nominal equivale a una efectiva de <span class="math">6{,}1678\,\%</span>.</p></details><details><summary>¿Qué relaciona <span class="math">a^{(m)}_{\overline{n}|}</span> con <span class="math">a_{\overline{n}|}</span>?</summary><p>La razón <span class="math">i/i^{(m)}</span>: <span class="math">a^{(m)}_{\overline{n}|}=(i/i^{(m)})\,a_{\overline{n}|}</span> y es mayor que 1.</p></details><details><summary>¿Cuál es la tasa por período de pago si se paga <span class="math">p</span> veces al año y la tasa nominal <span class="math">J</span> se capitaliza <span class="math">m</span> veces?</summary><p><span class="math">j=(1+J/m)^{m/p}-1</span>.</p></details><details><summary>¿Qué integral define la renta continua y cuánto vale?</summary><p><span class="math">\bar a_{\overline{n}|}=\int_0^nv^t\,dt=(1-v^n)/\delta</span>.</p></details><details><summary>¿Cómo se ordenan <span class="math">a_{\overline{n}|}</span>, <span class="math">a^{(m)}_{\overline{n}|}</span>, <span class="math">\bar a_{\overline{n}|}</span>, <span class="math">\ddot a^{(m)}_{\overline{n}|}</span> y <span class="math">\ddot a_{\overline{n}|}</span>?</summary><p>De menor a mayor, en ese orden, porque <span class="math">i&gt;i^{(m)}&gt;\delta&gt;d^{(m)}&gt;d</span>.</p></details><details><summary>¿Cuánto vale <span class="math">i/\delta</span> con <span class="math">i=6\,\%</span> y cómo se lee?</summary><p><span class="math">1{,}029709</span>: el flujo continuo vale <span class="math">2{,}97\,\%</span> más que el pago anual vencido, casi como pagar a mitad de año.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué significan y en qué se diferencian las siglas TNA, TEA, TAE, APR y APY, y cuáles de ellas incluyen comisiones?<small>Pista: busca «TNA TEA TAE APR APY difference fees included».</small></li><li>¿Qué son las convenciones de conteo de días actual/365, actual/360 y 30/360 y cuál se usa en cada mercado?<small>Pista: busca «day count convention ISDA 30/360 actual/365».</small></li><li>¿Qué es la integral de Riemann–Stieltjes y por qué permite tratar pagos discretos y flujos continuos en una sola fórmula?<small>Pista: busca «Riemann–Stieltjes integral cash flow discrete and continuous».</small></li><li>¿Qué dice la fórmula de Euler–Maclaurin sobre el error de aproximar una integral con una suma de Riemann?<small>Pista: busca «Euler–Maclaurin formula midpoint rule error».</small></li><li>¿Cómo se calcula el rendimiento de una cuenta con capitalización diaria y por qué las tarjetas de crédito usan 365 o 360 días?<small>Pista: busca «daily compounding APR credit card 365 360 day year».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Annuity" target="_blank" rel="noopener">Annuity <small>rentas ciertas, fraccionadas y continuas, con las fórmulas y la notación actuarial, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Force_of_interest" target="_blank" rel="noopener">Force of interest <small>la fuerza de interés <span class="math">\delta</span> y su relación con la capitalización continua, en inglés</small></a><a class="vid" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html" target="_blank" rel="noopener">scipy.integrate.quad <small>la integración numérica adaptativa de SciPy, en inglés</small></a><a class="vid" href="https://numpy.org/numpy-financial/latest/" target="_blank" rel="noopener">numpy-financial <small>las funciones <code>fv</code>, <code>pv</code>, <code>pmt</code> y <code>rate</code> con la convención de signos de flujo de caja, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Nominal_interest_rate" target="_blank" rel="noopener">Nominal interest rate <small>tasa nominal y efectiva, con ejemplos de capitalización, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Riemann_sum" target="_blank" rel="noopener">Riemann sum <small>las sumas de Riemann por la izquierda y por la derecha que acotan la renta continua, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const nf=(v,d)=>{const s=Math.abs(v).toFixed(d).replace('.',',');const p=s.split(',');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0?'−':'')+p.join(',');};
+  const usd=v=>'US$ '+nf(v,2);
+  const st={t:10};
+  function par(){
+    const i=+$('#f7b-i').value/100,P=+$('#f7b-p').value,n=+$('#f7b-n').value,G=+$('#f7b-g').value;
+    const jef=Math.pow(1+i,1/12)-1,jnom=i/12;
+    const S=(j,k)=>j===0?k:(Math.pow(1+j,k)-1)/j;
+    return {i,P,n,G,jef,jnom,S,
+      ef:k=>P*S(jef,k),nom:k=>P*S(jnom,k),
+      an:k=>12*P*S(i,k/12)};
+  }
+  function cuotaMeta(j,N,G,S){return G/S(j,N);}
+  const dibujar=canvasWidget($('#f7b-cv'),w=>w<520?0.8:0.5,(ctx,w,h)=>{
+    const p=par();const N=Math.round(p.n*12);
+    const top=Math.max(p.nom(N),p.G)*1.08;
+    const hp=Math.round(h*0.78);
+    const F=frame(ctx,w,hp,{x0:0,x1:p.n,y0:0,y1:top,etiqueta:()=>''});
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textBaseline='top';ctx.textAlign='center';
+    for(let x=0;x<=p.n+1e-9;x+=p.n>15?5:(p.n>6?2:1))ctx.fillText(String(x),F.X(x),F.p.t+F.ph+5);
+    ctx.textAlign='right';ctx.textBaseline='middle';const paso=top>100000?20000:(top>50000?10000:(top>20000?5000:2000));
+    for(let y=0;y<=top;y+=paso)ctx.fillText(nf(y/1000,0),F.p.l-5,F.Y(y));
+    const pts=(f)=>{const a=[];for(let k=0;k<=N;k++)a.push([k/12,f(k)]);return a;};
+    const lin=(arr,col,lw,dash)=>{F.clip();ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();arr.forEach(([x,y],k)=>k?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));ctx.stroke();ctx.restore();ctx.setLineDash([]);};
+    lin(pts(p.nom),tok('--warm'),2.4);lin(pts(p.ef),tok('--good'),2.4);
+    const an=[];for(let y=0;y<=p.n;y++)an.push([y,p.an(12*y)]);lin(an,tok('--accent'),2,[6,4]);an.forEach(([x,y])=>dot(ctx,F.X(x),F.Y(y),tok('--accent'),3));
+    // meta
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(F.p.l,F.Y(p.G));ctx.lineTo(F.p.l+F.pw,F.Y(p.G));ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-mono');ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillText('eje vertical en miles de US$',F.p.l+F.pw,F.p.t+14);ctx.textAlign='left';ctx.fillText('meta '+nf(p.G,0),F.p.l+4,F.Y(p.G)-2);
+    // fecha
+    const xt=F.X(st.t);ctx.strokeStyle=tok('--warm');ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(xt,F.p.t);ctx.lineTo(xt,F.p.t+F.ph);ctx.stroke();dot(ctx,xt,F.p.t,tok('--warm'),6);
+    const k=Math.round(st.t*12);dot(ctx,xt,F.Y(p.ef(k)),tok('--good'),5);dot(ctx,xt,F.Y(p.nom(k)),tok('--warm'),5);
+    // depósitos
+    const y0=hp+Math.round((h-hp)*0.35);
+    ctx.save();ctx.translate(0,hp);
+    const yb=(h-hp)*0.35;
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(F.p.l,yb);ctx.lineTo(F.p.l+F.pw,yb);ctx.stroke();
+    ctx.strokeStyle=tok('--accent');ctx.lineWidth=N>200?0.8:1.4;const stp=Math.max(1,Math.floor(N/700));
+    for(let q=1;q<=N;q+=stp){const x=F.X(q/12);ctx.beginPath();ctx.moveTo(x,yb);ctx.lineTo(x,yb+(h-hp)*0.4);ctx.stroke();}
+    ctx.fillStyle=tok('--accent');ctx.font='600 12px '+tok('--f-body');ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(nf(N,0)+' depósitos de '+usd(p.P),F.p.l,yb+(h-hp)*0.4+14);
+    ctx.restore();
+  });
+  function leer(){
+    const p=par(),c=$('#f7b-c').value;
+    $('#f7b-i-o').textContent=nf(p.i*100,1)+' %';$('#f7b-p-o').textContent=usd(p.P);$('#f7b-n-o').textContent=p.n;$('#f7b-g-o').textContent=usd(p.G);
+    const t=$('#f7b-t');t.max=p.n;if(+t.value>p.n)t.value=p.n;st.t=+t.value;$('#f7b-t-o').textContent=nf(st.t,2);
+    const N=Math.round(p.n*12),k=Math.round(st.t*12);
+    const jsel=c==='ef'?p.jef:p.jnom,fsel=c==='ef'?p.ef:p.nom;
+    const efanual=c==='ef'?p.i:Math.pow(1+p.jnom,12)-1;
+    let h='<span class="big">'+(c==='ef'?'Efectivo anual':'Nominal mensual')+': tasa mensual j = '+nf(jsel*100,6)+' % · acumulado en '+N+' meses: '+usd(fsel(N))+'</span>';
+    h+='<span>Efectivo: '+usd(p.ef(N))+' (j = '+nf(p.jef*100,6)+' %) · Nominal: '+usd(p.nom(N))+' (j = '+nf(p.jnom*100,6)+' %, efectiva anual '+nf((Math.pow(1+p.jnom,12)-1)*100,4)+' %) · diferencia '+usd(p.nom(N)-p.ef(N))+'.</span>';
+    h+='<span>Si depositara los '+usd(12*p.P)+' juntos al final de cada año: '+usd(p.an(N))+'; pagar cada mes acumula '+usd(p.ef(N)-p.an(N))+' más (tasa efectiva).</span>';
+    h+='<span>Saldo en t = '+nf(st.t,2)+' años ('+k+' cuotas): '+usd(fsel(k))+'.</span>';
+    h+='<span class="ok">Para llegar a '+usd(p.G)+' en '+p.n+' años con esta convención, la cuota mensual es '+usd(cuotaMeta(jsel,N,p.G,p.S))+'.</span>';
+    $('#f7b-out').innerHTML=h;dibujar();
+  }
+  ['#f7b-i','#f7b-p','#f7b-n','#f7b-g','#f7b-t'].forEach(s=>$(s).addEventListener('input',leer));$('#f7b-c').addEventListener('change',leer);
+  const cv=$('#f7b-cv');let arr=false;
+  function mover(e){const p=par();const rc=cv.getBoundingClientRect();const l=34,r=rc.width-10;let t=((e.clientX-rc.left)-l)/(r-l)*p.n;t=Math.max(0,Math.min(p.n,Math.round(t*12)/12));$('#f7b-t').value=t;leer();}
+  cv.addEventListener('pointerdown',e=>{arr=true;cv.setPointerCapture(e.pointerId);mover(e);});
+  cv.addEventListener('pointermove',e=>{if(arr)mover(e);});
+  cv.addEventListener('pointerup',()=>{arr=false;});cv.addEventListener('pointercancel',()=>{arr=false;});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,dot}=window.Lab;
+  const nf=(v,d)=>{const s=Math.abs(v).toFixed(d).replace('.',',');const p=s.split(',');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0?'−':'')+p.join(',');};
+  const usd=v=>'US$ '+nf(v,2);
+  const st={t:0};
+  function par(){
+    const p=+$('#f7c-p').value,m=+$('#f7c-m').value,J=+$('#f7c-j').value/100,R=+$('#f7c-r').value,n=+$('#f7c-n').value;
+    const j=Math.pow(1+J/m,m/p)-1,i=Math.pow(1+J/m,m)-1,N=p*n,pago=R/p;
+    const F=pago*(j===0?N:(Math.pow(1+j,N)-1)/j),V=F/Math.pow(1+j,N);
+    return {p,m,J,R,n,j,i,N,pago,F,V,W:Math.min(3,n)};
+  }
+  const dibujar=canvasWidget($('#f7c-cv'),w=>w<520?0.62:0.34,(ctx,w,h)=>{
+    const P=par();ctx.clearRect(0,0,w,h);
+    const l=36,r=w-16,y0=h*0.36,X=t=>l+t/P.W*(r-l);
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(l-8,y0);ctx.lineTo(r+8,y0);ctx.stroke();
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='bottom';
+    for(let t=0;t<=P.W+1e-9;t+=P.W<=1?0.25:0.5){ctx.beginPath();ctx.moveTo(X(t),y0-4);ctx.lineTo(X(t),y0+4);ctx.stroke();ctx.fillText(nf(t,t%1?1:0),X(t),y0-20);}
+    ctx.textAlign='right';ctx.fillText('años',w-2,y0-34);
+    // capitalizaciones (arriba, naranja)
+    const M=Math.round(P.m*P.W),stm=Math.max(1,Math.floor(M/300));
+    ctx.strokeStyle=tok('--warm');ctx.lineWidth=M>150?0.8:1.6;
+    for(let k=0;k<=M;k+=stm){const x=X(k/P.m);ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y0-14);ctx.stroke();}
+    // pagos (abajo, azul)
+    const NP=Math.round(P.p*P.W);ctx.strokeStyle=tok('--accent');ctx.lineWidth=NP>60?1.2:2.6;
+    for(let k=1;k<=NP;k++){const x=X(k/P.p),ht=h*0.4;ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y0+ht);ctx.stroke();}
+    ctx.fillStyle=tok('--accent');ctx.font='600 12px '+tok('--f-body');ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('pagos de '+usd(P.pago),l,h-12);
+    ctx.fillStyle=tok('--warm');ctx.fillText('capitalizaciones: '+nf(P.J*100/P.m,P.m>12?5:4)+' % cada una',l,12);
+    // un período de pago agrupa m/p capitalizaciones
+    const xt=X(st.t);ctx.strokeStyle=tok('--good');ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(xt,32);ctx.lineTo(xt,h-28);ctx.stroke();dot(ctx,xt,32,tok('--good'),6);
+  });
+  function leer(){
+    const P=par();
+    $('#f7c-j-o').textContent=nf(P.J*100,1)+' %';$('#f7c-r-o').textContent=usd(P.R);$('#f7c-n-o').textContent=P.n;
+    const t=$('#f7c-t');t.max=P.W;if(+t.value>P.W)t.value=P.W;st.t=+t.value;$('#f7c-t-o').textContent=nf(st.t,2);
+    const razon=P.m/P.p;
+    const Vt=P.V*Math.pow(1+P.i,st.t);
+    let h='<span class="big">j = (1 + J/m)^(m/p) − 1 = '+nf(P.j*100,6)+' % por período de pago</span>';
+    h+='<span>Cada período de pago agrupa m/p = '+nf(razon,razon%1?4:0)+' capitalizaciones de '+nf(P.J/P.m*100,5)+' %. Tasa efectiva anual: '+nf(P.i*100,4)+' %.</span>';
+    h+='<span>'+P.N+' pagos de '+usd(P.pago)+': acumulado al final F = '+usd(P.F)+' · valor actual = '+usd(P.V)+'.</span>';
+    h+='<span>Valor en t = '+nf(st.t,2)+' años: '+usd(Vt)+' (valor actual · (1 + i)^t).</span>';
+    if(P.m===1&&P.p===12&&Math.abs(P.J-0.06)<1e-9&&P.n===10&&P.R===3600)h+='<span class="ok">Es el plan de Emilia con 6 % efectivo: 48 742,03 al final.</span>';
+    $('#f7c-out').innerHTML=h;dibujar();
+  }
+  ['#f7c-j','#f7c-r','#f7c-n','#f7c-t'].forEach(s=>$(s).addEventListener('input',leer));['#f7c-p','#f7c-m'].forEach(s=>$(s).addEventListener('change',leer));
+  const cv=$('#f7c-cv');let arr=false;
+  function mover(e){const P=par();const rc=cv.getBoundingClientRect();const l=36,r=rc.width-16;let t=((e.clientX-rc.left)-l)/(r-l)*P.W;t=Math.max(0,Math.min(P.W,Math.round(t*20)/20));$('#f7c-t').value=t;leer();}
+  cv.addEventListener('pointerdown',e=>{arr=true;cv.setPointerCapture(e.pointerId);mover(e);});
+  cv.addEventListener('pointermove',e=>{if(arr)mover(e);});
+  cv.addEventListener('pointerup',()=>{arr=false;});cv.addEventListener('pointercancel',()=>{arr=false;});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const nf=(v,d)=>{const s=Math.abs(v).toFixed(d).replace('.',',');const p=s.split(',');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0?'−':'')+p.join(',');};
+  const usd=v=>'US$ '+nf(v,2);
+  const MS=[1,2,4,12,52,365];
+  const st={t:0};
+  function par(){
+    const i=+$('#f7a-i').value/100,n=+$('#f7a-n').value,R=+$('#f7a-r').value,m=+$('#f7a-m').value;
+    const v=1/(1+i),d=1-v,dl=Math.log(1+i);
+    const A=(mm)=>(1-Math.pow(v,n))/(mm*(Math.pow(1+i,1/mm)-1));
+    const D=(mm)=>(1-Math.pow(v,n))/(mm*(1-Math.pow(v,1/mm)));
+    return {i,n,R,m,v,d,dl,an:(1-Math.pow(v,n))/i,adn:(1-Math.pow(v,n))/d,abar:(1-Math.pow(v,n))/dl,am:A(m),adm:D(m),A,D};
+  }
+  const tl=canvasWidget($('#f7a-cv1'),w=>w<520?0.55:0.34,(ctx,w,h)=>{
+    const P=par();ctx.clearRect(0,0,w,h);
+    const l=40,r=w-16,y0=h*0.52;
+    const X=t=>l+(t/P.n)*(r-l);
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(l-8,y0);ctx.lineTo(r+8,y0);ctx.stroke();
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    const paso=P.n<=10?1:(P.n<=20?2:5);
+    for(let t=0;t<=P.n+1e-9;t+=paso){ctx.beginPath();ctx.moveTo(X(t),y0-4);ctx.lineTo(X(t),y0+4);ctx.stroke();ctx.fillText(String(t),X(t),y0+7);}
+    ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillText('años',w-2,y0-6);ctx.textBaseline='top';
+    // pagos
+    const N=Math.round(P.m*P.n),alto=h*0.30;
+    ctx.strokeStyle=tok('--accent');ctx.lineWidth=N>400?0.8:(N>120?1.2:2);
+    const stp=Math.max(1,Math.floor(N/900));
+    for(let k=1;k<=N;k+=stp){const x=X(k/P.m);ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y0+alto);ctx.stroke();}
+    ctx.fillStyle=tok('--accent');ctx.textAlign='left';ctx.textBaseline='middle';ctx.font='600 12px '+tok('--f-body');
+    ctx.fillText(nf(N,0)+' pagos de '+usd(P.R/P.m),l,y0+alto+16);
+    // fecha de valoración
+    const xt=X(st.t);ctx.strokeStyle=tok('--warm');ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(xt,10);ctx.lineTo(xt,y0+alto+4);ctx.stroke();
+    dot(ctx,xt,10,tok('--warm'),6);
+    const V=P.R*P.am*Math.pow(1+P.i,st.t);
+    ctx.fillStyle=tok('--warm');ctx.textAlign=xt>w*0.6?'right':'left';ctx.fillText('valor en t = '+nf(st.t,2)+': '+usd(V),xt+(xt>w*0.6?-10:10),22);
+  });
+  const g=canvasWidget($('#f7a-cv2'),w=>w<520?0.7:0.42,(ctx,w,h)=>{
+    const P=par();const lo=P.an,hi=P.adn,pad=(hi-lo)*0.12;
+    const F=frame(ctx,w,h,{x0:0,x1:Math.log10(365),y0:lo-pad,y1:hi+pad,sx:Math.log10(365)/10,etiqueta:v=>nf(v,2)});
+    // reetiqueta del eje x
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    ctx.clearRect(0,F.p.t+F.ph+2,w,22);
+    MS.forEach(m=>{ctx.fillText(String(m),F.X(Math.log10(m)),F.p.t+F.ph+5);});
+    curve(ctx,F,x=>P.A(Math.pow(10,x)),tok('--accent'),2.4);
+    curve(ctx,F,x=>P.D(Math.pow(10,x)),tok('--warm'),2.4);
+    [[P.an,'aₙ'],[P.adn,'äₙ']].forEach(([v,t])=>{ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(F.p.l,F.Y(v));ctx.lineTo(F.p.l+F.pw,F.Y(v));ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.textBaseline='bottom';ctx.fillText(t,F.p.l+4,F.Y(v)-2);});
+    ctx.strokeStyle=tok('--good');ctx.lineWidth=2;ctx.setLineDash([2,3]);ctx.beginPath();ctx.moveTo(F.p.l,F.Y(P.abar));ctx.lineTo(F.p.l+F.pw,F.Y(P.abar));ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=tok('--good');ctx.textAlign='right';ctx.fillText('āₙ',F.p.l+F.pw-4,F.Y(P.abar)-2);
+    const xm=F.X(Math.log10(P.m));dot(ctx,xm,F.Y(P.am),tok('--accent'),5.5);dot(ctx,xm,F.Y(P.adm),tok('--warm'),5.5);
+    ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.textBaseline='middle';ctx.font='600 12px '+tok('--f-body');
+    ctx.fillText('m = '+P.m,Math.min(xm+8,F.p.l+F.pw-60),F.Y(P.adm)-12);
+  });
+  function leer(){
+    const P=par();
+    $('#f7a-i-o').textContent=nf(P.i*100,1)+' %';$('#f7a-n-o').textContent=P.n;$('#f7a-r-o').textContent=usd(P.R);
+    const t=$('#f7a-t');t.max=P.n;if(+t.value>P.n)t.value=P.n;st.t=+t.value;$('#f7a-t-o').textContent=nf(st.t,2);
+    const V=P.R*P.am*Math.pow(1+P.i,st.t),V0=P.R*P.am;
+    let h='<span class="big">m = '+P.m+': a⁽ᵐ⁾ₙ = '+nf(P.am,6)+' · ā = '+nf(P.abar,6)+' · aₙ = '+nf(P.an,6)+'</span>';
+    h+='<span>Valor actual de la renta de '+usd(P.R)+' al año en '+P.m+' pagos: '+usd(V0)+'. Valor en t = '+nf(st.t,2)+' años: '+usd(V)+' (= valor actual · (1 + i)^t).</span>';
+    h+='<span>ä⁽ᵐ⁾ₙ = '+nf(P.adm,6)+' (anticipada); äₙ = '+nf(P.adn,6)+'. Razón i/i⁽ᵐ⁾ = '+nf(P.am/P.an,6)+'; límite i/δ = '+nf(P.abar/P.an,6)+'.</span>';
+    h+='<span class="ok">Siempre aₙ ≤ a⁽ᵐ⁾ₙ ≤ ā ≤ ä⁽ᵐ⁾ₙ ≤ äₙ: con m = '+P.m+', la renta continua queda '+nf((P.abar-P.am)/P.am*100,3)+' % sobre la fraccionada vencida.</span>';
+    $('#f7a-out').innerHTML=h;tl();g();
+  }
+  ['#f7a-m','#f7a-i','#f7a-n','#f7a-r','#f7a-t'].forEach(s=>$(s).addEventListener('input',leer));
+  $('#f7a-m').addEventListener('change',leer);
+  const cv=$('#f7a-cv1');let arr=false;
+  function mover(e){const P=par();const rc=cv.getBoundingClientRect();const w=rc.width;const l=40,r=w-16;let t=((e.clientX-rc.left)-l)/(r-l)*P.n;t=Math.max(0,Math.min(P.n,Math.round(t*20)/20));$('#f7a-t').value=t;leer();}
+  cv.addEventListener('pointerdown',e=>{arr=true;cv.setPointerCapture(e.pointerId);mover(e);});
+  cv.addEventListener('pointermove',e=>{if(arr)mover(e);});
+  cv.addEventListener('pointerup',()=>{arr=false;});cv.addEventListener('pointercancel',()=>{arr=false;});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const nf=(v,d)=>{const s=Math.abs(v).toFixed(d).replace('.',',');return (v<0?'−':'')+s;};
+  function par(){
+    const i=+$('#f7d-i').value/100,n=+$('#f7d-n').value,m=+$('#f7d-m').value;
+    const v=1/(1+i),dl=Math.log(1+i),d=1-v,im=m*(Math.pow(1+i,1/m)-1);
+    return {i,n,m,v,dl,d,im,an:(1-Math.pow(v,n))/i,abar:(1-Math.pow(v,n))/dl,am:(1-Math.pow(v,n))/im};
+  }
+  const c1=canvasWidget($('#f7d-cv1'),w=>w<520?0.7:0.42,(ctx,w,h)=>{
+    const P=par();
+    const F=frame(ctx,w,h,{x0:0,x1:P.n,y0:0,y1:1.05,sy:0.25,etiqueta:v=>nf(v,v%1?2:0)});
+    // rectángulos
+    const K=Math.round(P.n*P.m);ctx.globalAlpha=0.4;ctx.fillStyle=tok('--accent');
+    for(let k=1;k<=K;k++){const t0=(k-1)/P.m,t1=k/P.m,hh=Math.pow(P.v,t1);ctx.fillRect(F.X(t0),F.Y(hh),F.X(t1)-F.X(t0),F.Y(0)-F.Y(hh));}
+    ctx.globalAlpha=1;ctx.strokeStyle=tok('--accent');ctx.lineWidth=1;
+    for(let k=1;k<=K;k++){const t0=(k-1)/P.m,t1=k/P.m,hh=Math.pow(P.v,t1);ctx.strokeRect(F.X(t0),F.Y(hh),F.X(t1)-F.X(t0),F.Y(0)-F.Y(hh));}
+    curve(ctx,F,t=>Math.pow(P.v,t),tok('--good'),2.8);
+    ctx.fillStyle=tok('--ink');ctx.font='600 12px '+tok('--f-body');ctx.textAlign='right';ctx.textBaseline='top';ctx.fillText('v^t',F.p.l+F.pw-4,F.p.t+4);
+  });
+  const c2=canvasWidget($('#f7d-cv2'),w=>w<520?0.6:0.32,(ctx,w,h)=>{
+    const P=par();
+    const g=x=>x/Math.log(1+x);
+    const F=frame(ctx,w,h,{x0:0.005,x1:0.41,y0:0.75,y1:1.2,sx:0.05,sy:0.1,etiqueta:v=>nf(v,2)});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(F.p.l,F.Y(1));ctx.lineTo(F.p.l+F.pw,F.Y(1));ctx.stroke();ctx.setLineDash([]);
+    curve(ctx,F,x=>x/Math.log(1+x),tok('--warm'),2.6);
+    curve(ctx,F,x=>(x/(1+x))/Math.log(1+x),tok('--muted'),2.6);
+    dot(ctx,F.X(P.i),F.Y(P.i/P.dl),tok('--warm'),6);dot(ctx,F.X(P.i),F.Y(P.d/P.dl),tok('--muted'),6);
+    ctx.fillStyle=tok('--ink');ctx.font='11px '+tok('--f-mono');ctx.textAlign='right';ctx.textBaseline='top';ctx.fillText('eje horizontal: i como fracción',F.p.l+F.pw,F.p.t+F.ph-14);
+  });
+  function leer(){
+    const P=par();
+    $('#f7d-i-o').textContent=nf(P.i*100,1)+' %';$('#f7d-n-o').textContent=P.n;
+    let h='<span class="big">i/δ = '+nf(P.i/P.dl,6)+' · ā = '+nf(P.abar,6)+' · aₙ = '+nf(P.an,6)+'</span>';
+    h+='<span>δ = ln(1 + i) = '+nf(P.dl,6)+'; d/δ = '+nf(P.d/P.dl,6)+' (ā = (d/δ)·äₙ).</span>';
+    h+='<span>Con m = '+P.m+': a⁽ᵐ⁾ₙ = '+nf(P.am,6)+', a la distancia '+nf(P.abar-P.am,6)+' de ā ('+nf((P.abar-P.am)/P.abar*100,4)+' %). Distancia entre la continua y la anual: ā − aₙ = '+nf(P.abar-P.an,6)+' ('+nf((P.abar/P.an-1)*100,3)+' % más).</span>';
+    h+='<span class="ok">Un flujo continuo de 1 al año durante '+P.n+' años vale '+nf(P.abar,6)+' hoy; pagarlo todo al final de cada año vale '+nf(P.an,6)+'.</span>';
+    $('#f7d-out').innerHTML=h;c1();c2();
+  }
+  ['#f7d-i','#f7d-n'].forEach(s=>$(s).addEventListener('input',leer));$('#f7d-m').addEventListener('change',leer);
+  leer();
+})();
+</script>
+</body>
+</html>

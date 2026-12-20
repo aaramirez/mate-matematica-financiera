@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Depreciación y la tasa · Matemática financiera · Matemática financiera</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática del valor del dinero en el tiempo: interés y descuento simple, compuesto y continuo, la fuerza de interés, rentas ciertas constantes, fraccionadas, variables y continuas, amortización, bonos y empréstitos, duración e inmunización, títulos de capitalización y el cálculo de la tasa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="depreciacion-y-calculo-de-la-tasa">
+<header class="topbar"><a class="brand" href="index.html">Matemática <b>financiera</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 14 DE 14</span><h1>Depreciación, intereses variables y el cálculo de la tasa</h1><p class="lede">Un equipo pierde valor cada año, una tasa cambia a mitad de un crédito, una línea de crédito se usa unos días sí y otros no, y un banco anuncia 9 % pero el cliente termina pagando más. Todas son preguntas sobre el mismo objeto, un flujo de dinero en el tiempo. Este capítulo reparte el desgaste de un activo con cuatro métodos, acumula con tasas que cambian, calcula intereses sobre saldos diarios y, sobre todo, despeja la **tasa** de una operación: es la raíz de un polinomio, puede ser una, ninguna o varias, y se halla por bisección o por Newton-Raphson. Con ella se mide el costo real de un crédito con comisiones.</p><p class="descargas"><a href="14-depreciacion-y-calculo-de-la-tasa.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>Los capítulos anteriores partían de la tasa: dada <span class="math">i</span>, se calculaba un monto, una cuota o un precio. Este último capítulo reparte el desgaste de un activo, acumula con tasas que cambian y, después, da la vuelta al problema: dado el flujo, ¿cuál es la tasa? El análisis de convergencia de los métodos numéricos es de <a href="https://aaramirez.github.io/mate-analisis-numerico/temario.html" target="_blank" rel="noopener">Análisis numérico</a>; aquí se usan y se ven fallar.</p></div></section>
+<section><h2>Depreciación: línea recta, suma de dígitos, saldo decreciente y fondo de amortización</h2><div class="analogia"><b>Imagínalo así</b><p>Un tubo de pasta de dientes dura cinco semanas. Puedes contar que cada semana gastas lo mismo, o que gastas más al principio, cuando está lleno. El tubo es el mismo; lo que eliges es el calendario con que contabilizas el desgaste. La depreciación es ese calendario para un equipo.</p></div><div class="enunciado enunciado-observacion" id="mf14-emilia"><p class="enunciado-t"><b>Observación 14.1</b> <span class="nombre">(Las finanzas de Emilia)</span></p><p>Emilia compra para su estudio una computadora, una cámara y una impresora por <b>25 000 dólares</b>. Calcula que en 5 años podrá venderlas por <b>5 000</b> (su valor residual) y quiere saber cuánto cargar cada año como desgaste. En este capítulo también ve cuánto cuesta realmente su hipoteca.</p></div><div class="enunciado enunciado-definicion" id="mf14-depreciacion"><p class="enunciado-t"><b>Definición 14.2</b> <span class="nombre">(depreciación)</span></p><p>La <b>depreciación</b> (<i>depreciation</i>) es el reparto, entre los <span class="math">n</span> años de vida útil de un activo, de su <b>base depreciable</b> <span class="math">V-S</span>, donde <span class="math">V</span> es el costo y <span class="math">S</span> el <b>valor residual</b> (<i>salvage value</i>). El cargo del año <span class="math">k</span> es <span class="math">D_k</span>, y el <b>valor en libros</b> (<i>book value</i>) al final del año <span class="math">k</span> es <span class="math">B_k=V-\sum_{j\le k}D_j</span>, con <span class="math">B_0=V</span> y <span class="math">B_n=S</span>. Un método es una regla para elegir los <span class="math">D_k</span>.</p></div><div class="prose"><p>Cuatro reglas cubren lo que usa el cálculo financiero:</p><ul><li><b>línea recta</b> (<i>straight line</i>): el mismo cargo cada año, <span class="math">D_k=(V-S)/n</span> y <span class="math">B_k=V-k\,(V-S)/n</span>;</li><li><b>suma de dígitos</b> (<i>sum of the years' digits</i>): cargos que bajan en escalones iguales, <span class="math">D_k=(V-S)\,\dfrac{n-k+1}{T}</span> con <span class="math">T=1+2+\dots+n=\dfrac{n(n+1)}2</span>;</li><li><b>saldo decreciente</b> (<i>declining balance</i>): un porcentaje fijo <span class="math">r</span> del valor en libros cada año, <span class="math">D_k=r\,B_{k-1}</span>;</li><li><b>fondo de amortización</b> (<i>sinking fund</i>): se hacen depósitos iguales a una tasa <span class="math">i</span> de modo que el fondo reúna <span class="math">V-S</span>, y el valor en libros es <span class="math">V</span> menos lo que lleva el fondo.</li></ul></div><div class="enunciado enunciado-proposicion" id="mf14-metodos"><p class="enunciado-t"><b>Proposición 14.3</b> <span class="nombre">(fórmulas de los cuatro métodos)</span></p><p>Con <span class="math">V</span>, <span class="math">S&gt;0</span>, <span class="math">n</span> y, para el fondo, la tasa <span class="math">i</span>:</p><p>(a) Suma de dígitos: <span class="math">B_k=V-(V-S)\,\dfrac{k\,(2n-k+1)}{n(n+1)}</span>.</p><p>(b) Saldo decreciente: <span class="math">B_k=V(1-r)^k</span>, y para que <span class="math">B_n=S</span> se necesita <span class="math">r=1-(S/V)^{1/n}</span>.</p><p>(c) Fondo de amortización: el depósito anual es <span class="math">D=(V-S)/s_{\overline n|}</span>, el valor en libros es <span class="math">B_k=V-D\,s_{\overline k|}</span> y el cargo del año <span class="math">k</span> es <span class="math">D\,(1+i)^{k-1}</span>, que <b>crece</b> con el tiempo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf14-metodos">Proposición 14.3</a></summary><p>(a) La suma de los primeros <span class="math">k</span> cargos es <span class="math">(V-S)\sum_{j=1}^{k}(n-j+1)/T</span>, y <span class="math">\sum_{j=1}^k(n-j+1)=kn-\frac{k(k+1)}{2}+k=\frac{k(2n-k+1)}2</span>. Dividida por <span class="math">T=n(n+1)/2</span> da la fracción de la fórmula.</p><p>(b) Si <span class="math">D_k=rB_{k-1}</span>, entonces <span class="math">B_k=B_{k-1}-rB_{k-1}=(1-r)B_{k-1}</span>, de donde <span class="math">B_k=V(1-r)^k</span> por inducción. La condición <span class="math">B_n=S</span> es <span class="math">(1-r)^n=S/V</span>. Se necesita <span class="math">S&gt;0</span>: con <span class="math">S=0</span> habría que tomar <span class="math">r=1</span> y el activo se acabaría el primer año.</p><p>(c) Un depósito de <span class="math">D</span> al final de cada año forma <span class="math">D\,s_{\overline k|}</span> al final del año <span class="math">k</span> (el <a href="06-rentas-ciertas.html">cap. 6</a>); la condición <span class="math">D\,s_{\overline n|}=V-S</span> da <span class="math">D</span>. El aumento del fondo en el año <span class="math">k</span> es <span class="math">D\,(s_{\overline k|}-s_{\overline{k-1}|})=D\,(1+i)^{k-1}</span>, porque <span class="math">s_{\overline k|}=\sum_{j=0}^{k-1}(1+i)^j</span>. Es el depósito más el interés que ganan los anteriores. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="mf14-ej-emilia"><p class="enunciado-t"><b>Ejemplo 14.4</b> <span class="nombre">(el equipo de Emilia con los cuatro métodos)</span></p><p><span class="math">V=25\,000</span>, <span class="math">S=5\,000</span>, <span class="math">n=5</span>; para el fondo, <span class="math">i=6\,\%</span>.</p><ul><li><b>Línea recta:</b> <span class="math">20\,000/5=4\,000</span> por año; libros 21 000; 17 000; 13 000; 9 000; 5 000.</li><li><b>Suma de dígitos:</b> <span class="math">T=15</span>; cargos 6 666,67; 5 333,33; 4 000; 2 666,67 y 1 333,33.</li><li><b>Saldo decreciente:</b> <span class="math">r=1-0{,}2^{1/5}=27{,}522\,\%</span>; cargos 6 880,51; 4 986,85; 3 614,37; 2 619,62 y 1 898,65, y libros 18 119,49; 13 132,64; 9 518,27; 6 898,65 y 5 000.</li><li><b>Fondo al 6 %:</b> <span class="math">s_{\overline5|}=5{,}637093</span> y <span class="math">D=3\,547{,}93</span>; los cargos crecen: 3 547,93; 3 760,80; 3 986,45; 4 225,64 y 4 479,18.</li></ul><p>Los cuatro suman 20 000. Cambia cuánto se carga cada año, no el total.</p></div><figure class="fig fig-comparacion" id="14-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 370" role="img" aria-label="Valor en libros del equipo de 25 000 dólares con valor residual de 5 000 durante 5 años, con cuatro métodos. Línea recta: 21 000, 17 000, 13 000, 9 000, 5 000. Suma de dígitos: 18 333,33; 13 000; 9 000; 6 333,33; 5 000. Saldo decreciente: 18 119,49; 13 132,64; 9 518,27; 6 898,65; 5 000. Fondo de amortización al 6 por ciento: 21 452,07; 17 691,27; 13 704,82; 9 479,18; 5 000.">
+<line x1="70.0" y1="277.7" x2="710.0" y2="277.7" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="281.7" class="t t-s t-m" text-anchor="end">5 000</text>
+<line x1="70.0" y1="216.4" x2="710.0" y2="216.4" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="220.4" class="t t-s t-m" text-anchor="end">10 000</text>
+<line x1="70.0" y1="155.0" x2="710.0" y2="155.0" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="159.0" class="t t-s t-m" text-anchor="end">15 000</text>
+<line x1="70.0" y1="93.6" x2="710.0" y2="93.6" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="97.6" class="t t-s t-m" text-anchor="end">20 000</text>
+<line x1="70.0" y1="32.3" x2="710.0" y2="32.3" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="36.3" class="t t-s t-m" text-anchor="end">25 000</text>
+<line x1="70.0" y1="290.0" x2="70.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="70.0" y="307.0" class="t t-s t-m" text-anchor="middle">0</text>
+<line x1="198.0" y1="290.0" x2="198.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="198.0" y="307.0" class="t t-s t-m" text-anchor="middle">1</text>
+<line x1="326.0" y1="290.0" x2="326.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="326.0" y="307.0" class="t t-s t-m" text-anchor="middle">2</text>
+<line x1="454.0" y1="290.0" x2="454.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="454.0" y="307.0" class="t t-s t-m" text-anchor="middle">3</text>
+<line x1="582.0" y1="290.0" x2="582.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="582.0" y="307.0" class="t t-s t-m" text-anchor="middle">4</text>
+<line x1="710.0" y1="290.0" x2="710.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="710.0" y="307.0" class="t t-s t-m" text-anchor="middle">5</text>
+<line x1="70.0" y1="290.0" x2="710.0" y2="290.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<line x1="70.0" y1="20.0" x2="70.0" y2="290.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="390.0" y="323.0" class="t t-s t-m" text-anchor="middle">año</text>
+<path d="M70.0 32.3 L198.0 81.4 L326.0 130.5 L454.0 179.5 L582.0 228.6 L710.0 277.7" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="70.0" cy="32.3" r="3.2" style="fill:var(--accent);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="198.0" cy="81.4" r="3.2" style="fill:var(--accent);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="326.0" cy="130.5" r="3.2" style="fill:var(--accent);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="454.0" cy="179.5" r="3.2" style="fill:var(--accent);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="582.0" cy="228.6" r="3.2" style="fill:var(--accent);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="710.0" cy="277.7" r="3.2" style="fill:var(--accent);stroke:var(--line);stroke-width:1.2"/>
+<path d="M70.0 32.3 L198.0 114.1 L326.0 179.5 L454.0 228.6 L582.0 261.4 L710.0 277.7" style="stroke:var(--warm);stroke-width:2.6;fill:none"/>
+<circle cx="70.0" cy="32.3" r="3.2" style="fill:var(--warm);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="198.0" cy="114.1" r="3.2" style="fill:var(--warm);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="326.0" cy="179.5" r="3.2" style="fill:var(--warm);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="454.0" cy="228.6" r="3.2" style="fill:var(--warm);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="582.0" cy="261.4" r="3.2" style="fill:var(--warm);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="710.0" cy="277.7" r="3.2" style="fill:var(--warm);stroke:var(--line);stroke-width:1.2"/>
+<path d="M70.0 32.3 L198.0 116.7 L326.0 177.9 L454.0 222.3 L582.0 254.4 L710.0 277.7" style="stroke:var(--good);stroke-width:2.6;fill:none"/>
+<circle cx="70.0" cy="32.3" r="3.2" style="fill:var(--good);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="198.0" cy="116.7" r="3.2" style="fill:var(--good);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="326.0" cy="177.9" r="3.2" style="fill:var(--good);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="454.0" cy="222.3" r="3.2" style="fill:var(--good);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="582.0" cy="254.4" r="3.2" style="fill:var(--good);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="710.0" cy="277.7" r="3.2" style="fill:var(--good);stroke:var(--line);stroke-width:1.2"/>
+<path d="M70.0 32.3 L198.0 75.8 L326.0 122.0 L454.0 170.9 L582.0 222.8 L710.0 277.7" style="stroke:var(--ink);stroke-width:2.6;fill:none;stroke-dasharray:6 4"/>
+<circle cx="70.0" cy="32.3" r="3.2" style="fill:var(--ink);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="198.0" cy="75.8" r="3.2" style="fill:var(--ink);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="326.0" cy="122.0" r="3.2" style="fill:var(--ink);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="454.0" cy="170.9" r="3.2" style="fill:var(--ink);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="582.0" cy="222.8" r="3.2" style="fill:var(--ink);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="710.0" cy="277.7" r="3.2" style="fill:var(--ink);stroke:var(--line);stroke-width:1.2"/>
+<line x1="70.0" y1="277.7" x2="710.0" y2="277.7" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:2 4"/>
+<text x="76.0" y="271.7" class="t t-s t-m" text-anchor="start">valor residual 5 000</text>
+<line x1="80.0" y1="343.0" x2="104.0" y2="343.0" style="stroke:var(--accent);stroke-width:3"/>
+<text x="110.0" y="347.0" class="t t-s" text-anchor="start">línea recta</text>
+<line x1="250.0" y1="343.0" x2="274.0" y2="343.0" style="stroke:var(--warm);stroke-width:3"/>
+<text x="280.0" y="347.0" class="t t-s" text-anchor="start">suma de dígitos</text>
+<line x1="420.0" y1="343.0" x2="444.0" y2="343.0" style="stroke:var(--good);stroke-width:3"/>
+<text x="450.0" y="347.0" class="t t-s" text-anchor="start">saldo decreciente</text>
+<line x1="590.0" y1="343.0" x2="614.0" y2="343.0" style="stroke:var(--ink);stroke-width:3;stroke-dasharray:6 4"/>
+<text x="620.0" y="347.0" class="t t-s" text-anchor="start">fondo de amortización 6 %</text>
+</svg></div><figcaption><b>El valor en libros del equipo de Emilia.</b> Cinco puntos por método: línea recta (azul), suma de dígitos (naranja), saldo decreciente (verde) y fondo de amortización (negro punteado). Todos parten de 25 000 y terminan en 5 000; los dos métodos acelerados quedan por debajo de la recta, y el fondo, por encima.</figcaption></figure><figure class="fig fig-comparacion" id="14-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 370" role="img" aria-label="Cargo anual de depreciación de cada método durante 5 años. Línea recta: 4 000 cada año. Suma de dígitos: 6 666,67; 5 333,33; 4 000; 2 666,67; 1 333,33. Saldo decreciente: 6 880,51; 4 986,85; 3 614,37; 2 619,62; 1 898,65. Fondo de amortización: 3 547,93; 3 760,80; 3 986,45; 4 225,64; 4 479,18. Todos suman 20 000.">
+<line x1="70.0" y1="280.0" x2="720.0" y2="280.0" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="284.0" class="t t-s t-m" text-anchor="end">0</text>
+<line x1="70.0" y1="193.3" x2="720.0" y2="193.3" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="197.3" class="t t-s t-m" text-anchor="end">2 500</text>
+<line x1="70.0" y1="106.7" x2="720.0" y2="106.7" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="110.7" class="t t-s t-m" text-anchor="end">5 000</text>
+<line x1="70.0" y1="20.0" x2="720.0" y2="20.0" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="24.0" class="t t-s t-m" text-anchor="end">7 500</text>
+<line x1="70.0" y1="280.0" x2="720.0" y2="280.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<line x1="70.0" y1="20.0" x2="70.0" y2="280.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="78.0" y="141.3" width="28.0" height="138.7" rx="0" style="fill:var(--accent);stroke:none;opacity:0.85;stroke-width:1"/>
+<text x="92.0" y="136.3" class="t t-xs" text-anchor="middle">4 000</text>
+<rect x="108.0" y="48.9" width="28.0" height="231.1" rx="0" style="fill:var(--warm);stroke:none;opacity:0.85;stroke-width:1"/>
+<text x="122.0" y="43.9" class="t t-xs" text-anchor="middle">6 667</text>
+<rect x="138.0" y="41.5" width="28.0" height="238.5" rx="0" style="fill:var(--good);stroke:none;opacity:0.85;stroke-width:1"/>
+<text x="152.0" y="36.5" class="t t-xs" text-anchor="middle">6 881</text>
+<rect x="168.0" y="157.0" width="28.0" height="123.0" rx="0" style="fill:var(--ink);stroke:none;opacity:0.85;stroke-width:1"/>
+<text x="182.0" y="152.0" class="t t-xs" text-anchor="middle">3 548</text>
+<text x="138.0" y="297.0" class="t t-s t-m" text-anchor="middle">año 1</text>
+<rect x="208.0" y="141.3" width="28.0" height="138.7" rx="0" style="fill:var(--accent);stroke:none;opacity:0.85;stroke-width:1"/>
+<text x="222.0" y="136.3" class="t t-xs" text-anchor="middle">4 000</text>
+<rect x="238.0" y="95.1" width="28.0" height="184.9" rx="0" style="fill:var(--warm);stroke:none;opacity:0.85;stroke-width:1"/>
+<text x="252.0" y="90.1" class="t t-xs" text-anchor="middle">5 333</text>
+<rect x="268.0" y="107.1" width="28.0" height="172.9" rx="0" style="fill:var(--good);stroke:none;opacity:0.85;stroke-width:1"/>
+<text x="282.0" y="102.1" class="t t-xs" text-anchor="middle">4 987</text>
+<rect x="298.0" y="149.6" width="28.0" height="130.4" rx="0" style="fill:var(--ink);stroke:none;opacity:0.85;stroke-width:1"/>
+<text x="312.0" y="144.6" class="t t-xs" text-anchor="middle">3 761</text>
+<text x="268.0" y="297.0" class="t t-s t-m" text-anchor="middle">año 2</text>
+<rect x="338.0" y="141.3" width="28.0" height="138.7" rx="0" style="fill:var(--accent);stroke:none;opacity:0.85;stroke-width:1"/>
+<text x="352.0" y="136.3" class="t t-xs" text-anchor="middle">4 000</text>
+<rect x="368.0" y="141.3" width="28.0" height="138.7" rx="0" style="fill:var(--warm);stroke:none;opacity:0.85;stroke-width:1"/>
+<text x="382.0" y="136.3" class="t t-xs" text-anchor="middle">4 000</text>
+<rect x="398.0" y="154.7" width="28.0" height="125.3" rx="0" style="fill:var(--good);stroke:none;opacity:0.85;stroke-width:1"/>
+<text x="412.0" y="149.7" class="t t-xs" text-anchor="middle">3 614</text>
+<rect x="428.0" y="141.8" width="28.0" height="138.2" rx="0" style="fill:var(--ink);stroke:none;opacity:0.85;stroke-width:1"/>
+<text x="442.0" y="136.8" class="t t-xs" text-anchor="middle">3 986</text>
+<text x="398.0" y="297.0" class="t t-s t-m" text-anchor="middle">año 3</text>
+<rect x="468.0" y="141.3" width="28.0" height="138.7" rx="0" style="fill:var(--accent);stroke:none;opacity:0.85;stroke-width:1"/>
+<text x="482.0" y="136.3" class="t t-xs" text-anchor="middle">4 000</text>
+<rect x="498.0" y="187.6" width="28.0" height="92.4" rx="0" style="fill:var(--warm);stroke:none;opacity:0.85;stroke-width:1"/>
+<text x="512.0" y="182.6" class="t t-xs" text-anchor="middle">2 667</text>
+<rect x="528.0" y="189.2" width="28.0" height="90.8" rx="0" style="fill:var(--good);stroke:none;opacity:0.85;stroke-width:1"/>
+<text x="542.0" y="184.2" class="t t-xs" text-anchor="middle">2 620</text>
+<rect x="558.0" y="133.5" width="28.0" height="146.5" rx="0" style="fill:var(--ink);stroke:none;opacity:0.85;stroke-width:1"/>
+<text x="572.0" y="128.5" class="t t-xs" text-anchor="middle">4 226</text>
+<text x="528.0" y="297.0" class="t t-s t-m" text-anchor="middle">año 4</text>
+<rect x="598.0" y="141.3" width="28.0" height="138.7" rx="0" style="fill:var(--accent);stroke:none;opacity:0.85;stroke-width:1"/>
+<text x="612.0" y="136.3" class="t t-xs" text-anchor="middle">4 000</text>
+<rect x="628.0" y="233.8" width="28.0" height="46.2" rx="0" style="fill:var(--warm);stroke:none;opacity:0.85;stroke-width:1"/>
+<text x="642.0" y="228.8" class="t t-xs" text-anchor="middle">1 333</text>
+<rect x="658.0" y="214.2" width="28.0" height="65.8" rx="0" style="fill:var(--good);stroke:none;opacity:0.85;stroke-width:1"/>
+<text x="672.0" y="209.2" class="t t-xs" text-anchor="middle">1 899</text>
+<rect x="688.0" y="124.7" width="28.0" height="155.3" rx="0" style="fill:var(--ink);stroke:none;opacity:0.85;stroke-width:1"/>
+<text x="702.0" y="119.7" class="t t-xs" text-anchor="middle">4 479</text>
+<text x="658.0" y="297.0" class="t t-s t-m" text-anchor="middle">año 5</text>
+<rect x="80.0" y="338.0" width="14.0" height="12.0" rx="0" style="fill:var(--accent);stroke:none;opacity:0.85;stroke-width:1"/>
+<text x="100.0" y="348.0" class="t t-s" text-anchor="start">línea recta</text>
+<rect x="250.0" y="338.0" width="14.0" height="12.0" rx="0" style="fill:var(--warm);stroke:none;opacity:0.85;stroke-width:1"/>
+<text x="270.0" y="348.0" class="t t-s" text-anchor="start">suma de dígitos</text>
+<rect x="420.0" y="338.0" width="14.0" height="12.0" rx="0" style="fill:var(--good);stroke:none;opacity:0.85;stroke-width:1"/>
+<text x="440.0" y="348.0" class="t t-s" text-anchor="start">saldo decreciente</text>
+<rect x="590.0" y="338.0" width="14.0" height="12.0" rx="0" style="fill:var(--ink);stroke:none;opacity:0.85;stroke-width:1"/>
+<text x="610.0" y="348.0" class="t t-s" text-anchor="start">fondo de amortización 6 %</text>
+<text x="390.0" y="322.0" class="t t-s t-m" text-anchor="middle">Las cuatro series suman 20 000 (25 000 − 5 000): cambia cuándo se carga, no cuánto.</text>
+</svg></div><figcaption><b>El cargo de cada año.</b> Barras agrupadas por año: línea recta, suma de dígitos, saldo decreciente y fondo. Los dos métodos acelerados cargan más al principio (6 667 y 6 881 en el año 1) y menos al final; el fondo hace lo contrario (3 548 en el año 1 y 4 479 en el 5). Cada serie suma 20 000.</figcaption></figure><div class="prose"><p>El orden de los valores en libros de la figura no es casualidad: se demuestra con convexidad.</p></div><div class="enunciado enunciado-proposicion" id="mf14-orden"><p class="enunciado-t"><b>Proposición 14.5</b> <span class="nombre">(quién queda por encima y quién por debajo)</span></p><p>Para <span class="math">0\le k\le n</span>, los valores en libros cumplen</p><div class="math-display">\begin{gathered}B_k^{\text{saldo}}\le B_k^{\text{recta}}\le B_k^{\text{fondo}},\\ B_k^{\text{dígitos}}\le B_k^{\text{recta}}.\end{gathered}</div><p>Es decir, los dos métodos acelerados nunca quedan por encima de la línea recta, y el fondo nunca queda por debajo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf14-orden">Proposición 14.5</a></summary><p>La línea recta es el segmento que une <span class="math">(0,V)</span> con <span class="math">(n,S)</span>. <i>Saldo decreciente:</i> <span class="math">k\mapsto V(1-r)^k</span> es convexa (es una exponencial) y vale <span class="math">V</span> en 0 y <span class="math">S</span> en <span class="math">n</span>; una función convexa queda por debajo de su cuerda, que es la recta. <i>Suma de dígitos:</i> por la proposición <a class="ref" href="#mf14-metodos">Proposición 14.3</a>, <span class="math">B^{\text{dígitos}}_k\le B^{\text{recta}}_k</span> equivale a <span class="math">\dfrac{k(2n-k+1)}{n(n+1)}\ge\dfrac kn</span>, es decir, <span class="math">2n-k+1\ge n+1</span>, que es <span class="math">k\le n</span>. <i>Fondo:</i> <span class="math">k\mapsto(1+i)^k-1</span> es convexa y nula en 0, así que <span class="math">(1+i)^k-1\le\frac kn\bigl((1+i)^n-1\bigr)</span>, o sea <span class="math">s_{\overline k|}\le\frac kn s_{\overline n|}</span>. Entonces <span class="math">D\,s_{\overline k|}\le\frac kn(V-S)</span> y <span class="math">B^{\text{fondo}}_k=V-D\,s_{\overline k|}\ge V-\frac kn(V-S)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Elegir el método es una decisión de contabilidad e impuestos: los acelerados concentran el gasto al inicio; el fondo, que carga más al final, sirve para planear la reposición de equipos.</p></div><figure class="fig fig-flujo" id="14-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Diagrama de flujo para elegir el método de depreciación: si el activo rinde parejo cada año, línea recta; si rinde más al principio, suma de dígitos o saldo decreciente; si hay que reunir el dinero para reponerlo, fondo de amortización.">
+<defs><marker id="mf14d3-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+<rect x="260.0" y="14.0" width="240.0" height="46.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="380.0" y="41.5" class="t t-b" text-anchor="middle">¿Cómo rinde el equipo?</text>
+<line x1="380.0" y1="60.0" x2="104.0" y2="118.0" style="stroke:var(--muted);stroke-width:1.5" marker-end="url(#mf14d3-a-muted)"/>
+<rect x="20.0" y="120.0" width="168.0" height="50.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="104.0" y="149.5" class="t t-b" text-anchor="middle">Rinde parejo</text>
+<line x1="104.0" y1="170.0" x2="104.0" y2="200.0" style="stroke:var(--muted);stroke-width:1.5" marker-end="url(#mf14d3-a-muted)"/>
+<rect x="20.0" y="202.0" width="168.0" height="70.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="104.0" y="233.5" class="t t-b" text-anchor="middle">Línea recta</text>
+<text x="104.0" y="249.5" class="t t-s" text-anchor="middle">mismo cargo cada año</text>
+<line x1="380.0" y1="60.0" x2="288.0" y2="118.0" style="stroke:var(--muted);stroke-width:1.5" marker-end="url(#mf14d3-a-muted)"/>
+<rect x="204.0" y="120.0" width="168.0" height="50.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="288.0" y="149.5" class="t t-b" text-anchor="middle">Rinde menos cada año</text>
+<line x1="288.0" y1="170.0" x2="288.0" y2="200.0" style="stroke:var(--muted);stroke-width:1.5" marker-end="url(#mf14d3-a-muted)"/>
+<rect x="204.0" y="202.0" width="168.0" height="70.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="288.0" y="233.5" class="t t-b" text-anchor="middle">Suma de dígitos</text>
+<text x="288.0" y="249.5" class="t t-s" text-anchor="middle">cargo que baja en escalones</text>
+<line x1="380.0" y1="60.0" x2="472.0" y2="118.0" style="stroke:var(--muted);stroke-width:1.5" marker-end="url(#mf14d3-a-muted)"/>
+<rect x="388.0" y="120.0" width="168.0" height="50.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="472.0" y="149.5" class="t t-b" text-anchor="middle">Pierde un % fijo</text>
+<line x1="472.0" y1="170.0" x2="472.0" y2="200.0" style="stroke:var(--muted);stroke-width:1.5" marker-end="url(#mf14d3-a-muted)"/>
+<rect x="388.0" y="202.0" width="168.0" height="70.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="472.0" y="233.5" class="t t-b" text-anchor="middle">Saldo decreciente</text>
+<text x="472.0" y="249.5" class="t t-s" text-anchor="middle">cargo geométrico</text>
+<line x1="380.0" y1="60.0" x2="656.0" y2="118.0" style="stroke:var(--muted);stroke-width:1.5" marker-end="url(#mf14d3-a-muted)"/>
+<rect x="572.0" y="120.0" width="168.0" height="50.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="656.0" y="149.5" class="t t-b" text-anchor="middle">Hay que reponerlo</text>
+<line x1="656.0" y1="170.0" x2="656.0" y2="200.0" style="stroke:var(--muted);stroke-width:1.5" marker-end="url(#mf14d3-a-muted)"/>
+<rect x="572.0" y="202.0" width="168.0" height="70.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="656.0" y="233.5" class="t t-b" text-anchor="middle">Fondo de amortización</text>
+<text x="656.0" y="249.5" class="t t-s" text-anchor="middle">depósitos que rinden</text>
+<rect x="20.0" y="296.0" width="720.0" height="56.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="380.0" y="318.0" class="t t-s t-b" text-anchor="middle">Valores del equipo de Emilia en el año 1: 4 000,00 · 6 666,67 · 6 880,51 · 3 547,93</text>
+<text x="380.0" y="338.0" class="t t-s t-m" text-anchor="middle">Mismo total (20 000) en cinco años: lo que cambia es el calendario del cargo.</text>
+</svg></div><figcaption><b>Cómo elegir el método de depreciación.</b> Se parte de cómo rinde el equipo: parejo, línea recta; cada vez menos en escalones iguales, suma de dígitos; con un porcentaje fijo menos cada año, saldo decreciente; y si hay que juntar el dinero para reponerlo, fondo de amortización. En el año 1 del equipo de Emilia los cargos son 4 000, 6 666,67, 6 880,51 y 3 547,93.</figcaption></figure><figure class="fig fig-comparacion" id="14-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Fondo de amortización de la depreciación al 6 por ciento: un depósito anual de 3 547,93 dólares forma, con sus intereses, 3 547,93; 7 308,73; 11 295,18; 15 520,82 y 20 000 al final de los años 1 a 5. El saldo del fondo más el valor en libros siempre suma 25 000.">
+<line x1="70.0" y1="290.0" x2="720.0" y2="290.0" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="294.0" class="t t-s t-m" text-anchor="end">0</text>
+<line x1="70.0" y1="236.0" x2="720.0" y2="236.0" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="240.0" class="t t-s t-m" text-anchor="end">5 000</text>
+<line x1="70.0" y1="182.0" x2="720.0" y2="182.0" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="186.0" class="t t-s t-m" text-anchor="end">10 000</text>
+<line x1="70.0" y1="128.0" x2="720.0" y2="128.0" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="132.0" class="t t-s t-m" text-anchor="end">15 000</text>
+<line x1="70.0" y1="74.0" x2="720.0" y2="74.0" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="78.0" class="t t-s t-m" text-anchor="end">20 000</text>
+<line x1="70.0" y1="20.0" x2="720.0" y2="20.0" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="24.0" class="t t-s t-m" text-anchor="end">25 000</text>
+<line x1="145.0" y1="290.0" x2="145.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="145.0" y="307.0" class="t t-s t-m" text-anchor="middle">1</text>
+<line x1="270.0" y1="290.0" x2="270.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="270.0" y="307.0" class="t t-s t-m" text-anchor="middle">2</text>
+<line x1="395.0" y1="290.0" x2="395.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="395.0" y="307.0" class="t t-s t-m" text-anchor="middle">3</text>
+<line x1="520.0" y1="290.0" x2="520.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="520.0" y="307.0" class="t t-s t-m" text-anchor="middle">4</text>
+<line x1="645.0" y1="290.0" x2="645.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="645.0" y="307.0" class="t t-s t-m" text-anchor="middle">5</text>
+<line x1="70.0" y1="290.0" x2="720.0" y2="290.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<line x1="70.0" y1="20.0" x2="70.0" y2="290.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="395.0" y="323.0" class="t t-s t-m" text-anchor="middle">final del año</text>
+<rect x="117.0" y="251.7" width="56.0" height="38.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="117.0" y="251.7" width="56.0" height="0.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<rect x="117.0" y="20.0" width="56.0" height="231.7" rx="0" style="fill:var(--paper);stroke:var(--line);stroke-width:1;stroke-dasharray:3 3"/>
+<text x="145.0" y="34.0" class="t t-xs" text-anchor="middle">libros 21 452</text>
+<text x="145.0" y="245.7" class="t t-xs t-b" text-anchor="middle">fondo 3 548</text>
+<rect x="242.0" y="213.4" width="56.0" height="76.6" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="242.0" y="211.1" width="56.0" height="2.3" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<rect x="242.0" y="20.0" width="56.0" height="191.1" rx="0" style="fill:var(--paper);stroke:var(--line);stroke-width:1;stroke-dasharray:3 3"/>
+<text x="270.0" y="34.0" class="t t-xs" text-anchor="middle">libros 17 691</text>
+<text x="270.0" y="205.1" class="t t-xs t-b" text-anchor="middle">fondo 7 309</text>
+<rect x="367.0" y="175.0" width="56.0" height="115.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="367.0" y="168.0" width="56.0" height="7.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<rect x="367.0" y="20.0" width="56.0" height="148.0" rx="0" style="fill:var(--paper);stroke:var(--line);stroke-width:1;stroke-dasharray:3 3"/>
+<text x="395.0" y="34.0" class="t t-xs" text-anchor="middle">libros 13 705</text>
+<text x="395.0" y="162.0" class="t t-xs t-b" text-anchor="middle">fondo 11 295</text>
+<rect x="492.0" y="136.7" width="56.0" height="153.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="492.0" y="122.4" width="56.0" height="14.4" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<rect x="492.0" y="20.0" width="56.0" height="102.4" rx="0" style="fill:var(--paper);stroke:var(--line);stroke-width:1;stroke-dasharray:3 3"/>
+<text x="520.0" y="34.0" class="t t-xs" text-anchor="middle">libros 9 479</text>
+<text x="520.0" y="116.4" class="t t-xs t-b" text-anchor="middle">fondo 15 521</text>
+<rect x="617.0" y="98.4" width="56.0" height="191.6" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="617.0" y="74.0" width="56.0" height="24.4" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<rect x="617.0" y="20.0" width="56.0" height="54.0" rx="0" style="fill:var(--paper);stroke:var(--line);stroke-width:1;stroke-dasharray:3 3"/>
+<text x="645.0" y="34.0" class="t t-xs" text-anchor="middle">libros 5 000</text>
+<text x="645.0" y="68.0" class="t t-xs t-b" text-anchor="middle">fondo 20 000</text>
+<rect x="70.0" y="335.0" width="12.0" height="12.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="88.0" y="345.0" class="t t-s" text-anchor="start">depósitos acumulados</text>
+<rect x="250.0" y="335.0" width="12.0" height="12.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="268.0" y="345.0" class="t t-s" text-anchor="start">intereses del fondo</text>
+<rect x="420.0" y="335.0" width="12.0" height="12.0" rx="0" style="fill:var(--paper);stroke:var(--line);stroke-width:1;stroke-dasharray:3 3"/>
+<text x="438.0" y="345.0" class="t t-s" text-anchor="start">valor en libros (lo que falta por depreciar)</text>
+</svg></div><figcaption><b>El fondo de amortización del equipo.</b> Cada año Emilia deposita 3 547,93 al 6 %: los depósitos acumulados (azul) y los intereses del fondo (verde) forman 3 548; 7 309; 11 295; 15 521 y 20 000. Encima, con borde punteado, lo que falta por depreciar: el valor en libros 21 452; 17 691; 13 705; 9 479 y 5 000. El fondo más el valor en libros siempre suma 25 000.</figcaption></figure><div class="lab" id="14-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Compara los cuatro métodos de depreciación sobre el mismo activo: mira el valor en libros año a año</h3></div><p class="hint">Cambia el valor del activo, el residual, la vida útil y la tasa del fondo. Las cuatro curvas de valor en libros parten del mismo punto y terminan en el mismo; la línea vertical marca el año que inspeccionas y la lectura da, para cada método, el cargo del año y el valor al cierre, además de la tasa fija del saldo decreciente. Fíjate en cuáles quedan por encima de la recta y cuáles por debajo.</p><style>
+[id="14-lab-1"] canvas{max-width:760px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Valor del activo V = <output id="f14a-v-o"></output><input id="f14a-v" type="range" min="12000" max="50000" step="1000" value="25000"></label>
+  <label class="ctl">Valor residual S = <output id="f14a-s-o"></output><input id="f14a-s" type="range" min="500" max="10000" step="500" value="5000"></label>
+  <label class="ctl">Vida útil n = <output id="f14a-n-o"></output><input id="f14a-n" type="range" min="3" max="10" step="1" value="5"></label>
+  <label class="ctl">Tasa del fondo = <output id="f14a-i-o"></output><input id="f14a-i" type="range" min="1" max="10" step="0.5" value="6"></label>
+  <label class="ctl">Año a inspeccionar = <output id="f14a-k-o"></output><input id="f14a-k" type="range" min="1" max="5" step="1" value="1"></label>
+</div>
+<canvas id="f14a-cv" role="img" aria-label="Valor en libros año a año de un activo con cuatro métodos de depreciación: línea recta, suma de dígitos, saldo decreciente y fondo de amortización. Todas las curvas parten del valor del activo y terminan en el valor residual; una línea vertical marca el año que se inspecciona."></canvas>
+<p class="hint">Todas las curvas empiezan en V y terminan en S. La línea recta es la referencia: las que quedan por debajo cargan más depreciación al principio.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>línea recta</span><span><i style="background:var(--warm)"></i>suma de dígitos</span><span><i style="background:var(--good)"></i>saldo decreciente</span><span><i style="background:var(--ink)"></i>fondo de amortización</span></div>
+<div class="readout texto" id="f14a-out" aria-live="polite"></div></div></section>
+<section><h2>Intereses variables a lo largo de la operación</h2><div class="prose"><p>Hasta ahora la tasa era la misma en toda la operación. Muchos productos ajustan la tasa: un depósito que se renueva a la tasa vigente, un crédito de tasa variable que se revisa cada trimestre. En el <a href="04-fuerza-de-interes.html">cap. 4</a>, la fuerza de interés <span class="math">\delta(t)</span> daba el caso continuo, <span class="math">a(t)=\exp\int_0^t\delta</span>. Aquí está el caso por tramos.</p></div><div class="enunciado enunciado-proposicion" id="mf14-tramos"><p class="enunciado-t"><b>Proposición 14.6</b> <span class="nombre">(acumulación por tramos)</span></p><p>Si la tasa efectiva del tramo <span class="math">j</span> es <span class="math">i_j</span>, con <span class="math">j=1,\dots,n</span> y cada tramo de un año, un capital <span class="math">C</span> vale al final</p><div class="math-display" id="eq:mf14-tramos">A(n)=C\prod_{j=1}^{n}(1+i_j).\tag{14.1}</div><p>La <b>tasa constante equivalente</b> (<i>equivalent constant rate</i>) es la media geométrica de los factores, <span class="math">i_{\text{eq}}=\bigl(\prod(1+i_j)\bigr)^{1/n}-1</span>, y nunca supera al promedio aritmético de las tasas: <span class="math">i_{\text{eq}}\le\frac1n\sum i_j</span>, con igualdad solo si todas las tasas son iguales.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf14-tramos">Proposición 14.6</a></summary><p>La función de acumulación es continua y, al terminar el tramo <span class="math">j</span>, el saldo se multiplica por <span class="math">(1+i_j)</span>; encadenar los <span class="math">n</span> tramos da el producto. Para la comparación, el logaritmo es una función cóncava (su segunda derivada, <span class="math">-1/x^2</span>, es negativa; <a href="https://aaramirez.github.io/mate-calculo/04-derivada.html" target="_blank" rel="noopener">cap. 4 de Cálculo</a>), de modo que, por la desigualdad de Jensen (una función cóncava toma en la media de los puntos un valor al menos igual a la media de sus valores; el <a href="05-descuento-compuesto.html">cap. 5</a> la demuestra para una convexa con la recta tangente, y con una cóncava se invierte), <span class="math">\frac1n\sum\ln(1+i_j)\le\ln\bigl(\frac1n\sum(1+i_j)\bigr)</span>. Tomando exponencial, la media geométrica de los factores es a lo sumo su media aritmética, <span class="math">1+i_{\text{eq}}\le1+\frac1n\sum i_j</span>. La igualdad en Jensen exige que todos los factores coincidan. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="mf14-ej-tramos"><p class="enunciado-t"><b>Ejemplo 14.7</b> <span class="nombre">(un depósito que se renueva a la tasa del momento)</span></p><p>Emilia coloca 10 000 dólares en un depósito a un año que renueva cuatro veces, con tasas de 6 %, 7 %, 5 % y 6 %. Al final del año 4 tiene <span class="math">10\,000\cdot1{,}06\cdot1{,}07\cdot1{,}05\cdot1{,}06=12\,623{,}65</span> dólares, o sea una tasa equivalente del 5,9976 % anual. Si usara el promedio de las tasas, 6 %, calcularía <span class="math">10\,000\cdot1{,}06^4=12\,624{,}77</span>: sobrestima en 1,12 dólares.</p></div><figure class="fig fig-esquema" id="14-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 350" role="img" aria-label="Acumulación por trozos de 10 000 dólares con tasas anuales de 6, 7, 5 y 6 por ciento en cuatro años consecutivos: 10 600; 11 342; 11 909,10 y 12 623,65. Equivale a una tasa constante de 5,9976 por ciento anual.">
+<line x1="70.0" y1="270.0" x2="710.0" y2="270.0" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="274.0" class="t t-s t-m" text-anchor="end">9 000</text>
+<line x1="70.0" y1="207.5" x2="710.0" y2="207.5" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="211.5" class="t t-s t-m" text-anchor="end">10 000</text>
+<line x1="70.0" y1="145.0" x2="710.0" y2="145.0" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="149.0" class="t t-s t-m" text-anchor="end">11 000</text>
+<line x1="70.0" y1="82.5" x2="710.0" y2="82.5" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="86.5" class="t t-s t-m" text-anchor="end">12 000</text>
+<line x1="70.0" y1="20.0" x2="710.0" y2="20.0" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="24.0" class="t t-s t-m" text-anchor="end">13 000</text>
+<line x1="70.0" y1="270.0" x2="70.0" y2="274.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="70.0" y="287.0" class="t t-s t-m" text-anchor="middle">0</text>
+<line x1="230.0" y1="270.0" x2="230.0" y2="274.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="230.0" y="287.0" class="t t-s t-m" text-anchor="middle">1</text>
+<line x1="390.0" y1="270.0" x2="390.0" y2="274.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="390.0" y="287.0" class="t t-s t-m" text-anchor="middle">2</text>
+<line x1="550.0" y1="270.0" x2="550.0" y2="274.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="550.0" y="287.0" class="t t-s t-m" text-anchor="middle">3</text>
+<line x1="710.0" y1="270.0" x2="710.0" y2="274.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="710.0" y="287.0" class="t t-s t-m" text-anchor="middle">4</text>
+<line x1="70.0" y1="270.0" x2="710.0" y2="270.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<line x1="70.0" y1="20.0" x2="70.0" y2="270.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="390.0" y="303.0" class="t t-s t-m" text-anchor="middle">año</text>
+<rect x="72.0" y="170.0" width="156.0" height="37.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="72.0" y="207.5" width="156.0" height="62.5" rx="0" style="fill:var(--paper);stroke:var(--line);stroke-width:1;opacity:0.5"/>
+<text x="150.0" y="163.0" class="t t-s t-b" text-anchor="middle">i = 6 %</text>
+<text x="150.0" y="262.0" class="t t-s t-b" text-anchor="middle">A = 10 600,00</text>
+<rect x="232.0" y="123.6" width="156.0" height="46.4" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="232.0" y="170.0" width="156.0" height="100.0" rx="0" style="fill:var(--paper);stroke:var(--line);stroke-width:1;opacity:0.5"/>
+<text x="310.0" y="116.6" class="t t-s t-b" text-anchor="middle">i = 7 %</text>
+<text x="310.0" y="262.0" class="t t-s t-b" text-anchor="middle">A = 11 342,00</text>
+<rect x="392.0" y="88.2" width="156.0" height="35.4" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="392.0" y="123.6" width="156.0" height="146.4" rx="0" style="fill:var(--paper);stroke:var(--line);stroke-width:1;opacity:0.5"/>
+<text x="470.0" y="81.2" class="t t-s t-b" text-anchor="middle">i = 5 %</text>
+<text x="470.0" y="262.0" class="t t-s t-b" text-anchor="middle">A = 11 909,10</text>
+<rect x="552.0" y="43.5" width="156.0" height="44.7" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="552.0" y="88.2" width="156.0" height="181.8" rx="0" style="fill:var(--paper);stroke:var(--line);stroke-width:1;opacity:0.5"/>
+<text x="630.0" y="36.5" class="t t-s t-b" text-anchor="middle">i = 6 %</text>
+<text x="630.0" y="262.0" class="t t-s t-b" text-anchor="middle">A = 12 623,65</text>
+<path d="M70.0 207.5 L710.0 43.5" style="stroke:var(--ink);stroke-width:1.6;fill:none;stroke-dasharray:5 4"/>
+<text x="76.0" y="225.5" class="t t-s t-b" text-anchor="start">10 000</text>
+<text x="380.0" y="318.0" class="t t-s t-b" text-anchor="middle">A(4) = 10 000 · 1,06 · 1,07 · 1,05 · 1,06 = 12 623,65: se multiplican los factores de cada tramo.</text>
+<text x="380.0" y="337.0" class="t t-s t-m" text-anchor="middle">La línea punteada es la tasa constante equivalente: 5,9976 % anual.</text>
+</svg></div><figcaption><b>La acumulación por trozos.</b> Cuatro escalones, uno por año, con las tasas 6 %, 7 %, 5 % y 6 %: el monto sube a 10 600; 11 342; 11 909,10 y 12 623,65. La línea punteada es la tasa constante equivalente, 5,9976 %, que llega al mismo punto final.</figcaption></figure><div class="prose"><p>Cuando la tasa de un crédito cambia, el banco no cambia el plazo: recalcula la cuota con el saldo del momento, la tasa nueva y las cuotas que faltan (el <a href="09-sistemas-de-amortizacion.html">cap. 9</a>). Si a la hipoteca de Emilia, después de 60 cuotas, le suben la tasa del 9 % al 11 % nominal mensual, el saldo de 106 448,46 queda por pagar en 180 cuotas a <span class="math">0{,}11/12</span> por mes, y la cuota pasa de 1 079,67 a</p><div class="math-display">c=106\,448{,}46\cdot\frac{0{,}11/12}{1-(1+0{,}11/12)^{-180}}=1\,209{,}89\ \text{dólares}.</div><p>Subir la tasa sin cambiar el plazo encarece 130,22 dólares cada mes.</p></div><div class="lab" id="14-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Intereses variables: dibuja una tasa distinta por tramo y mira la acumulación por trozos</h3></div><p class="hint">Elige una tasa para cada uno de los cuatro años y el capital. Cada escalón es un año y su altura, el monto al final de ese año. La lectura da el monto final, la tasa constante equivalente y lo que acumularías si usaras por error el promedio de las tasas. El selector cambia entre interés compuesto por tramos (los intereses se reinvierten) y simple (se pagan aparte).</p><style>
+[id="14-lab-4"] canvas{max-width:760px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Los intereses de cada tramo
+    <select id="f14d-m"><option value="c" selected>se capitalizan (interés compuesto por tramos)</option><option value="s">se pagan aparte (interés simple sobre el capital)</option></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Capital = <output id="f14d-c-o"></output><input id="f14d-c" type="range" min="1000" max="50000" step="1000" value="10000"></label>
+  <label class="ctl">Tasa del año 1 = <output id="f14d-0-o"></output><input id="f14d-0" type="range" min="0" max="15" step="0.25" value="6"></label>
+  <label class="ctl">Tasa del año 2 = <output id="f14d-1-o"></output><input id="f14d-1" type="range" min="0" max="15" step="0.25" value="7"></label>
+  <label class="ctl">Tasa del año 3 = <output id="f14d-2-o"></output><input id="f14d-2" type="range" min="0" max="15" step="0.25" value="5"></label>
+  <label class="ctl">Tasa del año 4 = <output id="f14d-3-o"></output><input id="f14d-3" type="range" min="0" max="15" step="0.25" value="6"></label>
+</div>
+<canvas id="f14d-cv" role="img" aria-label="Acumulación de un capital en cuatro tramos anuales, cada uno con su propia tasa: escalones cuya altura es el monto al final de cada año, y una línea punteada con la tasa constante equivalente que da el mismo monto final."></canvas>
+<p class="hint">Cada escalón es un año con su tasa. A interés compuesto se multiplican los factores (1 + iⱼ) de cada tramo; a interés simple se suman los intereses de cada año sobre el capital original.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>monto al final de cada año</span><span><i style="background:var(--ink)"></i>tasa constante equivalente</span></div>
+<div class="readout texto" id="f14d-out" aria-live="polite"></div></div></section>
+<section><h2>Créditos a corto plazo y operaciones de fideicomiso</h2><div class="prose"><p>Los créditos de menos de un año suelen calcularse con el año comercial de 360 días y con intereses simples sobre el saldo de cada día. Dos modalidades son comunes en la banca.</p><p><b>Intereses sobre saldos diarios.</b> En una línea de crédito rotativa o una cuenta con sobregiro, el saldo cambia varias veces al mes. Se calcula el interés de cada tramo de saldo constante <span class="math">S_j</span> durante <span class="math">d_j</span> días a la tasa anual <span class="math">i</span> y se suman. Si se acumulan los <b>numerales</b> (<i>interest numbers</i>) <span class="math">N_j=S_jd_j</span>, el interés total es</p><div class="math-display" id="eq:mf14-numerales">I=\sum_j S_j\,d_j\,\frac i{360}=\frac{\sum_jN_j}{360/i}=\frac{\sum_jN_j}{\text{divisor fijo}},\tag{14.2}</div><p>y el <b>divisor fijo</b> (<i>fixed divisor</i>) <span class="math">360/i</span> es el mismo todos los meses mientras la tasa no cambie. Es el cálculo de los sistemas de cuentas corrientes, a veces llamado <b>método hamburgués</b> (<i>Hamburg method</i>).</p></div><div class="enunciado enunciado-ejemplo" id="mf14-ej-saldos"><p class="enunciado-t"><b>Ejemplo 14.8</b> <span class="nombre">(la línea de crédito de Emilia)</span></p><p>Durante 30 días Emilia usa una línea de crédito al 18 % anual (año de 360): 2 000 dólares los días 1 a 10, 3 500 los días 11 a 22 y 1 200 los días 23 a 30. Los numerales son <span class="math">2\,000\cdot10=20\,000</span>; <span class="math">3\,500\cdot12=42\,000</span> y <span class="math">1\,200\cdot8=9\,600</span>, que suman 71 600. El divisor fijo es <span class="math">360/0{,}18=2\,000</span>, así que el interés del mes es <span class="math">71\,600/2\,000=35{,}80</span> dólares.</p></div><figure class="fig fig-esquema" id="14-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 350" role="img" aria-label="Línea de crédito rotativa de Emilia durante 30 días: saldo de 2 000 dólares los días 1 a 10, de 3 500 los días 11 a 22 y de 1 200 los días 23 a 30. Los numerales son 20 000, 42 000 y 9 600, que suman 71 600; con el divisor fijo 2 000 (360 entre 0,18) el interés es 35,80 dólares.">
+<line x1="70.0" y1="220.0" x2="710.0" y2="220.0" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="224.0" class="t t-s t-m" text-anchor="end">0</text>
+<line x1="70.0" y1="170.0" x2="710.0" y2="170.0" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="174.0" class="t t-s t-m" text-anchor="end">1 000</text>
+<line x1="70.0" y1="120.0" x2="710.0" y2="120.0" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="124.0" class="t t-s t-m" text-anchor="end">2 000</text>
+<line x1="70.0" y1="70.0" x2="710.0" y2="70.0" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="74.0" class="t t-s t-m" text-anchor="end">3 000</text>
+<line x1="70.0" y1="20.0" x2="710.0" y2="20.0" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="24.0" class="t t-s t-m" text-anchor="end">4 000</text>
+<line x1="70.0" y1="220.0" x2="70.0" y2="224.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="70.0" y="237.0" class="t t-s t-m" text-anchor="middle">0</text>
+<line x1="176.7" y1="220.0" x2="176.7" y2="224.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="176.7" y="237.0" class="t t-s t-m" text-anchor="middle">5</text>
+<line x1="283.3" y1="220.0" x2="283.3" y2="224.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="283.3" y="237.0" class="t t-s t-m" text-anchor="middle">10</text>
+<line x1="390.0" y1="220.0" x2="390.0" y2="224.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="390.0" y="237.0" class="t t-s t-m" text-anchor="middle">15</text>
+<line x1="496.7" y1="220.0" x2="496.7" y2="224.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="496.7" y="237.0" class="t t-s t-m" text-anchor="middle">20</text>
+<line x1="539.3" y1="220.0" x2="539.3" y2="224.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="539.3" y="237.0" class="t t-s t-m" text-anchor="middle">22</text>
+<line x1="603.3" y1="220.0" x2="603.3" y2="224.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="603.3" y="237.0" class="t t-s t-m" text-anchor="middle">25</text>
+<line x1="710.0" y1="220.0" x2="710.0" y2="224.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="710.0" y="237.0" class="t t-s t-m" text-anchor="middle">30</text>
+<line x1="70.0" y1="220.0" x2="710.0" y2="220.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<line x1="70.0" y1="20.0" x2="70.0" y2="220.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="390.0" y="253.0" class="t t-s t-m" text-anchor="middle">día del mes</text>
+<rect x="70.0" y="120.0" width="213.3" height="100.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="176.7" y="140.0" class="t t-b" text-anchor="middle">2 000</text>
+<text x="176.7" y="156.0" class="t t-s t-m" text-anchor="middle">10 días</text>
+<rect x="283.3" y="45.0" width="256.0" height="175.0" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="411.3" y="65.0" class="t t-b" text-anchor="middle">3 500</text>
+<text x="411.3" y="81.0" class="t t-s t-m" text-anchor="middle">12 días</text>
+<rect x="539.3" y="160.0" width="170.7" height="60.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="624.7" y="180.0" class="t t-b" text-anchor="middle">1 200</text>
+<text x="624.7" y="196.0" class="t t-s t-m" text-anchor="middle">8 días</text>
+<text x="145.0" y="268.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">numeral 2 000 × 10 = 20 000</text>
+<text x="380.0" y="268.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">numeral 3 500 × 12 = 42 000</text>
+<text x="610.0" y="268.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">numeral 1 200 × 8 = 9 600</text>
+<rect x="120.0" y="285.0" width="520.0" height="52.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="380.0" y="306.0" class="t t-b" text-anchor="middle">Suma de numerales: 71 600 · divisor fijo: 360 / 0,18 = 2 000</text>
+<text x="380.0" y="326.0" class="t t-s t-m" text-anchor="middle">Interés = 71 600 / 2 000 = 35,80 dólares</text>
+</svg></div><figcaption><b>Saldos diarios.</b> El saldo de la línea de crédito de Emilia en 30 días: 2 000 durante 10 días, 3 500 durante 12 y 1 200 durante 8. Cada rectángulo es un numeral (saldo por días): 20 000, 42 000 y 9 600; su suma, 71 600, dividida por el divisor fijo 2 000, da 35,80 dólares de interés.</figcaption></figure><div class="prose"><p><b>Interés cobrado por adelantado.</b> En un crédito a 90 días con intereses descontados, el banco entrega el capital menos el interés. Si Emilia pide 10 000 al 18 % anual descontado (año de 360), paga <span class="math">10\,000\cdot0{,}18\cdot90/360=450</span> de interés por adelantado y recibe 9 550. En 90 días devuelve 10 000, así que la tasa del período es <span class="math">450/9\,550=4{,}7120\,\%</span> y la tasa efectiva anual, con año de 360 días, es <span class="math">(1{,}047120)^4-1=20{,}22\,\%</span>, mayor que el 18 % de la etiqueta. Es el descuento comercial del <a href="02-descuento-simple.html">cap. 2</a>.</p><p><b>Fideicomisos.</b> Un <b>fideicomiso</b> (<i>trust</i>) es un contrato por el cual una persona transfiere dinero a una entidad fiduciaria para que lo administre en beneficio de un tercero. Para las finanzas, el de ahorro o inversión es un fondo con aportes periódicos, un rendimiento y una <b>comisión fiduciaria</b> (<i>trustee fee</i>) sobre el saldo. Si el fondo rinde <span class="math">i</span> al año y cada año se descuenta la fracción <span class="math">c</span> del saldo, el factor anual neto es <span class="math">(1+i)(1-c)</span> y la tasa neta</p><div class="math-display" id="eq:mf14-neta">i_{\text{neta}}=(1+i)(1-c)-1.\tag{14.3}</div><p>El fondo con aportes <span class="math">a</span> al comienzo de cada año sigue la recurrencia <span class="math">F_k=(F_{k-1}+a)(1+i)(1-c)</span>, la misma del <a href="13-titulos-de-capitalizacion.html">cap. 13</a> con una tasa menor.</p></div><div class="enunciado enunciado-ejemplo" id="mf14-ej-fide"><p class="enunciado-t"><b>Ejemplo 14.9</b> <span class="nombre">(el fideicomiso de Lara)</span></p><p>Emilia aporta 3 600 dólares al comienzo de cada año, durante 10 años, a un fideicomiso para los estudios de Lara, un vehículo distinto del plan de ahorro de Banco Ejemplo del <a href="06-rentas-ciertas.html">cap. 6</a>, con los mismos aportes. El fondo rinde 6 % y la fiduciaria cobra 0,5 % del saldo al final de cada año. La tasa neta es <span class="math">1{,}06\cdot0{,}995-1=5{,}47\,\%</span> y el fondo al final del año 10 es <span class="math">48\,818{,}08</span> dólares, contra <span class="math">50\,297{,}91</span> del plan sin comisión: la comisión, que parece mínima, le cuesta 1 479,83 dólares.</p></div></section>
+<section><h2>La tasa interna de retorno como raíz de un polinomio</h2><div class="prose"><p>Si se conoce el flujo y se busca la tasa, aparece la <b>tasa interna de retorno</b> (<i>internal rate of return</i>, TIR).</p></div><div class="enunciado enunciado-definicion" id="mf14-tir"><p class="enunciado-t"><b>Definición 14.10</b> <span class="nombre">(valor actual neto y tasa interna)</span></p><p>Un <b>flujo</b> <span class="math">F_0,F_1,\dots,F_n</span> coloca el pago o cobro <span class="math">F_k</span> en el instante <span class="math">k</span> (positivo si se cobra, negativo si se paga). Su <b>valor actual neto</b> (<i>net present value</i>, VAN) a la tasa <span class="math">i&gt;-1</span> es</p><div class="math-display" id="eq:mf14-van">\operatorname{VAN}(i)=\sum_{k=0}^{n}F_k\,(1+i)^{-k}.\tag{14.4}</div><p>Una <b>tasa interna</b> <span class="math">i^*</span> es una tasa que anula el valor actual neto: <span class="math">\operatorname{VAN}(i^*)=0</span>.</p></div><div class="prose"><p>Con <span class="math">v=1/(1+i)</span> el valor actual neto es el polinomio <span class="math">p(v)=\sum_{k}F_kv^k</span>, de grado <span class="math">n</span>. Como <span class="math">i\mapsto v</span> lleva <span class="math">(-1,\infty)</span> sobre <span class="math">(0,\infty)</span> de manera biyectiva y decreciente, <b>las tasas internas son las raíces reales positivas del polinomio</b> <span class="math">p</span>. Es una ecuación polinómica, y de grado alto no se resuelve con fórmula: por eso hace falta un método numérico.</p></div><div class="enunciado enunciado-ejemplo" id="mf14-ej-dos"><p class="enunciado-t"><b>Ejemplo 14.11</b> <span class="nombre">(los flujos de Emilia: dos tasas)</span></p><p>Con el flujo <span class="math">-1\,000</span>, <span class="math">+2\,300</span>, <span class="math">-1\,320</span>, el polinomio es <span class="math">p(v)=-1\,000+2\,300v-1\,320v^2</span>. Sus raíces salen de la ecuación de segundo grado:</p><div class="math-display">v=\frac{2\,300\pm\sqrt{2\,300^2-4\cdot1\,320\cdot1\,000}}{2\cdot1\,320}=\frac{2\,300\pm100}{2\,640},</div><p>es decir, <span class="math">v=0{,}9091</span> y <span class="math">v=0{,}8333</span>, o sea <span class="math">i^*=10\,\%</span> y <span class="math">i^*=20\,\%</span>. Entre las dos tasas el valor actual neto es positivo (máximo, unos 2 dólares, en <span class="math">i=14{,}78\,\%</span>), y fuera de ellas, negativo. Es una operación con un gasto de cierre: preguntar «¿cuál es su rendimiento?» no tiene una sola respuesta.</p></div><div class="enunciado enunciado-ejemplo" id="mf14-ej-bono"><p class="enunciado-t"><b>Ejemplo 14.12</b> <span class="nombre">(el rendimiento del bono: una sola tasa)</span></p><p>Un bono del <a href="10-bonos-y-emprestitos.html">cap. 10</a> de nominal 1 000 y cupón semestral de 40 que cuesta 980 tiene el flujo <span class="math">-980,\,40,\dots,40,\,1\,040</span> (nueve cupones y, al final, el décimo más el nominal). Su tasa interna semestral es 4,2497 %, el rendimiento nominal anual de 8,4993 % que se halló allí. Aquí el polinomio es de grado 10 y no se resuelve a mano.</p></div><figure class="fig fig-esquema" id="14-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Curva del valor actual neto de los flujos menos 1 000, más 2 300 y menos 1 320 en función de la tasa. Cruza el eje en 10 por ciento y en 20 por ciento: dos tasas internas. Entre las dos el valor actual neto es positivo, con un máximo de unos 2 dólares.">
+<line x1="70.0" y1="249.1" x2="710.0" y2="249.1" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="253.1" class="t t-s t-m" text-anchor="end">−20</text>
+<line x1="70.0" y1="167.3" x2="710.0" y2="167.3" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="171.3" class="t t-s t-m" text-anchor="end">−10</text>
+<line x1="70.0" y1="85.5" x2="710.0" y2="85.5" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="89.5" class="t t-s t-m" text-anchor="end">0</text>
+<line x1="70.0" y1="44.5" x2="710.0" y2="44.5" style="stroke:var(--grid);stroke-width:1"/>
+<text x="64.0" y="48.5" class="t t-s t-m" text-anchor="end">5</text>
+<line x1="70.0" y1="290.0" x2="70.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="70.0" y="307.0" class="t t-s t-m" text-anchor="middle">0 %</text>
+<line x1="176.7" y1="290.0" x2="176.7" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="176.7" y="307.0" class="t t-s t-m" text-anchor="middle">5 %</text>
+<line x1="283.3" y1="290.0" x2="283.3" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="283.3" y="307.0" class="t t-s t-m" text-anchor="middle">10 %</text>
+<line x1="390.0" y1="290.0" x2="390.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="390.0" y="307.0" class="t t-s t-m" text-anchor="middle">15 %</text>
+<line x1="496.7" y1="290.0" x2="496.7" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="496.7" y="307.0" class="t t-s t-m" text-anchor="middle">20 %</text>
+<line x1="603.3" y1="290.0" x2="603.3" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="603.3" y="307.0" class="t t-s t-m" text-anchor="middle">25 %</text>
+<line x1="710.0" y1="290.0" x2="710.0" y2="294.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="710.0" y="307.0" class="t t-s t-m" text-anchor="middle">30 %</text>
+<line x1="70.0" y1="290.0" x2="710.0" y2="290.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<line x1="70.0" y1="20.0" x2="70.0" y2="290.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="390.0" y="323.0" class="t t-s t-m" text-anchor="middle">tasa i</text>
+<line x1="70.0" y1="85.5" x2="710.0" y2="85.5" style="stroke:var(--ink);stroke-width:1.4"/>
+<path d="M283.3 85.5 L286.9 84.3 L290.4 83.3 L294.0 82.3 L297.6 81.3 L301.1 80.4 L304.7 79.5 L308.2 78.6 L311.8 77.8 L315.3 77.1 L318.9 76.3 L322.4 75.7 L326.0 75.0 L329.6 74.4 L333.1 73.9 L336.7 73.3 L340.2 72.8 L343.8 72.4 L347.3 72.0 L350.9 71.6 L354.4 71.3 L358.0 71.0 L361.6 70.7 L365.1 70.5 L368.7 70.3 L372.2 70.2 L375.8 70.1 L379.3 70.0 L382.9 70.0 L386.4 70.0 L390.0 70.0 L393.6 70.0 L397.1 70.1 L400.7 70.3 L404.2 70.4 L407.8 70.6 L411.3 70.9 L414.9 71.1 L418.4 71.4 L422.0 71.7 L425.6 72.1 L429.1 72.5 L432.7 72.9 L436.2 73.4 L439.8 73.8 L443.3 74.3 L446.9 74.9 L450.4 75.5 L454.0 76.1 L457.6 76.7 L461.1 77.3 L464.7 78.0 L468.2 78.7 L471.8 79.5 L475.3 80.3 L478.9 81.1 L482.4 81.9 L486.0 82.7 L489.6 83.6 L493.1 84.5 L496.7 85.5 L496.7 85.5 L283.3 85.5 Z" style="stroke:none;stroke-width:0;fill:var(--good-soft)"/>
+<path d="M70.0 249.1 L74.3 243.6 L78.5 238.2 L82.8 232.9 L87.1 227.7 L91.3 222.6 L95.6 217.6 L99.9 212.7 L104.1 208.0 L108.4 203.3 L112.7 198.7 L116.9 194.2 L121.2 189.8 L125.5 185.5 L129.7 181.3 L134.0 177.2 L138.3 173.2 L142.5 169.3 L146.8 165.5 L151.1 161.7 L155.3 158.1 L159.6 154.5 L163.9 151.0 L168.1 147.6 L172.4 144.3 L176.7 141.1 L180.9 138.0 L185.2 134.9 L189.5 131.9 L193.7 129.0 L198.0 126.2 L202.3 123.5 L206.5 120.8 L210.8 118.3 L215.1 115.8 L219.3 113.3 L223.6 111.0 L227.9 108.7 L232.1 106.5 L236.4 104.4 L240.7 102.3 L244.9 100.3 L249.2 98.4 L253.5 96.5 L257.7 94.7 L262.0 93.0 L266.3 91.4 L270.5 89.8 L274.8 88.3 L279.1 86.8 L283.3 85.5 L287.6 84.1 L291.9 82.9 L296.1 81.7 L300.4 80.5 L304.7 79.5 L308.9 78.5 L313.2 77.5 L317.5 76.6 L321.7 75.8 L326.0 75.0 L330.3 74.3 L334.5 73.6 L338.8 73.0 L343.1 72.5 L347.3 72.0 L351.6 71.6 L355.9 71.2 L360.1 70.8 L364.4 70.6 L368.7 70.3 L372.9 70.2 L377.2 70.1 L381.5 70.0 L385.7 70.0 L390.0 70.0 L394.3 70.1 L398.5 70.2 L402.8 70.4 L407.1 70.6 L411.3 70.9 L415.6 71.2 L419.9 71.5 L424.1 72.0 L428.4 72.4 L432.7 72.9 L436.9 73.4 L441.2 74.0 L445.5 74.7 L449.7 75.3 L454.0 76.1 L458.3 76.8 L462.5 77.6 L466.8 78.5 L471.1 79.3 L475.3 80.3 L479.6 81.2 L483.9 82.2 L488.1 83.3 L492.4 84.3 L496.7 85.5 L500.9 86.6 L505.2 87.8 L509.5 89.0 L513.7 90.3 L518.0 91.6 L522.3 92.9 L526.5 94.3 L530.8 95.7 L535.1 97.2 L539.3 98.6 L543.6 100.2 L547.9 101.7 L552.1 103.3 L556.4 104.9 L560.7 106.5 L564.9 108.2 L569.2 109.9 L573.5 111.7 L577.7 113.4 L582.0 115.3 L586.3 117.1 L590.5 119.0 L594.8 120.8 L599.1 122.8 L603.3 124.7 L607.6 126.7 L611.9 128.7 L616.1 130.8 L620.4 132.8 L624.7 134.9 L628.9 137.1 L633.2 139.2 L637.5 141.4 L641.7 143.6 L646.0 145.8 L650.3 148.1 L654.5 150.4 L658.8 152.7 L663.1 155.0 L667.3 157.4 L671.6 159.7 L675.9 162.2 L680.1 164.6 L684.4 167.0 L688.7 169.5 L692.9 172.0 L697.2 174.6 L701.5 177.1 L705.7 179.7 L710.0 182.3" style="stroke:var(--accent);stroke-width:2.8;fill:none"/>
+<circle cx="283.3" cy="85.5" r="6" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.2"/>
+<text x="283.3" y="107.5" class="t t-b" text-anchor="middle" style="fill:var(--warm)">i* = 10 %</text>
+<circle cx="496.7" cy="85.5" r="6" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.2"/>
+<text x="496.7" y="107.5" class="t t-b" text-anchor="middle" style="fill:var(--warm)">i* = 20 %</text>
+<text x="390.0" y="67.5" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">VAN &gt; 0</text>
+<text x="496.7" y="257.3" class="t t-s t-m" text-anchor="middle">VAN(0) = −20: sin interés, se recupera menos de lo invertido</text>
+<text x="380.0" y="345.0" class="t t-s t-m" text-anchor="middle">Flujos −1 000, +2 300, −1 320: el polinomio 1 000 − 2 300 v + 1 320 v² tiene dos raíces positivas.</text>
+</svg></div><figcaption><b>El valor actual neto como función de la tasa.</b> La curva del flujo <span class="math">-1\,000</span>, <span class="math">+2\,300</span>, <span class="math">-1\,320</span> cruza el eje en 10 % y en 20 %: dos tasas internas. Entre ellas el valor actual neto es positivo (un máximo de unos 2 dólares), y en 0 % vale <span class="math">-20</span>.</figcaption></figure><div class="prose"><p><code>TIR</code> en una hoja de cálculo y <code>numpy_financial.irr</code> resuelven este problema; la segunda calcula las raíces del polinomio con <code>numpy.roots</code> y devuelve la tasa más cercana a cero. Una sola respuesta puede esconder las otras.</p></div><div class="lab" id="14-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Flujos con varios cambios de signo: mira aparecer dos tasas internas</h3></div><p class="hint">Cinco flujos, de <span class="math">F_0</span> a <span class="math">F_4</span>, que mueves con deslizadores o eliges con los botones. La curva es el valor actual neto de <span class="math">-50\,\%</span> a <span class="math">150\,\%</span> y cada cruce con el eje es una tasa interna. La lectura cuenta los cambios de signo del flujo y de sus sumas acumuladas y dice qué conclusión permiten la regla de Descartes y el criterio de Norstrøm, que vienen en la sección siguiente.</p><style>
+[id="14-lab-3"] canvas{max-width:760px;margin:0 auto}
+[id="14-lab-3"] .ctls{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+</style>
+<div class="btns" id="f14c-pre"></div>
+<div class="ctls">
+  <label class="ctl">F₀ = <output id="f14c-0-o"></output><input id="f14c-0" type="range" min="-5000" max="5000" step="10" value="-1000"></label>
+  <label class="ctl">F₁ = <output id="f14c-1-o"></output><input id="f14c-1" type="range" min="-5000" max="5000" step="10" value="2300"></label>
+  <label class="ctl">F₂ = <output id="f14c-2-o"></output><input id="f14c-2" type="range" min="-5000" max="5000" step="10" value="-1320"></label>
+  <label class="ctl">F₃ = <output id="f14c-3-o"></output><input id="f14c-3" type="range" min="-5000" max="5000" step="10" value="0"></label>
+  <label class="ctl">F₄ = <output id="f14c-4-o"></output><input id="f14c-4" type="range" min="-5000" max="5000" step="10" value="0"></label>
+</div>
+<canvas id="f14c-cv" role="img" aria-label="Curva del valor actual neto de cinco flujos anuales en función de la tasa, de menos 50 por ciento a 150 por ciento. Cada cruce de la curva con el eje horizontal es una tasa interna de retorno y está marcado con un punto naranja."></canvas>
+<p class="hint">Cada flujo es el pago o cobro del año 0 al 4 (positivo si Emilia cobra, negativo si paga). Mueve los deslizadores y cuenta los cruces con el eje: son las tasas internas con i entre −50 % y 150 %.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>VAN(i)</span><span><i style="background:var(--warm)"></i>tasa interna</span></div>
+<div class="readout texto" id="f14c-out" aria-live="polite"></div></div></section>
+<section><h2>Existencia y unicidad: la regla de los signos de Descartes y el criterio de Norstrøm</h2><div class="prose"><p>¿Cuántas tasas internas puede tener un flujo? Una pista está en la forma de la sucesión de signos de los <span class="math">F_k</span>. Se llama <span class="math">\nu</span> al número de <b>cambios de signo</b> de una sucesión: los pares consecutivos no nulos con signo opuesto, saltando los ceros.</p></div><div class="enunciado enunciado-teorema" id="mf14-descartes"><p class="enunciado-t"><b>Teorema 14.13</b> <span class="nombre">(regla de los signos de Descartes)</span></p><p>Sea <span class="math">p(x)=a_0+a_1x+\dots+a_Nx^N</span> un polinomio real con <span class="math">a_0\ne0</span> y <span class="math">a_N\ne0</span>. Si <span class="math">Z</span> es el número de raíces positivas de <span class="math">p</span> contadas con su multiplicidad y <span class="math">\nu</span> el número de cambios de signo de <span class="math">(a_0,a_1,\dots,a_N)</span>, entonces</p><div class="math-display" id="eq:mf14-descartes">Z\le \nu\qquad\text{y}\qquad \nu-Z\ \text{es par}.\tag{14.5}</div></div><div class="prose"><p>La idea: la paridad sale de mirar cómo se comporta <span class="math">p</span> en <span class="math">0</span> y en <span class="math">\infty</span>, y la cota de que al derivar se pierde a lo sumo un cambio de signo, mientras que el teorema de Rolle dice que al derivar se pierde a lo sumo una raíz.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf14-descartes">Teorema 14.13</a></summary><p><b>Paridad.</b> Cerca de <span class="math">0</span>, <span class="math">p</span> tiene el signo de <span class="math">a_0</span> y, para <span class="math">x</span> grande, el de <span class="math">a_N</span>. En <span class="math">(0,\infty)</span> el signo de <span class="math">p</span> solo cambia en una raíz de multiplicidad impar, y una raíz de multiplicidad par lo deja igual; por tanto <span class="math">Z</span> es impar exactamente cuando <span class="math">a_0a_N&lt;0</span>. Por otro lado, la sucesión de signos de los coeficientes empieza con el de <span class="math">a_0</span>, termina con el de <span class="math">a_N</span> y cada cambio invierte el signo, así que <span class="math">\nu</span> es impar exactamente cuando <span class="math">a_0a_N&lt;0</span>. Luego <span class="math">Z\equiv \nu\pmod 2</span>.</p><p><b>Cota, por inducción en <span class="math">N</span>.</b> Si <span class="math">N=0</span>, <span class="math">Z=\nu=0</span>. Sea <span class="math">N\ge1</span> y supón el resultado para los grados menores. La derivada es <span class="math">p'(x)=a_1+2a_2x+\dots+Na_Nx^{N-1}</span>. Escribe <span class="math">p'=x^mq</span> con <span class="math">q(0)\ne0</span> y <span class="math">\deg q&lt;N</span>; las raíces positivas de <span class="math">p'</span> son las de <span class="math">q</span>, con la misma multiplicidad, y los coeficientes de <span class="math">q</span> son los de <span class="math">p'</span> sin los ceros iniciales, así que <span class="math">\nu(q)</span> es el número de cambios de signo de <span class="math">(a_1,\dots,a_N)</span> (los factores <span class="math">2,3,\dots,N</span> son positivos). Quitar el primer término de una sucesión no puede aumentar sus cambios de signo, de modo que <span class="math">\nu(q)\le \nu(p)</span>.</p><p>Por el teorema de Rolle (entre dos ceros de una función derivable hay un cero de su derivada; <a href="https://aaramirez.github.io/mate-calculo/05-valor-medio.html" target="_blank" rel="noopener">Cálculo</a>), si <span class="math">p</span> tiene raíces positivas distintas <span class="math">x_1&lt;\dots&lt;x_r</span> de multiplicidades <span class="math">m_1,\dots,m_r</span>, entonces <span class="math">p'</span> se anula en cada <span class="math">x_j</span> con multiplicidad <span class="math">m_j-1</span> y, además, en al menos un punto de cada intervalo <span class="math">(x_j,x_{j+1})</span>: hay <span class="math">r-1</span> de esos intervalos. Así <span class="math">Z(p')\ge\sum(m_j-1)+(r-1)=Z(p)-1</span>, es decir, <span class="math">Z(p)\le Z(q)+1</span>. Con la hipótesis de inducción, <span class="math">Z(p)\le \nu(q)+1\le \nu(p)+1</span>. Como <span class="math">Z(p)\equiv \nu(p)\pmod 2</span>, <span class="math">Z(p)\le \nu(p)+1</span> obliga a <span class="math">Z(p)\le \nu(p)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Aplicada al polinomio <span class="math">p(v)=\sum F_kv^k</span> de un flujo (quitando los ceros extremos, que no cambian las raíces positivas), la regla da lo que se necesita.</p></div><div class="enunciado enunciado-corolario" id="mf14-convencional"><p class="enunciado-t"><b>Corolario 14.14</b> <span class="nombre">(flujo convencional)</span></p><p>Si el flujo <span class="math">F_0,\dots,F_n</span> tiene un solo cambio de signo (una inversión inicial seguida de cobros, o al revés), tiene <b>exactamente una</b> tasa interna. Si no tiene ningún cambio de signo (solo cobros o solo pagos), no tiene tasa interna. Con <span class="math">\nu\ge2</span> cambios, tiene a lo sumo <span class="math">\nu</span> tasas internas, y el número de ellas, contando multiplicidades, tiene la misma paridad que <span class="math">\nu</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf14-convencional">Corolario 14.14</a></summary><p>Con <span class="math">\nu=0</span>, la cota <span class="math">Z\le \nu</span> da <span class="math">Z=0</span>. Con <span class="math">\nu=1</span>, <span class="math">Z\le1</span> y <span class="math">\nu-Z</span> es par, así que <span class="math">Z=1</span>. Para <span class="math">\nu\ge2</span> se aplica el teorema. Las raíces <span class="math">v&gt;0</span> corresponden una a una con las tasas <span class="math">i=1/v-1&gt;-1</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La regla cuenta, pero no decide con varios cambios: el flujo de Emilia tiene <span class="math">\nu=2</span> y <span class="math">Z=2</span>, y el de cobrar 1 000, pagar 1 500 y cobrar 1 000 tiene <span class="math">\nu=2</span> y <span class="math">Z=0</span> (el discriminante de <span class="math">1\,000-1\,500v+1\,000v^2</span> es negativo). Mirar las sumas acumuladas da un criterio suficiente de unicidad.</p></div><div class="enunciado enunciado-teorema" id="mf14-norstrom"><p class="enunciado-t"><b>Teorema 14.15</b> <span class="nombre">(criterio de Norstrøm)</span></p><p>Sea <span class="math">F_0,\dots,F_n</span> un flujo y <span class="math">\Sigma_k=F_0+\dots+F_k</span> sus sumas acumuladas, con <span class="math">\Sigma_n\ne0</span>. Si la sucesión <span class="math">(\Sigma_0,\dots,\Sigma_n)</span> tiene <b>exactamente un</b> cambio de signo, el flujo tiene exactamente una tasa interna positiva (<span class="math">i^*&gt;0</span>), y <span class="math">i=0</span> no es raíz.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf14-norstrom">Teorema 14.15</a></summary><p>En <span class="math">v=1</span>, <span class="math">p(1)=\sum F_k=\Sigma_n\ne0</span>, así que <span class="math">i=0</span> no es raíz. Las tasas positivas corresponden a <span class="math">v\in(0,1)</span>. Sea <span class="math">\tilde\Sigma_k=\Sigma_k</span> para <span class="math">k\le n</span> y <span class="math">\tilde\Sigma_k=\Sigma_n</span> para <span class="math">k&gt;n</span>. Para <span class="math">0&lt;v&lt;1</span>,</p><div class="math-display">(1-v)\sum_{k\ge0}\tilde\Sigma_kv^k=\sum_{k\ge0}(\tilde\Sigma_k-\tilde\Sigma_{k-1})v^k=\sum_{k=0}^nF_kv^k=p(v),</div><p>con <span class="math">\tilde\Sigma_{-1}=0</span>, porque <span class="math">\tilde\Sigma_k-\tilde\Sigma_{k-1}=0</span> para <span class="math">k&gt;n</span>. Entonces <span class="math">p</span> y <span class="math">g(v)=\sum_{k\ge0}\tilde\Sigma_kv^k</span> tienen las mismas raíces en <span class="math">(0,1)</span>, y la sucesión <span class="math">\tilde\Sigma</span> tiene también exactamente un cambio de signo (la cola repite <span class="math">\Sigma_n</span>).</p><p>Supón que el cambio es de <span class="math">-</span> a <span class="math">+</span> (el otro caso es el de <span class="math">-p</span>). Sea <span class="math">m</span> el primer índice con <span class="math">\tilde\Sigma_m&gt;0</span>: los <span class="math">\tilde\Sigma_k</span> con <span class="math">k&lt;m</span> son <span class="math">\le0</span> (y alguno es <span class="math">&lt;0</span>) y los de <span class="math">k\ge m</span> son <span class="math">\ge0</span>. Define</p><div class="math-display">h(v)=\frac{g(v)}{v^m}=-\sum_{k&lt;m}|\tilde\Sigma_k|\,v^{k-m}+\sum_{k\ge m}\tilde\Sigma_k\,v^{k-m},\qquad 0&lt;v&lt;1.</div><p>En la primera suma, cada término <span class="math">-|\tilde\Sigma_k|v^{k-m}</span> tiene exponente negativo y es creciente en <span class="math">v</span> (estrictamente si <span class="math">\tilde\Sigma_k\ne0</span>); en la segunda, cada término tiene exponente <span class="math">\ge0</span> y es no decreciente. Así <span class="math">h</span> es estrictamente creciente. Cuando <span class="math">v\to0^+</span>, los términos negativos tienden a <span class="math">-\infty</span> y los demás quedan acotados, así que <span class="math">h\to-\infty</span>. Cuando <span class="math">v\to1^-</span>, la segunda suma es al menos <span class="math">\Sigma_n\sum_{k&gt;n}v^{k-m}=\Sigma_nv^{n+1-m}/(1-v)\to+\infty</span>, mientras que el resto queda acotado: <span class="math">h\to+\infty</span>. Una función continua, estrictamente creciente, de <span class="math">-\infty</span> a <span class="math">+\infty</span> se anula exactamente una vez. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="mf14-ej-norstrom"><p class="enunciado-t"><b>Ejemplo 14.16</b> <span class="nombre">(tres cambios de signo y una sola tasa)</span></p><p>El flujo <span class="math">-1\,000</span>, <span class="math">+600</span>, <span class="math">-200</span>, <span class="math">+900</span>, <span class="math">+900</span> tiene tres cambios de signo, así que Descartes dice solo «1 o 3». Sus sumas acumuladas son <span class="math">-1\,000</span>, <span class="math">-400</span>, <span class="math">-600</span>, <span class="math">+300</span>, <span class="math">+1\,200</span>: <b>un</b> cambio de signo. Por Norstrøm hay una única tasa positiva, y numéricamente es 33,44 %. El flujo de Emilia tiene sumas <span class="math">-1\,000</span>, <span class="math">+1\,300</span>, <span class="math">-20</span>: dos cambios, el criterio calla, y hay dos tasas.</p></div><figure class="fig fig-flujo" id="14-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 414" role="img" aria-label="Diagrama de flujo para saber cuántas tasas internas tiene un flujo. Se cuentan los cambios de signo del flujo. Con cero cambios no hay tasa. Con uno hay exactamente una. Con dos o más se cuentan los cambios de signo de las sumas acumuladas: con uno solo y suma final distinta de cero hay exactamente una tasa positiva; si no, puede haber varias, y se buscan numéricamente.">
+<defs><marker id="mf14d8-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+<rect x="250.0" y="12.0" width="260.0" height="48.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="380.0" y="32.5" class="t t-b" text-anchor="middle">Cuenta los cambios de signo</text>
+<text x="380.0" y="48.5" class="t t-s" text-anchor="middle">del flujo F₀, F₁, …, Fₙ</text>
+<rect x="20.0" y="120.0" width="190.0" height="70.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="115.0" y="151.5" class="t t-b" text-anchor="middle">0 cambios</text>
+<text x="115.0" y="167.5" class="t t-s" text-anchor="middle">no hay tasa interna</text>
+<rect x="285.0" y="120.0" width="190.0" height="70.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="380.0" y="151.5" class="t t-b" text-anchor="middle">1 cambio (convencional)</text>
+<text x="380.0" y="167.5" class="t t-s" text-anchor="middle">exactamente una tasa</text>
+<rect x="550.0" y="120.0" width="190.0" height="70.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="645.0" y="151.5" class="t t-b" text-anchor="middle">2 o más cambios</text>
+<text x="645.0" y="167.5" class="t t-s" text-anchor="middle">Descartes: a lo sumo ν</text>
+<line x1="380.0" y1="60.0" x2="115.0" y2="118.0" style="stroke:var(--muted);stroke-width:1.5" marker-end="url(#mf14d8-a-muted)"/>
+<line x1="380.0" y1="60.0" x2="380.0" y2="118.0" style="stroke:var(--muted);stroke-width:1.5" marker-end="url(#mf14d8-a-muted)"/>
+<line x1="380.0" y1="60.0" x2="645.0" y2="118.0" style="stroke:var(--muted);stroke-width:1.5" marker-end="url(#mf14d8-a-muted)"/>
+<line x1="645.0" y1="190.0" x2="645.0" y2="222.0" style="stroke:var(--muted);stroke-width:1.5" marker-end="url(#mf14d8-a-muted)"/>
+<rect x="500.0" y="224.0" width="240.0" height="64.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="620.0" y="252.5" class="t t-b" text-anchor="middle">Cuenta los cambios de signo</text>
+<text x="620.0" y="268.5" class="t t-s" text-anchor="middle">de las sumas acumuladas Σₖ</text>
+<line x1="560.0" y1="288.0" x2="400.0" y2="326.0" style="stroke:var(--muted);stroke-width:1.5" marker-end="url(#mf14d8-a-muted)"/>
+<line x1="680.0" y1="288.0" x2="640.0" y2="326.0" style="stroke:var(--muted);stroke-width:1.5" marker-end="url(#mf14d8-a-muted)"/>
+<rect x="210.0" y="328.0" width="270.0" height="56.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="345.0" y="352.5" class="t t-b" text-anchor="middle">Un cambio y Σₙ ≠ 0 (Norstrøm)</text>
+<text x="345.0" y="368.5" class="t t-s" text-anchor="middle">una sola tasa positiva</text>
+<rect x="500.0" y="328.0" width="240.0" height="56.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="620.0" y="352.5" class="t t-b" text-anchor="middle">Otro caso</text>
+<text x="620.0" y="368.5" class="t t-s" text-anchor="middle">0, 1 o varias: se buscan</text>
+<text x="620.0" y="398.0" class="t t-s t-m" text-anchor="middle">ej.: +1 000, −1 500, +1 000 no tiene ninguna</text>
+<text x="115.0" y="214.0" class="t t-s t-m" text-anchor="middle">ej.: +1 000, +500, +300</text>
+<text x="380.0" y="214.0" class="t t-s t-m" text-anchor="middle">ej.: −1 000, +400, +500, +600</text>
+<text x="380.0" y="232.0" class="t t-s t-m" text-anchor="middle">invertir y luego cobrar</text>
+</svg></div><figcaption><b>Cuántas tasas internas tiene un flujo.</b> Se cuentan los cambios de signo del flujo: 0 cambios, ninguna tasa; 1 cambio, una; 2 o más, Descartes acota por <span class="math">V</span> y se miran las sumas acumuladas: con un solo cambio y <span class="math">\Sigma_n\ne0</span>, Norstrøm da una única tasa positiva; en otro caso puede haber 0, 1 o varias y se buscan numéricamente.</figcaption></figure></section>
+<section><h2>Bisección y Newton-Raphson para la tasa (el análisis de convergencia está en Análisis numérico)</h2><div class="prose"><p>Saber que hay una raíz no la da. Hay dos métodos clásicos para hallarla. Ambos se aplican a la función <span class="math">f(i)=\operatorname{VAN}(i)</span>; la comparación fina de su rapidez es de <a href="https://aaramirez.github.io/mate-analisis-numerico/temario.html" target="_blank" rel="noopener">Análisis numérico</a>.</p><p><b>Bisección</b> (<i>bisection method</i>). Si <span class="math">f(a)</span> y <span class="math">f(b)</span> tienen signo opuesto, hay una raíz en <span class="math">[a,b]</span> por el teorema del valor intermedio (una función continua que cambia de signo en <span class="math">[a,b]</span> se anula en algún punto; <a href="https://aaramirez.github.io/mate-calculo/03-continuidad.html" target="_blank" rel="noopener">Cálculo</a>). Se toma el punto medio <span class="math">m</span> y se conserva la mitad donde el signo sigue cambiando. Tras <span class="math">k</span> pasos la raíz queda en un intervalo de ancho <span class="math">(b-a)/2^k</span>, de modo que para un error menor que <span class="math">\varepsilon</span> bastan <span class="math">k\ge\log_2\frac{b-a}\varepsilon</span> pasos. Siempre converge, pero lento.</p><p><b>Newton-Raphson</b> (<i>Newton's method</i>). Se reemplaza la curva por su tangente en el punto actual <span class="math">i_k</span> y se toma como siguiente aproximación el punto donde la tangente corta el eje:</p><div class="math-display" id="eq:mf14-newton">i_{k+1}=i_k-\frac{\operatorname{VAN}(i_k)}{\operatorname{VAN}'(i_k)},\qquad \operatorname{VAN}'(i)=-\sum_{k\ge1}k\,F_k\,(1+i)^{-k-1}.\tag{14.6}</div><p>Es muy rápido cerca de la raíz, pero depende del punto de partida: con la derivada cercana a cero el salto es enorme, y con varias raíces se llega a una u otra.</p></div><div class="enunciado enunciado-ejemplo" id="mf14-ej-metodos"><p class="enunciado-t"><b>Ejemplo 14.17</b> <span class="nombre">(los dos métodos sobre el bono)</span></p><p>Para el bono a 980 del <a class="ref" href="#mf14-ej-bono">Ejemplo 14.12</a>, Newton desde <span class="math">j_0=2\,\%</span> da 4,0121 %; 4,2469 %; 4,2497 % y 4,249656 %: en cuatro pasos tiene seis cifras. La bisección en <span class="math">[3\,\%,6\,\%]</span> da 4,5 %; 3,75 %; 4,125 %; 4,3125 %; … y necesita 16 pasos para que el intervalo mida menos de una millonésima. En el flujo de Emilia, Newton desde 2 %, 5 % o 12 % llega al 10 %, y desde 25 % llega al 20 %: el máximo de la curva, en 14,78 %, separa los dos lados.</p></div><figure class="fig fig-comparacion" id="14-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Dos formas de hallar el rendimiento semestral del bono de 1 000 que cuesta 980. A la izquierda Newton-Raphson: desde 2 por ciento, las tangentes llevan la tasa a 4,0121, 4,2469 y 4,2497 por ciento. A la derecha bisección: el intervalo entre 3 y 6 por ciento se parte por la mitad en cada paso y tras 16 pasos queda en 4,2496 por ciento.">
+<defs><clipPath id="mf14d9-c1"><rect x="50" y="34" width="310" height="250"/></clipPath><clipPath id="mf14d9-t0"><rect x="50" y="34" width="310" height="250"/></clipPath><clipPath id="mf14d9-t1"><rect x="50" y="34" width="310" height="250"/></clipPath><clipPath id="mf14d9-t2"><rect x="50" y="34" width="310" height="250"/></clipPath></defs>
+<text x="190.0" y="22.0" class="t t-b" text-anchor="middle">Newton-Raphson</text>
+<text x="570.0" y="22.0" class="t t-b" text-anchor="middle">Bisección</text>
+<line x1="50.0" y1="225.2" x2="360.0" y2="225.2" style="stroke:var(--grid);stroke-width:1"/>
+<text x="44.0" y="229.2" class="t t-s t-m" text-anchor="end">0</text>
+<line x1="50.0" y1="151.6" x2="360.0" y2="151.6" style="stroke:var(--grid);stroke-width:1"/>
+<text x="44.0" y="155.6" class="t t-s t-m" text-anchor="end">100</text>
+<line x1="50.0" y1="78.1" x2="360.0" y2="78.1" style="stroke:var(--grid);stroke-width:1"/>
+<text x="44.0" y="82.1" class="t t-s t-m" text-anchor="end">200</text>
+<line x1="84.4" y1="284.0" x2="84.4" y2="288.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="84.4" y="301.0" class="t t-s t-m" text-anchor="middle">2 %</text>
+<line x1="153.3" y1="284.0" x2="153.3" y2="288.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="153.3" y="301.0" class="t t-s t-m" text-anchor="middle">3 %</text>
+<line x1="222.2" y1="284.0" x2="222.2" y2="288.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="222.2" y="301.0" class="t t-s t-m" text-anchor="middle">4 %</text>
+<line x1="291.1" y1="284.0" x2="291.1" y2="288.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="291.1" y="301.0" class="t t-s t-m" text-anchor="middle">5 %</text>
+<line x1="360.0" y1="284.0" x2="360.0" y2="288.0" style="stroke:var(--muted);stroke-width:1"/>
+<text x="360.0" y="301.0" class="t t-s t-m" text-anchor="middle">6 %</text>
+<line x1="50.0" y1="284.0" x2="360.0" y2="284.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<line x1="50.0" y1="34.0" x2="50.0" y2="284.0" style="stroke:var(--muted);stroke-width:1.2"/>
+<line x1="50.0" y1="225.2" x2="360.0" y2="225.2" style="stroke:var(--ink);stroke-width:1.3"/>
+<g clip-path="url(#mf14d9-c1)">
+<path d="M50.0 40.9 L52.6 43.8 L55.2 46.7 L57.8 49.5 L60.3 52.4 L62.9 55.2 L65.5 58.0 L68.1 60.8 L70.7 63.6 L73.2 66.4 L75.8 69.2 L78.4 72.0 L81.0 74.7 L83.6 77.5 L86.2 80.2 L88.7 82.9 L91.3 85.6 L93.9 88.3 L96.5 91.0 L99.1 93.7 L101.7 96.4 L104.2 99.0 L106.8 101.7 L109.4 104.3 L112.0 107.0 L114.6 109.6 L117.2 112.2 L119.8 114.8 L122.3 117.4 L124.9 120.0 L127.5 122.6 L130.1 125.1 L132.7 127.7 L135.2 130.2 L137.8 132.7 L140.4 135.3 L143.0 137.8 L145.6 140.3 L148.2 142.8 L150.8 145.3 L153.3 147.7 L155.9 150.2 L158.5 152.7 L161.1 155.1 L163.7 157.6 L166.2 160.0 L168.8 162.4 L171.4 164.8 L174.0 167.2 L176.6 169.6 L179.2 172.0 L181.8 174.4 L184.3 176.8 L186.9 179.1 L189.5 181.5 L192.1 183.8 L194.7 186.1 L197.2 188.5 L199.8 190.8 L202.4 193.1 L205.0 195.4 L207.6 197.7 L210.2 199.9 L212.8 202.2 L215.3 204.5 L217.9 206.7 L220.5 209.0 L223.1 211.2 L225.7 213.4 L228.2 215.7 L230.8 217.9 L233.4 220.1 L236.0 222.3 L238.6 224.5 L241.2 226.6 L243.8 228.8 L246.3 231.0 L248.9 233.1 L251.5 235.3 L254.1 237.4 L256.7 239.6 L259.2 241.7 L261.8 243.8 L264.4 245.9 L267.0 248.0 L269.6 250.1 L272.2 252.2 L274.8 254.3 L277.3 256.3 L279.9 258.4 L282.5 260.5 L285.1 262.5 L287.7 264.5 L290.2 266.6 L292.8 268.6 L295.4 270.6 L298.0 272.6 L300.6 274.6 L303.2 276.6 L305.8 278.6 L308.3 280.6 L310.9 282.6 L313.5 284.5 L316.1 286.5 L318.7 288.4 L321.2 290.4 L323.8 292.3 L326.4 294.2 L329.0 296.2 L331.6 298.1 L334.2 300.0 L336.8 301.9 L339.3 303.8 L341.9 305.7 L344.5 307.6 L347.1 309.4 L349.7 311.3 L352.2 313.2 L354.8 315.0 L357.4 316.9 L360.0 318.7" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+</g>
+<line x1="84.4" y1="225.2" x2="84.4" y2="78.4" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3"/>
+<g clip-path="url(#mf14d9-t0)">
+<line x1="50.0" y1="41.9" x2="167.1" y2="165.9" style="stroke:var(--warm);stroke-width:1.6"/>
+</g>
+<circle cx="84.4" cy="78.4" r="4" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.2"/>
+<text x="80.4" y="240.2" class="t t-s t-b" text-anchor="end" style="fill:var(--warm)">j₀</text>
+<line x1="223.1" y1="225.2" x2="223.1" y2="211.2" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3"/>
+<g clip-path="url(#mf14d9-t1)">
+<line x1="140.4" y1="139.7" x2="305.7" y2="282.7" style="stroke:var(--warm);stroke-width:1.6"/>
+</g>
+<circle cx="223.1" cy="211.2" r="4" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.2"/>
+<text x="228.1" y="240.2" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">j1</text>
+<line x1="239.2" y1="225.2" x2="239.2" y2="225.0" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3"/>
+<g clip-path="url(#mf14d9-t2)">
+<line x1="156.6" y1="155.2" x2="321.9" y2="294.8" style="stroke:var(--warm);stroke-width:1.6"/>
+</g>
+<circle cx="239.2" cy="225.0" r="4" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.2"/>
+<text x="244.2" y="240.2" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">j2</text>
+<circle cx="239.4" cy="225.2" r="5" style="fill:var(--good);stroke:var(--good);stroke-width:1.2"/>
+<text x="190.0" y="326.0" class="t t-s t-b" text-anchor="middle">j₀ = 2 %  →  4,0121 %  →  4,2469 %  →  4,2497 %</text>
+<text x="190.0" y="342.0" class="t t-s t-m" text-anchor="middle">cada tangente cruza el eje donde cae la siguiente aproximación</text>
+<rect x="440.0" y="56.0" width="230.0" height="22.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<circle cx="555.0" cy="67.0" r="3.5" style="fill:var(--ink);stroke:var(--line);stroke-width:1.2"/>
+<text x="432.0" y="72.0" class="t t-s t-m" text-anchor="end">inicio</text>
+<text x="676.0" y="72.0" class="t t-xs" text-anchor="start">ancho 3,000 %</text>
+<rect x="440.0" y="96.0" width="115.0" height="22.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<circle cx="497.5" cy="107.0" r="3.5" style="fill:var(--ink);stroke:var(--line);stroke-width:1.2"/>
+<text x="432.0" y="112.0" class="t t-s t-m" text-anchor="end">paso 1</text>
+<text x="561.0" y="112.0" class="t t-xs" text-anchor="start">ancho 1,500 %</text>
+<rect x="497.5" y="136.0" width="57.5" height="22.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<circle cx="526.2" cy="147.0" r="3.5" style="fill:var(--ink);stroke:var(--line);stroke-width:1.2"/>
+<text x="432.0" y="152.0" class="t t-s t-m" text-anchor="end">paso 2</text>
+<text x="561.0" y="152.0" class="t t-xs" text-anchor="start">ancho 0,750 %</text>
+<rect x="526.2" y="176.0" width="28.8" height="22.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<circle cx="540.6" cy="187.0" r="3.5" style="fill:var(--ink);stroke:var(--line);stroke-width:1.2"/>
+<text x="432.0" y="192.0" class="t t-s t-m" text-anchor="end">paso 3</text>
+<text x="561.0" y="192.0" class="t t-xs" text-anchor="start">ancho 0,375 %</text>
+<rect x="526.2" y="216.0" width="14.4" height="22.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<circle cx="533.4" cy="227.0" r="3.5" style="fill:var(--ink);stroke:var(--line);stroke-width:1.2"/>
+<text x="432.0" y="232.0" class="t t-s t-m" text-anchor="end">paso 4</text>
+<text x="546.6" y="232.0" class="t t-xs" text-anchor="start">ancho 0,188 %</text>
+<rect x="533.4" y="256.0" width="7.2" height="22.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<circle cx="537.0" cy="267.0" r="3.5" style="fill:var(--ink);stroke:var(--line);stroke-width:1.2"/>
+<text x="432.0" y="272.0" class="t t-s t-m" text-anchor="end">paso 5</text>
+<text x="546.6" y="272.0" class="t t-xs" text-anchor="start">ancho 0,094 %</text>
+<line x1="535.8" y1="40.0" x2="535.8" y2="290.0" style="stroke:var(--good);stroke-width:1.6;stroke-dasharray:4 3"/>
+<text x="535.8" y="304.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">raíz 4,2497 %</text>
+<text x="570.0" y="336.0" class="t t-s t-m" text-anchor="middle">el ancho se parte en dos cada vez: 3 % · 1,5 % · 0,75 % …</text>
+<rect x="60.0" y="358.0" width="640.0" height="44.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="380.0" y="378.0" class="t t-b" text-anchor="middle">Rendimiento nominal anual del bono: 2 × 4,2497 % = 8,4993 %</text>
+<text x="380.0" y="395.0" class="t t-s t-m" text-anchor="middle">Newton llegó en 4 pasos; la bisección necesita 16 pasos para la misma exactitud (1 millonésima).</text>
+</svg></div><figcaption><b>Newton-Raphson y bisección sobre el bono a 980.</b> A la izquierda, las tangentes llevan la tasa de 2 % a 4,0121 %, 4,2469 % y 4,2497 %. A la derecha, el intervalo entre 3 % y 6 % se parte por la mitad en cada paso: tras 5 pasos mide 0,094 % (el primer renglón es el intervalo inicial), y hacen falta 16 para bajar de una millonésima.</figcaption></figure><div class="prose"><p>En un flujo convencional, Newton se porta bien: el VAN de una inversión seguida de cobros es decreciente y convexo, y el <a class="ref" href="#mf14-ejr-9">Ejercicio 14.9</a> demuestra que desde la izquierda de la raíz la sucesión sube hasta ella.</p></div><div class="lab" id="14-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Newton-Raphson en vivo sobre el valor actual neto: mueve el punto de partida y mira las iteraciones</h3></div><p class="hint">Elige un flujo y el punto de partida. «Un paso» dibuja la tangente en el punto actual y lleva la aproximación adonde la tangente corta el eje; «Hasta converger» repite hasta que el cambio sea menor que <span class="math">10^{-10}</span>. La lectura lista las últimas iteraciones con el valor actual neto y su derivada. Con el flujo de Emilia prueba partir a la izquierda y a la derecha de 14,8 %, el máximo de la curva, y mira a cuál de las dos tasas llegas.</p><style>
+[id="14-lab-2"] canvas{max-width:760px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Flujo
+    <select id="f14b-f">
+      <option value="bono" selected>Bono a 980: −980, 9 cupones de 40 y 1 040 (por semestre)</option>
+      <option value="dos">Emilia: −1 000, +2 300, −1 320 (por año)</option>
+      <option value="hip">Hipoteca: recibe 118 000 y paga 240 cuotas de 1 079,67 (por mes)</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Punto de partida i0 = <output id="f14b-x-o"></output><input id="f14b-x" type="range" min="0.01" max="0.07" step="0.001" value="0.02"></label>
+</div>
+<div class="btns"><button type="button" id="f14b-p">Un paso</button><button type="button" id="f14b-t">Hasta converger</button><button type="button" id="f14b-r">Reiniciar</button></div>
+<canvas id="f14b-cv" role="img" aria-label="Curva del valor actual neto en función de la tasa. En el punto actual de Newton-Raphson se dibuja la recta tangente, que corta el eje horizontal en la siguiente aproximación. Los puntos anteriores quedan marcados y la raíz es donde la curva cruza el eje."></canvas>
+<p class="hint">Cada paso reemplaza la curva por su tangente en el punto actual y salta adonde la tangente corta el eje: i(k+1) = i(k) − VAN(i(k)) / VAN′(i(k)).</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>VAN(i)</span><span><i style="background:var(--warm)"></i>tangente e iteraciones</span><span><i style="background:var(--good)"></i>raíz hallada</span></div>
+<div class="readout texto" id="f14b-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La tasa interna con <code>numpy_financial.irr</code>, con Newton de SciPy y por bisección</h3></div><p>Vas a calcular las tasas internas del bono a 980 y del flujo de Emilia de tres maneras y a ver que, con dos cambios de signo, el resultado depende del punto de partida. Trabaja en la carpeta <code>matematica-financiera</code> del <a href="01-interes-simple.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\matematica-financiera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/matematica-financiera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>tasa_interna.py</code> dentro de <code>matematica-financiera</code>. <code>numpy_financial</code> usa la convención de signos del flujo de caja: lo que se paga es negativo y lo que se cobra, positivo.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Tasa interna de retorno: numpy_financial.irr, Newton-Raphson de SciPy y bisección propia.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python tasa_interna.py</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import numpy_financial as npf</span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln">from scipy.optimize import newton</span>
+<span class="ln"></span>
+<span class="ln"># Convención de numpy_financial: lo que se paga es negativo, lo que se cobra es positivo.</span>
+<span class="ln">flujos = {</span>
+<span class="ln">    "bono a 980 (por semestre)": [-980] + [40] * 9 + [1040],</span>
+<span class="ln">    "Emilia: -1000, +2300, -1320 (por año)": [-1000, 2300, -1320],</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def van(i, f):</span>
+<span class="ln">    """Valor actual neto a la tasa i (por período)."""</span>
+<span class="ln">    return sum(c / (1 + i) ** t for t, c in enumerate(f))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def dvan(i, f):</span>
+<span class="ln">    """Derivada del VAN respecto de i: -sum t F_t (1+i)^(-t-1)."""</span>
+<span class="ln">    return sum(-t * c / (1 + i) ** (t + 1) for t, c in enumerate(f))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def biseccion(f, a, b, tol=1e-8):</span>
+<span class="ln">    """Bisección de VAN en [a, b]; devuelve la raíz y el número de pasos."""</span>
+<span class="ln">    fa = van(a, f)</span>
+<span class="ln">    assert fa * van(b, f) &lt; 0, "el intervalo no encierra un cambio de signo"</span>
+<span class="ln">    pasos = 0</span>
+<span class="ln">    while b - a &gt; tol:</span>
+<span class="ln">        m = (a + b) / 2</span>
+<span class="ln">        pasos += 1</span>
+<span class="ln">        if fa * van(m, f) &lt;= 0:</span>
+<span class="ln">            b = m</span>
+<span class="ln">        else:</span>
+<span class="ln">            a, fa = m, van(m, f)</span>
+<span class="ln">    return (a + b) / 2, pasos</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">for nombre, f in flujos.items():</span>
+<span class="ln">    print("\n==", nombre)</span>
+<span class="ln">    # Las tasas internas son las raíces reales positivas del polinomio en v = 1/(1+i)</span>
+<span class="ln">    raices = np.roots(f[::-1])</span>
+<span class="ln">    reales = sorted(1 / r.real - 1 for r in raices if abs(r.imag) &lt; 1e-9 and r.real &gt; 0)</span>
+<span class="ln">    print("raíces del polinomio -&gt;", ", ".join(f"{x:.6%}" for x in reales))</span>
+<span class="ln">    print("numpy_financial.irr   -&gt;", f"{npf.irr(f):.6%}", "(la raíz más cercana a cero)")</span>
+<span class="ln">    for x0 in (0.02, 0.05, 0.12, 0.25):</span>
+<span class="ln">        try:</span>
+<span class="ln">            print(f"newton desde {x0:.0%}    -&gt;", f"{newton(van, x0, fprime=dvan, args=(f,)):.6%}")</span>
+<span class="ln">        except RuntimeError:</span>
+<span class="ln">            print(f"newton desde {x0:.0%}    -&gt; no convergió")</span>
+<span class="ln">    if len(reales) == 1:</span>
+<span class="ln">        r, p = biseccion(f, 0.03, 0.06)</span>
+<span class="ln">        print(f"bisección en [3 %, 6 %] -&gt; {r:.6%} en {p} pasos")</span>
+<span class="ln">    else:</span>
+<span class="ln">        r1, p1 = biseccion(f, 0.0, 0.15)</span>
+<span class="ln">        r2, p2 = biseccion(f, 0.15, 0.40)</span>
+<span class="ln">        print(f"bisección en [0, 15 %] -&gt; {r1:.6%} ({p1} pasos); en [15 %, 40 %] -&gt; {r2:.6%} ({p2} pasos)")</span>
+<span class="ln"></span>
+<span class="ln"># Curva del VAN de los flujos de Emilia</span>
+<span class="ln">x = np.linspace(0, 0.30, 301)</span>
+<span class="ln">f2 = flujos["Emilia: -1000, +2300, -1320 (por año)"]</span>
+<span class="ln">plt.figure(figsize=(7, 4.2))</span>
+<span class="ln">plt.plot(x * 100, [van(i, f2) for i in x])</span>
+<span class="ln">plt.axhline(0, color="gray", lw=1)</span>
+<span class="ln">plt.xlabel("tasa i (%)")</span>
+<span class="ln">plt.ylabel("VAN")</span>
+<span class="ln">plt.title("Dos tasas internas: 10 % y 20 %")</span>
+<span class="ln">plt.tight_layout()</span>
+<span class="ln">plt.savefig("van_dos_raices.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 73 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Ejecútalo:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python tasa_interna.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Mira la terminal y el archivo <code>van_dos_raices.png</code>.</span></li></ol><p><b>Qué observar:</b> para el bono hay una sola raíz, 4,249656 % por semestre, y los tres métodos coinciden desde cualquier punto de partida (la bisección en <span class="math">[3\,\%,6\,\%]</span> usa 22 pasos porque aquí la tolerancia es <span class="math">10^{-8}</span>; el texto contaba 16 pasos para una millonésima, <span class="math">10^{-6}</span>). Para el flujo de Emilia el polinomio tiene dos raíces, 10 % y 20 %, y cada método devuelve una distinta según cómo se use: <code>npf.irr</code> entrega 10 % (la más cercana a cero), Newton llega al 10 % desde 2 %, 5 % y 12 %, pero al 20 % desde 25 %, y la bisección da una u otra según el intervalo. Una sola tasa interna no basta para decidir si una operación es buena.</p></div></section>
+<section><h2>La tasa de costo efectivo de un crédito con comisiones</h2><div class="prose"><p>Cuando un banco anuncia «9 % anual», ese número es la tasa del contrato, y el cliente suele pagar además una comisión de apertura, gastos de estudio de título o un seguro. Lo que el cliente recibe en la mano es menos que lo que se le presta, mientras que las cuotas se calculan sobre el monto completo. La tasa que mide el costo real es la tasa interna del flujo que ve el cliente.</p></div><div class="enunciado enunciado-definicion" id="mf14-costo"><p class="enunciado-t"><b>Definición 14.18</b> <span class="nombre">(tasa de costo efectivo)</span></p><p>La <b>tasa de costo efectivo</b> (<i>effective cost of credit</i>; en la normativa de protección al consumidor financiero de cada país, la «tasa efectiva anual» o el «costo financiero total») de un crédito es la tasa interna del flujo del cliente: <span class="math">+</span> lo que recibe realmente en el instante 0, y <span class="math">-</span> cada pago que hace, incluidas las comisiones y los seguros que forman parte del costo del crédito.</p></div><div class="enunciado enunciado-proposicion" id="mf14-costo-mayor"><p class="enunciado-t"><b>Proposición 14.19</b> <span class="nombre">(recibir menos encarece la tasa)</span></p><p>Si las cuotas son positivas y el cliente recibe <span class="math">0&lt;R&lt;L</span>, donde <span class="math">L</span> es el monto sobre el que se calcularon las cuotas a la tasa del contrato <span class="math">t_0</span>, entonces el costo efectivo por período <span class="math">t^*</span> cumple <span class="math">t^*&gt;t_0</span>, y es único.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf14-costo-mayor">Proposición 14.19</a></summary><p>El valor actual de las cuotas, <span class="math">\Pi(t)=\sum_k c_k(1+t)^{-k}</span> con <span class="math">c_k&gt;0</span>, es estrictamente decreciente en <span class="math">t&gt;-1</span>, porque cada término lo es. La tasa del contrato cumple <span class="math">\Pi(t_0)=L</span> y el costo efectivo <span class="math">\Pi(t^*)=R</span>. Como <span class="math">R&lt;L</span> y <span class="math">\Pi</span> es estrictamente decreciente, <span class="math">t^*&gt;t_0</span>; y como es estrictamente monótona, la solución es única. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="mf14-ej-costo"><p class="enunciado-t"><b>Ejemplo 14.20</b> <span class="nombre">(la hipoteca de Emilia con comisión y gastos)</span></p><p>La hipoteca de 120 000 dólares al 9 % nominal mensual a 20 años (el <a href="09-sistemas-de-amortizacion.html">cap. 9</a>) tiene cuota de 1 079,67 y una tasa mensual de <span class="math">0{,}09/12=0{,}75\,\%</span>, es decir, una efectiva anual de <span class="math">1{,}0075^{12}-1=9{,}3807\,\%</span>. Pero el banco cobra una comisión de apertura del 1 % (1 200 dólares) y gastos de 800: Emilia recibe <span class="math">120\,000-1\,200-800=118\,000</span> y paga 240 cuotas de 1 079,67. La tasa mensual que iguala <span class="math">118\,000=1\,079{,}67\,a_{\overline{240}|t}</span> es <span class="math">t^*=0{,}769687\,\%</span>, de modo que el costo efectivo anual es</p><div class="math-display">(1{,}00769687)^{12}-1=9{,}6374\,\%,</div><p>frente a 9,3807 %: las comisiones suman 0,2567 puntos de tasa. En dólares, Emilia paga en total 259 121,08 por los 118 000 que recibe.</p></div><figure class="fig fig-comparacion" id="14-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Costo efectivo de la hipoteca de 120 000 dólares al 9 por ciento nominal mensual a 20 años. Arriba, la línea de tiempo: Emilia recibe 118 000 en lugar de 120 000 por la comisión de 1 200 y los gastos de 800, y paga 240 cuotas de 1 079,67. Abajo, tres barras de tasa efectiva anual: nominal 9 por ciento, efectiva sin comisiones 9,3807 y costo efectivo con comisiones 9,6374 por ciento.">
+<defs><marker id="mf14d10-a-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--accent)"/></marker><marker id="mf14d10-a-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--good)"/></marker><marker id="mf14d10-a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--ink)"/></marker></defs>
+<line x1="40.0" y1="100.0" x2="725.0" y2="100.0" style="stroke:var(--ink);stroke-width:1.6" marker-end="url(#mf14d10-a-ink)"/>
+<line x1="70.0" y1="96.0" x2="70.0" y2="30.0" style="stroke:var(--good);stroke-width:3" marker-end="url(#mf14d10-a-good)"/>
+<text x="70.0" y="22.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">recibe 118 000</text>
+<text x="70.0" y="-8.0" class="t t-s t-m" text-anchor="start">préstamo 120 000 − comisión 1 200 − gastos 800</text>
+<line x1="110.0" y1="103.0" x2="110.0" y2="140.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#mf14d10-a-acc)"/>
+<line x1="135.0" y1="103.0" x2="135.0" y2="140.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#mf14d10-a-acc)"/>
+<line x1="160.0" y1="103.0" x2="160.0" y2="140.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#mf14d10-a-acc)"/>
+<line x1="185.0" y1="103.0" x2="185.0" y2="140.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#mf14d10-a-acc)"/>
+<line x1="210.0" y1="103.0" x2="210.0" y2="140.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#mf14d10-a-acc)"/>
+<line x1="235.0" y1="103.0" x2="235.0" y2="140.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#mf14d10-a-acc)"/>
+<line x1="260.0" y1="103.0" x2="260.0" y2="140.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#mf14d10-a-acc)"/>
+<line x1="285.0" y1="103.0" x2="285.0" y2="140.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#mf14d10-a-acc)"/>
+<line x1="310.0" y1="103.0" x2="310.0" y2="140.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#mf14d10-a-acc)"/>
+<line x1="335.0" y1="103.0" x2="335.0" y2="140.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#mf14d10-a-acc)"/>
+<line x1="360.0" y1="103.0" x2="360.0" y2="140.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#mf14d10-a-acc)"/>
+<line x1="385.0" y1="103.0" x2="385.0" y2="140.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#mf14d10-a-acc)"/>
+<line x1="410.0" y1="103.0" x2="410.0" y2="140.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#mf14d10-a-acc)"/>
+<line x1="435.0" y1="103.0" x2="435.0" y2="140.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#mf14d10-a-acc)"/>
+<line x1="460.0" y1="103.0" x2="460.0" y2="140.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#mf14d10-a-acc)"/>
+<line x1="485.0" y1="103.0" x2="485.0" y2="140.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#mf14d10-a-acc)"/>
+<line x1="510.0" y1="103.0" x2="510.0" y2="140.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#mf14d10-a-acc)"/>
+<line x1="535.0" y1="103.0" x2="535.0" y2="140.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#mf14d10-a-acc)"/>
+<line x1="560.0" y1="103.0" x2="560.0" y2="140.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#mf14d10-a-acc)"/>
+<line x1="585.0" y1="103.0" x2="585.0" y2="140.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#mf14d10-a-acc)"/>
+<line x1="610.0" y1="103.0" x2="610.0" y2="140.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#mf14d10-a-acc)"/>
+<line x1="635.0" y1="103.0" x2="635.0" y2="140.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#mf14d10-a-acc)"/>
+<line x1="660.0" y1="103.0" x2="660.0" y2="140.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#mf14d10-a-acc)"/>
+<line x1="685.0" y1="103.0" x2="685.0" y2="140.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#mf14d10-a-acc)"/>
+<text x="110.0" y="162.0" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">paga 240 cuotas de 1 079,67 (meses 1 a 240)</text>
+<text x="725.0" y="90.0" class="t t-s t-m" text-anchor="end">meses (24 de las 240 flechas)</text>
+<text x="70.0" y="120.0" class="t t-s t-m" text-anchor="middle">0</text>
+<rect x="190.0" y="200.0" width="327.6" height="30.0" rx="4" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="180.0" y="220.0" class="t t-s" text-anchor="end">nominal 9 %</text>
+<text x="525.6" y="220.0" class="t t-s t-b" text-anchor="start">9,0000 %</text>
+<rect x="190.0" y="244.0" width="341.5" height="30.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="180.0" y="264.0" class="t t-s" text-anchor="end">efectiva sin comisiones</text>
+<text x="539.5" y="264.0" class="t t-s t-b" text-anchor="start">9,3807 %</text>
+<rect x="190.0" y="288.0" width="350.8" height="30.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="180.0" y="308.0" class="t t-s" text-anchor="end">costo efectivo con comisiones</text>
+<text x="548.8" y="308.0" class="t t-s t-b" text-anchor="start">9,6374 %</text>
+<text x="380.0" y="355.0" class="t t-s t-m" text-anchor="middle">Tasa mensual: 0,75 % sin comisiones y 0,769687 % con ellas; la anual es (1 + mensual)¹² − 1.</text>
+</svg></div><figcaption><b>El costo efectivo de la hipoteca.</b> Arriba, la línea de tiempo: Emilia recibe 118 000 (120 000 menos 1 200 de comisión y 800 de gastos) y paga 240 cuotas de 1 079,67. Abajo, tres barras: nominal 9 %, efectiva sin comisiones 9,3807 % y costo efectivo con comisiones 9,6374 %.</figcaption></figure><div class="lab" id="14-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Costo efectivo: agrega comisiones y gastos iniciales a un crédito y mira la tasa de costo efectivo separarse de la nominal</h3></div><p class="hint">Mueve el préstamo, la tasa nominal, el plazo, la comisión de apertura, los gastos iniciales y un seguro mensual. La curva es el valor actual de las cuotas en función de la tasa mensual: cruza la línea de lo prestado en la tasa del contrato y la línea de lo recibido en el costo efectivo, siempre más a la derecha, como dice la proposición. Con los valores iniciales sale 0,769687 % mensual y 9,6374 % anual.</p><style>
+[id="14-lab-5"] canvas{max-width:760px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Préstamo = <output id="f14e-l-o"></output><input id="f14e-l" type="range" min="50000" max="250000" step="5000" value="120000"></label>
+  <label class="ctl">Tasa nominal anual (mensual) = <output id="f14e-j-o"></output><input id="f14e-j" type="range" min="4" max="16" step="0.25" value="9"></label>
+  <label class="ctl">Plazo = <output id="f14e-a-o"></output><input id="f14e-a" type="range" min="5" max="30" step="1" value="20"></label>
+  <label class="ctl">Comisión de apertura = <output id="f14e-c-o"></output><input id="f14e-c" type="range" min="0" max="3" step="0.25" value="1"></label>
+  <label class="ctl">Gastos iniciales = <output id="f14e-g-o"></output><input id="f14e-g" type="range" min="0" max="3000" step="100" value="800"></label>
+  <label class="ctl">Seguro mensual = <output id="f14e-s-o"></output><input id="f14e-s" type="range" min="0" max="60" step="5" value="0"></label>
+</div>
+<canvas id="f14e-cv" role="img" aria-label="Valor actual de las cuotas en función de la tasa mensual. Dos líneas horizontales marcan lo prestado y lo realmente recibido. La curva cruza lo prestado en la tasa del contrato y lo recibido en una tasa mayor: la tasa de costo efectivo."></canvas>
+<p class="hint">La curva es el valor actual de todas las cuotas a cada tasa mensual. Donde cruza la línea de lo prestado está la tasa del contrato; donde cruza la línea de lo recibido está el costo efectivo.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>valor actual de las cuotas</span><span><i style="background:var(--muted)"></i>lo prestado</span><span><i style="background:var(--warm)"></i>lo recibido</span></div>
+<div class="readout texto" id="f14e-out" aria-live="polite"></div></div><div class="ml"><b>En la práctica</b><p><b>Dónde vive esto hoy.</b> <code>TIR</code>, <code>TIR.NO.PER</code> (flujos con fechas) y <code>TASA</code> en las hojas de cálculo, y <code>numpy_financial.irr</code> y <code>scipy.optimize.newton</code> en Python, buscan la tasa con un método iterativo que parte de una estimación inicial, el punto de partida de Newton. Los simuladores de crédito muestran la tasa efectiva con comisiones, y los reguladores obligan a informar un costo total del crédito que sale de la misma tasa interna. Los sistemas de activos fijos calculan cada mes la depreciación de cada equipo.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="mf14-ejr-1"><p class="enunciado-t"><b>Ejercicio 14.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Un equipo de 12 000 dólares con valor residual de 2 000 y vida de 4 años. Calcula el cargo del año 1 por línea recta, por suma de dígitos y por saldo decreciente.</p></div><details class="pista"><summary>Pista</summary><p>Suma de dígitos: <span class="math">T=1+2+3+4=10</span>. Saldo decreciente: <span class="math">r=1-(2\,000/12\,000)^{1/4}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Línea recta: <span class="math">10\,000/4=2\,500</span>. Suma de dígitos: <span class="math">10\,000\cdot4/10=4\,000</span>. Saldo decreciente: <span class="math">r=1-(1/6)^{1/4}=36{,}11\,\%</span> y el cargo es <span class="math">12\,000\cdot0{,}3611=4\,332{,}68</span>.</p></details><div class="ejercicio" id="mf14-ejr-2"><p class="enunciado-t"><b>Ejercicio 14.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Una cuenta tiene 3 000 dólares durante 7 días, 800 durante 15 días y 4 500 durante 8 días, a una tasa del 24 % anual (año de 360). Calcula los numerales, el divisor fijo y el interés.</p></div><details class="pista"><summary>Pista</summary><p>Numerales <span class="math">S_jd_j</span>; divisor fijo <span class="math">360/0{,}24</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Numerales: 21 000; 12 000 y 36 000, que suman 69 000. Divisor fijo: <span class="math">360/0{,}24=1\,500</span>. Interés: <span class="math">69\,000/1\,500=46{,}00</span> dólares.</p></details><div class="ejercicio" id="mf14-ejr-3"><p class="enunciado-t"><b>Ejercicio 14.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Un capital de 5 000 dólares se renueva tres años a las tasas de 5 %, 6 % y 7 %. Calcula el monto final y la tasa constante equivalente. Compárala con el promedio de las tres tasas.</p></div><details class="pista"><summary>Pista</summary><p>Multiplica los tres factores; la tasa equivalente es la raíz cúbica de su producto menos 1.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">5\,000\cdot1{,}05\cdot1{,}06\cdot1{,}07=5\,954{,}55</span> dólares. La tasa equivalente es <span class="math">(1{,}05\cdot1{,}06\cdot1{,}07)^{1/3}-1=5{,}9969\,\%</span>, apenas menor que el promedio, 6 %: con 6 % constante acumularía <span class="math">5\,955{,}08</span>.</p></details><div class="ejercicio" id="mf14-ejr-4"><p class="enunciado-t"><b>Ejercicio 14.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra la fórmula del valor en libros de la suma de dígitos y aplícala al equipo de Emilia para obtener el valor al final del año 3.</p></div><details class="pista"><summary>Pista</summary><p>Es la proposición <a class="ref" href="#mf14-metodos">Proposición 14.3</a> (a): suma <span class="math">\sum_{j\le k}(n-j+1)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Con <span class="math">V=25\,000</span>, <span class="math">S=5\,000</span>, <span class="math">n=5</span> y <span class="math">k=3</span>: <span class="math">B_3=25\,000-20\,000\cdot\dfrac{3\cdot(10-3+1)}{5\cdot6}=25\,000-20\,000\cdot0{,}8=9\,000</span> dólares, por debajo de los 13 000 que daría la línea recta en el mismo año.</p></details><div class="ejercicio" id="mf14-ejr-5"><p class="enunciado-t"><b>Ejercicio 14.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Emilia usa el método del fondo de amortización al 6 %. Demuestra que el cargo anual es <span class="math">D(1+i)^{k-1}</span> y calcula el del año 5.</p></div><details class="pista"><summary>Pista</summary><p>El fondo del año <span class="math">k</span> es <span class="math">D\,s_{\overline k|}</span>, y <span class="math">s_{\overline k|}-s_{\overline{k-1}|}</span> se calcula con la suma geométrica.</p></details><details class="solucion"><summary>Solución</summary><p>Es el <a class="ref" href="#mf14-metodos">Proposición 14.3</a> (c): <span class="math">s_{\overline k|}-s_{\overline{k-1}|}=(1+i)^{k-1}</span>. Con <span class="math">D=3\,547{,}93</span> el cargo del año 5 es <span class="math">3\,547{,}93\cdot1{,}06^4=4\,479{,}18</span> dólares, y los cinco cargos suman <span class="math">3\,547{,}93\cdot5{,}637093=20\,000</span>.</p></details><div class="ejercicio" id="mf14-ejr-6"><p class="enunciado-t"><b>Ejercicio 14.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Halla las tasas internas del flujo <span class="math">-1\,000</span>, <span class="math">+600</span>, <span class="math">+600</span>.</p></div><details class="pista"><summary>Pista</summary><p>Resuelve <span class="math">600v^2+600v-1\,000=0</span> y recuerda que <span class="math">i=1/v-1</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">v=\dfrac{-600+\sqrt{600^2+4\cdot600\cdot1\,000}}{1\,200}=\dfrac{-600+1\,661{,}3}{1\,200}=0{,}88442</span> (la otra raíz es negativa). Una sola tasa positiva, <span class="math">i^*=1/0{,}88442-1=13{,}07\,\%</span>, como dice el <a class="ref" href="#mf14-convencional">Corolario 14.14</a> para un flujo con un solo cambio de signo.</p></details><div class="ejercicio" id="mf14-ejr-7"><p class="enunciado-t"><b>Ejercicio 14.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Después de 60 cuotas, a Emilia le suben la tasa de su hipoteca del 9 % al 11 % nominal mensual. Con saldo de 106 448,46 y 180 cuotas por pagar, calcula la cuota nueva y el aumento.</p></div><details class="pista"><summary>Pista</summary><p>Cuota de una deuda de <span class="math">S</span> a <span class="math">n</span> períodos con tasa <span class="math">j=0{,}11/12</span>: <span class="math">S\,j/(1-(1+j)^{-n})</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">c=106\,448{,}46\cdot0{,}0091667/(1-1{,}0091667^{-180})=1\,209{,}89</span> dólares. La cuota anterior era 1 079,67, así que sube 130,22 dólares por mes, un 12,1 %.</p></details><div class="ejercicio" id="mf14-ejr-8"><p class="enunciado-t"><b>Ejercicio 14.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra con Descartes que el flujo <span class="math">+1\,000</span>, <span class="math">-1\,500</span>, <span class="math">+1\,000</span> no puede tener más de dos tasas internas, y demuestra directamente que no tiene ninguna. Después halla cuántas tasas positivas tiene el flujo <span class="math">-1\,000</span>, <span class="math">+600</span>, <span class="math">-200</span>, <span class="math">+900</span>, <span class="math">+900</span> y cuál es.</p></div><details class="pista"><summary>Pista</summary><p>Para la primera parte, el discriminante de <span class="math">1\,000-1\,500v+1\,000v^2</span>. Para la segunda, mira las sumas acumuladas y usa el <a class="ref" href="#mf14-norstrom">Teorema 14.15</a>.</p></details><details class="solucion"><summary>Solución</summary><p>El flujo tiene dos cambios de signo, así que <span class="math">Z\le2</span>. Pero <span class="math">1\,000v^2-1\,500v+1\,000</span> tiene discriminante <span class="math">1\,500^2-4\cdot1\,000^2=-1\,750\,000&lt;0</span>, así que no tiene raíces reales: ninguna tasa interna (la paridad de Descartes se cumple con <span class="math">Z=0</span>). Para el segundo flujo, las sumas acumuladas son <span class="math">-1\,000,-400,-600,300,1\,200</span>: un cambio, y <span class="math">\Sigma_4\ne0</span>; Norstrøm garantiza una sola tasa positiva, que numéricamente es 33,44 %.</p></details><div class="ejercicio" id="mf14-ejr-9"><p class="enunciado-t"><b>Ejercicio 14.9</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">F_0&lt;0</span> y <span class="math">F_k\ge0</span> para <span class="math">k\ge1</span> con algún <span class="math">F_k&gt;0</span>. Demuestra que <span class="math">\operatorname{VAN}</span> es estrictamente decreciente y convexa en <span class="math">i&gt;-1</span>, y que, si <span class="math">i_0</span> está a la izquierda de la raíz <span class="math">i^*</span>, la sucesión de Newton <span class="math">i_k</span> es creciente y converge a <span class="math">i^*</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\operatorname{VAN}'&lt;0</span> y <span class="math">\operatorname{VAN}''&gt;0</span> término a término. La tangente de una función convexa queda por debajo de la curva.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\operatorname{VAN}'(i)=-\sum_{k\ge1}kF_k(1+i)^{-k-1}&lt;0</span> y <span class="math">\operatorname{VAN}''(i)=\sum_{k\ge1}k(k+1)F_k(1+i)^{-k-2}&gt;0</span>: decreciente y convexa, y hay una única raíz <span class="math">i^*</span>. Si <span class="math">i_0&lt;i^*</span>, entonces <span class="math">\operatorname{VAN}(i_0)&gt;0</span> y <span class="math">i_1=i_0-\operatorname{VAN}(i_0)/\operatorname{VAN}'(i_0)&gt;i_0</span>. Como la tangente en <span class="math">i_0</span> queda por debajo de la curva, en <span class="math">i_1</span> vale <span class="math">0\le\operatorname{VAN}(i_1)</span>, y como <span class="math">\operatorname{VAN}</span> decrece, <span class="math">i_1\le i^*</span>. Repitiendo el argumento, <span class="math">(i_k)</span> es creciente y acotada por <span class="math">i^*</span>; converge a un límite <span class="math">\ell</span> con <span class="math">\ell=\ell-\operatorname{VAN}(\ell)/\operatorname{VAN}'(\ell)</span>, o sea <span class="math">\operatorname{VAN}(\ell)=0</span>, y por la unicidad <span class="math">\ell=i^*</span>. Desde la derecha, un solo paso cae a la izquierda de <span class="math">i^*</span> (por el mismo argumento de la tangente) y sigue lo anterior.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Elige el método de depreciación</h3></div><div class="code-copia"><pre><code>Voy a describirte un activo (costo, valor residual, vida útil y cómo rinde). Propón el método de depreciación que mejor refleja ese patrón entre los cuatro del capítulo, calcula el cuadro de cargos y valores en libros y verifica que los cargos suman el costo menos el residual.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi cálculo del costo efectivo</h3></div><div class="code-copia"><pre><code>Te voy a pasar un crédito: monto, tasa, plazo, comisión, gastos y seguros, con mi resultado. Plantea la ecuación del costo efectivo con el flujo que recibe el cliente, comprueba mi cálculo y dime si la tasa mensual y la anual cumplen $(1+t)^{12}-1$.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>La depreciación reparte el desgaste de un activo con una regla que cambia el calendario, no el total. Con tasas por tramos, los factores se multiplican y la tasa equivalente es su media geométrica; con saldos diarios, los intereses se suman por numerales. Despejar la tasa de un flujo es hallar una raíz positiva del polinomio <span class="math">\sum F_kv^k</span>: Descartes acota cuántas puede haber por los cambios de signo, y Norstrøm da unicidad cuando las sumas acumuladas cambian de signo una sola vez. Bisección y Newton la hallan, y la tasa de costo efectivo de un crédito con comisiones es la raíz del flujo que de verdad recibe el cliente. <b>Despejar la tasa es resolver una ecuación polinómica, y no siempre tiene una sola solución.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué cambia entre los métodos de depreciación?</summary><p>El cargo de cada año; el total, <span class="math">V-S</span>, no cambia.</p></details><details><summary>¿Por qué el saldo decreciente queda por debajo de la línea recta?</summary><p>Porque <span class="math">V(1-r)^k</span> es convexa y la recta es su cuerda.</p></details><details><summary>¿Por qué la media de las tasas sobrestima el monto con tasas que cambian?</summary><p>Porque la media geométrica de los factores es menor o igual que la aritmética (Jensen con el logaritmo).</p></details><details><summary>¿Qué son los numerales y el divisor fijo?</summary><p>Numerales: saldo por días. Divisor fijo: <span class="math">360/i</span>; el interés es la suma de numerales entre el divisor.</p></details><details><summary>¿Por qué las tasas internas son raíces de un polinomio?</summary><p>Porque con <span class="math">v=1/(1+i)</span> el VAN es el polinomio <span class="math">\sum F_kv^k</span>.</p></details><details><summary>¿Qué dice la regla de Descartes y qué agrega Norstrøm?</summary><p>Que las raíces positivas son a lo sumo los cambios de signo, con su paridad; y que con un solo cambio en las sumas acumuladas hay una única tasa positiva.</p></details><details><summary>¿Por qué el costo efectivo supera a la tasa del contrato?</summary><p>Porque el cliente recibe menos de lo que financia y el valor actual de las cuotas decrece con la tasa.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la tasa interna de retorno modificada y qué problema de la TIR clásica pretende resolver?<small>Pista: busca «modified internal rate of return MIRR reinvestment rate assumption».</small></li><li>¿Qué métodos de depreciación aceptan las normas internacionales de información financiera y cuál es el principio para elegirlos?<small>Pista: busca «IAS 16 depreciation methods straight-line diminishing balance units of production».</small></li><li>¿Qué es el método de Brent y por qué se prefiere a la bisección y a Newton en las bibliotecas?<small>Pista: busca «Brent method root finding scipy brentq».</small></li><li>¿Por qué el mismo crédito puede dar un costo efectivo distinto según el país: qué cargos (impuestos, seguros opcionales, comisiones por mora) quedan fuera y qué año base se usa?<small>Pista: busca «APR vs effective interest rate European consumer credit directive fees excluded».</small></li><li>¿Cómo se calcula la TIR cuando los flujos no son periódicos (<code>XIRR</code>, <code>TIR.NO.PER</code>)?<small>Pista: busca «XIRR actual/365 day count convention formula».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Depreciation" target="_blank" rel="noopener">Depreciation <small>los métodos de depreciación y su uso contable, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Internal_rate_of_return" target="_blank" rel="noopener">Internal rate of return <small>la TIR, sus múltiples soluciones y sus críticas, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Descartes%27_rule_of_signs" target="_blank" rel="noopener">Descartes' rule of signs <small>el enunciado y la historia de la regla, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Newton%27s_method" target="_blank" rel="noopener">Newton's method <small>el método, su convergencia y sus fallos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Annual_percentage_rate" target="_blank" rel="noopener">Annual percentage rate <small>la tasa de costo efectivo de un crédito, en inglés</small></a><a class="vid" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.newton.html" target="_blank" rel="noopener">scipy.optimize.newton <small>Newton-Raphson y secante en SciPy, en inglés</small></a><a class="vid" href="https://numpy.org/numpy-financial/latest/index.html" target="_blank" rel="noopener">numpy-financial <small><code>irr</code>, <code>npv</code> y <code>rate</code> en <code>numpy-financial</code>, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const fx=(v,d=2)=>{const s=Math.abs(v).toFixed(d);let p=s.split('.');const a=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+s!==0?'−':'')+a+(p[1]?','+p[1]:'');};
+  const usd=v=>'US$ '+fx(v,2);
+  const pct=(v,d=2)=>fx(v*100,d)+' %';
+  function mkF(ctx,w,h,o){
+    const l=o.l||46,r=o.r||12,t=o.t||14,b=o.b||26,pw=w-l-r,ph=h-t-b;
+    const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+(o.y1-y)/(o.y1-o.y0)*ph;
+    ctx.clearRect(0,0,w,h);
+    ctx.font='11px '+tok('--f-mono');ctx.lineWidth=1;
+    (o.yt||[]).forEach(v=>{ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();
+      ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText((o.yf||fx)(v),l-5,Y(v));});
+    (o.xt||[]).forEach(v=>{ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();
+      ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText((o.xf||fx)(v),X(v),t+ph+5);});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;
+    if(o.y0<=0&&o.y1>=0){ctx.beginPath();ctx.moveTo(l,Y(0));ctx.lineTo(l+pw,Y(0));ctx.stroke();}
+    ctx.beginPath();ctx.moveTo(l,t);ctx.lineTo(l,t+ph);ctx.lineTo(l+pw,t+ph);ctx.stroke();
+    return {X,Y,IX:px=>o.x0+(px-l)/pw*(o.x1-o.x0),IY:py=>o.y1-(py-t)/ph*(o.y1-o.y0),l,t,pw,ph,r:l+pw,b:t+ph};
+  }
+  const clipF=(ctx,F)=>{ctx.save();ctx.beginPath();ctx.rect(F.l,F.t,F.pw,F.ph);ctx.clip();};
+  function poly(ctx,pts,color,lw,dash){ctx.strokeStyle=color;ctx.lineWidth=lw||2.4;ctx.setLineDash(dash||[]);ctx.beginPath();let pen=false;pts.forEach(([x,y])=>{if(!isFinite(y)){pen=false;return;}pen?ctx.lineTo(x,y):ctx.moveTo(x,y);pen=true;});ctx.stroke();ctx.setLineDash([]);}
+  function dotc(ctx,x,y,color,r){ctx.beginPath();ctx.arc(x,y,r||4.5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();}
+  function txt(ctx,s,x,y,color,align,font){ctx.font=font||('600 12px '+tok('--f-body'));ctx.fillStyle=color;ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(s,x,y);}
+  function arrowV(ctx,x,y0,y1,color,lw){const d=y1>y0?1:-1;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=lw||2.4;ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1-d*6);ctx.stroke();ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x-4.5,y1-d*9);ctx.lineTo(x+4.5,y1-d*9);ctx.closePath();ctx.fill();}
+
+  function modelo(){
+    const V=+$('#f14a-v').value,S=+$('#f14a-s').value,n=+$('#f14a-n').value,i=+$('#f14a-i').value/100;
+    const T=n*(n+1)/2,r=1-Math.pow(S/V,1/n),s_=(Math.pow(1+i,n)-1)/i,D=(V-S)/s_;
+    const lr=[],sy=[],sd=[],fo=[];
+    for(let k=0;k<=n;k++){lr.push(V-(V-S)*k/n);sy.push(V-(V-S)*k*(2*n-k+1)/(n*(n+1)));sd.push(V*Math.pow(1-r,k));fo.push(V-D*(Math.pow(1+i,k)-1)/i);}
+    return {V,S,n,i,r,D,T,L:[lr,sy,sd,fo]};
+  }
+  const COL=()=>[tok('--accent'),tok('--warm'),tok('--good'),tok('--ink')];
+  const dib=canvasWidget($('#f14a-cv'),w=>w<520?0.95:0.5,(ctx,w,h)=>{
+    const m=modelo(),k=+$('#f14a-k').value,top=Math.ceil(m.V/5000)*5000,yt=[];for(let y=0;y<=top;y+=5000)yt.push(y);
+    const xt=[];for(let x=0;x<=m.n;x++)xt.push(x);
+    const F=mkF(ctx,w,h,{l:56,x0:0,x1:m.n,y0:0,y1:top*1.02,xt,yt,xf:v=>fx(v,0),yf:v=>fx(v,0)});
+    const cs=COL();
+    m.L.forEach((ser,q)=>{poly(ctx,ser.map((y,t)=>[F.X(t),F.Y(y)]),cs[q],2.6,q===3?[6,4]:[]);ser.forEach((y,t)=>dotc(ctx,F.X(t),F.Y(y),cs[q],3));});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1;ctx.setLineDash([2,4]);ctx.beginPath();ctx.moveTo(F.l,F.Y(m.S));ctx.lineTo(F.r,F.Y(m.S));ctx.stroke();ctx.setLineDash([]);
+    txt(ctx,'valor residual',F.r-4,F.Y(m.S)-9,tok('--muted'),'right','11px '+tok('--f-body'));
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.3;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(F.X(k),F.t);ctx.lineTo(F.X(k),F.b);ctx.stroke();ctx.setLineDash([]);
+  });
+  function leer(){
+    const m=modelo(),kEl=$('#f14a-k');kEl.max=m.n;if(+kEl.value>m.n)kEl.value=m.n;const k=+kEl.value;
+    $('#f14a-v-o').textContent=usd(m.V);$('#f14a-s-o').textContent=usd(m.S);$('#f14a-n-o').textContent=m.n+' años';$('#f14a-i-o').textContent=pct(m.i,1);$('#f14a-k-o').textContent=k;
+    const nom=['Línea recta','Suma de dígitos','Saldo decreciente','Fondo de amortización'];
+    let h='<span class="big">Año '+k+' de '+m.n+': cargo y valor en libros al cierre</span>';
+    m.L.forEach((ser,q)=>{h+='<span>'+nom[q]+': cargo '+usd(ser[k-1]-ser[k])+' · libros '+usd(ser[k])+'</span>';});
+    h+='<span>Tasa fija del saldo decreciente r = 1 − (S/V)^(1/n) = '+pct(m.r,3)+' · depósito anual del fondo '+usd(m.D)+' · suma de dígitos 1+…+n = '+m.T+'.</span>';
+    h+='<span>Todos los métodos cargan '+usd(m.V-m.S)+' en total: solo cambia el calendario.</span>';
+    $('#f14a-out').innerHTML=h;dib();
+  }
+  ['v','s','n','i','k'].forEach(q=>$('#f14a-'+q).addEventListener('input',leer));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const fx=(v,d=2)=>{const s=Math.abs(v).toFixed(d);let p=s.split('.');const a=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+s!==0?'−':'')+a+(p[1]?','+p[1]:'');};
+  const usd=v=>'US$ '+fx(v,2);
+  const pct=(v,d=2)=>fx(v*100,d)+' %';
+  function mkF(ctx,w,h,o){
+    const l=o.l||46,r=o.r||12,t=o.t||14,b=o.b||26,pw=w-l-r,ph=h-t-b;
+    const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+(o.y1-y)/(o.y1-o.y0)*ph;
+    ctx.clearRect(0,0,w,h);
+    ctx.font='11px '+tok('--f-mono');ctx.lineWidth=1;
+    (o.yt||[]).forEach(v=>{ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();
+      ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText((o.yf||fx)(v),l-5,Y(v));});
+    (o.xt||[]).forEach(v=>{ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();
+      ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText((o.xf||fx)(v),X(v),t+ph+5);});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;
+    if(o.y0<=0&&o.y1>=0){ctx.beginPath();ctx.moveTo(l,Y(0));ctx.lineTo(l+pw,Y(0));ctx.stroke();}
+    ctx.beginPath();ctx.moveTo(l,t);ctx.lineTo(l,t+ph);ctx.lineTo(l+pw,t+ph);ctx.stroke();
+    return {X,Y,IX:px=>o.x0+(px-l)/pw*(o.x1-o.x0),IY:py=>o.y1-(py-t)/ph*(o.y1-o.y0),l,t,pw,ph,r:l+pw,b:t+ph};
+  }
+  const clipF=(ctx,F)=>{ctx.save();ctx.beginPath();ctx.rect(F.l,F.t,F.pw,F.ph);ctx.clip();};
+  function poly(ctx,pts,color,lw,dash){ctx.strokeStyle=color;ctx.lineWidth=lw||2.4;ctx.setLineDash(dash||[]);ctx.beginPath();let pen=false;pts.forEach(([x,y])=>{if(!isFinite(y)){pen=false;return;}pen?ctx.lineTo(x,y):ctx.moveTo(x,y);pen=true;});ctx.stroke();ctx.setLineDash([]);}
+  function dotc(ctx,x,y,color,r){ctx.beginPath();ctx.arc(x,y,r||4.5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();}
+  function txt(ctx,s,x,y,color,align,font){ctx.font=font||('600 12px '+tok('--f-body'));ctx.fillStyle=color;ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(s,x,y);}
+  function arrowV(ctx,x,y0,y1,color,lw){const d=y1>y0?1:-1;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=lw||2.4;ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1-d*6);ctx.stroke();ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x-4.5,y1-d*9);ctx.lineTo(x+4.5,y1-d*9);ctx.closePath();ctx.fill();}
+
+  const r=()=>[0,1,2,3].map(k=>+$('#f14d-'+k).value/100);
+  function monto(C,rs,comp){const A=[C];rs.forEach((q,k)=>A.push(comp?A[k]*(1+q):A[k]+C*q));return A;}
+  const dib=canvasWidget($('#f14d-cv'),w=>w<520?0.95:0.5,(ctx,w,h)=>{
+    const C=+$('#f14d-c').value,rs=r(),comp=$('#f14d-m').value==='c',A=monto(C,rs,comp);
+    const lo=C*0.9,hi=Math.max(A[4],C*1.1)*1.03,st=(hi-lo)/4>5000?5000:((hi-lo)/4>2000?2000:((hi-lo)/4>1000?1000:500));
+    const yt=[];for(let y=Math.ceil(lo/st)*st;y<=hi;y+=st)yt.push(y);
+    const F=mkF(ctx,w,h,{l:56,x0:0,x1:4,y0:lo,y1:hi,xt:[0,1,2,3,4],yt,xf:v=>fx(v,0),yf:v=>fx(v,0)});
+    for(let k=0;k<4;k++){const x0=F.X(k)+3,x1=F.X(k+1)-3;ctx.fillStyle=tok(k%2?'--warm-soft':'--accent-soft');ctx.fillRect(x0,F.Y(A[k+1]),x1-x0,F.Y(A[k])-F.Y(A[k+1]));
+      ctx.strokeStyle=tok(k%2?'--warm':'--accent');ctx.lineWidth=1.3;ctx.strokeRect(x0,F.Y(A[k+1]),x1-x0,F.Y(A[k])-F.Y(A[k+1]));
+      ctx.globalAlpha=0.35;ctx.fillStyle=tok(k%2?'--warm':'--accent');ctx.fillRect(x0,F.Y(A[k]),x1-x0,F.b-F.Y(A[k]));ctx.globalAlpha=1;
+      txt(ctx,fx(rs[k]*100,2)+' %',(x0+x1)/2,F.Y(A[k+1])-9,tok('--ink'),'center');}
+    poly(ctx,[[F.X(0),F.Y(C)],[F.X(4),F.Y(A[4])]],tok('--ink'),1.8,[6,4]);
+  });
+  function leer(){
+    const C=+$('#f14d-c').value,rs=r(),comp=$('#f14d-m').value==='c',A=monto(C,rs,comp);
+    $('#f14d-c-o').textContent=usd(C);[0,1,2,3].forEach(k=>$('#f14d-'+k+'-o').textContent=fx(rs[k]*100,2)+' %');
+    const eq=comp?Math.pow(A[4]/C,1/4)-1:(A[4]/C-1)/4,media=rs.reduce((a,b)=>a+b,0)/4;
+    let h='<span class="big">Monto al final del año 4: '+usd(A[4])+' · interés total '+usd(A[4]-C)+'</span>';
+    h+='<span>'+A.map((a,k)=>'año '+k+': '+fx(a,2)).join(' · ')+'</span>';
+    h+='<span>Tasa constante equivalente '+pct(eq,4)+(comp?' (media geométrica de los factores)':' (media aritmética de las tasas)')+'.</span>';
+    if(comp){const ap=C*Math.pow(1+media,4);h+='<span>Si usaras el promedio de las tasas, '+pct(media,4)+', acumularías '+usd(ap)+' en vez de '+usd(A[4])+': diferencia '+usd(ap-A[4])+'. El promedio aritmético sobrestima.</span>';}
+    else h+='<span>A interés simple el orden de los tramos no importa; a compuesto, el monto final tampoco, pero el saldo intermedio sí.</span>';
+    $('#f14d-out').innerHTML=h;dib();
+  }
+  ['c',0,1,2,3].forEach(q=>$('#f14d-'+q).addEventListener('input',leer));$('#f14d-m').addEventListener('change',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const fx=(v,d=2)=>{const s=Math.abs(v).toFixed(d);let p=s.split('.');const a=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+s!==0?'−':'')+a+(p[1]?','+p[1]:'');};
+  const usd=v=>'US$ '+fx(v,2);
+  const pct=(v,d=2)=>fx(v*100,d)+' %';
+  function mkF(ctx,w,h,o){
+    const l=o.l||46,r=o.r||12,t=o.t||14,b=o.b||26,pw=w-l-r,ph=h-t-b;
+    const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+(o.y1-y)/(o.y1-o.y0)*ph;
+    ctx.clearRect(0,0,w,h);
+    ctx.font='11px '+tok('--f-mono');ctx.lineWidth=1;
+    (o.yt||[]).forEach(v=>{ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();
+      ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText((o.yf||fx)(v),l-5,Y(v));});
+    (o.xt||[]).forEach(v=>{ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();
+      ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText((o.xf||fx)(v),X(v),t+ph+5);});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;
+    if(o.y0<=0&&o.y1>=0){ctx.beginPath();ctx.moveTo(l,Y(0));ctx.lineTo(l+pw,Y(0));ctx.stroke();}
+    ctx.beginPath();ctx.moveTo(l,t);ctx.lineTo(l,t+ph);ctx.lineTo(l+pw,t+ph);ctx.stroke();
+    return {X,Y,IX:px=>o.x0+(px-l)/pw*(o.x1-o.x0),IY:py=>o.y1-(py-t)/ph*(o.y1-o.y0),l,t,pw,ph,r:l+pw,b:t+ph};
+  }
+  const clipF=(ctx,F)=>{ctx.save();ctx.beginPath();ctx.rect(F.l,F.t,F.pw,F.ph);ctx.clip();};
+  function poly(ctx,pts,color,lw,dash){ctx.strokeStyle=color;ctx.lineWidth=lw||2.4;ctx.setLineDash(dash||[]);ctx.beginPath();let pen=false;pts.forEach(([x,y])=>{if(!isFinite(y)){pen=false;return;}pen?ctx.lineTo(x,y):ctx.moveTo(x,y);pen=true;});ctx.stroke();ctx.setLineDash([]);}
+  function dotc(ctx,x,y,color,r){ctx.beginPath();ctx.arc(x,y,r||4.5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();}
+  function txt(ctx,s,x,y,color,align,font){ctx.font=font||('600 12px '+tok('--f-body'));ctx.fillStyle=color;ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(s,x,y);}
+  function arrowV(ctx,x,y0,y1,color,lw){const d=y1>y0?1:-1;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=lw||2.4;ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1-d*6);ctx.stroke();ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x-4.5,y1-d*9);ctx.lineTo(x+4.5,y1-d*9);ctx.closePath();ctx.fill();}
+
+  const PRE=[['Convencional',[-1000,400,500,600,0]],['Dos tasas (Emilia)',[-1000,2300,-1320,0,0]],['Sin tasa',[1000,-1500,1000,0,0]],['Tres tasas',[1000,-4500,6500,-3000,0]],['Tres cambios, una tasa (Norstrøm)',[-1000,600,-200,900,900]]];
+  const pre=$('#f14c-pre');
+  PRE.forEach(([nm,fl])=>{const b=document.createElement('button');b.type='button';b.textContent=nm;b.addEventListener('click',()=>{fl.forEach((v,k)=>{$('#f14c-'+k).value=v;});leer();});pre.appendChild(b);});
+  const flujo=()=>[0,1,2,3,4].map(k=>+$('#f14c-'+k).value);
+  const van=(cf,x)=>cf.reduce((s,c,t)=>s+c*Math.pow(1+x,-t),0);
+  function raices(cf){
+    const r=[],a=-0.5,b=1.5,N=2999;let p=a,vp=van(cf,p);
+    for(let q=1;q<=N;q++){const x=a+(b-a)*q/N,vx=van(cf,x);
+      if(vp===0)r.push(p);
+      else if(vp*vx<0){let lo=p,hi=x,vl=vp;for(let j=0;j<60;j++){const m=(lo+hi)/2,vm=van(cf,m);if(vl*vm<=0)hi=m;else{lo=m;vl=vm;}}r.push((lo+hi)/2);}
+      p=x;vp=vx;}
+    return r;
+  }
+  const cambios=a=>{const s=a.filter(x=>x!==0);let c=0;for(let j=1;j<s.length;j++)if(s[j]*s[j-1]<0)c++;return c;};
+  const dib=canvasWidget($('#f14c-cv'),w=>w<520?0.95:0.52,(ctx,w,h)=>{
+    const cf=flujo(),a=-0.5,b=1.5,vals=[];for(let q=0;q<=300;q++){const x=a+(b-a)*q/300;vals.push(van(cf,x));}
+    const inR=vals.filter((_,q)=>a+(b-a)*q/300>=-0.2);
+    let M=Math.max(100,...inR.map(Math.abs));M=Math.min(M,Math.max(...cf.map(Math.abs))*3);
+    const st=M>4000?2000:(M>1500?1000:(M>600?500:(M>250?200:50)));M=Math.ceil(M/st)*st;const yt=[];for(let y=-M;y<=M;y+=st)yt.push(y);
+    const F=mkF(ctx,w,h,{l:56,x0:a,x1:b,y0:-M,y1:M,xt:[-0.5,0,0.5,1,1.5],yt,xf:v=>fx(v*100,0)+'%',yf:v=>fx(v,0)});
+    clipF(ctx,F);poly(ctx,vals.map((y,q)=>[F.X(a+(b-a)*q/300),F.Y(y)]),tok('--accent'),2.8);ctx.restore();
+    raices(cf).forEach((x,q)=>{dotc(ctx,F.X(x),F.Y(0),tok('--warm'),7);txt(ctx,pct(x,2),F.X(x),F.Y(0)-16-(q%2)*15,tok('--warm'),'center');});
+  });
+  function leer(){
+    const cf=flujo();cf.forEach((v,k)=>{$('#f14c-'+k+'-o').textContent=fx(v,0);});
+    const rs=raices(cf),V=cambios(cf);let S=[],acc=0;cf.forEach(c=>{acc+=c;S.push(acc);});const VS=cambios(S),Sn=S[S.length-1];
+    let h='<span class="big">'+(rs.length===0?'Ninguna tasa interna entre −50 % y 150 %':rs.length+(rs.length===1?' tasa interna: ':' tasas internas: ')+rs.map(x=>pct(x,3)).join(' y '))+'</span>';
+    h+='<span>Cambios de signo del flujo ν = '+V+' (Descartes: a lo sumo '+V+' raíces positivas en v = 1/(1+i), con la misma paridad que ν). Sumas acumuladas: '+S.map(x=>fx(x,0)).join(' · ')+' → '+VS+' cambio(s).</span>';
+    if(V===0)h+='<span class="warn">Sin cambios de signo: no hay tasa interna (todo se cobra o todo se paga).</span>';
+    else if(V===1)h+='<span class="ok">Un solo cambio de signo: exactamente una tasa interna (flujo convencional).</span>';
+    else if(VS===1&&Sn!==0)h+='<span class="ok">Norstrøm: las sumas acumuladas cambian de signo una vez y la suma final no es 0, así que hay una sola tasa interna positiva.</span>';
+    else h+='<span class="warn">Con '+V+' cambios y '+VS+' en las sumas, el criterio no decide: puede haber 0, 1 o varias tasas.</span>';
+    $('#f14c-out').innerHTML=h;dib();
+  }
+  [0,1,2,3,4].forEach(k=>$('#f14c-'+k).addEventListener('input',leer));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const fx=(v,d=2)=>{const s=Math.abs(v).toFixed(d);let p=s.split('.');const a=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+s!==0?'−':'')+a+(p[1]?','+p[1]:'');};
+  const usd=v=>'US$ '+fx(v,2);
+  const pct=(v,d=2)=>fx(v*100,d)+' %';
+  function mkF(ctx,w,h,o){
+    const l=o.l||46,r=o.r||12,t=o.t||14,b=o.b||26,pw=w-l-r,ph=h-t-b;
+    const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+(o.y1-y)/(o.y1-o.y0)*ph;
+    ctx.clearRect(0,0,w,h);
+    ctx.font='11px '+tok('--f-mono');ctx.lineWidth=1;
+    (o.yt||[]).forEach(v=>{ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();
+      ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText((o.yf||fx)(v),l-5,Y(v));});
+    (o.xt||[]).forEach(v=>{ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();
+      ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText((o.xf||fx)(v),X(v),t+ph+5);});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;
+    if(o.y0<=0&&o.y1>=0){ctx.beginPath();ctx.moveTo(l,Y(0));ctx.lineTo(l+pw,Y(0));ctx.stroke();}
+    ctx.beginPath();ctx.moveTo(l,t);ctx.lineTo(l,t+ph);ctx.lineTo(l+pw,t+ph);ctx.stroke();
+    return {X,Y,IX:px=>o.x0+(px-l)/pw*(o.x1-o.x0),IY:py=>o.y1-(py-t)/ph*(o.y1-o.y0),l,t,pw,ph,r:l+pw,b:t+ph};
+  }
+  const clipF=(ctx,F)=>{ctx.save();ctx.beginPath();ctx.rect(F.l,F.t,F.pw,F.ph);ctx.clip();};
+  function poly(ctx,pts,color,lw,dash){ctx.strokeStyle=color;ctx.lineWidth=lw||2.4;ctx.setLineDash(dash||[]);ctx.beginPath();let pen=false;pts.forEach(([x,y])=>{if(!isFinite(y)){pen=false;return;}pen?ctx.lineTo(x,y):ctx.moveTo(x,y);pen=true;});ctx.stroke();ctx.setLineDash([]);}
+  function dotc(ctx,x,y,color,r){ctx.beginPath();ctx.arc(x,y,r||4.5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();}
+  function txt(ctx,s,x,y,color,align,font){ctx.font=font||('600 12px '+tok('--f-body'));ctx.fillStyle=color;ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(s,x,y);}
+  function arrowV(ctx,x,y0,y1,color,lw){const d=y1>y0?1:-1;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=lw||2.4;ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1-d*6);ctx.stroke();ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x-4.5,y1-d*9);ctx.lineTo(x+4.5,y1-d*9);ctx.closePath();ctx.fill();}
+
+  const H=[];for(let k=1;k<=240;k++)H.push(-1079.67);
+  const FL={
+    bono:{cf:[-980,40,40,40,40,40,40,40,40,40,1040],x0:0.01,x1:0.07,y0:-120,y1:320,ini:0.02,st:0.001,yt:[-100,0,100,200,300],un:'por semestre'},
+    dos:{cf:[-1000,2300,-1320],x0:-0.1,x1:0.4,y0:-60,y1:15,ini:0.3,st:0.005,yt:[-60,-40,-20,0],un:'por año'},
+    hip:{cf:[118000].concat(H),x0:0.004,x1:0.012,y0:-60000,y1:40000,ini:0.005,st:0.0002,yt:[-50000,-25000,0,25000],un:'por mes'}
+  };
+  let est={it:[0.02],fin:null};
+  const cur=()=>FL[$('#f14b-f').value];
+  const van=(cf,x)=>{let s=0;for(let t=0;t<cf.length;t++)s+=cf[t]*Math.pow(1+x,-t);return s;};
+  const dvan=(cf,x)=>{let s=0;for(let t=1;t<cf.length;t++)s-=t*cf[t]*Math.pow(1+x,-t-1);return s;};
+  function reset(){const f=cur(),e=$('#f14b-x');e.min=f.x0;e.max=f.x1;e.step=f.st;e.value=f.ini;est={it:[+e.value],fin:null};}
+  function paso(){
+    const f=cur();if(est.fin)return;const x=est.it[est.it.length-1],y=van(f.cf,x),d=dvan(f.cf,x);
+    if(!isFinite(y)||d===0||!isFinite(d)){est.fin='La derivada es 0: la tangente es horizontal y no corta el eje.';return;}
+    const xn=x-y/d;
+    if(!isFinite(xn)||xn<=-0.99){est.fin='La iteración salió del dominio (i > −1): Newton falló con este punto de partida.';est.it.push(xn);return;}
+    est.it.push(xn);
+    if(Math.abs(xn-x)<1e-10)est.fin='Convergió: |i(k+1) − i(k)| < 10⁻¹⁰.';
+    if(est.it.length>41&&!est.fin)est.fin='No convergió en 40 pasos.';
+  }
+  const dib=canvasWidget($('#f14b-cv'),w=>w<520?0.95:0.52,(ctx,w,h)=>{
+    const f=cur(),xt=[];const st=(f.x1-f.x0)/5;for(let q=0;q<=5;q++)xt.push(f.x0+st*q);
+    const F=mkF(ctx,w,h,{l:62,x0:f.x0,x1:f.x1,y0:f.y0,y1:f.y1,xt,yt:f.yt,xf:v=>fx(v*100,f.x1-f.x0>0.1?0:2)+'%',yf:v=>fx(v,0)});
+    clipF(ctx,F);const pts=[];for(let q=0;q<=400;q++){const x=f.x0+(f.x1-f.x0)*q/400;pts.push([F.X(x),F.Y(van(f.cf,x))]);}
+    poly(ctx,pts,tok('--accent'),2.8);
+    const it=est.it,k=it.length-1,x=it[k];
+    if(isFinite(x)&&x>-0.99){const y=van(f.cf,x),d=dvan(f.cf,x);
+      if(isFinite(d)&&d!==0){const xa=f.x0-0.2,xb=f.x1+0.2;poly(ctx,[[F.X(xa),F.Y(y+d*(xa-x))],[F.X(xb),F.Y(y+d*(xb-x))]],tok('--warm'),1.8);}}
+    ctx.restore();
+    it.forEach((xx,j)=>{if(isFinite(xx)&&xx>-0.99&&xx>=f.x0&&xx<=f.x1){const yy=van(f.cf,xx);dotc(ctx,F.X(xx),F.Y(Math.max(f.y0,Math.min(f.y1,yy))),tok('--warm'),j===k?6:4);txt(ctx,'i'+j,F.X(xx)+6,F.Y(0)+14,tok('--warm'));}});
+    if(est.fin&&est.fin.startsWith('Convergió'))dotc(ctx,F.X(x),F.Y(0),tok('--good'),7);
+  });
+  function leer(){
+    const f=cur(),x0=est.it[0];$('#f14b-x-o').textContent=pct(x0,f.x1-f.x0>0.1?1:3);
+    let h='<span class="big">'+(est.fin&&est.fin.startsWith('Convergió')?'Raíz: i* = '+pct(est.it[est.it.length-1],6)+' ('+f.un+')':'Iteración '+(est.it.length-1)+': i = '+pct(est.it[est.it.length-1],6))+'</span>';
+    const u=est.it.slice(-5),j0=est.it.length-u.length;
+    u.forEach((x,q)=>{const y=van(f.cf,x);h+='<span>i'+(j0+q)+' = '+pct(x,6)+' · VAN = '+fx(y,4)+(q<u.length-1||!est.fin?' · VAN′ = '+fx(dvan(f.cf,x),2):'')+'</span>';});
+    if(est.fin)h+='<span class="'+(est.fin.startsWith('Convergió')?'ok':'warn')+'">'+est.fin+'</span>';
+    if($('#f14b-f').value==='dos')h+='<span>Este flujo tiene dos raíces, 10 % y 20 %: según el punto de partida, Newton llega a una o a otra (o se pierde cerca del máximo de la curva, en torno al 14,8 %).</span>';
+    $('#f14b-out').innerHTML=h;dib();
+  }
+  $('#f14b-f').addEventListener('change',()=>{reset();leer();});
+  $('#f14b-x').addEventListener('input',()=>{est={it:[+$('#f14b-x').value],fin:null};leer();});
+  $('#f14b-p').addEventListener('click',()=>{paso();leer();});
+  $('#f14b-t').addEventListener('click',()=>{let g=0;while(!est.fin&&g++<60)paso();leer();});
+  $('#f14b-r').addEventListener('click',()=>{est={it:[+$('#f14b-x').value],fin:null};leer();});
+  reset();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const fx=(v,d=2)=>{const s=Math.abs(v).toFixed(d);let p=s.split('.');const a=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+s!==0?'−':'')+a+(p[1]?','+p[1]:'');};
+  const usd=v=>'US$ '+fx(v,2);
+  const pct=(v,d=2)=>fx(v*100,d)+' %';
+  function mkF(ctx,w,h,o){
+    const l=o.l||46,r=o.r||12,t=o.t||14,b=o.b||26,pw=w-l-r,ph=h-t-b;
+    const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+(o.y1-y)/(o.y1-o.y0)*ph;
+    ctx.clearRect(0,0,w,h);
+    ctx.font='11px '+tok('--f-mono');ctx.lineWidth=1;
+    (o.yt||[]).forEach(v=>{ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();
+      ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText((o.yf||fx)(v),l-5,Y(v));});
+    (o.xt||[]).forEach(v=>{ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();
+      ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText((o.xf||fx)(v),X(v),t+ph+5);});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;
+    if(o.y0<=0&&o.y1>=0){ctx.beginPath();ctx.moveTo(l,Y(0));ctx.lineTo(l+pw,Y(0));ctx.stroke();}
+    ctx.beginPath();ctx.moveTo(l,t);ctx.lineTo(l,t+ph);ctx.lineTo(l+pw,t+ph);ctx.stroke();
+    return {X,Y,IX:px=>o.x0+(px-l)/pw*(o.x1-o.x0),IY:py=>o.y1-(py-t)/ph*(o.y1-o.y0),l,t,pw,ph,r:l+pw,b:t+ph};
+  }
+  const clipF=(ctx,F)=>{ctx.save();ctx.beginPath();ctx.rect(F.l,F.t,F.pw,F.ph);ctx.clip();};
+  function poly(ctx,pts,color,lw,dash){ctx.strokeStyle=color;ctx.lineWidth=lw||2.4;ctx.setLineDash(dash||[]);ctx.beginPath();let pen=false;pts.forEach(([x,y])=>{if(!isFinite(y)){pen=false;return;}pen?ctx.lineTo(x,y):ctx.moveTo(x,y);pen=true;});ctx.stroke();ctx.setLineDash([]);}
+  function dotc(ctx,x,y,color,r){ctx.beginPath();ctx.arc(x,y,r||4.5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();}
+  function txt(ctx,s,x,y,color,align,font){ctx.font=font||('600 12px '+tok('--f-body'));ctx.fillStyle=color;ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(s,x,y);}
+  function arrowV(ctx,x,y0,y1,color,lw){const d=y1>y0?1:-1;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=lw||2.4;ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1-d*6);ctx.stroke();ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x-4.5,y1-d*9);ctx.lineTo(x+4.5,y1-d*9);ctx.closePath();ctx.fill();}
+
+  function modelo(){
+    const L=+$('#f14e-l').value,J=+$('#f14e-j').value/100,N=12*(+$('#f14e-a').value),c=+$('#f14e-c').value/100,g=+$('#f14e-g').value,sg=+$('#f14e-s').value;
+    const im=J/12,cuota=L*im/(1-Math.pow(1+im,-N)),pago=cuota+sg,rec=L-c*L-g;
+    const pv=t=>pago*(1-Math.pow(1+t,-N))/t;
+    const sol=y=>{let lo=1e-7,hi=0.2;for(let q=0;q<200;q++){const m=(lo+hi)/2;if(pv(m)>y)lo=m;else hi=m;}return (lo+hi)/2;};
+    return {L,J,N,c,g,sg,im,cuota,pago,rec,pv,tm:sol(rec),tc:sol(L)};
+  }
+  const dib=canvasWidget($('#f14e-cv'),w=>w<520?0.95:0.5,(ctx,w,h)=>{
+    const m=modelo(),x0=Math.max(1e-4,Math.min(m.im,m.tm)*0.8),x1=Math.max(m.im,m.tm)*1.25;
+    let y0=m.pv(x1),y1=m.pv(x0);const e=(y1-y0)*0.05;y0-=e;y1+=e;
+    const stp=(y1-y0)/4,mg=Math.pow(10,Math.floor(Math.log10(stp))),sn=[1,2,5,10].find(q=>q*mg>=stp)*mg,yt=[];for(let y=Math.ceil(y0/sn)*sn;y<=y1;y+=sn)yt.push(y);
+    const sx=(x1-x0)/4,xt=[];for(let q=0;q<=4;q++)xt.push(x0+sx*q);
+    const F=mkF(ctx,w,h,{l:62,r:26,x0,x1,y0,y1,xt,yt,xf:v=>fx(v*100,3)+'%',yf:v=>fx(v,0)});
+    clipF(ctx,F);const pts=[];for(let q=0;q<=300;q++){const x=x0+(x1-x0)*q/300;pts.push([F.X(x),F.Y(m.pv(x))]);}poly(ctx,pts,tok('--accent'),2.8);
+    [[m.L,'--muted'],[m.rec,'--warm']].forEach(([y,c])=>{ctx.strokeStyle=tok(c);ctx.lineWidth=1.6;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(F.l,F.Y(y));ctx.lineTo(F.r,F.Y(y));ctx.stroke();ctx.setLineDash([]);});
+    ctx.restore();
+    dotc(ctx,F.X(m.tc),F.Y(m.L),tok('--muted'),6);dotc(ctx,F.X(m.tm),F.Y(m.rec),tok('--warm'),7);
+    ctx.strokeStyle=tok('--warm');ctx.lineWidth=1;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(F.X(m.tm),F.Y(m.rec));ctx.lineTo(F.X(m.tm),F.b);ctx.stroke();ctx.setLineDash([]);
+    txt(ctx,'costo efectivo '+fx(m.tm*100,4)+' %',F.X(m.tm)+10,F.Y(m.rec)-12,tok('--warm'),(F.X(m.tm)>F.l+F.pw*0.6)?'right':'left');
+    txt(ctx,'contrato '+fx(m.tc*100,4)+' %',F.X(m.tc)-10,F.Y(m.L)-12,tok('--muted'),'right');
+  });
+  function leer(){
+    const m=modelo();
+    $('#f14e-l-o').textContent=usd(m.L);$('#f14e-j-o').textContent=pct(m.J,2);$('#f14e-a-o').textContent=(m.N/12)+' años';$('#f14e-c-o').textContent=fx(m.c*100,2)+' %';$('#f14e-g-o').textContent=usd(m.g);$('#f14e-s-o').textContent=usd(m.sg);
+    const tea=Math.pow(1+m.tm,12)-1,tea0=Math.pow(1+m.im,12)-1,teaC=Math.pow(1+m.tc,12)-1;
+    let h='<span class="big">Costo efectivo anual '+pct(tea,4)+' · tasa mensual '+pct(m.tm,6)+'</span>';
+    h+='<span>Cuota '+usd(m.cuota)+(m.sg?' + seguro '+usd(m.sg)+' = '+usd(m.pago):'')+' · recibe '+usd(m.rec)+' de '+usd(m.L)+' (comisión '+usd(m.c*m.L)+' y gastos '+usd(m.g)+').</span>';
+    h+='<span>Sin comisiones ni gastos: tasa mensual '+pct(m.im,6)+', efectiva anual '+pct(tea0,4)+' ('+pct(m.J,2)+' nominal). El costo efectivo suma '+fx((tea-tea0)*100,4)+' puntos.</span>';
+    h+='<span>Pagará en total '+usd(m.pago*m.N)+' ('+usd(m.pago*m.N-m.rec)+' más de lo que recibe).'+(m.sg?' Con el seguro, aun sin comisiones el costo anual sería '+pct(teaC,4)+'.':'')+'</span>';
+    $('#f14e-out').innerHTML=h;dib();
+  }
+  ['l','j','a','c','g','s'].forEach(q=>$('#f14e-'+q).addEventListener('input',leer));
+  leer();
+})();
+</script>
+</body>
+</html>

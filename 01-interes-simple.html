@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Interés simple · Matemática financiera · Matemática financiera</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática del valor del dinero en el tiempo: interés y descuento simple, compuesto y continuo, la fuerza de interés, rentas ciertas constantes, fraccionadas, variables y continuas, amortización, bonos y empréstitos, duración e inmunización, títulos de capitalización y el cálculo de la tasa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="interes-simple">
+<header class="topbar"><a class="brand" href="index.html">Matemática <b>financiera</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 01 DE 14</span><h1>Interés simple y la función de acumulación</h1><p class="lede">Un dólar de hoy no vale lo mismo que un dólar de dentro de cuatro meses, y por eso no se pueden sumar ni comparar montos que están en fechas distintas. Este capítulo construye la herramienta que lo resuelve: la **función de acumulación** $a(t)$, que dice en cuánto se convierte una unidad después de $t$ años. Con ella se define el interés simple, $a(t)=1+it$, y se demuestra que es la única forma de ganar el mismo interés en cualquier tramo de igual duración. Se cuentan los días con el año de 365 y con el de 360, se lleva un pago al pasado con el valor actual y se plantea la ecuación de valor. Allí aparece la sorpresa del interés simple: la respuesta depende de la fecha en que se comparan los pagos, y un contraejemplo numérico y un teorema dicen cuándo.</p><p class="descargas"><a href="01-interes-simple.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>Toda operación financiera mueve dinero entre fechas distintas: se recibe un préstamo hoy y se devuelve dentro de cuatro meses, se cobra una factura a noventa días, se ahorra para pagar una matrícula. El dinero que está en fechas distintas no se puede sumar directamente, igual que no se suman metros con litros. Este capítulo da la primera herramienta para convertirlos a la misma unidad: una función que lleva el dinero de una fecha a otra.</p></div><div class="enunciado enunciado-observacion" id="mf01-emilia"><p class="enunciado-t"><b>Observación 1.1</b> <span class="nombre">(Las finanzas de Emilia)</span></p><p><b>Emilia Tobar</b>, de 34 años, es diseñadora independiente y clienta de <b>Banco Ejemplo</b>. Su hija <b>Lara</b> tiene 8 años en 2027. El 1 de marzo de 2027 Emilia necesita dinero para comprar equipo antes de entregar un proyecto grande, y pide un <b>crédito puente</b> (<i>bridge loan</i>, un préstamo corto que cubre el tiempo hasta un cobro) de 5 000 dólares al 15 % de interés simple anual, que devolverá el 29 de junio de 2027. Este hilo la acompaña en todo el curso, siempre en dólares: del crédito puente pasa a un descuento de facturas, un ahorro para la universidad de Lara, una hipoteca y un bono. Todos los personajes y las cifras son ficticios.</p></div></section>
+<section><h2>Capital, tiempo, tasa e interés: los factores de una operación</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en alquilar una bicicleta. Pagas un precio por cada día y por cada bicicleta: dos bicicletas durante tres días cuestan seis veces el precio de un día. El interés es el alquiler del dinero: depende de cuánto dinero se presta, durante cuánto tiempo y a qué precio por unidad de tiempo.</p></div><div class="prose"><p>En una operación de interés intervienen cuatro cantidades. El <b>capital</b> (<i>principal</i>), <span class="math">C</span>, es el dinero que se presta o se invierte al comienzo. El <b>tiempo</b> (<i>term</i>), <span class="math">t</span>, es lo que dura la operación, medido en años o en fracciones de año. La <b>tasa de interés</b> (<i>interest rate</i>), <span class="math">i</span>, es el precio del dinero por unidad de tiempo: el 15 % anual significa 15 centavos por cada dólar y por cada año. El <b>interés</b> (<i>interest</i>), <span class="math">I</span>, es lo que se paga por el uso del dinero, y el <b>monto</b> o <b>valor final</b> (<i>accumulated value</i>), <span class="math">M</span>, es el capital más su interés, lo que se devuelve al final.</p></div><div class="enunciado enunciado-definicion" id="mf01-simple-def"><p class="enunciado-t"><b>Definición 1.2</b> <span class="nombre">(interés y monto)</span></p><p>Si se presta un capital <span class="math">C</span> durante <span class="math">t</span> años a la tasa anual <span class="math">i</span> y el interés es proporcional al capital, al tiempo y a la tasa, el <b>interés</b> es</p><div class="math-display" id="eq:mf01-interes">I=C\,i\,t\qquad\text{y el monto es}\qquad M=C+I=C\,(1+i\,t).\tag{1.1}</div><p>La tasa y el tiempo deben estar en la misma unidad: una tasa anual se multiplica por años, una mensual por meses.</p></div><figure class="fig fig-linea-de-tiempo" id="01-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Una operación de interés simple: el 1 de marzo de 2027 Emilia recibe un capital de 5 000 dólares (flecha hacia arriba); durante 120 días, a una tasa del 15 % anual, genera un interés de 246,58 dólares; el 29 de junio de 2027 paga un monto de 5 246,58 dólares (hacia abajo).">
+<defs><marker id="m01d1-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--muted)"/></marker></defs>
+<text x="380" y="28" class="t t-b" text-anchor="middle">Los cuatro factores: capital, tiempo, tasa e interés</text>
+<text x="380" y="46" class="t t-s t-m" text-anchor="middle">Lo que Emilia recibe va hacia arriba; lo que paga, hacia abajo</text>
+<path d="M60 215 L700 215" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#m01d1-a-muted)"/>
+<text x="700" y="238" class="t t-s t-m" text-anchor="end">tiempo</text>
+<path d="M120 211 L120 219" style="stroke:var(--muted);stroke-width:1.6;fill:none"/>
+<text x="120" y="236" class="t t-s t-b" text-anchor="middle">1-3-2027</text>
+<text x="120" y="252" class="t t-s t-m" text-anchor="middle">t = 0, hoy</text>
+<path d="M600 211 L600 219" style="stroke:var(--muted);stroke-width:1.6;fill:none"/>
+<text x="600" y="199" class="t t-s t-b" text-anchor="middle">29-6-2027</text>
+<text x="600" y="183" class="t t-s t-m" text-anchor="middle">t = 120 días</text>
+<text x="120" y="82" class="t t-b" text-anchor="middle">Capital C: lo recibe</text>
+<rect x="95" y="95" width="50" height="120" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="120" y="162" class="t t-b" text-anchor="middle">5 000</text>
+<rect x="575" y="215" width="50" height="120" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<rect x="575" y="335" width="50" height="7.4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="600" y="282" class="t t-b" text-anchor="middle">5 000</text>
+<text x="600" y="372" class="t t-b" text-anchor="middle">Monto M = 5 246,58: lo paga</text>
+<text x="636" y="338" class="t t-s" text-anchor="start" style="fill:var(--warm);">interés</text>
+<text x="636" y="354" class="t t-s t-b" text-anchor="start" style="fill:var(--warm);">I = 246,58</text>
+<path d="M150 335 L570 335" style="stroke:var(--accent);stroke-width:1.2;fill:none;stroke-dasharray:5 4"/>
+<rect x="190" y="95" width="150" height="46" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="265" y="114.5" class="t t-s t-b" text-anchor="middle">Tasa i = 15 % anual</text>
+<text x="265" y="129.5" class="t t-s" text-anchor="middle">el precio de cada año</text>
+<rect x="360" y="95" width="150" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="435" y="114.5" class="t t-s t-b" text-anchor="middle">Tiempo t = 120 días</text>
+<text x="435" y="129.5" class="t t-s" text-anchor="middle">= 120/365 de año</text>
+<text x="350" y="270" class="t t-b" text-anchor="middle" style="fill:var(--ink);">I = C · i · t</text>
+<text x="350" y="292" class="t t-b" text-anchor="middle" style="fill:var(--ink);">M = C + I = C (1 + i t)</text>
+</svg></div><figcaption><b>Los cuatro factores de una operación.</b> El 1-3-2027, hoy, Emilia recibe un capital <span class="math">C=5\,000</span> (barra hacia arriba: lo que ella recibe sube y lo que paga baja). Pasan 120 días a la tasa del 15 % anual; el 29-6-2027 paga el monto <span class="math">M=5\,246{,}58</span>, que son los 5 000 más un interés <span class="math">I=246{,}58</span>. Las dos fórmulas del centro resumen la figura.</figcaption></figure><div class="prose"><p>El tiempo es la pieza que más errores causa, porque rara vez viene en años. Un plazo de 120 días es <span class="math">120/365</span> de año, o <span class="math">120/360</span>, según la convención (la cuarta sección). Un plazo de seis meses es <span class="math">6/12=0{,}5</span> años. La regla práctica: antes de multiplicar, la unidad de la tasa y la del tiempo tienen que coincidir.</p></div><div class="enunciado enunciado-ejemplo" id="mf01-ej-simple"><p class="enunciado-t"><b>Ejemplo 1.3</b> <span class="nombre">(el crédito puente de Emilia)</span></p><p>Del 1-3-2027 al 29-6-2027 pasan 120 días. Con el año de 365 días, <span class="math">t=120/365</span> y</p><div class="math-display">I=5\,000\cdot0{,}15\cdot\tfrac{120}{365}=246{,}58,\qquad M=5\,246{,}58.</div><p>Con el año de 360 días, <span class="math">t=120/360=1/3</span> y el interés es <span class="math">250{,}00</span>. La diferencia de <span class="math">3{,}42</span> dólares es la razón de la cuarta sección.</p></div><div class="lab" id="01-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Línea de tiempo: arrastra un capital y la fecha focal y mira cómo cambian su valor final y su valor actual</h3></div><p class="hint">Un capital está en una fecha, que arrastras con la flecha azul, y la fecha focal es la línea naranja punteada, que también arrastras (o mueves con los deslizadores). La curva muestra cuánto vale ese capital en cada fecha: una recta hacia adelante y una curva que baja hacia atrás. Con los datos de Emilia (5 000 en el día 0, focal en el día 120) la lectura da <span class="math">5\,246{,}58</span>. Mueve primero la fecha del capital hasta pasar la focal y mira cómo el valor final se convierte en valor actual.</p><style>
+[id="01-lab-1"] canvas{max-width:780px;margin:0 auto;touch-action:none;cursor:ew-resize}
+</style>
+<div class="ctls">
+  <label class="ctl">Capital US$ <output id="f1a-c-o"></output><input id="f1a-c" type="range" min="500" max="10000" step="100" value="5000"></label>
+  <label class="ctl">Tasa i (% anual) = <output id="f1a-i-o"></output><input id="f1a-i" type="range" min="1" max="30" step="0.5" value="15"></label>
+  <label class="ctl">Fecha del capital: día <output id="f1a-t0-o"></output><input id="f1a-t0" type="range" min="0" max="365" step="1" value="0"></label>
+  <label class="ctl">Fecha focal: día <output id="f1a-f-o"></output><input id="f1a-f" type="range" min="0" max="365" step="1" value="120"></label>
+</div>
+<canvas id="f1a-cv" role="img" aria-label="Línea de tiempo en días de 0 a 365. Un capital está en su fecha, marcado con una flecha, y una línea vertical punteada marca la fecha focal. La curva muestra el valor del capital en cada fecha de valoración: una recta hacia adelante, una hipérbola hacia atrás. Un punto sobre la curva marca el valor en la fecha focal."></canvas>
+<p class="hint">Arrastra con el ratón o con el dedo la flecha del capital o la línea de la fecha focal; con el teclado usa los deslizadores. Año de 365 días.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>capital y su fecha</span><span><i style="background:var(--warm)"></i>fecha focal</span><span><i style="background:var(--good)"></i>valor en la fecha focal</span></div>
+<div class="readout texto" id="f1a-out" aria-live="polite"></div></div></section>
+<section><h2>La función de acumulación a(t) y la de monto</h2><div class="prose"><p>Cada modelo de interés responde la misma pregunta: si hoy se invierte 1 dólar, ¿cuánto hay dentro de <span class="math">t</span> años? Esa respuesta, como función de <span class="math">t</span>, es todo lo que hace falta saber del modelo.</p></div><div class="enunciado enunciado-definicion" id="mf01-acumulacion"><p class="enunciado-t"><b>Definición 1.4</b> <span class="nombre">(función de acumulación)</span></p><p>Una <b>función de acumulación</b> (<i>accumulation function</i>) es una función <span class="math">a:[0,\infty)\to\mathbb R</span> con <span class="math">a(0)=1</span> y creciente. <span class="math">a(t)</span> es el valor en el instante <span class="math">t</span> de una unidad invertida en el instante 0. Para un capital inicial <span class="math">A(0)</span> cualquiera, la <b>función de monto</b> (<i>amount function</i>) es</p><div class="math-display" id="eq:mf01-monto">A(t)=A(0)\,a(t).\tag{1.2}</div></div><div class="prose"><p>Las dos condiciones tienen una razón. <span class="math">a(0)=1</span> dice que en el instante cero no se ha ganado nada. Que <span class="math">a</span> sea creciente dice que el dinero invertido no se encoge, algo razonable cuando el interés es positivo. Nada más se exige: la forma de <span class="math">a</span> la elige el modelo, como muestra la figura.</p></div><figure class="fig fig-grafica" id="01-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 366" role="img" aria-label="Tres funciones de acumulación posibles: todas valen 1 en t igual a 0 y crecen. Una recta, una curva convexa en la que el interés gana interés y una curva cóncava en la que la tasa baja con el tiempo. El eje derecho muestra el monto A(t) para un capital de 5 000 dólares.">
+<path d="M90.0 290.0 L650.0 290.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="294.0" class="t t-s t-m" text-anchor="end">1,0</text>
+<path d="M90.0 250.0 L650.0 250.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="254.0" class="t t-s t-m" text-anchor="end">1,2</text>
+<path d="M90.0 210.0 L650.0 210.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="214.0" class="t t-s t-m" text-anchor="end">1,4</text>
+<path d="M90.0 170.0 L650.0 170.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="174.0" class="t t-s t-m" text-anchor="end">1,6</text>
+<path d="M90.0 130.0 L650.0 130.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="134.0" class="t t-s t-m" text-anchor="end">1,8</text>
+<path d="M90.0 90.0 L650.0 90.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="94.0" class="t t-s t-m" text-anchor="end">2,0</text>
+<path d="M90.0 50.0 L650.0 50.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="54.0" class="t t-s t-m" text-anchor="end">2,2</text>
+<path d="M90.0 290.0 L90.0 294.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="90.0" y="307.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M202.0 290.0 L202.0 294.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="202.0" y="307.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M314.0 290.0 L314.0 294.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="314.0" y="307.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M426.0 290.0 L426.0 294.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="426.0" y="307.0" class="t t-s t-m" text-anchor="middle">3</text>
+<path d="M538.0 290.0 L538.0 294.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="538.0" y="307.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M650.0 290.0 L650.0 294.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="650.0" y="307.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M90.0 290.0 L650.0 290.0" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<path d="M90.0 50.0 L90.0 290.0" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<text x="370.0" y="324.0" class="t t-s t-m" text-anchor="middle">t (años)</text>
+<text x="84.0" y="42.0" class="t t-s t-m" text-anchor="start">a(t)</text>
+<text x="658.0" y="294.0" class="t t-s t-m" text-anchor="start">5 000</text>
+<text x="658.0" y="254.0" class="t t-s t-m" text-anchor="start">6 000</text>
+<text x="658.0" y="214.0" class="t t-s t-m" text-anchor="start">7 000</text>
+<text x="658.0" y="174.0" class="t t-s t-m" text-anchor="start">8 000</text>
+<text x="658.0" y="134.0" class="t t-s t-m" text-anchor="start">9 000</text>
+<text x="658.0" y="94.0" class="t t-s t-m" text-anchor="start">10 000</text>
+<text x="658.0" y="54.0" class="t t-s t-m" text-anchor="start">11 000</text>
+<text x="658.0" y="42.0" class="t t-s t-m" text-anchor="start">A(t), C = 5 000</text>
+<path d="M90.0 290.0 L94.7 288.8 L99.3 287.5 L104.0 286.2 L108.7 285.0 L113.3 283.8 L118.0 282.5 L122.7 281.2 L127.3 280.0 L132.0 278.8 L136.7 277.5 L141.3 276.2 L146.0 275.0 L150.7 273.8 L155.3 272.5 L160.0 271.2 L164.7 270.0 L169.3 268.8 L174.0 267.5 L178.7 266.2 L183.3 265.0 L188.0 263.8 L192.7 262.5 L197.3 261.2 L202.0 260.0 L206.7 258.8 L211.3 257.5 L216.0 256.2 L220.7 255.0 L225.3 253.8 L230.0 252.5 L234.7 251.2 L239.3 250.0 L244.0 248.8 L248.7 247.5 L253.3 246.2 L258.0 245.0 L262.7 243.8 L267.3 242.5 L272.0 241.3 L276.7 240.0 L281.3 238.8 L286.0 237.5 L290.7 236.2 L295.3 235.0 L300.0 233.8 L304.7 232.5 L309.3 231.2 L314.0 230.0 L318.7 228.8 L323.3 227.5 L328.0 226.2 L332.7 225.0 L337.3 223.8 L342.0 222.5 L346.7 221.2 L351.3 220.0 L356.0 218.8 L360.7 217.5 L365.3 216.3 L370.0 215.0 L374.7 213.8 L379.3 212.5 L384.0 211.2 L388.7 210.0 L393.3 208.8 L398.0 207.5 L402.7 206.2 L407.3 205.0 L412.0 203.8 L416.7 202.5 L421.3 201.2 L426.0 200.0 L430.7 198.8 L435.3 197.5 L440.0 196.2 L444.7 195.0 L449.3 193.8 L454.0 192.5 L458.7 191.3 L463.3 190.0 L468.0 188.8 L472.7 187.5 L477.3 186.2 L482.0 185.0 L486.7 183.8 L491.3 182.5 L496.0 181.3 L500.7 180.0 L505.3 178.8 L510.0 177.5 L514.7 176.2 L519.3 175.0 L524.0 173.8 L528.7 172.5 L533.3 171.3 L538.0 170.0 L542.7 168.8 L547.3 167.5 L552.0 166.3 L556.7 165.0 L561.3 163.8 L566.0 162.5 L570.7 161.3 L575.3 160.0 L580.0 158.8 L584.7 157.5 L589.3 156.3 L594.0 155.0 L598.7 153.8 L603.3 152.5 L608.0 151.2 L612.7 150.0 L617.3 148.8 L622.0 147.5 L626.7 146.3 L631.3 145.0 L636.0 143.8 L640.7 142.5 L645.3 141.3 L650.0 140.0" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M90.0 290.0 L94.7 289.6 L99.3 289.1 L104.0 288.7 L108.7 288.2 L113.3 287.7 L118.0 287.1 L122.7 286.6 L127.3 286.0 L132.0 285.4 L136.7 284.8 L141.3 284.2 L146.0 283.5 L150.7 282.8 L155.3 282.1 L160.0 281.4 L164.7 280.7 L169.3 279.9 L174.0 279.1 L178.7 278.3 L183.3 277.5 L188.0 276.7 L192.7 275.8 L197.3 274.9 L202.0 274.0 L206.7 273.1 L211.3 272.1 L216.0 271.2 L220.7 270.2 L225.3 269.2 L230.0 268.1 L234.7 267.1 L239.3 266.0 L244.0 264.9 L248.7 263.8 L253.3 262.7 L258.0 261.5 L262.7 260.3 L267.3 259.1 L272.0 257.9 L276.7 256.7 L281.3 255.4 L286.0 254.1 L290.7 252.8 L295.3 251.5 L300.0 250.2 L304.7 248.8 L309.3 247.4 L314.0 246.0 L318.7 244.6 L323.3 243.1 L328.0 241.7 L332.7 240.2 L337.3 238.7 L342.0 237.1 L346.7 235.6 L351.3 234.0 L356.0 232.4 L360.7 230.8 L365.3 229.2 L370.0 227.5 L374.7 225.8 L379.3 224.1 L384.0 222.4 L388.7 220.7 L393.3 218.9 L398.0 217.1 L402.7 215.3 L407.3 213.5 L412.0 211.7 L416.7 209.8 L421.3 207.9 L426.0 206.0 L430.7 204.1 L435.3 202.1 L440.0 200.2 L444.7 198.2 L449.3 196.2 L454.0 194.1 L458.7 192.1 L463.3 190.0 L468.0 187.9 L472.7 185.8 L477.3 183.7 L482.0 181.5 L486.7 179.3 L491.3 177.1 L496.0 174.9 L500.7 172.7 L505.3 170.4 L510.0 168.1 L514.7 165.8 L519.3 163.5 L524.0 161.2 L528.7 158.8 L533.3 156.4 L538.0 154.0 L542.7 151.6 L547.3 149.1 L552.0 146.7 L556.7 144.2 L561.3 141.7 L566.0 139.1 L570.7 136.6 L575.3 134.0 L580.0 131.4 L584.7 128.8 L589.3 126.2 L594.0 123.5 L598.7 120.8 L603.3 118.1 L608.0 115.4 L612.7 112.7 L617.3 109.9 L622.0 107.1 L626.7 104.3 L631.3 101.5 L636.0 98.7 L640.7 95.8 L645.3 92.9 L650.0 90.0" style="stroke:var(--warm);stroke-width:2.6;fill:none"/>
+<path d="M90.0 290.0 L94.7 273.7 L99.3 266.9 L104.0 261.7 L108.7 257.3 L113.3 253.5 L118.0 250.0 L122.7 246.8 L127.3 243.8 L132.0 241.0 L136.7 238.4 L141.3 235.8 L146.0 233.4 L150.7 231.1 L155.3 228.9 L160.0 226.8 L164.7 224.7 L169.3 222.7 L174.0 220.7 L178.7 218.8 L183.3 217.0 L188.0 215.2 L192.7 213.4 L197.3 211.7 L202.0 210.0 L206.7 208.4 L211.3 206.7 L216.0 205.1 L220.7 203.6 L225.3 202.1 L230.0 200.6 L234.7 199.1 L239.3 197.6 L244.0 196.2 L248.7 194.8 L253.3 193.4 L258.0 192.0 L262.7 190.7 L267.3 189.3 L272.0 188.0 L276.7 186.7 L281.3 185.4 L286.0 184.2 L290.7 182.9 L295.3 181.7 L300.0 180.5 L304.7 179.2 L309.3 178.0 L314.0 176.9 L318.7 175.7 L323.3 174.5 L328.0 173.4 L332.7 172.2 L337.3 171.1 L342.0 170.0 L346.7 168.9 L351.3 167.8 L356.0 166.7 L360.7 165.6 L365.3 164.6 L370.0 163.5 L374.7 162.5 L379.3 161.4 L384.0 160.4 L388.7 159.4 L393.3 158.3 L398.0 157.3 L402.7 156.3 L407.3 155.3 L412.0 154.4 L416.7 153.4 L421.3 152.4 L426.0 151.4 L430.7 150.5 L435.3 149.5 L440.0 148.6 L444.7 147.6 L449.3 146.7 L454.0 145.8 L458.7 144.9 L463.3 143.9 L468.0 143.0 L472.7 142.1 L477.3 141.2 L482.0 140.3 L486.7 139.4 L491.3 138.6 L496.0 137.7 L500.7 136.8 L505.3 135.9 L510.0 135.1 L514.7 134.2 L519.3 133.4 L524.0 132.5 L528.7 131.7 L533.3 130.8 L538.0 130.0 L542.7 129.2 L547.3 128.3 L552.0 127.5 L556.7 126.7 L561.3 125.9 L566.0 125.1 L570.7 124.3 L575.3 123.5 L580.0 122.7 L584.7 121.9 L589.3 121.1 L594.0 120.3 L598.7 119.5 L603.3 118.7 L608.0 118.0 L612.7 117.2 L617.3 116.4 L622.0 115.6 L626.7 114.9 L631.3 114.1 L636.0 113.4 L640.7 112.6 L645.3 111.9 L650.0 111.1" style="stroke:var(--good);stroke-width:2.6;fill:none"/>
+<circle cx="90.0" cy="290.0" r="5" style="fill:var(--ink);stroke:var(--card);stroke-width:1.5"/>
+<text x="100.0" y="282.0" class="t t-s t-b" text-anchor="start">a(0) = 1</text>
+<path d="M106.8 52.0 L132.8 52.0" style="stroke:var(--accent);stroke-width:3;fill:none"/>
+<text x="140.8" y="56.0" class="t t-s t-b" text-anchor="start" style="fill:var(--accent);">recta: a(t) = 1 + it</text>
+<path d="M106.8 72.0 L132.8 72.0" style="stroke:var(--warm);stroke-width:3;fill:none"/>
+<text x="140.8" y="76.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm);">convexa: el interés gana interés</text>
+<path d="M106.8 92.0 L132.8 92.0" style="stroke:var(--good);stroke-width:3;fill:none"/>
+<text x="140.8" y="96.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good);">cóncava: la tasa baja con el tiempo</text>
+<text x="380.0" y="358.0" class="t t-s t-m" text-anchor="middle">Solo se pide a(0) = 1 y que no baje: el modelo del interés elige la forma</text>
+</svg></div><figcaption><b>Tres funciones de acumulación.</b> Todas empiezan en <span class="math">a(0)=1</span> y crecen. La recta suma lo mismo cada año. La convexa suma cada vez más, porque el interés gana interés (el modelo compuesto del <a href="03-interes-compuesto.html">cap. 3</a>). La cóncava suma cada vez menos. El eje derecho traduce <span class="math">a(t)</span> a monto <span class="math">A(t)</span> para un capital de 5 000.</figcaption></figure><div class="prose"><p>Con la función de monto se mide lo que pasa en cada período. El <b>interés del período</b> <span class="math">n</span>, de <span class="math">t=n-1</span> a <span class="math">t=n</span>, es lo que sube el monto en ese año, y la <b>tasa efectiva del período</b> es ese interés relativo al monto con que empezó.</p></div><div class="enunciado enunciado-definicion" id="mf01-periodo"><p class="enunciado-t"><b>Definición 1.5</b> <span class="nombre">(interés y tasa efectiva del período n)</span></p><p>Para <span class="math">n=1,2,3,\dots</span>, el <b>interés del período</b> <span class="math">n</span> es <span class="math">I_n=A(n)-A(n-1)</span>, y la <b>tasa efectiva del período</b> (<i>effective rate of interest for the period</i>) es</p><div class="math-display" id="eq:mf01-in">i_n=\frac{I_n}{A(n-1)}=\frac{a(n)-a(n-1)}{a(n-1)}=\frac{a(n)}{a(n-1)}-1.\tag{1.3}</div></div><div class="prose"><p>Observa que <span class="math">i_n</span> no depende del capital: el cociente <span class="math">a(n)/a(n-1)</span> solo mira la función de acumulación.</p></div><figure class="fig fig-esquema" id="01-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Escalera de montos A(0) a A(4) de 5 000, 5 600, 6 300, 7 200 y 8 400 dólares. El interés del período n es la diferencia A(n) menos A(n menos 1): 600, 700, 900 y 1 200. La tasa efectiva del período es ese interés dividido por el monto al inicio: 12 %, 12,5 %, 14,29 % y 16,67 %.">
+<text x="380.0" y="28.0" class="t t-b" text-anchor="middle">El interés del período n: lo que sube la escalera en un paso</text>
+<rect x="90.0" y="151.0" width="90.0" height="119.0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3"/>
+<text x="135.0" y="143.0" class="t t-s t-b" text-anchor="middle">A(0) = 5 000</text>
+<text x="135.0" y="286.0" class="t t-s t-m" text-anchor="middle">t = 0</text>
+<rect x="220.0" y="136.7" width="90.0" height="133.3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3"/>
+<text x="265.0" y="128.7" class="t t-s t-b" text-anchor="middle">A(1) = 5 600</text>
+<text x="265.0" y="286.0" class="t t-s t-m" text-anchor="middle">t = 1</text>
+<rect x="220.0" y="136.7" width="90.0" height="14.3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.3"/>
+<text x="265.0" y="147.8" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm);">I1 = 600</text>
+<text x="265.0" y="302.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--ink);">i1 = 12,00 %</text>
+<rect x="350.0" y="120.0" width="90.0" height="150.0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3"/>
+<text x="395.0" y="112.0" class="t t-s t-b" text-anchor="middle">A(2) = 6 300</text>
+<text x="395.0" y="286.0" class="t t-s t-m" text-anchor="middle">t = 2</text>
+<rect x="350.0" y="120.0" width="90.0" height="16.7" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.3"/>
+<text x="395.0" y="132.3" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm);">I2 = 700</text>
+<text x="395.0" y="302.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--ink);">i2 = 12,50 %</text>
+<rect x="480.0" y="98.6" width="90.0" height="171.4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3"/>
+<text x="525.0" y="90.6" class="t t-s t-b" text-anchor="middle">A(3) = 7 200</text>
+<text x="525.0" y="286.0" class="t t-s t-m" text-anchor="middle">t = 3</text>
+<rect x="480.0" y="98.6" width="90.0" height="21.4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.3"/>
+<text x="525.0" y="113.3" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm);">I3 = 900</text>
+<text x="525.0" y="302.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--ink);">i3 = 14,29 %</text>
+<rect x="610.0" y="70.0" width="90.0" height="200.0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3"/>
+<text x="655.0" y="62.0" class="t t-s t-b" text-anchor="middle">A(4) = 8 400</text>
+<text x="655.0" y="286.0" class="t t-s t-m" text-anchor="middle">t = 4</text>
+<rect x="610.0" y="70.0" width="90.0" height="28.6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.3"/>
+<text x="655.0" y="88.3" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm);">I4 = 1 200</text>
+<text x="655.0" y="302.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--ink);">i4 = 16,67 %</text>
+<text x="40.0" y="302.0" class="t t-s t-m" text-anchor="start">tasa del período</text>
+<text x="380.0" y="324.0" class="t t-s t-m" text-anchor="middle">I_n = A(n) − A(n−1)  y  i_n = I_n / A(n−1) = a(n)/a(n−1) − 1</text>
+</svg></div><figcaption><b>La escalera de montos.</b> Con <span class="math">A(0)=5\,000</span> y montos <span class="math">5\,600</span>; <span class="math">6\,300</span>; <span class="math">7\,200</span> y <span class="math">8\,400</span>, el interés de cada período es lo que sube un escalón (<span class="math">600</span>; <span class="math">700</span>; <span class="math">900</span>; <span class="math">1\,200</span>) y la tasa del período lo divide por el monto con que empezó el escalón: <span class="math">12</span> %; <span class="math">12{,}5</span> %; <span class="math">14{,}29</span> % y <span class="math">16{,}67</span> %. Una función convexa tiene tasas del período que suben.</figcaption></figure></section>
+<section><h2>Interés simple: a(t) = 1 + it, una recta</h2><div class="prose"><p>El modelo más sencillo es el que paga el mismo interés cada año por cada dólar invertido.</p></div><div class="enunciado enunciado-definicion" id="mf01-simple"><p class="enunciado-t"><b>Definición 1.6</b> <span class="nombre">(interés simple)</span></p><p>En el <b>interés simple</b> (<i>simple interest</i>) con tasa <span class="math">i&gt;0</span>, la función de acumulación es</p><div class="math-display" id="eq:mf01-simple">a(t)=1+i\,t,\qquad t\ge0,\tag{1.4}</div><p>y la de monto, <span class="math">A(t)=A(0)(1+it)</span>: una recta que sale de <span class="math">(0,1)</span> con pendiente <span class="math">i</span>.</p></div><div class="prose"><p>Un dólar crece <span class="math">i</span> centavos por cada año que pasa, y el interés ganado nunca se vuelve a invertir: solo el capital original produce intereses. De ahí el nombre.</p></div><figure class="fig fig-grafica" id="01-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 366" role="img" aria-label="El monto a interés simple del crédito de Emilia es una recta: A(t) = 5 000 (1 + 0,15 t), con pendiente 750 dólares por año. A los 120 días, con año de 365, vale 5 246,58; con año de 360 vale 5 250.">
+<path d="M90.0 295.0 L670.0 295.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="299.0" class="t t-s t-m" text-anchor="end">4 900</text>
+<path d="M90.0 267.2 L670.0 267.2" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="271.2" class="t t-s t-m" text-anchor="end">5 000</text>
+<path d="M90.0 211.7 L670.0 211.7" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="215.7" class="t t-s t-m" text-anchor="end">5 200</text>
+<path d="M90.0 156.1 L670.0 156.1" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="160.1" class="t t-s t-m" text-anchor="end">5 400</text>
+<path d="M90.0 100.6 L670.0 100.6" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="104.6" class="t t-s t-m" text-anchor="end">5 600</text>
+<path d="M90.0 45.0 L670.0 45.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="83.0" y="49.0" class="t t-s t-m" text-anchor="end">5 800</text>
+<path d="M90.0 295.0 L90.0 299.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="90.0" y="312.0" class="t t-s t-m" text-anchor="middle">0,00</text>
+<path d="M235.0 295.0 L235.0 299.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="235.0" y="312.0" class="t t-s t-m" text-anchor="middle">0,25</text>
+<path d="M380.0 295.0 L380.0 299.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="380.0" y="312.0" class="t t-s t-m" text-anchor="middle">0,50</text>
+<path d="M525.0 295.0 L525.0 299.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="525.0" y="312.0" class="t t-s t-m" text-anchor="middle">0,75</text>
+<path d="M670.0 295.0 L670.0 299.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="670.0" y="312.0" class="t t-s t-m" text-anchor="middle">1,00</text>
+<path d="M90.0 295.0 L670.0 295.0" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<path d="M90.0 45.0 L90.0 295.0" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<text x="380.0" y="329.0" class="t t-s t-m" text-anchor="middle">t (años)</text>
+<text x="84.0" y="37.0" class="t t-s t-m" text-anchor="start">A(t) en dólares</text>
+<path d="M90.0 267.2 L94.8 265.5 L99.7 263.8 L104.5 262.0 L109.3 260.3 L114.2 258.5 L119.0 256.8 L123.8 255.1 L128.7 253.3 L133.5 251.6 L138.3 249.9 L143.2 248.1 L148.0 246.4 L152.8 244.7 L157.7 242.9 L162.5 241.2 L167.3 239.4 L172.2 237.7 L177.0 236.0 L181.8 234.2 L186.7 232.5 L191.5 230.8 L196.3 229.0 L201.2 227.3 L206.0 225.6 L210.8 223.8 L215.7 222.1 L220.5 220.3 L225.3 218.6 L230.2 216.9 L235.0 215.1 L239.8 213.4 L244.7 211.7 L249.5 209.9 L254.3 208.2 L259.2 206.5 L264.0 204.7 L268.8 203.0 L273.7 201.2 L278.5 199.5 L283.3 197.8 L288.2 196.0 L293.0 194.3 L297.8 192.6 L302.7 190.8 L307.5 189.1 L312.3 187.4 L317.2 185.6 L322.0 183.9 L326.8 182.2 L331.7 180.4 L336.5 178.7 L341.3 176.9 L346.2 175.2 L351.0 173.5 L355.8 171.7 L360.7 170.0 L365.5 168.3 L370.3 166.5 L375.2 164.8 L380.0 163.1 L384.8 161.3 L389.7 159.6 L394.5 157.8 L399.3 156.1 L404.2 154.4 L409.0 152.6 L413.8 150.9 L418.7 149.2 L423.5 147.4 L428.3 145.7 L433.2 144.0 L438.0 142.2 L442.8 140.5 L447.7 138.8 L452.5 137.0 L457.3 135.3 L462.2 133.5 L467.0 131.8 L471.8 130.1 L476.7 128.3 L481.5 126.6 L486.3 124.9 L491.2 123.1 L496.0 121.4 L500.8 119.7 L505.7 117.9 L510.5 116.2 L515.3 114.4 L520.2 112.7 L525.0 111.0 L529.8 109.2 L534.7 107.5 L539.5 105.8 L544.3 104.0 L549.2 102.3 L554.0 100.6 L558.8 98.8 L563.7 97.1 L568.5 95.3 L573.3 93.6 L578.2 91.9 L583.0 90.1 L587.8 88.4 L592.7 86.7 L597.5 84.9 L602.3 83.2 L607.2 81.5 L612.0 79.7 L616.8 78.0 L621.7 76.2 L626.5 74.5 L631.3 72.8 L636.2 71.0 L641.0 69.3 L645.8 67.6 L650.7 65.8 L655.5 64.1 L660.3 62.4 L665.2 60.6 L670.0 58.9" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M280.7 295.0 L280.7 198.7" style="stroke:var(--warm);stroke-width:1.3;fill:none;stroke-dasharray:5 4"/>
+<path d="M90.0 198.7 L280.7 198.7" style="stroke:var(--warm);stroke-width:1.3;fill:none;stroke-dasharray:5 4"/>
+<circle cx="280.7" cy="198.7" r="5.5" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<text x="292.7" y="184.7" class="t t-s t-b" text-anchor="start" style="fill:var(--warm);">120 días: A = 5 246,58</text>
+<circle cx="90.0" cy="267.2" r="5" style="fill:var(--ink);stroke:var(--card);stroke-width:1.5"/>
+<text x="100.0" y="285.2" class="t t-s t-b" text-anchor="start">A(0) = 5 000</text>
+<path d="M449.6 138.1 L588.8 138.1" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M588.8 138.1 L588.8 88.1" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="519.2" y="154.1" class="t t-s" text-anchor="middle" style="fill:var(--muted);">1 año → +750</text>
+<text x="596.8" y="117.1" class="t t-s t-b" text-anchor="start">pendiente C·i</text>
+<text x="380.0" y="358.0" class="t t-s t-m" text-anchor="middle">A(t) = C(1 + it): cada año se suma lo mismo, C·i = 750 dólares</text>
+</svg></div><figcaption><b>El monto del crédito puente es una recta.</b> <span class="math">A(t)=5\,000(1+0{,}15\,t)</span> sube <span class="math">750</span> dólares por cada año. A los 120 días, con año de 365, vale <span class="math">5\,246{,}58</span> (punto naranja). La pendiente <span class="math">C\cdot i=750</span> es el interés de cada año.</figcaption></figure><div class="enunciado enunciado-proposicion" id="mf01-in-simple"><p class="enunciado-t"><b>Proposición 1.7</b> <span class="nombre">(intereses y tasas del interés simple)</span></p><p>Con <span class="math">a(t)=1+it</span> y <span class="math">A(0)=C</span>: (a) el interés de cualquier tramo de <span class="math">s</span> a <span class="math">s+t</span> es <span class="math">C\,i\,t</span>, sin importar <span class="math">s</span>; en particular <span class="math">I_n=C\,i</span> para todo <span class="math">n</span>; (b) la tasa efectiva del período <span class="math">n</span> es</p><div class="math-display" id="eq:mf01-in-simple">i_n=\frac{i}{1+i(n-1)},\tag{1.5}</div><p>que decrece con <span class="math">n</span> y tiende a 0.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf01-in-simple">Proposición 1.7</a></summary><p>(a) <span class="math">A(s+t)-A(s)=C\bigl(1+i(s+t)\bigr)-C(1+is)=C\,i\,t</span>. Con <span class="math">s=n-1</span> y <span class="math">t=1</span> sale <span class="math">I_n=Ci</span>. (b) Por <a class="ref" href="#eq:mf01-in">(1.3)</a>, <span class="math">i_n=\dfrac{Ci}{C(1+i(n-1))}</span>, y el denominador crece con <span class="math">n</span> porque <span class="math">i&gt;0</span>. Cuando <span class="math">n\to\infty</span> el denominador tiende a infinito y <span class="math">i_n\to0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Esto es la paradoja del interés simple: el interés en dólares es constante, pero como el capital sobre el que se mide va subiendo (el monto crece), la tasa efectiva baja. Con 5 000 al 15 % el primer año rinde el 15 %, el segundo el <span class="math">13{,}04</span> %, el tercero el <span class="math">11{,}54</span> %, y el octavo el <span class="math">7{,}32</span> %.</p></div><figure class="fig fig-comparacion" id="01-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="A la izquierda, el interés de cada año a interés simple es siempre 750 dólares. A la derecha, la tasa efectiva del período n, que es 15 % dividido entre 1 más 0,15 por (n menos 1), baja cada año: 15 %, 13,04 %, 11,54 %, 10,34 %, 9,38 %, 8,57 %, 7,89 % y 7,32 %.">
+<text x="190.0" y="34.0" class="t t-b" text-anchor="middle">Interés del año n, en dólares</text>
+<text x="570.0" y="34.0" class="t t-b" text-anchor="middle">Tasa efectiva del año n</text>
+<rect x="60.0" y="92.0" width="28.0" height="178.0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="74.0" y="288.0" class="t t-s t-m" text-anchor="middle">1</text>
+<rect x="101.0" y="92.0" width="28.0" height="178.0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="115.0" y="288.0" class="t t-s t-m" text-anchor="middle">2</text>
+<rect x="142.0" y="92.0" width="28.0" height="178.0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="156.0" y="288.0" class="t t-s t-m" text-anchor="middle">3</text>
+<rect x="183.0" y="92.0" width="28.0" height="178.0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="197.0" y="288.0" class="t t-s t-m" text-anchor="middle">4</text>
+<rect x="224.0" y="92.0" width="28.0" height="178.0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="238.0" y="288.0" class="t t-s t-m" text-anchor="middle">5</text>
+<rect x="265.0" y="92.0" width="28.0" height="178.0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="279.0" y="288.0" class="t t-s t-m" text-anchor="middle">6</text>
+<rect x="306.0" y="92.0" width="28.0" height="178.0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="320.0" y="288.0" class="t t-s t-m" text-anchor="middle">7</text>
+<rect x="347.0" y="92.0" width="28.0" height="178.0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="361.0" y="288.0" class="t t-s t-m" text-anchor="middle">8</text>
+<text x="190.0" y="58.0" class="t t-b" text-anchor="middle" style="fill:var(--warm);">750 cada año</text>
+<text x="190.0" y="306.0" class="t t-s t-m" text-anchor="middle">año n</text>
+<path d="M440.0 270.0 L700.0 270.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="434.0" y="274.0" class="t t-s t-m" text-anchor="end">0 %</text>
+<path d="M440.0 218.0 L700.0 218.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="434.0" y="222.0" class="t t-s t-m" text-anchor="end">4 %</text>
+<path d="M440.0 166.0 L700.0 166.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="434.0" y="170.0" class="t t-s t-m" text-anchor="end">8 %</text>
+<path d="M440.0 114.0 L700.0 114.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="434.0" y="118.0" class="t t-s t-m" text-anchor="end">12 %</text>
+<path d="M440.0 62.0 L700.0 62.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="434.0" y="66.0" class="t t-s t-m" text-anchor="end">16 %</text>
+<path d="M440.0 270.0 L700.0 270.0" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<path d="M456.2 75.0 L488.8 100.4 L521.2 120.0 L553.8 135.5 L586.2 148.1 L618.8 158.6 L651.2 167.4 L683.8 174.9" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="456.2" cy="75.0" r="4.5" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<text x="456.2" y="286.0" class="t t-s t-m" text-anchor="middle">1</text>
+<text x="456.2" y="65.0" class="t t-s t-b" text-anchor="middle">15,00</text>
+<circle cx="488.8" cy="100.4" r="4.5" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<text x="488.8" y="286.0" class="t t-s t-m" text-anchor="middle">2</text>
+<text x="488.8" y="90.4" class="t t-s t-b" text-anchor="middle">13,04</text>
+<circle cx="521.2" cy="120.0" r="4.5" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<text x="521.2" y="286.0" class="t t-s t-m" text-anchor="middle">3</text>
+<circle cx="553.8" cy="135.5" r="4.5" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<text x="553.8" y="286.0" class="t t-s t-m" text-anchor="middle">4</text>
+<text x="553.8" y="125.5" class="t t-s t-b" text-anchor="middle">10,34</text>
+<circle cx="586.2" cy="148.1" r="4.5" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<text x="586.2" y="286.0" class="t t-s t-m" text-anchor="middle">5</text>
+<circle cx="618.8" cy="158.6" r="4.5" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<text x="618.8" y="286.0" class="t t-s t-m" text-anchor="middle">6</text>
+<circle cx="651.2" cy="167.4" r="4.5" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<text x="651.2" y="286.0" class="t t-s t-m" text-anchor="middle">7</text>
+<circle cx="683.8" cy="174.9" r="4.5" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<text x="683.8" y="286.0" class="t t-s t-m" text-anchor="middle">8</text>
+<text x="683.8" y="164.9" class="t t-s t-b" text-anchor="middle">7,32</text>
+<text x="570.0" y="306.0" class="t t-s t-m" text-anchor="middle">año n</text>
+<text x="380.0" y="326.0" class="t t-s t-m" text-anchor="middle">Mismo interés, capital que crece: la tasa del período baja (i_n = i / (1 + i(n−1)))</text>
+</svg></div><figcaption><b>Mismo interés, tasa que baja.</b> A la izquierda, el interés de cada año es <span class="math">750</span> dólares. A la derecha, la tasa efectiva del año <span class="math">n</span>, <span class="math">i/(1+i(n-1))</span>, cae de <span class="math">15</span> % en el primero a <span class="math">7{,}32</span> % en el octavo.</figcaption></figure><div class="prose"><p>Una pregunta natural es por qué esta función y no otra. La respuesta es que el interés simple es la única función de acumulación que paga lo mismo por un tramo de cierta duración, sin importar cuándo empiece.</p></div><div class="enunciado enunciado-proposicion" id="mf01-caracterizacion"><p class="enunciado-t"><b>Proposición 1.8</b> <span class="nombre">(caracterización del interés simple)</span></p><p>Sea <span class="math">a</span> una función de acumulación (creciente, con <span class="math">a(0)=1</span>). Si el interés de un tramo solo depende de su duración, es decir, si existe <span class="math">g</span> con <span class="math">a(s+t)-a(s)=g(t)</span> para todo <span class="math">s,t\ge0</span>, entonces <span class="math">a(t)=1+it</span> con <span class="math">i=a(1)-1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf01-caracterizacion">Proposición 1.8</a></summary><p>Sea <span class="math">h(t)=a(t)-1</span>. Con <span class="math">s=0</span>, <span class="math">g(t)=a(t)-a(0)=h(t)</span>, así que la hipótesis dice <span class="math">a(s+t)-a(s)=h(t)</span>. Restando 1 en los dos lados, <span class="math">h(s+t)=h(s)+h(t)</span> para todo <span class="math">s,t\ge0</span>: <span class="math">h</span> es <b>aditiva</b> (<i>additive</i>: la imagen de una suma es la suma de las imágenes).</p><p><i>Racionales.</i> Por inducción, <span class="math">h(nt)=n\,h(t)</span> para todo entero <span class="math">n\ge1</span>. Con <span class="math">t=1/m</span> resulta <span class="math">h(1)=m\,h(1/m)</span>, o sea <span class="math">h(1/m)=h(1)/m</span>, y de nuevo <span class="math">h(p/m)=p\,h(1/m)=(p/m)\,h(1)</span>. Para todo racional <span class="math">q\ge0</span>, <span class="math">h(q)=q\,h(1)</span>.</p><p><i>Reales.</i> Como <span class="math">a</span> es creciente, <span class="math">h</span> también. Dado <span class="math">t\ge0</span> real y dos racionales <span class="math">q_1\le t\le q_2</span>, la monotonía da <span class="math">q_1h(1)=h(q_1)\le h(t)\le h(q_2)=q_2h(1)</span>. Haciendo que <span class="math">q_1</span> y <span class="math">q_2</span> se acerquen a <span class="math">t</span>, el único valor posible es <span class="math">h(t)=t\,h(1)</span>.</p><p>Entonces <span class="math">a(t)=1+h(1)\,t=1+it</span>, con <span class="math">i=h(1)=a(1)-1</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="01-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Esquema de la demostración de que un interés que no depende de cuándo empieza el período obliga a una función lineal. Hipótesis: a(s+t) menos a(s) no depende de s. Entonces h(t) igual a a(t) menos 1 es aditiva. Aditiva da h en los racionales igual a q por h(1). Que a sea creciente extiende el resultado a todos los reales. Conclusión: a(t) igual a 1 más i t con i igual a a(1) menos 1.">
+<defs><marker id="m01d7-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--muted)"/></marker></defs>
+<rect x="12.0" y="110.0" width="134.0" height="98.0" rx="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="79.0" y="132.0" class="t t-b" text-anchor="middle">Hipótesis</text>
+<text x="79.0" y="154.0" class="t t-s" text-anchor="middle">a(s+t) − a(s) = g(t)</text>
+<text x="79.0" y="170.0" class="t t-s" text-anchor="middle">no depende de s</text>
+<text x="79.0" y="186.0" class="t t-s" text-anchor="middle">(interés por tramo)</text>
+<rect x="165.0" y="110.0" width="134.0" height="98.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="232.0" y="132.0" class="t t-b" text-anchor="middle">Con s = 0</text>
+<text x="232.0" y="154.0" class="t t-s" text-anchor="middle">g(t) = a(t) − 1 = h(t)</text>
+<text x="232.0" y="170.0" class="t t-s" text-anchor="middle">h(s+t) = h(s) + h(t)</text>
+<text x="232.0" y="186.0" class="t t-s" text-anchor="middle">(h es aditiva)</text>
+<rect x="318.0" y="110.0" width="134.0" height="98.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="385.0" y="132.0" class="t t-b" text-anchor="middle">Racionales</text>
+<text x="385.0" y="154.0" class="t t-s" text-anchor="middle">h(n·t) = n·h(t)</text>
+<text x="385.0" y="170.0" class="t t-s" text-anchor="middle">h(p/q) = (p/q)·h(1)</text>
+<text x="385.0" y="186.0" class="t t-s" text-anchor="middle">para todo racional</text>
+<rect x="471.0" y="110.0" width="134.0" height="98.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="538.0" y="132.0" class="t t-b" text-anchor="middle">Reales</text>
+<text x="538.0" y="154.0" class="t t-s" text-anchor="middle">a es creciente:</text>
+<text x="538.0" y="170.0" class="t t-s" text-anchor="middle">q₁ &lt; t &lt; q₂ acota h(t)</text>
+<text x="538.0" y="186.0" class="t t-s" text-anchor="middle">y sale h(t) = t·h(1)</text>
+<rect x="624.0" y="110.0" width="134.0" height="98.0" rx="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="691.0" y="132.0" class="t t-b" text-anchor="middle">Conclusión</text>
+<text x="691.0" y="154.0" class="t t-s" text-anchor="middle">a(t) = 1 + i·t</text>
+<text x="691.0" y="170.0" class="t t-s" text-anchor="middle">con i = a(1) − 1</text>
+<text x="691.0" y="186.0" class="t t-s" text-anchor="middle">(una recta)</text>
+<path d="M148.0 159.0 L162.0 159.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#m01d7-a-muted)"/>
+<path d="M301.0 159.0 L315.0 159.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#m01d7-a-muted)"/>
+<path d="M454.0 159.0 L468.0 159.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#m01d7-a-muted)"/>
+<path d="M607.0 159.0 L621.0 159.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#m01d7-a-muted)"/>
+<text x="380.0" y="50.0" class="t t-b" text-anchor="middle">Interés constante por tramo ⇒ función lineal</text>
+<text x="380.0" y="74.0" class="t t-s t-m" text-anchor="middle">Cada flecha es un paso de la demostración de la proposición</text>
+<rect x="150.0" y="260.0" width="460.0" height="76.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="380.0" y="287.0" class="t t-s t-b" text-anchor="middle">Lo que dice al revés</text>
+<text x="380.0" y="302.0" class="t t-s" text-anchor="middle">Si a(t) = 1 + it, entonces a(s+t) − a(s) = i·t para todo s:</text>
+<text x="380.0" y="317.0" class="t t-s" text-anchor="middle">el interés de un tramo solo depende de su duración.</text>
+<text x="380.0" y="372.0" class="t t-s t-m" text-anchor="middle">Es el mismo argumento que en el cap. 3 llevará a la exponencial, con productos en lugar de sumas</text>
+</svg></div><figcaption><b>Cada paso de la demostración.</b> De la hipótesis (el interés de un tramo no depende de cuándo empieza) se pasa a una función aditiva, de ahí a los racionales, de ahí a los reales con la monotonía y se llega a la recta. Abajo, el recíproco, inmediato.</figcaption></figure><div class="prose"><p>El argumento es el mismo que más adelante, con productos en lugar de sumas, caracteriza al interés compuesto como la única función con <span class="math">a(s+t)=a(s)\,a(t)</span>; el <a href="03-interes-compuesto.html">cap. 3</a> lo demuestra.</p></div><div class="lab" id="01-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mismo préstamo con año de 360 y de 365 días: mira la diferencia de interés según el plazo</h3></div><p class="hint">Capital, tasa y plazo en días. Arriba, el interés simple con año de 365 (azul) y de 360 (naranja, discontinuo) en función del plazo: casi se pegan. Abajo, la diferencia agrandada. Con los datos de Emilia (5 000, 15 %, 120 días) la lectura da <span class="math">246{,}58</span> y <span class="math">250{,}00</span>. Cambia el plazo y comprueba que el cociente entre los dos intereses nunca cambia.</p><style>
+[id="01-lab-2"] canvas{max-width:780px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Capital US$ <output id="f1b-c-o"></output><input id="f1b-c" type="range" min="500" max="20000" step="100" value="5000"></label>
+  <label class="ctl">Tasa i (% anual) = <output id="f1b-i-o"></output><input id="f1b-i" type="range" min="1" max="30" step="0.5" value="15"></label>
+  <label class="ctl">Plazo (días): <output id="f1b-d-o"></output><input id="f1b-d" type="range" min="1" max="720" step="1" value="120"></label>
+</div>
+<canvas id="f1b-cv" role="img" aria-label="Dos gráficas. Arriba, el interés simple en función del plazo en días con el año de 365 y con el de 360: dos rectas casi pegadas, con un punto en el plazo elegido. Abajo, la diferencia en dólares entre las dos, una recta que crece con el plazo."></canvas>
+<p class="hint">Las dos rectas casi se tocan; la gráfica de abajo agranda la diferencia. Plazo de ejemplo: del 1-3-2027 al 29-6-2027 son 120 días.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>exacto (año de 365)</span><span><i style="background:var(--warm)"></i>ordinario (año de 360)</span><span><i style="background:var(--good)"></i>diferencia</span></div>
+<div class="readout texto" id="f1b-out" aria-live="polite"></div></div></section>
+<section><h2>Interés simple exacto y ordinario: el año de 365 y de 360 días</h2><div class="prose"><p>La fórmula <span class="math">I=Cit</span> pide <span class="math">t</span> en años, pero casi todos los plazos se pactan en días entre dos fechas. Para convertirlos hay que decidir dos cosas: cuántos días hay entre las fechas y de cuántos días es el año.</p></div><div class="enunciado enunciado-definicion" id="mf01-convenciones"><p class="enunciado-t"><b>Definición 1.9</b> <span class="nombre">(interés exacto y ordinario)</span></p><p>Sea <span class="math">n</span> el número de días de la operación. El <b>interés exacto</b> (<i>exact simple interest</i>) usa los días reales y el año de 365 días: <span class="math">I_{\text{ex}}=C\,i\,n/365</span>. El <b>interés ordinario</b> (<i>ordinary simple interest</i>, también «regla del banquero», <i>banker's rule</i>) usa los días reales y el año comercial de 360 días: <span class="math">I_{\text{ord}}=C\,i\,n/360</span>.</p></div><div class="prose"><p>Hay una tercera convención muy usada, la <b>30/360</b> (<i>30/360 day count</i>): cada mes vale 30 días, así que del 1-3 al 29-6 hay <span class="math">3\cdot30+28=118</span> días sobre 360. Para el crédito de Emilia da <span class="math">245{,}83</span>.</p></div><figure class="fig fig-comparacion" id="01-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Cómo contar los días del crédito de Emilia entre el 1 de marzo y el 29 de junio de 2027: 30 días de marzo, 30 de abril, 31 de mayo y 29 de junio suman 120 días reales. Con el año de 365 días el interés es 246,58 dólares, con 30/360 es 245,83 y con el año de 360 días y días reales es 250,00.">
+<text x="380.0" y="30.0" class="t t-b" text-anchor="middle">Del 1-3-2027 al 29-6-2027: 120 días reales</text>
+<rect x="60.0" y="54.0" width="160.0" height="46.0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="140.0" y="74.0" class="t t-s t-b" text-anchor="middle">marzo</text>
+<text x="140.0" y="91.0" class="t t-s t-m" text-anchor="middle">30 días</text>
+<rect x="220.0" y="54.0" width="160.0" height="46.0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="300.0" y="74.0" class="t t-s t-b" text-anchor="middle">abril</text>
+<text x="300.0" y="91.0" class="t t-s t-m" text-anchor="middle">30 días</text>
+<rect x="380.0" y="54.0" width="165.3" height="46.0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="462.7" y="74.0" class="t t-s t-b" text-anchor="middle">mayo</text>
+<text x="462.7" y="91.0" class="t t-s t-m" text-anchor="middle">31 días</text>
+<rect x="545.3" y="54.0" width="154.7" height="46.0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="622.7" y="74.0" class="t t-s t-b" text-anchor="middle">junio</text>
+<text x="622.7" y="91.0" class="t t-s t-m" text-anchor="middle">29 días</text>
+<text x="60.0" y="118.0" class="t t-s t-m" text-anchor="middle">1-3</text>
+<text x="700.0" y="118.0" class="t t-s t-m" text-anchor="middle">29-6</text>
+<text x="380.0" y="150.0" class="t t-b" text-anchor="middle">Tres convenciones para el mismo plazo</text>
+<text x="200.0" y="187.0" class="t t-s t-b" text-anchor="end">Real/365: «exacto»</text>
+<text x="200.0" y="202.0" class="t t-s t-m" text-anchor="end">120/365 de año</text>
+<rect x="212.0" y="176.0" width="264.9" height="28.0" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<text x="484.9" y="195.0" class="t t-b" text-anchor="start">US$ 246,58</text>
+<text x="200.0" y="233.0" class="t t-s t-b" text-anchor="end">30/360: meses de 30 días</text>
+<text x="200.0" y="248.0" class="t t-s t-m" text-anchor="end">118/360 de año</text>
+<rect x="212.0" y="222.0" width="239.5" height="28.0" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<text x="459.5" y="241.0" class="t t-b" text-anchor="start">US$ 245,83</text>
+<text x="200.0" y="279.0" class="t t-s t-b" text-anchor="end">Real/360: «ordinario»</text>
+<text x="200.0" y="294.0" class="t t-s t-m" text-anchor="end">120/360 de año</text>
+<rect x="212.0" y="268.0" width="382.0" height="28.0" style="fill:var(--warm);stroke:var(--warm);stroke-width:1"/>
+<text x="602.0" y="287.0" class="t t-b" text-anchor="start">US$ 250,00</text>
+<text x="380.0" y="322.0" class="t t-s t-m" text-anchor="middle">Con la misma tasa y los mismos días, el interés cambia según la convención de conteo</text>
+</svg></div><figcaption><b>Contar los días y elegir el año.</b> Arriba, del 1 de marzo al 29 de junio de 2027 hay <span class="math">30+30+31+29=120</span> días reales. Abajo, el interés del crédito de Emilia con tres convenciones: real/365 (<span class="math">246{,}58</span>), 30/360 (<span class="math">245{,}83</span>) y real/360 (<span class="math">250{,}00</span>).</figcaption></figure><div class="prose"><p>La relación entre las dos primeras no depende de los datos.</p></div><div class="enunciado enunciado-proposicion" id="mf01-exacto-ordinario"><p class="enunciado-t"><b>Proposición 1.10</b> <span class="nombre">(ordinario y exacto)</span></p><p>Para los mismos <span class="math">C</span>, <span class="math">i</span> y <span class="math">n</span>, <span class="math">\;I_{\text{ord}}=\dfrac{365}{360}I_{\text{ex}}=\dfrac{73}{72}I_{\text{ex}}</span>. La diferencia es <span class="math">I_{\text{ord}}-I_{\text{ex}}=C\,i\,n\left(\dfrac1{360}-\dfrac1{365}\right)=\dfrac{C\,i\,n}{26\,280}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf01-exacto-ordinario">Proposición 1.10</a></summary><p>El cociente es <span class="math">\dfrac{Cin/360}{Cin/365}=\dfrac{365}{360}=\dfrac{73}{72}</span>, porque <span class="math">365=5\cdot73</span> y <span class="math">360=5\cdot72</span>. Y <span class="math">\dfrac1{360}-\dfrac1{365}=\dfrac{365-360}{360\cdot365}=\dfrac{5}{131\,400}=\dfrac1{26\,280}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El interés ordinario siempre supera al exacto en <span class="math">1/72</span>, el <span class="math">1{,}39</span> %. Para el crédito de Emilia: <span class="math">246{,}58\cdot\frac{73}{72}=250{,}00</span> y la diferencia es <span class="math">5\,000\cdot0{,}15\cdot120/26\,280=3{,}42</span>. Esa regla de tres es la razón por la que, entre dos bancos con la misma tasa nominal, cobra más quien usa el año de 360.</p></div><figure class="fig fig-comparacion" id="01-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 356" role="img" aria-label="A la izquierda, el interés ordinario es siempre 73/72 del exacto, un 1,39 % más. A la derecha, la diferencia en dólares entre el interés ordinario y el exacto sobre 5 000 al 15 %: 0,86 a los 30 días, 1,71 a los 60, 3,42 a los 120 y 10,27 a los 360 días.">
+<text x="190.0" y="32.0" class="t t-b" text-anchor="middle">Cociente ordinario / exacto</text>
+<text x="570.0" y="32.0" class="t t-b" text-anchor="middle">Cuánto más cobra el año de 360 (dólares)</text>
+<rect x="70.0" y="150.0" width="70.0" height="100.0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3"/>
+<text x="105.0" y="142.0" class="t t-s t-b" text-anchor="middle">exacto</text>
+<text x="105.0" y="205.0" class="t t-b" text-anchor="middle">365</text>
+<rect x="170.0" y="145.8" width="70.0" height="104.2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.3"/>
+<text x="205.0" y="137.8" class="t t-s t-b" text-anchor="middle">ordinario</text>
+<text x="205.0" y="210.0" class="t t-b" text-anchor="middle">360</text>
+<path d="M40.0 150.0 L270.0 150.0" style="stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:5 4"/>
+<text x="190.0" y="268.0" class="t t-s t-b" text-anchor="middle">I_ord / I_ex = 365/360 = 73/72 = 1,0139</text>
+<text x="190.0" y="286.0" class="t t-s t-m" text-anchor="middle">(mismos días, el año más corto reparte el</text>
+<text x="190.0" y="301.0" class="t t-s t-m" text-anchor="middle">interés en menos, así que cada día pesa más)</text>
+<path d="M440.0 262.0 L700.0 262.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="434.0" y="266.0" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M440.0 212.0 L700.0 212.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="434.0" y="216.0" class="t t-s t-m" text-anchor="end">3</text>
+<path d="M440.0 162.0 L700.0 162.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="434.0" y="166.0" class="t t-s t-m" text-anchor="end">6</text>
+<path d="M440.0 112.0 L700.0 112.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="434.0" y="116.0" class="t t-s t-m" text-anchor="end">9</text>
+<path d="M440.0 62.0 L700.0 62.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="434.0" y="66.0" class="t t-s t-m" text-anchor="end">12</text>
+<path d="M440.0 262.0 L700.0 262.0" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<rect x="448.0" y="247.7" width="24.0" height="14.3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="460.0" y="241.7" class="t t-s t-b" text-anchor="middle">0,86</text>
+<text x="460.0" y="278.0" class="t t-s t-m" text-anchor="middle">30</text>
+<rect x="484.0" y="233.5" width="24.0" height="28.5" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="496.0" y="227.5" class="t t-s t-b" text-anchor="middle">1,71</text>
+<text x="496.0" y="278.0" class="t t-s t-m" text-anchor="middle">60</text>
+<rect x="520.0" y="219.2" width="24.0" height="42.8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="532.0" y="213.2" class="t t-s t-b" text-anchor="middle">2,57</text>
+<text x="532.0" y="278.0" class="t t-s t-m" text-anchor="middle">90</text>
+<rect x="556.0" y="204.9" width="24.0" height="57.1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="568.0" y="198.9" class="t t-s t-b" text-anchor="middle">3,42</text>
+<text x="568.0" y="278.0" class="t t-s t-m" text-anchor="middle">120</text>
+<rect x="592.0" y="176.4" width="24.0" height="85.6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="604.0" y="170.4" class="t t-s t-b" text-anchor="middle">5,14</text>
+<text x="604.0" y="278.0" class="t t-s t-m" text-anchor="middle">180</text>
+<rect x="628.0" y="133.6" width="24.0" height="128.4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="640.0" y="127.6" class="t t-s t-b" text-anchor="middle">7,71</text>
+<text x="640.0" y="278.0" class="t t-s t-m" text-anchor="middle">270</text>
+<rect x="664.0" y="90.8" width="24.0" height="171.2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="676.0" y="84.8" class="t t-s t-b" text-anchor="middle">10,27</text>
+<text x="676.0" y="278.0" class="t t-s t-m" text-anchor="middle">360</text>
+<text x="570.0" y="292.0" class="t t-s t-m" text-anchor="middle">plazo en días</text>
+<text x="380.0" y="342.0" class="t t-s t-m" text-anchor="middle">La diferencia crece con el plazo, pero la proporción 73/72 no cambia</text>
+</svg></div><figcaption><b>Cuánto más cobra el año de 360.</b> A la izquierda, el cociente fijo <span class="math">73/72=1{,}0139</span>. A la derecha, la diferencia en dólares sobre 5 000 al 15 %, que crece con el plazo (<span class="math">0{,}86</span> a 30 días, <span class="math">3{,}42</span> a 120, <span class="math">10{,}27</span> a 360): la proporción no cambia, la cantidad sí.</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>Quién usa cada convención.</b> Un <b>sistema de tesorería</b> (<i>treasury system</i>) o un <b>core bancario</b> (<i>core banking</i>, el sistema central que lleva las cuentas) calcula cada noche el <b>interés devengado</b> (<i>accrued interest</i>, el ganado día a día aunque aún no se pague) de cada cuenta como saldo por tasa por días sobre la base que dice el contrato. Las bases más comunes se llaman <i>actual/365</i>, <i>actual/360</i> y <i>30/360</i>, y la biblioteca QuantLib las ofrece como contadores de días (<code>ql.Actual365Fixed</code>, <code>ql.Actual360</code>, <code>ql.Thirty360</code>). Las hojas de cálculo traen <code>DIAS</code> (<i>DAYS</i>), <code>DIAS360</code> (<i>DAYS360</i>) y <code>FRAC.AÑO</code> (<i>YEARFRAC</i>, con un argumento de base que elige la convención). La normativa de protección al consumidor financiero de cada país suele exigir informar el costo del crédito con una base definida, y por eso un simulador de la banca en línea suele mostrar «base 360» o «base 365» entre sus supuestos.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Cuenta los días con <code>datetime</code> y compara el interés exacto y el ordinario</h3></div><p>Vas a crear la carpeta de trabajo de todo el curso, <code>matematica-financiera</code>, con su entorno virtual de Python, y a programar el crédito puente de Emilia. Necesitas Python 3.10 o más reciente. Los demás capítulos reutilizan esta carpeta.</p><ol class="steps"><li><span>Crea la carpeta, el entorno virtual y las bibliotecas del curso (NumPy, <code>numpy-financial</code>, SciPy, SymPy, Matplotlib y pandas):</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\matematica-financiera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\matematica-financiera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install numpy numpy-financial scipy sympy matplotlib pandas</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir ~/matematica-financiera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/matematica-financiera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install numpy numpy-financial scipy sympy matplotlib pandas</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Si PowerShell bloquea <code>.venv\Scripts\activate</code> por la política de ejecución de scripts, corre antes <code>Set-ExecutionPolicy -Scope Process RemoteSigned</code>, que solo vale para esa ventana.</p><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Guarda este programa como <code>interes_simple.py</code> dentro de <code>matematica-financiera</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Interés simple exacto y ordinario del crédito puente de Emilia (US$ 5 000 al 15 % simple).</span>
+<span class="ln"></span>
+<span class="ln">Uso: python interes_simple.py</span>
+<span class="ln">"""</span>
+<span class="ln">from datetime import date</span>
+<span class="ln"></span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln"></span>
+<span class="ln">capital, tasa = 5000.0, 0.15</span>
+<span class="ln">inicio, fin = date(2027, 3, 1), date(2027, 6, 29)</span>
+<span class="ln">dias = (fin - inicio).days  # días reales entre las dos fechas</span>
+<span class="ln"></span>
+<span class="ln">exacto = capital * tasa * dias / 365      # año de 365 días</span>
+<span class="ln">ordinario = capital * tasa * dias / 360   # año de 360 días, con los días reales</span>
+<span class="ln">print(f"Días entre {inicio} y {fin}: {dias}")</span>
+<span class="ln">print(f"Interés exacto (365):    {exacto:9.2f}   monto {capital + exacto:9.2f}")</span>
+<span class="ln">print(f"Interés ordinario (360): {ordinario:9.2f}   monto {capital + ordinario:9.2f}")</span>
+<span class="ln">print(f"Diferencia: {ordinario - exacto:.2f}   cociente: {ordinario / exacto:.4f}   (365/360 = {365 / 360:.4f})")</span>
+<span class="ln"></span>
+<span class="ln"># La misma comparación para otros plazos</span>
+<span class="ln">plazos = list(range(30, 361, 30))</span>
+<span class="ln">dif = [capital * tasa * n * (1 / 360 - 1 / 365) for n in plazos]</span>
+<span class="ln">for n, d in zip(plazos, dif):</span>
+<span class="ln">    print(f"{n:4d} días: el año de 360 cobra {d:5.2f} más")</span>
+<span class="ln"></span>
+<span class="ln">fig, (a, b) = plt.subplots(1, 2, figsize=(9, 3.6))</span>
+<span class="ln">a.bar(["exacto\n(365)", "ordinario\n(360)"], [exacto, ordinario], color=["#2a4fd6", "#d4492f"])</span>
+<span class="ln">a.set_ylim(240, 252)</span>
+<span class="ln">a.set_title(f"Interés a {dias} días (US$)")</span>
+<span class="ln">b.bar([str(n) for n in plazos], dif, color="#d4492f")</span>
+<span class="ln">b.set_title("Cuánto más cobra el año de 360 (US$)")</span>
+<span class="ln">b.set_xlabel("plazo en días")</span>
+<span class="ln">plt.tight_layout()</span>
+<span class="ln">plt.savefig("interes_simple.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 35 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Ejecútalo:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python interes_simple.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="4" style="counter-reset:st 3"><li><span>Mira la terminal y la figura <code>interes_simple.png</code>.</span></li></ol><p><b>Qué observar:</b> <code>datetime</code> resta las dos fechas y da 120 días. El interés exacto es <span class="math">246{,}58</span> y el ordinario <span class="math">250{,}00</span>: el ordinario es mayor, y el cociente <span class="math">1{,}0139</span> es exactamente <span class="math">365/360</span>. En la lista de plazos, la diferencia crece con el plazo (<span class="math">0{,}86</span> a 30 días, <span class="math">10{,}27</span> a 360) pero siempre es el <span class="math">1{,}39</span> % del interés exacto.</p></div></section>
+<section><h2>Valor actual a interés simple</h2><div class="prose"><p>Hasta ahora se pregunta cuánto vale hoy un capital en el futuro. La pregunta contraria es igual de frecuente: cuánto vale hoy un monto que se recibirá dentro de <span class="math">t</span> años.</p></div><div class="enunciado enunciado-definicion" id="mf01-valor-actual"><p class="enunciado-t"><b>Definición 1.11</b> <span class="nombre">(valor actual a interés simple)</span></p><p>El <b>valor actual</b> (<i>present value</i>) a interés simple de un monto <span class="math">M</span> que se paga dentro de <span class="math">t</span> años, con tasa <span class="math">i</span>, es el capital <span class="math">C</span> que invertido hoy lo produce:</p><div class="math-display" id="eq:mf01-va">C=\frac{M}{1+i\,t}.\tag{1.6}</div><p>Es la función inversa de la acumulación: <span class="math">1/a(t)</span> es el valor actual de una unidad.</p></div><div class="prose"><p>Se llega despejando <span class="math">C</span> de <span class="math">M=C(1+it)</span>. Para Emilia, <span class="math">M=5\,246{,}58</span> dentro de 120 días al 15 % (año de 365) tiene valor actual</p><div class="math-display">\frac{5\,246{,}58}{1+0{,}15\cdot120/365}=\frac{5\,246{,}58}{1{,}049315}=5\,000{,}00.</div><p>El valor actual de un dólar, <span class="math">1/(1+it)</span>, es una hipérbola: baja deprisa al principio y cada vez más despacio, y no llega nunca a cero. El <a href="02-descuento-simple.html">cap. 2</a> la contrasta con otra manera de «descontar» que sí puede llegar a cero.</p></div><figure class="fig fig-comparacion" id="01-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 350" role="img" aria-label="A la izquierda, el valor actual de 1 000 dólares al 15 % simple en función del plazo: 869,57 a un año, 769,23 a dos y 689,66 a tres; una hipérbola que baja sin llegar a cero. A la derecha, la equivalencia a interés simple no es transitiva: 1 000 hoy equivalen a 1 150 en un año y estos a 1 322,50 en dos años, pero 1 000 hoy equivalen directamente a 1 300 en dos años.">
+<defs><marker id="m01d9-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--muted)"/></marker><marker id="m01d9-a-acc" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--accent)"/></marker><marker id="m01d9-a-warm" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--warm)"/></marker></defs>
+<text x="190.0" y="28.0" class="t t-b" text-anchor="middle">Valor actual V = 1 000 / (1 + 0,15 t)</text>
+<path d="M62.0 268.0 L352.0 268.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="55.0" y="272.0" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M62.0 213.0 L352.0 213.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="55.0" y="217.0" class="t t-s t-m" text-anchor="end">250</text>
+<path d="M62.0 158.0 L352.0 158.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="55.0" y="162.0" class="t t-s t-m" text-anchor="end">500</text>
+<path d="M62.0 103.0 L352.0 103.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="55.0" y="107.0" class="t t-s t-m" text-anchor="end">750</text>
+<path d="M62.0 48.0 L352.0 48.0" style="stroke:var(--line);stroke-width:0.8;fill:none"/>
+<text x="55.0" y="52.0" class="t t-s t-m" text-anchor="end">1 000</text>
+<path d="M62.0 268.0 L62.0 272.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="62.0" y="285.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M110.3 268.0 L110.3 272.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="110.3" y="285.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M158.7 268.0 L158.7 272.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="158.7" y="285.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M207.0 268.0 L207.0 272.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="207.0" y="285.0" class="t t-s t-m" text-anchor="middle">3</text>
+<path d="M255.3 268.0 L255.3 272.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="255.3" y="285.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M303.7 268.0 L303.7 272.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="303.7" y="285.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M352.0 268.0 L352.0 272.0" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="352.0" y="285.0" class="t t-s t-m" text-anchor="middle">6</text>
+<path d="M62.0 268.0 L352.0 268.0" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<path d="M62.0 48.0 L62.0 268.0" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<text x="207.0" y="302.0" class="t t-s t-m" text-anchor="middle">t (años)</text>
+<path d="M62.0 48.0 L64.4 49.6 L66.8 51.3 L69.2 52.8 L71.7 54.4 L74.1 56.0 L76.5 57.5 L78.9 59.0 L81.3 60.5 L83.8 61.9 L86.2 63.3 L88.6 64.8 L91.0 66.2 L93.4 67.5 L95.8 68.9 L98.2 70.2 L100.7 71.6 L103.1 72.9 L105.5 74.2 L107.9 75.4 L110.3 76.7 L112.8 77.9 L115.2 79.2 L117.6 80.4 L120.0 81.6 L122.4 82.7 L124.8 83.9 L127.2 85.0 L129.7 86.2 L132.1 87.3 L134.5 88.4 L136.9 89.5 L139.3 90.6 L141.8 91.6 L144.2 92.7 L146.6 93.7 L149.0 94.8 L151.4 95.8 L153.8 96.8 L156.2 97.8 L158.7 98.8 L161.1 99.7 L163.5 100.7 L165.9 101.6 L168.3 102.6 L170.8 103.5 L173.2 104.4 L175.6 105.3 L178.0 106.2 L180.4 107.1 L182.8 108.0 L185.2 108.9 L187.7 109.7 L190.1 110.6 L192.5 111.4 L194.9 112.2 L197.3 113.1 L199.8 113.9 L202.2 114.7 L204.6 115.5 L207.0 116.3 L209.4 117.1 L211.8 117.8 L214.2 118.6 L216.7 119.4 L219.1 120.1 L221.5 120.8 L223.9 121.6 L226.3 122.3 L228.8 123.0 L231.2 123.7 L233.6 124.4 L236.0 125.1 L238.4 125.8 L240.8 126.5 L243.2 127.2 L245.7 127.9 L248.1 128.5 L250.5 129.2 L252.9 129.9 L255.3 130.5 L257.8 131.1 L260.2 131.8 L262.6 132.4 L265.0 133.0 L267.4 133.6 L269.8 134.3 L272.2 134.9 L274.7 135.5 L277.1 136.1 L279.5 136.7 L281.9 137.2 L284.3 137.8 L286.8 138.4 L289.2 139.0 L291.6 139.5 L294.0 140.1 L296.4 140.6 L298.8 141.2 L301.2 141.7 L303.7 142.3 L306.1 142.8 L308.5 143.4 L310.9 143.9 L313.3 144.4 L315.8 144.9 L318.2 145.4 L320.6 145.9 L323.0 146.5 L325.4 147.0 L327.8 147.5 L330.2 147.9 L332.7 148.4 L335.1 148.9 L337.5 149.4 L339.9 149.9 L342.3 150.4 L344.8 150.8 L347.2 151.3 L349.6 151.8 L352.0 152.2" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="110.3" cy="76.7" r="4.5" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<text x="110.3" y="66.7" class="t t-s t-b" text-anchor="middle">869,57</text>
+<circle cx="158.7" cy="98.8" r="4.5" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<text x="158.7" y="88.8" class="t t-s t-b" text-anchor="middle">769,23</text>
+<circle cx="207.0" cy="116.3" r="4.5" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<text x="207.0" y="106.3" class="t t-s t-b" text-anchor="middle">689,66</text>
+<text x="570.0" y="28.0" class="t t-b" text-anchor="middle">El camino importa</text>
+<path d="M440.0 150.0 L710.0 150.0" style="stroke:var(--muted);stroke-width:1.5;fill:none" marker-end="url(#m01d9-a-muted)"/>
+<path d="M440.0 146.0 L440.0 154.0" style="stroke:var(--muted);stroke-width:1.5;fill:none"/>
+<text x="440.0" y="170.0" class="t t-s t-m" text-anchor="middle">hoy</text>
+<path d="M560.0 146.0 L560.0 154.0" style="stroke:var(--muted);stroke-width:1.5;fill:none"/>
+<text x="560.0" y="170.0" class="t t-s t-m" text-anchor="middle">1 año</text>
+<path d="M680.0 146.0 L680.0 154.0" style="stroke:var(--muted);stroke-width:1.5;fill:none"/>
+<text x="680.0" y="170.0" class="t t-s t-m" text-anchor="middle">2 años</text>
+<circle cx="440.0" cy="150.0" r="5" style="fill:var(--ink);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="560.0" cy="150.0" r="5" style="fill:var(--ink);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="680.0" cy="150.0" r="5" style="fill:var(--ink);stroke:var(--card);stroke-width:1.5"/>
+<text x="440.0" y="140.0" class="t t-s t-b" text-anchor="middle">1 000</text>
+<text x="560.0" y="140.0" class="t t-s t-b" text-anchor="middle">1 150</text>
+<text x="680.0" y="140.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm);">1 322,50</text>
+<path d="M446 118 Q500 66 554 118" style="stroke:var(--accent);stroke-width:1.8;fill:none" marker-end="url(#m01d9-a-acc)"/>
+<path d="M566 118 Q620 66 674 118" style="stroke:var(--accent);stroke-width:1.8;fill:none" marker-end="url(#m01d9-a-acc)"/>
+<text x="500.0" y="76.0" class="t t-s" text-anchor="middle" style="fill:var(--accent);">× 1,15</text>
+<text x="620.0" y="76.0" class="t t-s" text-anchor="middle" style="fill:var(--accent);">× 1,15</text>
+<path d="M440 176 Q560 260 680 176" style="stroke:var(--warm);stroke-width:1.8;fill:none" marker-end="url(#m01d9-a-warm)"/>
+<text x="560.0" y="246.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm);">1 000 · (1 + 0,15 · 2) = 1 300</text>
+<text x="560.0" y="266.0" class="t t-s t-m" text-anchor="middle">dos caminos hacia el mismo día,</text>
+<text x="560.0" y="282.0" class="t t-s t-m" text-anchor="middle">dos resultados distintos</text>
+<text x="380.0" y="336.0" class="t t-s t-m" text-anchor="middle">Por eso a interés simple hay que decir desde qué fecha se mide cada traslado</text>
+</svg></div><figcaption><b>El valor actual y el camino que se toma.</b> A la izquierda, el valor actual de 1 000 dólares al 15 %: <span class="math">869{,}57</span> a un año, <span class="math">769{,}23</span> a dos, <span class="math">689{,}66</span> a tres. A la derecha, una advertencia: llevar 1 000 un año adelante (1 150) y luego otro año más (1 322,50) no da lo mismo que llevarlos de golpe dos años (1 300).</figcaption></figure><div class="prose"><p>Ese contraste de la derecha es una consecuencia del interés simple que hay que entender bien, porque explica la última sección.</p></div><div class="enunciado enunciado-proposicion" id="mf01-no-transitiva"><p class="enunciado-t"><b>Proposición 1.12</b> <span class="nombre">(el interés simple no se compone)</span></p><p>Para <span class="math">i&gt;0</span>, trasladar un capital dos veces, de 0 a <span class="math">s</span> y de <span class="math">s</span> a <span class="math">s+t</span>, da más que trasladarlo de una vez: <span class="math">(1+is)(1+it)&gt;1+i(s+t)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf01-no-transitiva">Proposición 1.12</a></summary><p>Se desarrolla: <span class="math">(1+is)(1+it)=1+i(s+t)+i^2st</span>, y <span class="math">i^2st&gt;0</span> si <span class="math">i,s,t&gt;0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Dicho de otra forma, «ser equivalentes» a interés simple (valer lo mismo) no es transitivo: 1 000 hoy son equivalentes a 1 150 en un año, y 1 150 en un año a 1 322,50 en dos, pero 1 000 hoy no son equivalentes a 1 322,50 en dos años. Para medir el traslado de un pago hay que decir siempre a qué fecha se lleva.</p></div></section>
+<section><h2>La ecuación de valor y la fecha focal</h2><div class="prose"><p>Un deudor suele querer reemplazar varias deudas por un solo pago en otra fecha. Eso es posible si el pago nuevo <b>vale lo mismo</b> que las deudas, y para comparar hay que llevarlo todo a una fecha común.</p></div><div class="enunciado enunciado-definicion" id="mf01-valor"><p class="enunciado-t"><b>Definición 1.13</b> <span class="nombre">(ecuación de valor y fecha focal)</span></p><p>Una <b>ecuación de valor</b> (<i>equation of value</i>) iguala el valor de un conjunto de pagos al de otro, comparados en una misma fecha, la <b>fecha focal</b> (<i>focal date</i>, también «fecha de comparación»). Para llevar un pago <span class="math">P</span> desde su fecha <span class="math">t</span> hasta la focal <span class="math">F</span>, a distancia <span class="math">d=|F-t|</span> en años, a interés simple: si <span class="math">F\ge t</span>, su valor es <span class="math">P(1+i\,d)</span>; si <span class="math">F&lt;t</span>, es <span class="math">P/(1+i\,d)</span>.</p></div><div class="prose"><p>El procedimiento tiene cinco pasos: dibuja la línea de tiempo con cada pago; elige la fecha focal; traslada cada pago a esa fecha con su distancia; iguala el valor de lo que se paga con el de lo que se recibe; despeja la incógnita.</p></div><div class="enunciado enunciado-ejemplo" id="mf01-ej-valor"><p class="enunciado-t"><b>Ejemplo 1.14</b> <span class="nombre">(las deudas de Emilia)</span></p><p>Emilia debe 2 000 dólares dentro de 3 meses y 3 000 dentro de 9 meses. Quiere sustituirlas por un solo pago <span class="math">x</span> dentro de 6 meses, con interés simple del 15 % anual (un mes es <span class="math">1/12</span> de año).</p><p><i>Fecha focal en 0.</i> Las deudas valen <span class="math">\dfrac{2\,000}{1+0{,}15\cdot\frac3{12}}+\dfrac{3\,000}{1+0{,}15\cdot\frac9{12}}=1\,927{,}71+2\,696{,}63=4\,624{,}34</span>, y el pago, <span class="math">\dfrac{x}{1+0{,}15\cdot\frac6{12}}=\dfrac{x}{1{,}075}</span>. Entonces <span class="math">x=4\,624{,}34\cdot1{,}075=4\,971{,}17</span>.</p><p><i>Fecha focal en 6.</i> El primer pago está 3 meses antes: vale <span class="math">2\,000(1+0{,}15\cdot\frac3{12})=2\,075</span>; el segundo está 3 meses después: <span class="math">\dfrac{3\,000}{1+0{,}15\cdot\frac3{12}}=2\,891{,}57</span>. Como el pago único está en la focal, vale <span class="math">x</span>: <span class="math">x=2\,075+2\,891{,}57=4\,966{,}57</span>.</p><p><i>Fecha focal en 12.</i> Los tres pagos están antes: <span class="math">2\,000(1+0{,}15\cdot\frac9{12})+3\,000(1+0{,}15\cdot\frac3{12})=2\,225+3\,112{,}50=5\,337{,}50</span> y <span class="math">x(1+0{,}15\cdot\frac6{12})=1{,}075\,x</span>, así que <span class="math">x=4\,965{,}12</span>.</p></div><div class="prose"><p>Tres fechas focales, tres respuestas: <span class="math">4\,971{,}17</span>; <span class="math">4\,966{,}57</span> y <span class="math">4\,965{,}12</span>. Ninguna es «la equivocada».</p></div><figure class="fig fig-linea-de-tiempo" id="01-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 480" role="img" aria-label="Las deudas de Emilia, 2 000 dólares a 3 meses y 3 000 a 9 meses, se sustituyen por un pago único x a 6 meses, con interés simple del 15 %; todo lo que Emilia paga va hacia abajo. La fecha focal cambia la respuesta: con la fecha focal en 0 el pago es 4 971,17; en 6 meses, 4 966,57; y en 12 meses, 4 965,12 dólares.">
+<defs><marker id="m01d10-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--muted)"/></marker><marker id="m01d10-a-acc" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--accent)"/></marker><marker id="m01d10-a-good" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--good)"/></marker></defs>
+<text x="380" y="24" class="t t-b" text-anchor="middle">Una misma operación, tres fechas focales, tres respuestas</text>
+<text x="380" y="42" class="t t-s t-m" text-anchor="middle">Todo lo que Emilia paga va hacia abajo: deudas en azul, el pago único x en verde</text>
+<path d="M20 110 L525 110" style="stroke:var(--muted);stroke-width:1.5;fill:none" marker-end="url(#m01d10-a-muted)"/>
+<path d="M40 107 L40 113" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M155 107 L155 113" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="155" y="101" class="t t-s t-m" text-anchor="middle">3</text>
+<path d="M270 107 L270 113" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="270" y="101" class="t t-s t-m" text-anchor="middle">6</text>
+<path d="M385 107 L385 113" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="385" y="101" class="t t-s t-m" text-anchor="middle">9</text>
+<path d="M500 107 L500 113" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="500" y="101" class="t t-s t-m" text-anchor="middle">12</text>
+<text x="528" y="114" class="t t-s t-m" text-anchor="start">meses</text>
+<path d="M155 114 L155 154" style="stroke:var(--accent);stroke-width:2.6;fill:none" marker-end="url(#m01d10-a-acc)"/>
+<text x="155" y="172" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent);">2 000</text>
+<path d="M385 114 L385 154" style="stroke:var(--accent);stroke-width:2.6;fill:none" marker-end="url(#m01d10-a-acc)"/>
+<text x="385" y="172" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent);">3 000</text>
+<path d="M270 114 L270 154" style="stroke:var(--good);stroke-width:2.6;fill:none;stroke-dasharray:5 3" marker-end="url(#m01d10-a-good)"/>
+<text x="270" y="172" class="t t-s t-b" text-anchor="middle" style="fill:var(--good);">x (pago único)</text>
+<path d="M40 58 L40 182" style="stroke:var(--warm);stroke-width:2;fill:none;stroke-dasharray:6 4"/>
+<text x="48" y="54" class="t t-s t-b" text-anchor="start" style="fill:var(--warm);">fecha focal = 0</text>
+<rect x="590" y="80" width="160" height="64" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="670" y="108.5" class="t t-b" text-anchor="middle">Fecha focal en 0</text>
+<text x="670" y="123.5" class="t" text-anchor="middle">x = 4 971,17</text>
+<path d="M20 250 L525 250" style="stroke:var(--muted);stroke-width:1.5;fill:none" marker-end="url(#m01d10-a-muted)"/>
+<path d="M40 247 L40 253" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="40" y="241" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M155 247 L155 253" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="155" y="241" class="t t-s t-m" text-anchor="middle">3</text>
+<path d="M270 247 L270 253" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M385 247 L385 253" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="385" y="241" class="t t-s t-m" text-anchor="middle">9</text>
+<path d="M500 247 L500 253" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="500" y="241" class="t t-s t-m" text-anchor="middle">12</text>
+<text x="528" y="254" class="t t-s t-m" text-anchor="start">meses</text>
+<path d="M155 254 L155 294" style="stroke:var(--accent);stroke-width:2.6;fill:none" marker-end="url(#m01d10-a-acc)"/>
+<text x="155" y="312" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent);">2 000</text>
+<path d="M385 254 L385 294" style="stroke:var(--accent);stroke-width:2.6;fill:none" marker-end="url(#m01d10-a-acc)"/>
+<text x="385" y="312" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent);">3 000</text>
+<path d="M270 254 L270 294" style="stroke:var(--good);stroke-width:2.6;fill:none;stroke-dasharray:5 3" marker-end="url(#m01d10-a-good)"/>
+<text x="270" y="312" class="t t-s t-b" text-anchor="middle" style="fill:var(--good);">x (pago único)</text>
+<path d="M270 198 L270 254" style="stroke:var(--warm);stroke-width:2;fill:none;stroke-dasharray:6 4"/>
+<text x="278" y="194" class="t t-s t-b" text-anchor="start" style="fill:var(--warm);">fecha focal = 6</text>
+<rect x="590" y="220" width="160" height="64" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="670" y="248.5" class="t t-b" text-anchor="middle">Fecha focal en 6</text>
+<text x="670" y="263.5" class="t" text-anchor="middle">x = 4 966,57</text>
+<path d="M20 390 L525 390" style="stroke:var(--muted);stroke-width:1.5;fill:none" marker-end="url(#m01d10-a-muted)"/>
+<path d="M40 387 L40 393" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="40" y="381" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M155 387 L155 393" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="155" y="381" class="t t-s t-m" text-anchor="middle">3</text>
+<path d="M270 387 L270 393" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="270" y="381" class="t t-s t-m" text-anchor="middle">6</text>
+<path d="M385 387 L385 393" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="385" y="381" class="t t-s t-m" text-anchor="middle">9</text>
+<path d="M500 387 L500 393" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="528" y="394" class="t t-s t-m" text-anchor="start">meses</text>
+<path d="M155 394 L155 434" style="stroke:var(--accent);stroke-width:2.6;fill:none" marker-end="url(#m01d10-a-acc)"/>
+<text x="155" y="452" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent);">2 000</text>
+<path d="M385 394 L385 434" style="stroke:var(--accent);stroke-width:2.6;fill:none" marker-end="url(#m01d10-a-acc)"/>
+<text x="385" y="452" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent);">3 000</text>
+<path d="M270 394 L270 434" style="stroke:var(--good);stroke-width:2.6;fill:none;stroke-dasharray:5 3" marker-end="url(#m01d10-a-good)"/>
+<text x="270" y="452" class="t t-s t-b" text-anchor="middle" style="fill:var(--good);">x (pago único)</text>
+<path d="M500 338 L500 462" style="stroke:var(--warm);stroke-width:2;fill:none;stroke-dasharray:6 4"/>
+<text x="492" y="334" class="t t-s t-b" text-anchor="end" style="fill:var(--warm);">fecha focal = 12</text>
+<rect x="590" y="360" width="160" height="64" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="670" y="388.5" class="t t-b" text-anchor="middle">Fecha focal en 12</text>
+<text x="670" y="403.5" class="t" text-anchor="middle">x = 4 965,12</text>
+<text x="380" y="472" class="t t-s t-m" text-anchor="middle">Las deudas y el pago son los mismos; solo cambia la fecha en que se comparan</text>
+</svg></div><figcaption><b>Las deudas de Emilia con tres fechas focales.</b> Todo lo que Emilia paga va hacia abajo: dos deudas (flechas azules) y el pago único <span class="math">x</span> (flecha verde) en el mes 6. La línea naranja es la fecha focal: en 0, en 6 o en 12. La respuesta cambia en el segundo decimal… y en el primero si el plazo o la tasa son mayores.</figcaption></figure><div class="prose"><p>La diferencia es pequeña aquí, pero no es un error de redondeo: es un fenómeno propio del interés simple. Antes de explicarlo con un teorema, conviene apostar.</p></div><div class="lab" id="01-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Calculadora de la ecuación de valor: plantea deudas y pagos, elige la fecha focal y mira cada término trasladado y la incógnita despejada</h3></div><p class="hint">Escribe hasta tres deudas (monto y mes), el mes del pago único y la tasa, y mueve la fecha focal con el deslizador o con los botones. La tabla da la distancia, el factor y el valor trasladado de cada deuda y despeja <span class="math">x</span>. Con los datos de Emilia y la focal en 0 sale <span class="math">4\,971{,}17</span>; con la focal en 6, <span class="math">4\,966{,}57</span>; en 12, <span class="math">4\,965{,}12</span>. La última línea compara las tres.</p><style>
+[id="01-lab-3"] canvas{max-width:780px;margin:0 auto;touch-action:none;cursor:ew-resize}
+[id="01-lab-3"] .num{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;align-items:center}
+[id="01-lab-3"] .num label{display:grid;gap:2px;font:500 .8rem var(--f-display);color:var(--muted)}
+[id="01-lab-3"] input[type=number]{font:500 .92rem var(--f-mono);padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;min-width:0}
+[id="01-lab-3"] table{width:100%;border-collapse:collapse;font:.82rem var(--f-mono)}
+[id="01-lab-3"] th,[id="01-lab-3"] td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}
+[id="01-lab-3"] th:first-child,[id="01-lab-3"] td:first-child{text-align:left}
+</style>
+<div class="ctls">
+  <div class="num"><label>Deuda 1: monto US$<input id="f1c-m1" type="number" min="0" max="100000" step="100" value="2000"></label><label>vence en el mes<input id="f1c-t1" type="number" min="0" max="12" step="0.5" value="3"></label></div>
+  <div class="num"><label>Deuda 2: monto US$<input id="f1c-m2" type="number" min="0" max="100000" step="100" value="3000"></label><label>vence en el mes<input id="f1c-t2" type="number" min="0" max="12" step="0.5" value="9"></label></div>
+  <div class="num"><label>Deuda 3: monto US$<input id="f1c-m3" type="number" min="0" max="100000" step="100" value="0"></label><label>vence en el mes<input id="f1c-t3" type="number" min="0" max="12" step="0.5" value="12"></label></div>
+  <div class="num"><label>Pago único en el mes<input id="f1c-tp" type="number" min="0" max="12" step="0.5" value="6"></label><label>Tasa i (% anual)<input id="f1c-i" type="number" min="0" max="60" step="0.5" value="15"></label></div>
+  <label class="ctl">Fecha focal: mes <output id="f1c-f-o"></output><input id="f1c-f" type="range" min="0" max="12" step="0.5" value="0"></label>
+</div>
+<div class="btns"><button type="button" id="f1c-b0">Focal en 0</button><button type="button" id="f1c-b6">Focal en 6</button><button type="button" id="f1c-b12">Focal en 12</button></div>
+<canvas id="f1c-cv" role="img" aria-label="Línea de tiempo en meses. Todo lo que Emilia paga va hacia abajo: las deudas como flechas azules y el pago único como flecha verde. La fecha focal es una línea vertical punteada que se arrastra."></canvas>
+<p class="hint">Arrastra con el ratón o con el dedo la línea de la fecha focal; con el teclado usa el deslizador. Todo lo que Emilia paga va hacia abajo.</p>
+<div class="readout texto" id="f1c-out" aria-live="polite"></div></div><div class="lab" id="01-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Juego de predicción: a interés simple, ¿cambia el pago si mueves la fecha focal? Apuesta y compruébalo con la misma operación</h3></div><p class="hint">Elige una operación y apuesta si el pago único cambia al mover la fecha focal; la página calcula <span class="math">x</span> en cada fecha focal y dibuja <span class="math">x</span> en función de la fecha. Hay un caso en que no cambia, aunque la tasa no sea cero, siempre que la fecha focal sea posterior a todos los pagos: no es casualidad, es el siguiente teorema.</p><style>
+[id="01-lab-4"] canvas{max-width:780px;margin:0 auto}
+[id="01-lab-4"] select{max-width:100%}
+</style>
+<div class="ctls">
+  <label class="ctl" style="grid-template-columns:1fr">Operación <select id="f1d-s"><option value="0">Las deudas de Emilia: pago a 6 meses; fechas focales 0, 6 y 12</option><option value="1">El mismo pago, pero a 6,6 meses; fechas focales 9 y 12</option><option value="2">Pago a 8 meses; fechas focales 9 y 12</option><option value="3">Pago a 6 meses con tasa del 0 %; fechas focales 0, 6 y 12</option></select></label>
+</div>
+<div class="btns"><button type="button" class="primary" id="f1d-si">Apuesto: la respuesta cambia</button><button type="button" class="primary" id="f1d-no">Apuesto: es la misma</button><button type="button" id="f1d-rs">Reiniciar marcador</button></div>
+<canvas id="f1d-cv" role="img" aria-label="Gráfica del pago único x en función de la fecha focal, de 0 a 24 meses. Antes de apostar está oculta; después de apostar muestra la curva y marca las fechas focales de la operación elegida."></canvas>
+<div class="readout texto" id="f1d-out" aria-live="polite"></div></div><div class="prose"><p>Para enunciarlo, sea una ecuación de valor con deudas <span class="math">C_1,\dots,C_n</span> en los tiempos <span class="math">t_1,\dots,t_n</span> (en años) y un pago único <span class="math">x</span> en el tiempo <span class="math">t</span>, a interés simple. Se llama <span class="math">x_F</span> a la solución con fecha focal <span class="math">F</span>.</p></div><div class="enunciado enunciado-teorema" id="mf01-focal"><p class="enunciado-t"><b>Teorema 1.15</b> <span class="nombre">(la fecha focal importa)</span></p><p>Sea <span class="math">F</span> una fecha posterior a todos los pagos, <span class="math">F\ge t_k</span> para todo <span class="math">k</span> y <span class="math">F\ge t</span>. Entonces</p><div class="math-display" id="eq:mf01-xF">x_F=\frac{\sum_kC_k\bigl(1+i(F-t_k)\bigr)}{1+i(F-t)}.\tag{1.7}</div><p>Y dos fechas focales distintas <span class="math">F\ne F'</span> (ambas posteriores a todos los pagos) dan la misma solución si y solo si <span class="math">x=\sum_kC_k</span> y <span class="math">t=\bar t</span>, donde <span class="math">\bar t=\dfrac{\sum_kC_kt_k}{\sum_kC_k}</span> es el promedio de las fechas ponderado por los montos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#mf01-focal">Teorema 1.15</a></summary><p>La fórmula <a class="ref" href="#eq:mf01-xF">(1.7)</a> sale de aplicar el traslado hacia adelante a cada deuda y al pago único. Escribe <span class="math">S=\sum C_k</span> y <span class="math">T=\sum C_kt_k</span>. El numerador vale <span class="math">S(1+iF)-iT</span>, y el denominador, <span class="math">1+iF-it</span>. La ecuación para una fecha <span class="math">F</span> es</p><div class="math-display">S(1+iF)-iT=x\,(1+iF-it),</div><p>que es de primer grado en <span class="math">F</span> en los dos lados. Si <span class="math">x</span> la resuelve para <span class="math">F</span> y para <span class="math">F'</span>, se restan las dos ecuaciones: <span class="math">iS(F-F')=i\,x\,(F-F')</span>, y como <span class="math">i&gt;0</span> y <span class="math">F\ne F'</span>, <span class="math">x=S</span>. Con <span class="math">x=S</span>, la ecuación queda <span class="math">-iT=-iSt</span>, es decir, <span class="math">t=T/S=\bar t</span>. Recíprocamente, con <span class="math">x=S</span> y <span class="math">t=\bar t</span> la ecuación se cumple para todo <span class="math">F</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En el caso de Emilia, <span class="math">S=5\,000</span>, <span class="math">T=2\,000\cdot\frac3{12}+3\,000\cdot\frac9{12}=2\,750</span> y <span class="math">\bar t=0{,}55</span> años, es decir, <span class="math">6{,}6</span> meses. Como el pago único está en 6 meses y no en 6,6, la respuesta depende de la fecha focal. Si lo pone en el mes 6,6, paga exactamente <span class="math">5\,000</span> con cualquier fecha focal posterior a todos los pagos. Es el caso de «No cambia» del laboratorio.</p></div><div class="enunciado enunciado-observacion" id="mf01-moraleja"><p class="enunciado-t"><b>Observación 1.16</b></p><p>El teorema no dice que el interés simple esté «mal»; dice que una ecuación de valor a interés simple no tiene una respuesta única: depende de una convención. Por eso el contrato debe decir la fecha focal (en la práctica, la fecha del nuevo pago o la de hoy). A interés compuesto esto no ocurre: el <a href="05-descuento-compuesto.html">cap. 5</a> demuestra que la respuesta es la misma en cualquier fecha focal, y esa propiedad es lo que hace de la exponencial la función de acumulación natural.</p></div><div class="prose"><p>El promedio <span class="math">\bar t</span> reaparece en el <a href="02-descuento-simple.html">cap. 2</a> con el nombre de <b>vencimiento medio</b> (<i>equated time</i>), y es el mismo promedio ponderado que la esperanza de una variable aleatoria (<a href="https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html" target="_blank" rel="noopener">Probabilidad, cap. 7</a>): el centro de masa de los pagos.</p></div><div class="ml"><b>En la práctica</b><p><b>Dónde se plantea una ecuación de valor.</b> Cada vez que un banco refinancia, reestructura una deuda o acepta un pago anticipado, el sistema reemplaza un flujo por otro que vale lo mismo en una fecha de comparación. En las hojas de cálculo, las funciones <code>VA</code> (<i>PV</i>) y <code>VF</code> (<i>FV</i>) llevan un pago al presente o al futuro, aunque con interés compuesto. A interés simple, el cálculo se programa con la fórmula del capítulo, como en <code>interes_simple.py</code>. La librería <code>numpy-financial</code> supone siempre interés compuesto, así que las de interés simple se escriben a mano.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="mf01-ejr-1"><p class="enunciado-t"><b>Ejercicio 1.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula el interés exacto y el ordinario de un préstamo de 8 000 dólares al 12 % simple durante 200 días.</p></div><details class="pista"><summary>Pista</summary><p>Usa <span class="math">I=Cin/365</span> y <span class="math">I=Cin/360</span> con <span class="math">n=200</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Exacto: <span class="math">8\,000\cdot0{,}12\cdot200/365=526{,}03</span>. Ordinario: <span class="math">8\,000\cdot0{,}12\cdot200/360=533{,}33</span>. El cociente es <span class="math">533{,}33/526{,}03=1{,}0139=73/72</span>.</p></details><div class="ejercicio" id="mf01-ejr-2"><p class="enunciado-t"><b>Ejercicio 1.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>¿Cuánto vale hoy un pago de 10 000 dólares dentro de 150 días, al 9 % simple, con el año de 365 días y con el de 360?</p></div><details class="pista"><summary>Pista</summary><p><span class="math">C=M/(1+it)</span> con <span class="math">t=150/365</span> y con <span class="math">t=150/360</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Con 365: <span class="math">10\,000/(1+0{,}09\cdot150/365)=9\,643{,}33</span>. Con 360: <span class="math">10\,000/(1+0{,}09\cdot150/360)=9\,638{,}55</span>. El año de 360 da un valor actual menor, porque cuenta más años.</p></details><div class="ejercicio" id="mf01-ejr-3"><p class="enunciado-t"><b>Ejercicio 1.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Una inversión sigue <span class="math">A(t)=2\,000(1+0{,}1\,t)</span>. Calcula el interés del tercer año y la tasa efectiva del tercer período.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">I_3=A(3)-A(2)</span> y <span class="math">i_3=I_3/A(2)</span>; compara con la fórmula <a class="ref" href="#eq:mf01-in-simple">(1.5)</a>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">A(2)=2\,400</span> y <span class="math">A(3)=2\,600</span>, así que <span class="math">I_3=200</span> e <span class="math">i_3=200/2\,400=8{,}33</span> %. La fórmula: <span class="math">0{,}1/(1+0{,}1\cdot2)=0{,}0833</span>.</p></details><div class="ejercicio" id="mf01-ejr-4"><p class="enunciado-t"><b>Ejercicio 1.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Emilia debe 1 000 dólares dentro de 2 meses y 4 000 dentro de 10 meses y quiere pagarlo todo con un solo pago <span class="math">x</span> dentro de 6 meses, al 15 % simple. Calcula <span class="math">x</span> con fecha focal en 0, en 6 y en 12.</p></div><details class="pista"><summary>Pista</summary><p>Traslada cada deuda con <span class="math">1\pm i\,d</span>, con <span class="math">d</span> en años; la distancia al mes 6 es <span class="math">4/12</span> para las dos.</p></details><details class="solucion"><summary>Solución</summary><p>Focal 0: <span class="math">\dfrac{1\,000}{1+0{,}15\frac2{12}}+\dfrac{4\,000}{1+0{,}15\frac{10}{12}}=975{,}61+3\,555{,}56=4\,531{,}17</span> y <span class="math">x=4\,531{,}17\cdot1{,}075=4\,871{,}00</span>. Focal 6: <span class="math">1\,000(1+0{,}05)+\dfrac{4\,000}{1{,}05}=1\,050+3\,809{,}52=4\,859{,}52</span>. Focal 12: <span class="math">1\,000(1+0{,}15\cdot\frac{10}{12})+4\,000(1+0{,}15\cdot\frac2{12})=1\,125+4\,100=5\,225</span> y <span class="math">x=5\,225/1{,}075=4\,860{,}47</span>.</p></details><div class="ejercicio" id="mf01-ejr-5"><p class="enunciado-t"><b>Ejercicio 1.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que si <span class="math">h</span> es aditiva (<span class="math">h(s+t)=h(s)+h(t)</span>), entonces <span class="math">h(n/m)=\frac nm\,h(1)</span> para enteros <span class="math">n\ge0</span>, <span class="math">m\ge1</span>.</p></div><details class="pista"><summary>Pista</summary><p>Primero <span class="math">h(nt)=n\,h(t)</span> por inducción; luego usa <span class="math">t=1/m</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Por inducción, <span class="math">h(nt)=h((n-1)t+t)=(n-1)h(t)+h(t)=n\,h(t)</span>. Con <span class="math">n=m</span> y <span class="math">t=1/m</span>: <span class="math">h(1)=m\,h(1/m)</span>. Entonces <span class="math">h(n/m)=n\,h(1/m)=\frac nm\,h(1)</span>.</p></details><div class="ejercicio" id="mf01-ejr-6"><p class="enunciado-t"><b>Ejercicio 1.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>¿Desde qué plazo en días la diferencia entre el interés ordinario y el exacto de 5 000 dólares al 15 % supera 10 dólares?</p></div><details class="pista"><summary>Pista</summary><p>Con la <a class="ref" href="#mf01-exacto-ordinario">Proposición 1.10</a>, la diferencia es <span class="math">Cin/26\,280</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">5\,000\cdot0{,}15\cdot n/26\,280&gt;10</span> da <span class="math">n&gt;350{,}4</span>: desde 351 días. Con un año completo de 360 días la diferencia es <span class="math">10{,}27</span>.</p></details><div class="ejercicio" id="mf01-ejr-7"><p class="enunciado-t"><b>Ejercicio 1.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En las deudas de Emilia (2 000 en el mes 3 y 3 000 en el mes 9, al 15 %), ¿en qué mes debe estar el pago único para que, con cualquier fecha focal posterior a todos los pagos, valga siempre lo mismo? ¿Cuánto vale entonces?</p></div><details class="pista"><summary>Pista</summary><p>Aplica el <a class="ref" href="#mf01-focal">Teorema 1.15</a>.</p></details><details class="solucion"><summary>Solución</summary><p>En <span class="math">\bar t=(2\,000\cdot3+3\,000\cdot9)/5\,000=6{,}6</span> meses, y vale <span class="math">x=2\,000+3\,000=5\,000</span>. Con focal en 9: <span class="math">(2\,000\cdot1{,}075+3\,000)/(1+0{,}15\cdot2{,}4/12)=5\,150/1{,}03=5\,000</span>.</p></details><div class="ejercicio" id="mf01-ejr-8"><p class="enunciado-t"><b>Ejercicio 1.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que la tasa efectiva del período <span class="math">n</span> del interés simple se reduce a la mitad de <span class="math">i</span> exactamente cuando <span class="math">n=1+1/i</span>. ¿Qué año es, con <span class="math">i=15</span> %?</p></div><details class="pista"><summary>Pista</summary><p>Resuelve <span class="math">i/(1+i(n-1))=i/2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">1+i(n-1)=2</span> da <span class="math">n=1+1/i</span>. Con <span class="math">i=0{,}15</span>, <span class="math">n=7{,}67</span>: la tasa del año 7 es <span class="math">7{,}89</span> % (todavía mayor que <span class="math">7{,}5</span> %) y la del año 8 es <span class="math">7{,}32</span> %, que ya está por debajo.</p></details><div class="ejercicio" id="mf01-ejr-9"><p class="enunciado-t"><b>Ejercicio 1.9</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra el recíproco de la <a class="ref" href="#mf01-caracterizacion">Proposición 1.8</a>: si <span class="math">a(t)=1+it</span>, el interés de un tramo de duración <span class="math">t</span> es <span class="math">it</span> sin importar cuándo empieza, y explica por qué ese interés es <span class="math">Cit</span> aunque el monto ya haya crecido por encima de <span class="math">C</span>.</p></div><details class="pista"><summary>Pista</summary><p>Es una resta: <span class="math">a(s+t)-a(s)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">a(s+t)-a(s)=1+i(s+t)-1-is=it</span>. El interés de un tramo de duración <span class="math">t</span> sobre un capital <span class="math">C</span> es <span class="math">Cit</span>, aunque en ese momento el monto ya sea mayor que <span class="math">C</span>: el interés simple no capitaliza lo ganado.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Mi fecha focal</h3></div><div class="code-copia"><pre><code>Te voy a dar una ecuación de valor a interés simple con dos o tres deudas y un pago único. Resuélvela con tres fechas focales distintas y muéstrame cada traslado. Luego dime, sin darme el resultado, cuál debería ser la fecha del pago único para que la respuesta no cambie de una fecha focal a otra, y explícame por qué.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mis días</h3></div><div class="code-copia"><pre><code>Te voy a escribir dos fechas y una tasa. Calcula el interés exacto, el ordinario y el de 30/360, y dime qué base usaría una hoja de cálculo con `DIAS`, `DIAS360` y `FRAC.AÑO`. Señala si olvidé que el día inicial o el final no se cuenta.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Una operación financiera mueve dinero entre fechas, y para compararlo hay que llevarlo a una misma fecha con una función de acumulación <span class="math">a(t)</span>, con <span class="math">a(0)=1</span> y creciente. El interés simple es la recta <span class="math">a(t)=1+it</span>, la única función que da el mismo interés a todo tramo de igual duración. Su interés en dólares es constante pero su tasa efectiva por período baja. El año de 360 días cobra siempre <span class="math">73/72</span> del interés del año de 365. El valor actual divide por <span class="math">1+it</span>, y llevar un capital dos veces en pasos separados no es llevarlo una vez. En la ecuación de valor, la fecha focal cambia la respuesta, y el teorema dice cuándo no: con el pago único en el vencimiento medio y la fecha focal posterior a todos los pagos. <b>Comparar dinero en fechas distintas exige llevarlo a una misma fecha con una función de acumulación.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué dos condiciones define una función de acumulación?</summary><p><span class="math">a(0)=1</span> y que sea creciente; <span class="math">A(t)=A(0)a(t)</span> da el monto para cualquier capital.</p></details><details><summary>¿Por qué baja la tasa efectiva del período a interés simple si el interés en dólares es constante?</summary><p>Porque se mide sobre un monto que crece: <span class="math">i_n=i/(1+i(n-1))</span>.</p></details><details><summary>Del 1-3-2027 al 29-6-2027, ¿cuántos días hay, y cuánto interés da el crédito de 5 000 al 15 % con año de 365 y con año de 360?</summary><p>120 días; <span class="math">246{,}58</span> y <span class="math">250{,}00</span>.</p></details><details><summary>¿Cuál es el cociente entre el interés ordinario y el exacto?</summary><p><span class="math">365/360=73/72=1{,}0139</span>, para cualquier capital, tasa y plazo.</p></details><details><summary>¿Qué caracteriza al interés simple entre las funciones de acumulación?</summary><p>Que el interés de un tramo solo depende de su duración y no de cuándo empieza.</p></details><details><summary>¿Por qué a interés simple la respuesta de una ecuación de valor depende de la fecha focal?</summary><p>Porque trasladar dos veces no es trasladar una vez, <span class="math">(1+is)(1+it)&gt;1+i(s+t)</span>; solo coincide si el pago único está en el vencimiento medio y la fecha focal es posterior a todos los pagos.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la convención actual/actual de la ISDA (<i>International Swaps and Derivatives Association</i>, asociación internacional de derivados) y por qué la usan los bonos del tesoro?<small>Pista: busca «ISDA actual/actual day count convention».</small></li><li>¿En qué se diferencian 30/360 de los Estados Unidos y 30E/360 europea en los meses de 31 días?<small>Pista: busca «30/360 United States vs 30E/360 day count».</small></li><li>¿Qué es la «regla del 78» con la que algunos prestamistas repartían el interés de un préstamo y por qué se prohibió en muchos países?<small>Pista: busca «Rule of 78 loan interest allocation».</small></li><li>¿Qué es la tasa efectiva anual que los reguladores obligan a publicar en un crédito y en qué se diferencia de la tasa nominal?<small>Pista: busca «annual percentage rate vs effective annual rate disclosure».</small></li><li>¿Cómo calcula una tarjeta de crédito el interés diario sobre el saldo promedio?<small>Pista: busca «average daily balance credit card interest».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Day_count_convention" target="_blank" rel="noopener">Day count convention <small>las convenciones actual/365, actual/360 y 30/360 y dónde se usa cada una, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Time_value_of_money" target="_blank" rel="noopener">Time value of money <small>la idea de llevar dinero entre fechas y el valor actual, en inglés</small></a><a class="vid" href="https://support.microsoft.com/en-us/office/yearfrac-function-3844141e-c76d-4143-82b6-208454ddc6a8" target="_blank" rel="noopener">YEARFRAC, función de Excel <small>la fracción de año entre dos fechas con distintas bases, en inglés</small></a><a class="vid" href="https://docs.python.org/3/library/datetime.html" target="_blank" rel="noopener">datetime, documentación de Python <small>fechas y diferencias de días, en inglés</small></a><a class="vid" href="https://numpy.org/numpy-financial/latest/" target="_blank" rel="noopener">numpy-financial <small>las funciones financieras de NumPy, con interés compuesto, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const fx=(v,d)=>{const s=Math.abs(v).toFixed(d);const p=s.split('.');const a=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+s!==0?'−':'')+a+(p[1]?','+p[1]:'');};
+  const usd=v=>'US$ '+fx(v,2);
+  function plot(ctx,w,h,o){
+    const p=Object.assign({l:52,r:14,t:12,b:30},o.pad||{});
+    const pw=w-p.l-p.r,ph=h-p.t-p.b;
+    const X=x=>p.l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>p.t+(o.y1-y)/(o.y1-o.y0)*ph;
+    const IX=px=>o.x0+(px-p.l)/pw*(o.x1-o.x0);
+    ctx.font='11px '+tok('--f-mono');
+    ctx.lineWidth=1;ctx.strokeStyle=tok('--grid');ctx.fillStyle=tok('--muted');
+    ctx.textAlign='right';ctx.textBaseline='middle';
+    (o.yt||[]).forEach(v=>{ctx.beginPath();ctx.moveTo(p.l,Y(v));ctx.lineTo(p.l+pw,Y(v));ctx.stroke();ctx.fillText((o.fy||(q=>fx(q,0)))(v),p.l-6,Y(v));});
+    ctx.textAlign='center';ctx.textBaseline='top';
+    (o.xt||[]).forEach(v=>{ctx.beginPath();ctx.moveTo(X(v),p.t);ctx.lineTo(X(v),p.t+ph);ctx.stroke();ctx.fillText((o.fxx||(q=>fx(q,0)))(v),X(v),p.t+ph+6);});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.3;
+    ctx.beginPath();ctx.moveTo(p.l,p.t+ph);ctx.lineTo(p.l+pw,p.t+ph);ctx.moveTo(p.l,p.t);ctx.lineTo(p.l,p.t+ph);ctx.stroke();
+    if(o.y0<0&&o.y1>0){ctx.strokeStyle=tok('--ink');ctx.beginPath();ctx.moveTo(p.l,Y(0));ctx.lineTo(p.l+pw,Y(0));ctx.stroke();}
+    return {X,Y,IX,p,pw,ph,clip(){ctx.save();ctx.beginPath();ctx.rect(p.l,p.t,pw,ph);ctx.clip();}};
+  }
+  function line(ctx,F,fn,a,b,color,lw,dash){
+    F.clip();ctx.strokeStyle=color;ctx.lineWidth=lw||2.4;ctx.setLineDash(dash||[]);ctx.beginPath();let pen=false;
+    for(let k=0;k<=240;k++){const x=a+(b-a)*k/240,y=fn(x);if(!isFinite(y)){pen=false;continue;}const px=F.X(x),py=F.Y(y);pen?ctx.lineTo(px,py):ctx.moveTo(px,py);pen=true;}
+    ctx.stroke();ctx.setLineDash([]);ctx.restore();
+  }
+  function arrowV(ctx,x,y0,y1,color,lw){
+    const dir=y1<y0?-1:1;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=lw||2.6;ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1-dir*7);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x-5,y1-dir*10);ctx.lineTo(x+5,y1-dir*10);ctx.closePath();ctx.fill();
+  }
+  function dot(ctx,x,y,color,r){ctx.beginPath();ctx.arc(x,y,r||5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=tok('--card');ctx.stroke();}
+  function txt(ctx,s,x,y,color,align,font){ctx.font=font||('600 12px '+tok('--f-body'));ctx.fillStyle=color;ctx.textAlign=align||'center';ctx.textBaseline='alphabetic';ctx.fillText(s,x,y);}
+
+  let FR=null,arr=null;
+  const val=()=>({C:+$('#f1a-c').value,i:+$('#f1a-i').value/100,t0:+$('#f1a-t0').value,F:+$('#f1a-f').value});
+  const V=(S,F)=>{const d=Math.abs(F-S.t0)/365;return F>=S.t0?S.C*(1+S.i*d):S.C/(1+S.i*d);};
+  const dibujar=canvasWidget($('#f1a-cv'),w=>w<520?0.8:0.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const S=val();
+    const vs=[V(S,0),V(S,365),S.C];const lo=Math.min(...vs),hi=Math.max(...vs);const pad=(hi-lo)*0.18+S.C*0.02;
+    const y0=Math.floor((lo-pad)/100)*100,y1=Math.ceil((hi+pad)/100)*100;
+    const stp=(y1-y0)>3000?1000:((y1-y0)>1200?500:200);
+    const yt=[];for(let v=Math.ceil(y0/stp)*stp;v<=y1;v+=stp)yt.push(v);
+    FR=plot(ctx,w,h,{x0:0,x1:365,y0,y1,xt:[0,60,120,180,240,300,365],yt,pad:{l:58}});
+    line(ctx,FR,F=>V(S,F),0,365,tok('--accent'),2.4);
+    // capital
+    arrowV(ctx,FR.X(S.t0),FR.Y(y0),FR.Y(S.C),tok('--accent'),3);
+    txt(ctx,usd(S.C),FR.X(S.t0),FR.Y(S.C)-12,tok('--accent'),S.t0>300?'end':(S.t0<40?'start':'middle'));
+    // focal
+    ctx.strokeStyle=tok('--warm');ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(FR.X(S.F),FR.p.t);ctx.lineTo(FR.X(S.F),FR.p.t+FR.ph);ctx.stroke();ctx.setLineDash([]);
+    txt(ctx,'focal',FR.X(S.F)+(S.F>330?-6:6),FR.p.t+12,tok('--warm'),S.F>330?'end':'start');
+    const v=V(S,S.F);dot(ctx,FR.X(S.F),FR.Y(v),tok('--good'),6);
+    ctx.strokeStyle=tok('--good');ctx.lineWidth=1.2;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(FR.p.l,FR.Y(v));ctx.lineTo(FR.X(S.F),FR.Y(v));ctx.stroke();ctx.setLineDash([]);
+    txt(ctx,usd(v),FR.p.l+6,FR.Y(v)-8,tok('--good'),'start');
+    txt(ctx,'días',w-14,h-4,tok('--muted'),'end','11px '+tok('--f-mono'));
+  });
+  function leer(){
+    const S=val();
+    $('#f1a-c-o').textContent=fx(S.C,0);$('#f1a-i-o').textContent=fx(S.i*100,1);$('#f1a-t0-o').textContent=S.t0;$('#f1a-f-o').textContent=S.F;
+    const d=Math.abs(S.F-S.t0),k=1+S.i*d/365,v=V(S,S.F);
+    let h='';
+    if(S.F>S.t0){h+='<span class="big">Valor final en el día '+S.F+' = '+usd(v)+'</span><span>La fecha focal está '+d+' días después: C(1 + i·d/365) = '+fx(S.C,2)+' · (1 + '+fx(S.i,4)+' · '+d+'/365) = '+fx(S.C,2)+' · '+fx(k,6)+'. Interés ganado: '+usd(v-S.C)+'.</span>';}
+    else if(S.F<S.t0){h+='<span class="big">Valor actual en el día '+S.F+' = '+usd(v)+'</span><span>La fecha focal está '+d+' días antes: C / (1 + i·d/365) = '+fx(S.C,2)+' / '+fx(k,6)+'. Descuento: '+usd(S.C-v)+'.</span>';}
+    else{h+='<span class="big">La fecha focal coincide con la del capital: vale '+usd(S.C)+'</span><span>Con distancia cero el factor es 1.</span>';}
+    const v2=V(S,Math.min(365,S.F+60));
+    h+='<span>Mismo capital, la fecha focal 60 días más adelante: '+usd(v2)+'. Lo que sube cada día es siempre '+usd(S.C*S.i/365)+' hacia adelante (recta) y menos hacia atrás (hipérbola).</span>';
+    $('#f1a-out').innerHTML=h;dibujar();
+  }
+  ['c','i','t0','f'].forEach(k=>$('#f1a-'+k).addEventListener('input',leer));
+  const cv=$('#f1a-cv');
+  function pos(e){const r=cv.getBoundingClientRect();return e.clientX-r.left;}
+  cv.addEventListener('pointerdown',e=>{if(!FR)return;const S=val(),px=pos(e);const dc=Math.abs(px-FR.X(S.t0)),df=Math.abs(px-FR.X(S.F));
+    arr=(dc<df&&dc<40)?'t0':(df<40?'f':null);if(arr){cv.setPointerCapture(e.pointerId);e.preventDefault();}});
+  cv.addEventListener('pointermove',e=>{if(!arr)return;const d=Math.round(Math.max(0,Math.min(365,FR.IX(pos(e)))));$('#f1a-'+arr).value=d;leer();});
+  const fin=()=>{arr=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const fx=(v,d)=>{const s=Math.abs(v).toFixed(d);const p=s.split('.');const a=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+s!==0?'−':'')+a+(p[1]?','+p[1]:'');};
+  const usd=v=>'US$ '+fx(v,2);
+  function plot(ctx,w,h,o){
+    const p=Object.assign({l:52,r:14,t:12,b:30},o.pad||{});
+    const pw=w-p.l-p.r,ph=h-p.t-p.b;
+    const X=x=>p.l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>p.t+(o.y1-y)/(o.y1-o.y0)*ph;
+    const IX=px=>o.x0+(px-p.l)/pw*(o.x1-o.x0);
+    ctx.font='11px '+tok('--f-mono');
+    ctx.lineWidth=1;ctx.strokeStyle=tok('--grid');ctx.fillStyle=tok('--muted');
+    ctx.textAlign='right';ctx.textBaseline='middle';
+    (o.yt||[]).forEach(v=>{ctx.beginPath();ctx.moveTo(p.l,Y(v));ctx.lineTo(p.l+pw,Y(v));ctx.stroke();ctx.fillText((o.fy||(q=>fx(q,0)))(v),p.l-6,Y(v));});
+    ctx.textAlign='center';ctx.textBaseline='top';
+    (o.xt||[]).forEach(v=>{ctx.beginPath();ctx.moveTo(X(v),p.t);ctx.lineTo(X(v),p.t+ph);ctx.stroke();ctx.fillText((o.fxx||(q=>fx(q,0)))(v),X(v),p.t+ph+6);});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.3;
+    ctx.beginPath();ctx.moveTo(p.l,p.t+ph);ctx.lineTo(p.l+pw,p.t+ph);ctx.moveTo(p.l,p.t);ctx.lineTo(p.l,p.t+ph);ctx.stroke();
+    if(o.y0<0&&o.y1>0){ctx.strokeStyle=tok('--ink');ctx.beginPath();ctx.moveTo(p.l,Y(0));ctx.lineTo(p.l+pw,Y(0));ctx.stroke();}
+    return {X,Y,IX,p,pw,ph,clip(){ctx.save();ctx.beginPath();ctx.rect(p.l,p.t,pw,ph);ctx.clip();}};
+  }
+  function line(ctx,F,fn,a,b,color,lw,dash){
+    F.clip();ctx.strokeStyle=color;ctx.lineWidth=lw||2.4;ctx.setLineDash(dash||[]);ctx.beginPath();let pen=false;
+    for(let k=0;k<=240;k++){const x=a+(b-a)*k/240,y=fn(x);if(!isFinite(y)){pen=false;continue;}const px=F.X(x),py=F.Y(y);pen?ctx.lineTo(px,py):ctx.moveTo(px,py);pen=true;}
+    ctx.stroke();ctx.setLineDash([]);ctx.restore();
+  }
+  function arrowV(ctx,x,y0,y1,color,lw){
+    const dir=y1<y0?-1:1;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=lw||2.6;ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1-dir*7);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x-5,y1-dir*10);ctx.lineTo(x+5,y1-dir*10);ctx.closePath();ctx.fill();
+  }
+  function dot(ctx,x,y,color,r){ctx.beginPath();ctx.arc(x,y,r||5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=tok('--card');ctx.stroke();}
+  function txt(ctx,s,x,y,color,align,font){ctx.font=font||('600 12px '+tok('--f-body'));ctx.fillStyle=color;ctx.textAlign=align||'center';ctx.textBaseline='alphabetic';ctx.fillText(s,x,y);}
+
+  const val=()=>({C:+$('#f1b-c').value,i:+$('#f1b-i').value/100,n:+$('#f1b-d').value});
+  const fecha=n=>{const d=new Date(Date.UTC(2027,2,1)+n*86400000);return d.getUTCDate()+'-'+(d.getUTCMonth()+1)+'-'+d.getUTCFullYear();};
+  const dibujar=canvasWidget($('#f1b-cv'),w=>w<520?1.1:0.78,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const S=val();const h1=Math.round(h*0.56),h2=h-h1;
+    const mx=S.C*S.i*720/360;const st=mx>1500?500:(mx>600?200:(mx>300?100:50));
+    const yt=[];for(let v=0;v<=mx*1.05;v+=st)yt.push(v);
+    let F=plot(ctx,w,h1,{x0:0,x1:720,y0:0,y1:mx*1.08,xt:[0,120,240,360,480,600,720],yt,pad:{b:22,l:58}});
+    line(ctx,F,n=>S.C*S.i*n/365,0,720,tok('--accent'),2.4);line(ctx,F,n=>S.C*S.i*n/360,0,720,tok('--warm'),2.4,[6,4]);
+    const a=S.C*S.i*S.n/365,b=S.C*S.i*S.n/360;
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(F.X(S.n),F.p.t);ctx.lineTo(F.X(S.n),F.p.t+F.ph);ctx.stroke();ctx.setLineDash([]);
+    dot(ctx,F.X(S.n),F.Y(a),tok('--accent'),5);dot(ctx,F.X(S.n),F.Y(b),tok('--warm'),5);
+    txt(ctx,'interés (US$)',F.p.l+4,F.p.t+12,tok('--muted'),'start','11px '+tok('--f-mono'));
+    ctx.save();ctx.translate(0,h1);
+    const dm=S.C*S.i*720*(1/360-1/365);const st2=dm>12?4:(dm>6?2:(dm>2.4?1:0.5));const yt2=[];for(let v=0;v<=dm*1.05;v+=st2)yt2.push(v);
+    const G=plot(ctx,w,h2,{x0:0,x1:720,y0:0,y1:dm*1.15,xt:[0,120,240,360,480,600,720],yt:yt2,fy:v=>fx(v,st2<1?1:0),pad:{l:58}});
+    line(ctx,G,n=>S.C*S.i*n*(1/360-1/365),0,720,tok('--good'),2.4);
+    dot(ctx,G.X(S.n),G.Y(b-a),tok('--good'),5);
+    txt(ctx,'diferencia (US$)',G.p.l+4,G.p.t+12,tok('--muted'),'start','11px '+tok('--f-mono'));
+    txt(ctx,'plazo en días',w-14,h2-3,tok('--muted'),'end','11px '+tok('--f-mono'));
+    ctx.restore();
+  });
+  function leer(){
+    const S=val();$('#f1b-c-o').textContent=fx(S.C,0);$('#f1b-i-o').textContent=fx(S.i*100,1);$('#f1b-d-o').textContent=S.n;
+    const a=S.C*S.i*S.n/365,b=S.C*S.i*S.n/360;
+    let h='<span class="big">Exacto (365): '+usd(a)+'   ·   Ordinario (360): '+usd(b)+'</span>';
+    h+='<span>Del 1-3-2027 al '+fecha(S.n)+' hay '+S.n+' días. Monto exacto '+usd(S.C+a)+'; monto ordinario '+usd(S.C+b)+'.</span>';
+    h+='<span>Diferencia: '+usd(b-a)+' ('+fx((b/a-1)*100,2)+' % más). Cociente ordinario / exacto = '+fx(b/a,4)+' = 365/360 = 73/72, sea cual sea el plazo.</span>';
+    $('#f1b-out').innerHTML=h;dibujar();
+  }
+  ['c','i','d'].forEach(k=>$('#f1b-'+k).addEventListener('input',leer));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const fx=(v,d)=>{const s=Math.abs(v).toFixed(d);const p=s.split('.');const a=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+s!==0?'−':'')+a+(p[1]?','+p[1]:'');};
+  const usd=v=>'US$ '+fx(v,2);
+  function plot(ctx,w,h,o){
+    const p=Object.assign({l:52,r:14,t:12,b:30},o.pad||{});
+    const pw=w-p.l-p.r,ph=h-p.t-p.b;
+    const X=x=>p.l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>p.t+(o.y1-y)/(o.y1-o.y0)*ph;
+    const IX=px=>o.x0+(px-p.l)/pw*(o.x1-o.x0);
+    ctx.font='11px '+tok('--f-mono');
+    ctx.lineWidth=1;ctx.strokeStyle=tok('--grid');ctx.fillStyle=tok('--muted');
+    ctx.textAlign='right';ctx.textBaseline='middle';
+    (o.yt||[]).forEach(v=>{ctx.beginPath();ctx.moveTo(p.l,Y(v));ctx.lineTo(p.l+pw,Y(v));ctx.stroke();ctx.fillText((o.fy||(q=>fx(q,0)))(v),p.l-6,Y(v));});
+    ctx.textAlign='center';ctx.textBaseline='top';
+    (o.xt||[]).forEach(v=>{ctx.beginPath();ctx.moveTo(X(v),p.t);ctx.lineTo(X(v),p.t+ph);ctx.stroke();ctx.fillText((o.fxx||(q=>fx(q,0)))(v),X(v),p.t+ph+6);});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.3;
+    ctx.beginPath();ctx.moveTo(p.l,p.t+ph);ctx.lineTo(p.l+pw,p.t+ph);ctx.moveTo(p.l,p.t);ctx.lineTo(p.l,p.t+ph);ctx.stroke();
+    if(o.y0<0&&o.y1>0){ctx.strokeStyle=tok('--ink');ctx.beginPath();ctx.moveTo(p.l,Y(0));ctx.lineTo(p.l+pw,Y(0));ctx.stroke();}
+    return {X,Y,IX,p,pw,ph,clip(){ctx.save();ctx.beginPath();ctx.rect(p.l,p.t,pw,ph);ctx.clip();}};
+  }
+  function line(ctx,F,fn,a,b,color,lw,dash){
+    F.clip();ctx.strokeStyle=color;ctx.lineWidth=lw||2.4;ctx.setLineDash(dash||[]);ctx.beginPath();let pen=false;
+    for(let k=0;k<=240;k++){const x=a+(b-a)*k/240,y=fn(x);if(!isFinite(y)){pen=false;continue;}const px=F.X(x),py=F.Y(y);pen?ctx.lineTo(px,py):ctx.moveTo(px,py);pen=true;}
+    ctx.stroke();ctx.setLineDash([]);ctx.restore();
+  }
+  function arrowV(ctx,x,y0,y1,color,lw){
+    const dir=y1<y0?-1:1;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=lw||2.6;ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1-dir*7);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x-5,y1-dir*10);ctx.lineTo(x+5,y1-dir*10);ctx.closePath();ctx.fill();
+  }
+  function dot(ctx,x,y,color,r){ctx.beginPath();ctx.arc(x,y,r||5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=tok('--card');ctx.stroke();}
+  function txt(ctx,s,x,y,color,align,font){ctx.font=font||('600 12px '+tok('--f-body'));ctx.fillStyle=color;ctx.textAlign=align||'center';ctx.textBaseline='alphabetic';ctx.fillText(s,x,y);}
+
+  const g=id=>+$('#f1c-'+id).value;
+  const tr=(m,t,F,i)=>F>=t?m*(1+i*(F-t)/12):m/(1+i*(t-F)/12);
+  function datos(F){const i=g('i')/100;const ds=[1,2,3].map(k=>({m:g('m'+k),t:g('t'+k)})).filter(d=>d.m>0);const tp=g('tp');
+    const filas=ds.map(d=>({m:d.m,t:d.t,dist:Math.abs(F-d.t),k:tr(1,d.t,F,i),v:tr(d.m,d.t,F,i)}));
+    const suma=filas.reduce((a,r)=>a+r.v,0),kp=tr(1,tp,F,i);return {i,ds,tp,filas,suma,kp,x:suma/kp};}
+  let W=600;
+  const dibujar=canvasWidget($('#f1c-cv'),w=>w<520?0.7:0.36,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);W=w;const F=g('f'),D=datos(F);const xm=12;
+    const L=30,R=w-20,X=m=>L+m/xm*(R-L),ay=h*0.28;
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(L-10,ay);ctx.lineTo(R+6,ay);ctx.stroke();
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='bottom';
+    for(let m=0;m<=xm;m+=(w<520?3:1)){ctx.beginPath();ctx.moveTo(X(m),ay-3);ctx.lineTo(X(m),ay+3);ctx.stroke();ctx.fillText(String(m),X(m),ay-7);}
+    ctx.textAlign='right';ctx.fillText('meses',w-6,ay-22);
+    const mx=Math.max(1,...D.ds.map(d=>d.m),D.x);const hh=h*0.48;
+    D.ds.forEach(d=>{const l=Math.max(14,d.m/mx*hh);arrowV(ctx,X(d.t),ay+3,ay+3+l,tok('--accent'),3);txt(ctx,fx(d.m,0),X(d.t),ay+3+l+14,tok('--accent'));});
+    const lx=Math.max(14,D.x/mx*hh);const choca=D.ds.some(d=>Math.abs(d.t-D.tp)<0.01),xo=choca?8:0;
+    ctx.setLineDash([5,3]);arrowV(ctx,X(D.tp)+xo,ay+3,ay+3+lx,tok('--good'),3);ctx.setLineDash([]);txt(ctx,'x = '+fx(D.x,2),X(D.tp)+xo,ay+3+lx+14+(choca?14:0),tok('--good'));
+    ctx.strokeStyle=tok('--warm');ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(X(F),8);ctx.lineTo(X(F),h-6);ctx.stroke();ctx.setLineDash([]);
+    txt(ctx,'fecha focal',X(F)+(F>9?-6:6),20,tok('--warm'),F>9?'end':'start');
+  });
+  function leer(){
+    const F=g('f');$('#f1c-f-o').textContent=fx(F,1);
+    const D=datos(F);
+    let h='<table><tr><th>Pago</th><th>Monto</th><th>Mes</th><th>Distancia</th><th>Factor</th><th>Valor en el mes '+fx(F,1)+'</th></tr>';
+    D.filas.forEach((r,k)=>{h+='<tr><td>Deuda '+(k+1)+'</td><td>'+fx(r.m,2)+'</td><td>'+fx(r.t,1)+'</td><td>'+fx(r.dist,1)+' m</td><td>'+(F>=r.t?'1 + i·d':'1 / (1 + i·d)')+' = '+fx(r.k,6)+'</td><td>'+fx(r.v,2)+'</td></tr>';});
+    h+='<tr><td><b>Suma de deudas</b></td><td></td><td></td><td></td><td></td><td><b>'+fx(D.suma,2)+'</b></td></tr>';
+    h+='<tr><td>Pago único x</td><td>x</td><td>'+fx(D.tp,1)+'</td><td>'+fx(Math.abs(F-D.tp),1)+' m</td><td>'+(F>=D.tp?'1 + i·d':'1 / (1 + i·d)')+' = '+fx(D.kp,6)+'</td><td>x · '+fx(D.kp,6)+'</td></tr></table>';
+    h+='<span class="big">Ecuación de valor: '+fx(D.suma,2)+' = x · '+fx(D.kp,6)+'   ⇒   x = '+usd(D.x)+'</span>';
+    h+='<span>Con la fecha focal en 0: '+usd(datos(0).x)+'   ·   en 6: '+usd(datos(6).x)+'   ·   en 12: '+usd(datos(12).x)+'.'+(Math.abs(datos(0).x-datos(12).x)<0.005?' Las tres coinciden.':' No coinciden: a interés simple la respuesta depende de la fecha focal.')+'</span>';
+    $('#f1c-out').innerHTML=h;dibujar();
+  }
+  const cv=$('#f1c-cv');let arr=false;
+  const mes=e=>{const r=cv.getBoundingClientRect(),L=30,R=W-20;return Math.round(Math.max(0,Math.min(12,(e.clientX-r.left-L)/(R-L)*12))*2)/2;};
+  cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),L=30,R=W-20,fx0=L+g('f')/12*(R-L);if(Math.abs(e.clientX-r.left-fx0)<40){arr=true;try{cv.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();}});
+  cv.addEventListener('pointermove',e=>{if(!arr)return;$('#f1c-f').value=mes(e);leer();});
+  const fin=()=>{arr=false;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  ['m1','t1','m2','t2','m3','t3','tp','i','f'].forEach(k=>$('#f1c-'+k).addEventListener('input',leer));
+  [['b0',0],['b6',6],['b12',12]].forEach(([b,v])=>$('#f1c-'+b).addEventListener('click',()=>{$('#f1c-f').value=v;leer();}));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const fx=(v,d)=>{const s=Math.abs(v).toFixed(d);const p=s.split('.');const a=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+s!==0?'−':'')+a+(p[1]?','+p[1]:'');};
+  const usd=v=>'US$ '+fx(v,2);
+  function plot(ctx,w,h,o){
+    const p=Object.assign({l:52,r:14,t:12,b:30},o.pad||{});
+    const pw=w-p.l-p.r,ph=h-p.t-p.b;
+    const X=x=>p.l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>p.t+(o.y1-y)/(o.y1-o.y0)*ph;
+    const IX=px=>o.x0+(px-p.l)/pw*(o.x1-o.x0);
+    ctx.font='11px '+tok('--f-mono');
+    ctx.lineWidth=1;ctx.strokeStyle=tok('--grid');ctx.fillStyle=tok('--muted');
+    ctx.textAlign='right';ctx.textBaseline='middle';
+    (o.yt||[]).forEach(v=>{ctx.beginPath();ctx.moveTo(p.l,Y(v));ctx.lineTo(p.l+pw,Y(v));ctx.stroke();ctx.fillText((o.fy||(q=>fx(q,0)))(v),p.l-6,Y(v));});
+    ctx.textAlign='center';ctx.textBaseline='top';
+    (o.xt||[]).forEach(v=>{ctx.beginPath();ctx.moveTo(X(v),p.t);ctx.lineTo(X(v),p.t+ph);ctx.stroke();ctx.fillText((o.fxx||(q=>fx(q,0)))(v),X(v),p.t+ph+6);});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.3;
+    ctx.beginPath();ctx.moveTo(p.l,p.t+ph);ctx.lineTo(p.l+pw,p.t+ph);ctx.moveTo(p.l,p.t);ctx.lineTo(p.l,p.t+ph);ctx.stroke();
+    if(o.y0<0&&o.y1>0){ctx.strokeStyle=tok('--ink');ctx.beginPath();ctx.moveTo(p.l,Y(0));ctx.lineTo(p.l+pw,Y(0));ctx.stroke();}
+    return {X,Y,IX,p,pw,ph,clip(){ctx.save();ctx.beginPath();ctx.rect(p.l,p.t,pw,ph);ctx.clip();}};
+  }
+  function line(ctx,F,fn,a,b,color,lw,dash){
+    F.clip();ctx.strokeStyle=color;ctx.lineWidth=lw||2.4;ctx.setLineDash(dash||[]);ctx.beginPath();let pen=false;
+    for(let k=0;k<=240;k++){const x=a+(b-a)*k/240,y=fn(x);if(!isFinite(y)){pen=false;continue;}const px=F.X(x),py=F.Y(y);pen?ctx.lineTo(px,py):ctx.moveTo(px,py);pen=true;}
+    ctx.stroke();ctx.setLineDash([]);ctx.restore();
+  }
+  function arrowV(ctx,x,y0,y1,color,lw){
+    const dir=y1<y0?-1:1;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=lw||2.6;ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1-dir*7);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x-5,y1-dir*10);ctx.lineTo(x+5,y1-dir*10);ctx.closePath();ctx.fill();
+  }
+  function dot(ctx,x,y,color,r){ctx.beginPath();ctx.arc(x,y,r||5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=tok('--card');ctx.stroke();}
+  function txt(ctx,s,x,y,color,align,font){ctx.font=font||('600 12px '+tok('--f-body'));ctx.fillStyle=color;ctx.textAlign=align||'center';ctx.textBaseline='alphabetic';ctx.fillText(s,x,y);}
+
+  const ESC=[{tp:6,i:.15,F:[0,6,12]},{tp:6.6,i:.15,F:[9,12]},{tp:8,i:.15,F:[9,12]},{tp:6,i:0,F:[0,6,12]}];
+  const DEU=[[2000,3],[3000,9]];
+  const tr=(m,t,F,i)=>F>=t?m*(1+i*(F-t)/12):m/(1+i*(t-F)/12);
+  const xF=(E,F)=>DEU.reduce((a,d)=>a+tr(d[0],d[1],F,E.i),0)/tr(1,E.tp,F,E.i);
+  let rev=false,ok=0,tot=0,ap=null;
+  const E=()=>ESC[+$('#f1d-s').value];
+  const dibujar=canvasWidget($('#f1d-cv'),w=>w<520?0.75:0.4,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const e=E();
+    if(!rev){const p=plot(ctx,w,h,{x0:0,x1:24,y0:4900,y1:5100,xt:[0,6,12,18,24],yt:[4900,5000,5100]});
+      txt(ctx,'¿Cambia el pago único x al mover la fecha focal? Apuesta y se dibuja la curva.',w/2,h/2,tok('--muted'),'middle','600 13px '+tok('--f-body'));return;}
+    const xs=[];for(let F=0;F<=24;F+=0.25)xs.push(xF(e,F));
+    const lo=Math.min(...xs),hi=Math.max(...xs),span=Math.max(hi-lo,0.5);
+    const y0=lo-span*0.25,y1=hi+span*0.25;const st=span>60?50:(span>20?20:(span>6?5:(span>1.5?1:0.5)));
+    const yt=[];for(let v=Math.ceil(y0/st)*st;v<=y1;v+=st)yt.push(v);
+    const F=plot(ctx,w,h,{x0:0,x1:24,y0,y1,xt:[0,3,6,9,12,15,18,21,24],yt,fy:v=>fx(v,st<1?1:0),pad:{l:60}});
+    line(ctx,F,f=>xF(e,f),0,24,tok('--accent'),2.4);
+    e.F.forEach(f=>{const x=xF(e,f);ctx.strokeStyle=tok('--warm');ctx.lineWidth=1.2;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(F.X(f),F.p.t);ctx.lineTo(F.X(f),F.Y(x));ctx.stroke();ctx.setLineDash([]);dot(ctx,F.X(f),F.Y(x),tok('--warm'),6);txt(ctx,fx(x,2),F.X(f),F.Y(x)-12,tok('--warm'));});
+    txt(ctx,'fecha focal (meses)',w-14,h-3,tok('--muted'),'end','11px '+tok('--f-mono'));
+  });
+  function leer(){
+    const e=E();let h='';
+    if(!rev){h='<span class="big">Marcador: '+ok+' de '+tot+'</span><span>Operación elegida: deudas de 2 000 (mes 3) y 3 000 (mes 9), pago único en el mes '+fx(e.tp,1)+', tasa '+fx(e.i*100,0)+' %. Fechas focales: '+e.F.join(', ')+'. Apuesta.</span>';}
+    else{
+      const xs=e.F.map(f=>xF(e,f));const cambia=Math.max(...xs)-Math.min(...xs)>=0.005;
+      h='<span class="big">'+(ap===cambia?'Acertaste. ':'No acertaste. ')+(cambia?'La respuesta cambia.':'La respuesta es la misma.')+'   Marcador: '+ok+' de '+tot+'</span>';
+      e.F.forEach((f,k)=>{h+='<span>Fecha focal en el mes '+f+': x = '+usd(xs[k])+'</span>';});
+      if(+$('#f1d-s').value===1)h+='<span>Aquí x = 5 000 = 2 000 + 3 000 en el vencimiento medio, (2 000·3 + 3 000·9)/5 000 = 6,6 meses: con la fecha focal después de todos los pagos, el resultado es el mismo.</span>';
+      if(+$('#f1d-s').value===2)h+='<span>8 meses no es el vencimiento medio (6,6): la respuesta cambia aunque las dos fechas sean posteriores a todos los pagos.</span>';
+      if(+$('#f1d-s').value===3)h+='<span>Con tasa 0 los traslados no multiplican por nada: no hay nada que mover.</span>';
+      if(+$('#f1d-s').value===0)h+='<span>La curva baja hasta un mínimo y sube hacia 5 000: la fecha focal cambia la respuesta.</span>';
+    }
+    $('#f1d-out').innerHTML=h;dibujar();
+  }
+  function apostar(a){ap=a;rev=true;tot++;const e=E();const xs=e.F.map(f=>xF(e,f));const cambia=Math.max(...xs)-Math.min(...xs)>=0.005;if(a===cambia)ok++;leer();}
+  $('#f1d-si').addEventListener('click',()=>apostar(true));
+  $('#f1d-no').addEventListener('click',()=>apostar(false));
+  $('#f1d-rs').addEventListener('click',()=>{ok=0;tot=0;rev=false;leer();});
+  $('#f1d-s').addEventListener('change',()=>{rev=false;leer();});
+  leer();
+})();
+</script>
+</body>
+</html>
