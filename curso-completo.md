@@ -5823,7 +5823,7 @@ La derivada del valor actual respecto de la tasa, dividida por el valor, es la d
 
 # Títulos de capitalización: primas, reservas y rescate
 
-*Un título de capitalización es un ahorro con fecha: tú pagas primas periódicas y la entidad te promete un capital al final del plazo. ¿Cuánto debe cobrar cada año para cumplir? ¿Cuánto dinero debe tener guardado hoy para no fallar mañana, y qué te devuelve si cancelas a la mitad? Las respuestas salen de las rentas del [cap. 6](06-rentas-ciertas.html): la prima pura nace de igualar lo que se paga con lo que se promete, la **reserva matemática** se calcula mirando hacia adelante o hacia atrás, y la demostración de que los dos caminos coinciden es el corazón del capítulo.*
+*Un título de capitalización es un ahorro con fecha: tú pagas primas periódicas y la entidad te promete un capital al final del plazo. ¿Cuánto debe cobrar cada año para cumplir? ¿Cuánto dinero debe tener guardado hoy para no fallar mañana, y qué te devuelve si cancelas a la mitad? Las respuestas salen de las rentas del [cap. 6](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html): la prima pura nace de igualar lo que se paga con lo que se promete, la **reserva matemática** se calcula mirando hacia adelante o hacia atrás, y la demostración de que los dos caminos coinciden es el corazón del capítulo.*
 
 > Versión en Markdown de la página, para leerla con un asistente de IA. Los laboratorios y diagramas interactivos están en https://aaramirez.github.io/mate-matematica-financiera/13-titulos-de-capitalizacion.html.
 
