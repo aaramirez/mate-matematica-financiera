@@ -470,7 +470,7 @@ $$
 
 que decrece con $n$ y tiende a 0.
 
-**Demostración · [Proposición 1.7](https://aaramirez.github.io/mate-matematica-financiera/01-interes-simple.html#mf01-in-simple).** (a) $A(s+t)-A(s)=C\bigl(1+i(s+t)\bigr)-C(1+is)=C\,i\,t$. Con $s=n-1$ y $t=1$ sale $I_n=Ci$. (b) Por [(1.3)](https://aaramirez.github.io/mate-matematica-financiera/01-interes-simple.html#eq:mf01-in), $i_n=\dfrac{Ci}{C(1+i(n-1))}$, y el denominador crece con $n$ porque $i>0$. Cuando $n\to\infty$ el denominador tiende a infinito y $i_n\to0$. $\blacksquare$
+**Demostración · [Proposición 1.7](https://aaramirez.github.io/mate-matematica-financiera/01-interes-simple.html#mf01-in-simple).** (a) $A(s+t)-A(s)=C\bigl(1+i(s+t)\bigr)-C(1+is)=C\,i\,t$. Con $s=n-1$ y $t=1$ sale $I_n=Ci$. (b) Por [(1.3)](https://aaramirez.github.io/mate-matematica-financiera/01-interes-simple.html#eq:mf01-in), $i_n=\dfrac{Ci}{C(1+i(n-1))}$, y el denominador crece con $n$ porque $i>0$. Cuando $n\to\infty$ el denominador tiende a infinito y $i_n\to0$.
 
 ∎
 
@@ -488,7 +488,7 @@ Una pregunta natural es por qué esta función y no otra. La respuesta es que el
 
 *Reales.* Como $a$ es creciente, $h$ también. Dado $t\ge0$ real y dos racionales $q_1\le t\le q_2$, la monotonía da $q_1h(1)=h(q_1)\le h(t)\le h(q_2)=q_2h(1)$. Haciendo que $q_1$ y $q_2$ se acerquen a $t$, el único valor posible es $h(t)=t\,h(1)$.
 
-Entonces $a(t)=1+h(1)\,t=1+it$, con $i=h(1)=a(1)-1$. $\blacksquare$
+Entonces $a(t)=1+h(1)\,t=1+it$, con $i=h(1)=a(1)-1$.
 
 ∎
 
@@ -518,7 +518,7 @@ La relación entre las dos primeras no depende de los datos.
 
 **Proposición 1.10** (ordinario y exacto). Para los mismos $C$, $i$ y $n$, $\;I_{\text{ord}}=\dfrac{365}{360}I_{\text{ex}}=\dfrac{73}{72}I_{\text{ex}}$. La diferencia es $I_{\text{ord}}-I_{\text{ex}}=C\,i\,n\left(\dfrac1{360}-\dfrac1{365}\right)=\dfrac{C\,i\,n}{26\,280}$.
 
-**Demostración · [Proposición 1.10](https://aaramirez.github.io/mate-matematica-financiera/01-interes-simple.html#mf01-exacto-ordinario).** El cociente es $\dfrac{Cin/360}{Cin/365}=\dfrac{365}{360}=\dfrac{73}{72}$, porque $365=5\cdot73$ y $360=5\cdot72$. Y $\dfrac1{360}-\dfrac1{365}=\dfrac{365-360}{360\cdot365}=\dfrac{5}{131\,400}=\dfrac1{26\,280}$. $\blacksquare$
+**Demostración · [Proposición 1.10](https://aaramirez.github.io/mate-matematica-financiera/01-interes-simple.html#mf01-exacto-ordinario).** El cociente es $\dfrac{Cin/360}{Cin/365}=\dfrac{365}{360}=\dfrac{73}{72}$, porque $365=5\cdot73$ y $360=5\cdot72$. Y $\dfrac1{360}-\dfrac1{365}=\dfrac{365-360}{360\cdot365}=\dfrac{5}{131\,400}=\dfrac1{26\,280}$.
 
 ∎
 
@@ -628,7 +628,7 @@ Ese contraste de la derecha es una consecuencia del interés simple que hay que 
 
 **Proposición 1.12** (el interés simple no se compone). Para $i>0$, trasladar un capital dos veces, de 0 a $s$ y de $s$ a $s+t$, da más que trasladarlo de una vez: $(1+is)(1+it)>1+i(s+t)$.
 
-**Demostración · [Proposición 1.12](https://aaramirez.github.io/mate-matematica-financiera/01-interes-simple.html#mf01-no-transitiva).** Se desarrolla: $(1+is)(1+it)=1+i(s+t)+i^2st$, y $i^2st>0$ si $i,s,t>0$. $\blacksquare$
+**Demostración · [Proposición 1.12](https://aaramirez.github.io/mate-matematica-financiera/01-interes-simple.html#mf01-no-transitiva).** Se desarrolla: $(1+is)(1+it)=1+i(s+t)+i^2st$, y $i^2st>0$ si $i,s,t>0$.
 
 ∎
 
@@ -686,7 +686,7 @@ $$
 S(1+iF)-iT=x\,(1+iF-it),
 $$
 
-que es de primer grado en $F$ en los dos lados. Si $x$ la resuelve para $F$ y para $F'$, se restan las dos ecuaciones: $iS(F-F')=i\,x\,(F-F')$, y como $i>0$ y $F\ne F'$, $x=S$. Con $x=S$, la ecuación queda $-iT=-iSt$, es decir, $t=T/S=\bar t$. Recíprocamente, con $x=S$ y $t=\bar t$ la ecuación se cumple para todo $F$. $\blacksquare$
+que es de primer grado en $F$ en los dos lados. Si $x$ la resuelve para $F$ y para $F'$, se restan las dos ecuaciones: $iS(F-F')=i\,x\,(F-F')$, y como $i>0$ y $F\ne F'$, $x=S$. Con $x=S$, la ecuación queda $-iT=-iSt$, es decir, $t=T/S=\bar t$. Recíprocamente, con $x=S$ y $t=\bar t$ la ecuación se cumple para todo $F$.
 
 ∎
 
@@ -880,7 +880,7 @@ La brecha entre los dos tiene una forma exacta.
 
 **Proposición 2.5** (comercial frente a racional). Con la misma tasa $r$ ($d=i=r$) y el mismo plazo, (a) $D_c=D_r(1+rt)$, así que $D_c>D_r$ y $V_c<V_r$; (b) $D_c-D_r=\dfrac{D_c\,D_r}{N}$.
 
-**Demostración · [Proposición 2.5](https://aaramirez.github.io/mate-matematica-financiera/02-descuento-simple.html#mf02-comparacion).** (a) $D_c=Nrt$ y $D_r=\dfrac{Nrt}{1+rt}$, de donde $D_c=D_r(1+rt)$. Como $rt>0$, $D_c>D_r$, y como $V=N-D$, $V_c<V_r$. (b) $D_c-D_r=D_r\,rt$ por (a), y $D_c\,D_r/N=Nrt\cdot D_r/N=D_r\,rt$. $\blacksquare$
+**Demostración · [Proposición 2.5](https://aaramirez.github.io/mate-matematica-financiera/02-descuento-simple.html#mf02-comparacion).** (a) $D_c=Nrt$ y $D_r=\dfrac{Nrt}{1+rt}$, de donde $D_c=D_r(1+rt)$. Como $rt>0$, $D_c>D_r$, y como $V=N-D$, $V_c<V_r$. (b) $D_c-D_r=D_r\,rt$ por (a), y $D_c\,D_r/N=Nrt\cdot D_r/N=D_r\,rt$.
 
 ∎
 
@@ -908,7 +908,7 @@ $$
 i=\frac{d}{1-d\,t}\qquad\Longleftrightarrow\qquad d=\frac{i}{1+i\,t}.\tag{2.3}
 $$
 
-**Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-matematica-financiera/02-descuento-simple.html#mf02-equiv-formula).** La igualdad $N(1-dt)=N/(1+it)$ equivale a $(1-dt)(1+it)=1$. Se desarrolla: $1+it-dt-d\,i\,t^2=1$, o sea $t\,(i-d-d\,i\,t)=0$. Como $t>0$, $i-d-d\,i\,t=0$, es decir, $i(1-dt)=d$, y de ahí $i=d/(1-dt)$ (posible porque $1-dt>0$). Despejando $d$ de la misma ecuación, $d(1+it)=i$. $\blacksquare$
+**Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-matematica-financiera/02-descuento-simple.html#mf02-equiv-formula).** La igualdad $N(1-dt)=N/(1+it)$ equivale a $(1-dt)(1+it)=1$. Se desarrolla: $1+it-dt-d\,i\,t^2=1$, o sea $t\,(i-d-d\,i\,t)=0$. Como $t>0$, $i-d-d\,i\,t=0$, es decir, $i(1-dt)=d$, y de ahí $i=d/(1-dt)$ (posible porque $1-dt>0$). Despejando $d$ de la misma ecuación, $d(1+it)=i$.
 
 ∎
 
@@ -991,7 +991,7 @@ La fórmula $V_c=N(1-dt)$ es lineal en $t$, y una recta que baja termina cruzand
 
 **Proposición 2.9** (los defectos del descuento comercial). Sea $d>0$. (a) $V_c(t)=N(1-dt)$ se anula en $t=1/d$ y es negativo para $t>1/d$. (b) La tasa de interés equivalente $i(t)=d/(1-dt)$ es estrictamente creciente en $(0,1/d)$ y $i(t)\to\infty$ cuando $t\to1/d$. (c) Descontar en dos pasos no es descontar en uno: $N(1-dt_1)(1-dt_2)-N\bigl(1-d(t_1+t_2)\bigr)=N\,d^2t_1t_2>0$.
 
-**Demostración · [Proposición 2.9](https://aaramirez.github.io/mate-matematica-financiera/02-descuento-simple.html#mf02-inconsistente).** (a) $1-dt=0$ si y solo si $t=1/d$, y es negativo después. (b) La derivada es $i'(t)=\dfrac{d^2}{(1-dt)^2}>0$, y el denominador $1-dt$ tiende a 0 desde arriba, así que $i(t)\to+\infty$. (c) Se desarrolla el producto: $(1-dt_1)(1-dt_2)=1-d(t_1+t_2)+d^2t_1t_2$. $\blacksquare$
+**Demostración · [Proposición 2.9](https://aaramirez.github.io/mate-matematica-financiera/02-descuento-simple.html#mf02-inconsistente).** (a) $1-dt=0$ si y solo si $t=1/d$, y es negativo después. (b) La derivada es $i'(t)=\dfrac{d^2}{(1-dt)^2}>0$, y el denominador $1-dt$ tiende a 0 desde arriba, así que $i(t)\to+\infty$. (c) Se desarrolla el producto: $(1-dt_1)(1-dt_2)=1-d(t_1+t_2)+d^2t_1t_2$.
 
 ∎
 
@@ -1055,7 +1055,7 @@ $$
 
 el promedio de los vencimientos ponderado por los nominales, y no depende de $d$.
 
-**Demostración · [Teorema 2.13](https://aaramirez.github.io/mate-matematica-financiera/02-descuento-simple.html#mf02-medio-teo).** Sea $S=\sum N_k$. La condición es $S\,(1-d\bar t)=\sum_kN_k(1-dt_k)$. El lado derecho vale $S-d\sum N_kt_k$ y el izquierdo, $S-dS\bar t$. Cancelando $S$ y dividiendo por $-d\ne0$ queda $S\bar t=\sum N_kt_k$. $\blacksquare$
+**Demostración · [Teorema 2.13](https://aaramirez.github.io/mate-matematica-financiera/02-descuento-simple.html#mf02-medio-teo).** Sea $S=\sum N_k$. La condición es $S\,(1-d\bar t)=\sum_kN_k(1-dt_k)$. El lado derecho vale $S-d\sum N_kt_k$ y el izquierdo, $S-dS\bar t$. Cancelando $S$ y dividiendo por $-d\ne0$ queda $S\bar t=\sum N_kt_k$.
 
 ∎
 
@@ -1071,7 +1071,7 @@ Con el descuento racional el promedio ya no es exacto.
 
 **Proposición 2.15** (vencimiento medio racional). Con descuento racional a la tasa $i$, el vencimiento medio $\bar t_r$ cumple $\dfrac{S}{1+i\bar t_r}=\sum_k\dfrac{N_k}{1+it_k}$, y $\bar t_r\le\bar t$: es menor o igual que el promedio ponderado, con igualdad si y solo si todos los vencimientos coinciden.
 
-**Demostración · [Proposición 2.15](https://aaramirez.github.io/mate-matematica-financiera/02-descuento-simple.html#mf02-medio-racional).** La función $\varphi(t)=1/(1+it)$ es continua, estrictamente decreciente y estrictamente **convexa** (*convex*, se curva hacia arriba) para $t\ge0$, porque $\varphi''(t)=2i^2/(1+it)^3>0$; además $\varphi$ lleva $[0,\infty)$ sobre $(0,1]$, de modo que es una biyección. Con los pesos $w_k=N_k/S$, el número $\sum_kw_k\varphi(t_k)$ es un promedio de valores de $(0,1]$, así que está en $(0,1]$ y existe un único $\bar t_r\ge0$ con $\varphi(\bar t_r)=\sum_kw_k\varphi(t_k)$: el vencimiento medio racional existe. Ahora, la **desigualdad de Jensen** (*Jensen's inequality*; [Probabilidad, cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html)) da $\sum_kw_k\,\varphi(t_k)\ge\varphi(\sum_kw_kt_k)=\varphi(\bar t)$, con igualdad solo si todos los $t_k$ coinciden. El lado izquierdo es $\varphi(\bar t_r)$ por definición, así que $\varphi(\bar t_r)\ge\varphi(\bar t)$, y como $\varphi$ es decreciente, $\bar t_r\le\bar t$. $\blacksquare$
+**Demostración · [Proposición 2.15](https://aaramirez.github.io/mate-matematica-financiera/02-descuento-simple.html#mf02-medio-racional).** La función $\varphi(t)=1/(1+it)$ es continua, estrictamente decreciente y estrictamente **convexa** (*convex*, se curva hacia arriba) para $t\ge0$, porque $\varphi''(t)=2i^2/(1+it)^3>0$; además $\varphi$ lleva $[0,\infty)$ sobre $(0,1]$, de modo que es una biyección. Con los pesos $w_k=N_k/S$, el número $\sum_kw_k\varphi(t_k)$ es un promedio de valores de $(0,1]$, así que está en $(0,1]$ y existe un único $\bar t_r\ge0$ con $\varphi(\bar t_r)=\sum_kw_k\varphi(t_k)$: el vencimiento medio racional existe. Ahora, la **desigualdad de Jensen** (*Jensen's inequality*; [Probabilidad, cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html)) da $\sum_kw_k\,\varphi(t_k)\ge\varphi(\sum_kw_kt_k)=\varphi(\bar t)$, con igualdad solo si todos los $t_k$ coinciden. El lado izquierdo es $\varphi(\bar t_r)$ por definición, así que $\varphi(\bar t_r)\ge\varphi(\bar t)$, y como $\varphi$ es decreciente, $\bar t_r\le\bar t$.
 
 ∎
 
@@ -1227,7 +1227,7 @@ $$
 
 **Teorema 3.3** (monto a interés compuesto). Si un capital $C$ está a interés compuesto con tasa $i$ por período, entonces para todo entero $n\ge0$, $A(n)=C\,(1+i)^n$. El interés ganado en el período $n$ es $I_n=A(n)-A(n-1)=C\,i\,(1+i)^{n-1}$.
 
-**Demostración · [Teorema 3.3](https://aaramirez.github.io/mate-matematica-financiera/03-interes-compuesto.html#mf03-monto).** Por inducción sobre $n$. Para $n=0$, $A(0)=C=C(1+i)^0$. Si $A(n-1)=C(1+i)^{n-1}$, la recurrencia [(3.1)](https://aaramirez.github.io/mate-matematica-financiera/03-interes-compuesto.html#eq:mf03-recurrencia) da $A(n)=C(1+i)^{n-1}(1+i)=C(1+i)^n$. El interés del período es $A(n)-A(n-1)=C(1+i)^{n-1}[(1+i)-1]=C\,i\,(1+i)^{n-1}$. $\blacksquare$
+**Demostración · [Teorema 3.3](https://aaramirez.github.io/mate-matematica-financiera/03-interes-compuesto.html#mf03-monto).** Por inducción sobre $n$. Para $n=0$, $A(0)=C=C(1+i)^0$. Si $A(n-1)=C(1+i)^{n-1}$, la recurrencia [(3.1)](https://aaramirez.github.io/mate-matematica-financiera/03-interes-compuesto.html#eq:mf03-recurrencia) da $A(n)=C(1+i)^{n-1}(1+i)=C(1+i)^n$. El interés del período es $A(n)-A(n-1)=C(1+i)^{n-1}[(1+i)-1]=C\,i\,(1+i)^{n-1}$.
 
 ∎
 
@@ -1274,7 +1274,7 @@ $$
 a(s+t)=a(s)\,a(t).\tag{3.3}
 $$
 
-**Demostración · [Proposición 3.5](https://aaramirez.github.io/mate-matematica-financiera/03-interes-compuesto.html#mf03-caracteristica).** $(1+i)^{s+t}=(1+i)^s(1+i)^t$. $\blacksquare$
+**Demostración · [Proposición 3.5](https://aaramirez.github.io/mate-matematica-financiera/03-interes-compuesto.html#mf03-caracteristica).** $(1+i)^{s+t}=(1+i)^s(1+i)^t$.
 
 ∎
 
@@ -1316,7 +1316,7 @@ $$
 (1+i)^{r_k}\le a(t)\le(1+i)^{r_k'}.
 $$
 
-Cuando $k\to\infty$, las dos cotas tienden a $(1+i)^t$ por la continuidad de la exponencial, y $a(t)$ queda atrapada: $a(t)=(1+i)^t$. Si $a$ es continua en vez de monótona, el paso 4 es directo: $a(t)=\lim a(r_k)=(1+i)^t$. $\blacksquare$
+Cuando $k\to\infty$, las dos cotas tienden a $(1+i)^t$ por la continuidad de la exponencial, y $a(t)$ queda atrapada: $a(t)=(1+i)^t$. Si $a$ es continua en vez de monótona, el paso 4 es directo: $a(t)=\lim a(r_k)=(1+i)^t$.
 
 ∎
 
@@ -1386,7 +1386,7 @@ $$
 
 es la **pendiente de la secante** de $\varphi$ entre $0$ y $u$. La función $\varphi$ es **convexa** (*convex*: su gráfica se curva hacia arriba; esa propiedad es la **convexidad**, *convexity*), porque $\varphi''(u)=\bigl(\ln(1+i)\bigr)^2(1+i)^u>0$. Y para una función convexa la pendiente de la secante desde un punto fijo crece con el otro extremo: es el lema de las tres cuerdas. Si $x<y<z$, se escribe $y=\lambda x+(1-\lambda)z$ con $\lambda=\frac{z-y}{z-x}$ y la convexidad da $\varphi(y)\le\lambda\varphi(x)+(1-\lambda)\varphi(z)$; como $1-\lambda=\frac{y-x}{z-x}$, al reordenar queda $\frac{\varphi(y)-\varphi(x)}{y-x}\le\frac{\varphi(z)-\varphi(x)}{z-x}$. Al crecer $m$, $u=1/m$ decrece y la pendiente decrece. Con $m=1$ la secante va de $0$ a $1$ y su pendiente es $(1+i)-1=i$.
 
-(b) Sea $i_m$ la efectiva equivalente a la nominal fija $j$ con $m$ conversiones, es decir, $i^{(m)}(i_m)=j$ en la notación de (a), que depende de $i$. Para $m$ fijo, $i\mapsto i^{(m)}$ es creciente. Por (a), a la misma efectiva $i_m$ la nominal con $m+1$ conversiones es menor: $i^{(m+1)}(i_m)<i^{(m)}(i_m)=j=i^{(m+1)}(i_{m+1})$. Como $i\mapsto i^{(m+1)}$ es creciente, esto fuerza $i_m<i_{m+1}$. $\blacksquare$
+(b) Sea $i_m$ la efectiva equivalente a la nominal fija $j$ con $m$ conversiones, es decir, $i^{(m)}(i_m)=j$ en la notación de (a), que depende de $i$. Para $m$ fijo, $i\mapsto i^{(m)}$ es creciente. Por (a), a la misma efectiva $i_m$ la nominal con $m+1$ conversiones es menor: $i^{(m+1)}(i_m)<i^{(m)}(i_m)=j=i^{(m+1)}(i_{m+1})$. Como $i\mapsto i^{(m+1)}$ es creciente, esto fuerza $i_m<i_{m+1}$.
 
 ∎
 
@@ -1493,7 +1493,7 @@ $$
 \varphi(1)<\Bigl(1-\frac1t\Bigr)\varphi(0)+\frac1t\,\varphi(t),\quad\text{es decir,}\quad 1+i<1-\frac1t+\frac{\varphi(t)}t.
 $$
 
-Multiplicando por $t>0$ y despejando, $\varphi(t)>t(1+i)-t+1=1+it$. El caso $t=1$ es igualdad por definición. $\blacksquare$
+Multiplicando por $t>0$ y despejando, $\varphi(t)>t(1+i)-t+1=1+it$. El caso $t=1$ es igualdad por definición.
 
 ∎
 
@@ -1716,7 +1716,7 @@ $$
 \Bigl[\Bigl(1+\frac xm\Bigr)^m\cdot1\Bigr]^{1/(m+1)}\le\frac{m\bigl(1+\frac xm\bigr)+1}{m+1}=\frac{m+1+x}{m+1}=1+\frac x{m+1}.
 $$
 
-Al elevar a la $m+1$ queda $\bigl(1+\frac xm\bigr)^m\le\bigl(1+\frac x{m+1}\bigr)^{m+1}$. La igualdad exige que los $m+1$ números sean iguales, es decir, $1+x/m=1$, y eso es imposible con $x>0$: la desigualdad es estricta. $\blacksquare$
+Al elevar a la $m+1$ queda $\bigl(1+\frac xm\bigr)^m\le\bigl(1+\frac x{m+1}\bigr)^{m+1}$. La igualdad exige que los $m+1$ números sean iguales, es decir, $1+x/m=1$, y eso es imposible con $x>0$: la desigualdad es estricta.
 
 ∎
 
@@ -1728,7 +1728,7 @@ Las dos pruebas usan hechos del curso de [Cálculo](https://aaramirez.github.io/
 
 **Corolario 4.3** (la efectiva de una nominal tiene techo). Para una nominal $j>0$ y todo $m\ge1$, la tasa efectiva $\bigl(1+j/m\bigr)^m-1$ crece con $m$ y es menor que $e^{j}-1$; y se acerca a $e^j-1$ tanto como se quiera para $m$ grande.
 
-**Demostración · [Corolario 4.3](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#mf04-tope).** Es el [Teorema 4.2](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#mf04-limite) con $x=j$: la sucesión es estrictamente creciente con supremo $e^j$. Restando 1 queda el enunciado. $\blacksquare$
+**Demostración · [Corolario 4.3](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#mf04-tope).** Es el [Teorema 4.2](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#mf04-limite) con $x=j$: la sucesión es estrictamente creciente con supremo $e^j$. Restando 1 queda el enunciado.
 
 ∎
 
@@ -1772,7 +1772,7 @@ $$
 i^{(m)}=\frac{\varphi(1/m)-\varphi(0)}{1/m-0}\xrightarrow[m\to\infty]{}\varphi'(0)=\ln(1+i)=\delta.
 $$
 
-Una sucesión estrictamente decreciente queda siempre por encima de su límite, así que $i^{(m)}>\delta$ para todo $m$. $\blacksquare$
+Una sucesión estrictamente decreciente queda siempre por encima de su límite, así que $i^{(m)}>\delta$ para todo $m$.
 
 ∎
 
@@ -1815,7 +1815,7 @@ Es la nominal $i^{(m)}$ con $h=1/m$, calculada en el instante $t$, cuando $m\to\
 
 **Proposición 4.8** (la derivada logarítmica). Si $a$ es derivable y positiva, entonces $\ln a$ es derivable y $\delta(t)=\dfrac{d}{dt}\ln a(t)$.
 
-**Demostración · [Proposición 4.8](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#mf04-logaritmo).** Por la regla de la cadena, $\dfrac{d}{dt}\ln a(t)=\dfrac1{a(t)}\,a'(t)=\delta(t)$. $\blacksquare$
+**Demostración · [Proposición 4.8](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#mf04-logaritmo).** Por la regla de la cadena, $\dfrac{d}{dt}\ln a(t)=\dfrac1{a(t)}\,a'(t)=\delta(t)$.
 
 ∎
 
@@ -1855,7 +1855,7 @@ $$
 
 Como $a(0)=1$, $\ln a(0)=0$, y aplicando la exponencial a los dos lados queda [(4.5)](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#eq:mf04-exp-int).
 
-Recíprocamente, sea $G(t)=\int_0^t\delta(s)\,ds$. Por el teorema fundamental, $G$ es derivable con $G'=\delta$ (porque $\delta$ es continua) y $G(0)=0$. Entonces $a=e^{G}$ cumple $a(0)=1$, $a>0$ y, por la regla de la cadena, $a'=G'e^G=\delta\,a$, es decir, $a'/a=\delta$. $\blacksquare$
+Recíprocamente, sea $G(t)=\int_0^t\delta(s)\,ds$. Por el teorema fundamental, $G$ es derivable con $G'=\delta$ (porque $\delta$ es continua) y $G(0)=0$. Entonces $a=e^{G}$ cumple $a(0)=1$, $a>0$ y, por la regla de la cadena, $a'=G'e^G=\delta\,a$, es decir, $a'/a=\delta$.
 
 ∎
 
@@ -1869,7 +1869,7 @@ $$
 C\,\frac{a(t)}{a(s)}=C\exp\Bigl(\int_s^t\delta(u)\,du\Bigr).
 $$
 
-**Demostración · [Corolario 4.11](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#mf04-entre-fechas).** Por la [(4.5)](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#eq:mf04-exp-int), $\dfrac{a(t)}{a(s)}=\exp\Bigl(\int_0^t\delta-\int_0^s\delta\Bigr)=\exp\int_s^t\delta$. El capital $C$ en $s$ equivale a $C/a(s)$ en $0$, que crece a $C\,a(t)/a(s)$ en $t$. $\blacksquare$
+**Demostración · [Corolario 4.11](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#mf04-entre-fechas).** Por la [(4.5)](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#eq:mf04-exp-int), $\dfrac{a(t)}{a(s)}=\exp\Bigl(\int_0^t\delta-\int_0^s\delta\Bigr)=\exp\int_s^t\delta$. El capital $C$ en $s$ equivale a $C/a(s)$ en $0$, que crece a $C\,a(t)/a(s)$ en $t$.
 
 ∎
 
@@ -1877,7 +1877,7 @@ Este cociente se usa tanto que merece nombre: $a(s,t):=a(t)/a(s)$ es el **factor
 
 **Corolario 4.12** (fuerza constante y interés compuesto). Sea $a>0$ derivable con $a(0)=1$ y $\delta$ continua. Son equivalentes: (a) $a(s+t)=a(s)\,a(t)$ para todo $s,t\ge0$; (b) $\delta$ es constante; (c) $a(t)=e^{\delta t}=(1+i)^t$ con $1+i=e^\delta$.
 
-**Demostración · [Corolario 4.12](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#mf04-constante).** (a)$\Rightarrow$(b): derivando $a(s+t)=a(s)a(t)$ respecto de $s$, $a'(s+t)=a'(s)a(t)$; con $s=0$, $a'(t)=a'(0)a(t)$, es decir, $\delta(t)=a'(0)=\delta(0)$ para todo $t$. (b)$\Rightarrow$(c): con $\delta$ constante, $\int_0^t\delta=\delta t$ y el [Teorema 4.10](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#mf04-exp-int) da $a(t)=e^{\delta t}$. (c)$\Rightarrow$(a): $e^{\delta(s+t)}=e^{\delta s}e^{\delta t}$. $\blacksquare$
+**Demostración · [Corolario 4.12](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#mf04-constante).** (a)$\Rightarrow$(b): derivando $a(s+t)=a(s)a(t)$ respecto de $s$, $a'(s+t)=a'(s)a(t)$; con $s=0$, $a'(t)=a'(0)a(t)$, es decir, $\delta(t)=a'(0)=\delta(0)$ para todo $t$. (b)$\Rightarrow$(c): con $\delta$ constante, $\int_0^t\delta=\delta t$ y el [Teorema 4.10](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#mf04-exp-int) da $a(t)=e^{\delta t}$. (c)$\Rightarrow$(a): $e^{\delta(s+t)}=e^{\delta s}e^{\delta t}$.
 
 ∎
 
@@ -2182,7 +2182,7 @@ $$
 d_n=\frac{i}{1+i}=:d.\tag{5.2}
 $$
 
-**Demostración · [Proposición 5.3](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-d-const).** $I_n=A(n)-A(n-1)=A(0)(1+i)^{n-1}\,[(1+i)-1]=A(0)(1+i)^{n-1}\,i$, y $A(n)=A(0)(1+i)^{n}$. El cociente es $\dfrac{i}{1+i}$, que no depende de $n$. $\blacksquare$
+**Demostración · [Proposición 5.3](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-d-const).** $I_n=A(n)-A(n-1)=A(0)(1+i)^{n-1}\,[(1+i)-1]=A(0)(1+i)^{n-1}\,i$, y $A(n)=A(0)(1+i)^{n}$. El cociente es $\dfrac{i}{1+i}$, que no depende de $n$.
 
 ∎
 
@@ -2240,7 +2240,7 @@ $$
 
 La idea: escribir $d^{(m)}$ como $\delta$ por un cociente que tiende a 1, igual que se hizo con $i^{(m)}$ en el cap. 4.
 
-**Demostración · [Proposición 5.7](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-limite).** El límite de $i^{(m)}$ ya se demostró en el [cap. 4](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html). Falta el de $d^{(m)}$. Sea $\delta=\ln(1+i)$, de modo que $v^{1/m}=e^{-\delta/m}$. Entonces $d^{(m)}=m\,(1-e^{-\delta/m})=\delta\cdot\dfrac{1-e^{-x}}{x}$ con $x=\delta/m$. Cuando $m\to\infty$, $x\to0^+$ y, por la definición de la derivada de $e^{-x}$ en 0, $\dfrac{1-e^{-x}}{x}\to1$ (límite que se calcula en [Cálculo, cap. 2](https://aaramirez.github.io/mate-calculo/02-limites.html) y [cap. 4](https://aaramirez.github.io/mate-calculo/04-derivada.html)). Luego $d^{(m)}\to\delta$. Con el del cap. 4, las dos nominales tienen el mismo límite. $\blacksquare$
+**Demostración · [Proposición 5.7](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-limite).** El límite de $i^{(m)}$ ya se demostró en el [cap. 4](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html). Falta el de $d^{(m)}$. Sea $\delta=\ln(1+i)$, de modo que $v^{1/m}=e^{-\delta/m}$. Entonces $d^{(m)}=m\,(1-e^{-\delta/m})=\delta\cdot\dfrac{1-e^{-x}}{x}$ con $x=\delta/m$. Cuando $m\to\infty$, $x\to0^+$ y, por la definición de la derivada de $e^{-x}$ en 0, $\dfrac{1-e^{-x}}{x}\to1$ (límite que se calcula en [Cálculo, cap. 2](https://aaramirez.github.io/mate-calculo/02-limites.html) y [cap. 4](https://aaramirez.github.io/mate-calculo/04-derivada.html)). Luego $d^{(m)}\to\delta$. Con el del cap. 4, las dos nominales tienen el mismo límite.
 
 ∎
 
@@ -2264,7 +2264,7 @@ Las cuatro medidas $i$, $d$, $v$ y $\delta$ no son independientes: cada una dete
 
 La idea: (a) y (b) son álgebra de fracciones con denominador $1+i$; (c) es la definición de $\delta$ más la propiedad del logaritmo de un inverso; (d) y (e) salen de las anteriores.
 
-**Demostración · [Teorema 5.8](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-identidades).** (a) Es la [Proposición 5.3](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-d-const), escrita con $v$: $\dfrac{i}{1+i}=i\cdot\dfrac1{1+i}=iv$. (b) $1-v=1-\dfrac1{1+i}=\dfrac{(1+i)-1}{1+i}=\dfrac{i}{1+i}=d$. (c) $\delta=\ln(1+i)$ por definición, y $\ln v=\ln(1+i)^{-1}=-\ln(1+i)$, de donde $\delta=-\ln v$ y, al exponenciar, $v=e^{-\delta}$. (d) Por (a), $i-d=i-iv=i(1-v)=id$ usando (b). Dividiendo $i-d=id$ por $id$ resulta $\dfrac1d-\dfrac1i=1$. (e) De (b), $v=1-d$, así que $1+i=1/v=1/(1-d)$ y $i=\dfrac1{1-d}-1=\dfrac{d}{1-d}$. Y $1+i=e^{\delta}$ por (c). $\blacksquare$
+**Demostración · [Teorema 5.8](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-identidades).** (a) Es la [Proposición 5.3](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-d-const), escrita con $v$: $\dfrac{i}{1+i}=i\cdot\dfrac1{1+i}=iv$. (b) $1-v=1-\dfrac1{1+i}=\dfrac{(1+i)-1}{1+i}=\dfrac{i}{1+i}=d$. (c) $\delta=\ln(1+i)$ por definición, y $\ln v=\ln(1+i)^{-1}=-\ln(1+i)$, de donde $\delta=-\ln v$ y, al exponenciar, $v=e^{-\delta}$. (d) Por (a), $i-d=i-iv=i(1-v)=id$ usando (b). Dividiendo $i-d=id$ por $id$ resulta $\dfrac1d-\dfrac1i=1$. (e) De (b), $v=1-d$, así que $1+i=1/v=1/(1-d)$ y $i=\dfrac1{1-d}-1=\dfrac{d}{1-d}$. Y $1+i=e^{\delta}$ por (c).
 
 ∎
 
@@ -2282,7 +2282,7 @@ Hay además un orden entre las tres tasas, que se demuestra con una sola desigua
 
 **Proposición 5.9** (orden entre d, δ e i). Para $i>0$, $\;0<d<\delta<i$.
 
-**Demostración · [Proposición 5.9](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-orden).** La función exponencial queda por encima de su tangente en 0: $e^{x}>1+x$ para todo $x\ne0$ (la segunda derivada $e^{x}$ es positiva, [Cálculo, cap. 7](https://aaramirez.github.io/mate-calculo/07-taylor.html)). Con $x=\delta>0$: $1+i=e^{\delta}>1+\delta$, de donde $\delta<i$. Con $x=-\delta$: $v=e^{-\delta}>1-\delta$, es decir, $1-d>1-\delta$ y $d<\delta$. $\blacksquare$
+**Demostración · [Proposición 5.9](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-orden).** La función exponencial queda por encima de su tangente en 0: $e^{x}>1+x$ para todo $x\ne0$ (la segunda derivada $e^{x}$ es positiva, [Cálculo, cap. 7](https://aaramirez.github.io/mate-calculo/07-taylor.html)). Con $x=\delta>0$: $1+i=e^{\delta}>1+\delta$, de donde $\delta<i$. Con $x=-\delta$: $v=e^{-\delta}>1-\delta$, es decir, $1-d>1-\delta$ y $d<\delta$.
 
 ∎
 
@@ -2314,7 +2314,7 @@ La idea: las dos tasas nominales son $\delta$ multiplicado por una función mon�
 
 *La función $g$ decrece.* $g'(x)=\dfrac{xe^{-x}-(1-e^{-x})}{x^{2}}=\dfrac{e^{-x}\,(x+1-e^{x})}{x^{2}}$, negativa porque $e^{x}>1+x$. Como $g(x)\to1$ cuando $x\to0^{+}$, resulta $g(x)<1$ para $x>0$.
 
-Ahora $m\mapsto x=\delta/m$ es decreciente. Como $h$ crece, $i^{(m)}=\delta h(\delta/m)$ decrece con $m$ y es mayor que $\delta$ (pues $h>1$). Como $g$ decrece, $d^{(m)}=\delta g(\delta/m)$ crece con $m$ y es menor que $\delta$ (pues $g<1$). Con $m=1$ se tiene $i^{(1)}=i$ y $d^{(1)}=d$, así que para $m>1$ queda $i>i^{(m)}$ y $d<d^{(m)}$. Juntando todo, vale [(5.8)](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#eq:mf05-cadena). $\blacksquare$
+Ahora $m\mapsto x=\delta/m$ es decreciente. Como $h$ crece, $i^{(m)}=\delta h(\delta/m)$ decrece con $m$ y es mayor que $\delta$ (pues $h>1$). Como $g$ decrece, $d^{(m)}=\delta g(\delta/m)$ crece con $m$ y es menor que $\delta$ (pues $g<1$). Con $m=1$ se tiene $i^{(1)}=i$ y $d^{(1)}=d$, así que para $m>1$ queda $i>i^{(m)}$ y $d<d^{(m)}$. Juntando todo, vale [(5.8)](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#eq:mf05-cadena).
 
 ∎
 
@@ -2330,7 +2330,7 @@ Una consecuencia sencilla de la ecuación maestra es una versión de la identida
 
 **Corolario 5.12** (reciprocidad nominal). Para todo $m\ge1$, $\;\dfrac1{d^{(m)}}-\dfrac1{i^{(m)}}=\dfrac1m$.
 
-**Demostración · [Corolario 5.12](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-recipr).** Sea $u=(1+i)^{1/m}$, de modo que $i^{(m)}/m=u-1$ y $d^{(m)}/m=1-1/u=(u-1)/u$. Entonces $\dfrac m{d^{(m)}}=\dfrac u{u-1}$ y $\dfrac m{i^{(m)}}=\dfrac1{u-1}$, y su diferencia es $\dfrac{u-1}{u-1}=1$. Dividiendo por $m$ queda el resultado. $\blacksquare$
+**Demostración · [Corolario 5.12](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-recipr).** Sea $u=(1+i)^{1/m}$, de modo que $i^{(m)}/m=u-1$ y $d^{(m)}/m=1-1/u=(u-1)/u$. Entonces $\dfrac m{d^{(m)}}=\dfrac u{u-1}$ y $\dfrac m{i^{(m)}}=\dfrac1{u-1}$, y su diferencia es $\dfrac{u-1}{u-1}=1$. Dividiendo por $m$ queda el resultado.
 
 ∎
 
@@ -2448,7 +2448,7 @@ $$
 \sum_jw_j\,\phi(t_j)\ \ge\ \phi(\bar t_a)+\phi'(\bar t_a)\sum_jw_j(t_j-\bar t_a)=\phi(\bar t_a),
 $$
 
-porque $\sum w_j(t_j-\bar t_a)=0$. Por la definición de $\bar t$, el lado izquierdo es $\phi(\bar t)$. Luego $v^{\bar t}\ge v^{\bar t_a}$, y como $v^t$ es estrictamente decreciente, $\bar t\le\bar t_a$. La convexidad es estricta, así que hay igualdad solo si todos los $t_j$ coinciden. $\blacksquare$
+porque $\sum w_j(t_j-\bar t_a)=0$. Por la definición de $\bar t$, el lado izquierdo es $\phi(\bar t)$. Luego $v^{\bar t}\ge v^{\bar t_a}$, y como $v^t$ es estrictamente decreciente, $\bar t\le\bar t_a$. La convexidad es estricta, así que hay igualdad solo si todos los $t_j$ coinciden.
 
 ∎
 
@@ -2482,7 +2482,7 @@ $$
 \mathrm{V}(f)=(1+i)^{f}\sum_jC_j\,(1+i)^{-t_j}=(1+i)^{f}\,\mathrm{V}(0).\tag{5.11}
 $$
 
-Como $(1+i)^{f}>0$, $\mathrm{V}(f)=0$ equivale a $\mathrm{V}(0)=0$, sea cual sea $f$. $\blacksquare$
+Como $(1+i)^{f}>0$, $\mathrm{V}(f)=0$ equivale a $\mathrm{V}(0)=0$, sea cual sea $f$.
 
 ∎
 
@@ -2498,7 +2498,7 @@ La independencia no es un detalle técnico: caracteriza al interés compuesto.
 
 La idea: se lleva el mismo dólar de hoy a $s+t$ por dos caminos y se exige, por la independencia de la fecha focal, que lleguen al mismo número.
 
-**Demostración · [Proposición 5.19](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-caracteriza).** Un dólar en 0 equivale, por definición de $a$, a $a(s+t)$ dólares en $s+t$. También equivale a $a(s)$ dólares en $s$, y por (H2) esos $a(s)$ dólares, invertidos en $s$, equivalen a $a(s)\,a(t)$ en $s+t$. Los dos montos en $s+t$ son equivalentes al mismo dólar de 0, así que por (H1) son iguales: $a(s+t)=a(s)\,a(t)$. $\blacksquare$
+**Demostración · [Proposición 5.19](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-caracteriza).** Un dólar en 0 equivale, por definición de $a$, a $a(s+t)$ dólares en $s+t$. También equivale a $a(s)$ dólares en $s$, y por (H2) esos $a(s)$ dólares, invertidos en $s$, equivalen a $a(s)\,a(t)$ en $s+t$. Los dos montos en $s+t$ son equivalentes al mismo dólar de 0, así que por (H1) son iguales: $a(s+t)=a(s)\,a(t)$.
 
 ∎
 
@@ -2703,7 +2703,7 @@ $$
 
 Restar $A$ de $(1+i)A$ cancela los términos de $v$ a $v^{n-1}$ y deja $iA=1-v^{n}$, de donde $A=(1-v^n)/i$.
 
-Para $s_{\overline n|}$, cada término es $(1+i)^{n}$ por el término de $a_{\overline n|}$ del mismo año: $(1+i)^{n}v^{k}=(1+i)^{n-k}$, y la suma de $k=1$ a $n$ de $(1+i)^{n-k}$ es $s_{\overline n|}$. Así $s_{\overline n|}=(1+i)^{n}a_{\overline n|}=\dfrac{(1+i)^{n}-1}{i}$, porque $(1+i)^{n}(1-v^{n})=(1+i)^{n}-1$. $\blacksquare$
+Para $s_{\overline n|}$, cada término es $(1+i)^{n}$ por el término de $a_{\overline n|}$ del mismo año: $(1+i)^{n}v^{k}=(1+i)^{n-k}$, y la suma de $k=1$ a $n$ de $(1+i)^{n-k}$ es $s_{\overline n|}$. Así $s_{\overline n|}=(1+i)^{n}a_{\overline n|}=\dfrac{(1+i)^{n}-1}{i}$, porque $(1+i)^{n}(1-v^{n})=(1+i)^{n}-1$.
 
 ∎
 
@@ -2725,7 +2725,7 @@ Una relación entre $a$ y $s$ explica por qué un préstamo con cuota constante 
 
 **Proposición 6.6** (1/aₙ = 1/sₙ + i). Para todo $n\ge1$, $\dfrac1{a_{\overline n|}}=\dfrac1{s_{\overline n|}}+i$.
 
-**Demostración · [Proposición 6.6](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-recip).** Por el [Teorema 6.4](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-cerradas), $\dfrac1{a_{\overline n|}}=\dfrac{i}{1-v^n}$ y $\dfrac1{s_{\overline n|}}=\dfrac{i}{(1+i)^n-1}=\dfrac{i\,v^{n}}{1-v^{n}}$ (se multiplica numerador y denominador por $v^n$). Restando, $\dfrac1{a_{\overline n|}}-\dfrac1{s_{\overline n|}}=\dfrac{i(1-v^n)}{1-v^n}=i$. $\blacksquare$
+**Demostración · [Proposición 6.6](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-recip).** Por el [Teorema 6.4](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-cerradas), $\dfrac1{a_{\overline n|}}=\dfrac{i}{1-v^n}$ y $\dfrac1{s_{\overline n|}}=\dfrac{i}{(1+i)^n-1}=\dfrac{i\,v^{n}}{1-v^{n}}$ (se multiplica numerador y denominador por $v^n$). Restando, $\dfrac1{a_{\overline n|}}-\dfrac1{s_{\overline n|}}=\dfrac{i(1-v^n)}{1-v^n}=i$.
 
 ∎
 
@@ -2857,7 +2857,7 @@ $$
 \ddot a_{\overline n|}=(1+i)\,a_{\overline n|}=\frac{1-v^{n}}{d},\qquad \ddot s_{\overline n|}=(1+i)\,s_{\overline n|}=\frac{(1+i)^{n}-1}{d},\qquad \ddot a_{\overline n|}=1+a_{\overline{n-1}|}.\tag{6.5}
 $$
 
-**Demostración · [Teorema 6.9](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-ant).** Cada término de $\ddot a_{\overline n|}$ es el de $a_{\overline n|}$ del mismo lugar multiplicado por $(1+i)$: $1=(1+i)v$, $v=(1+i)v^2$, …, $v^{n-1}=(1+i)v^{n}$. Sumando, $\ddot a_{\overline n|}=(1+i)a_{\overline n|}$, y con el [Teorema 6.4](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-cerradas), $(1+i)\dfrac{1-v^n}{i}=\dfrac{1-v^n}{iv}=\dfrac{1-v^n}{d}$, porque $d=iv$ ([cap. 5](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html)). Igual, $(1+i)^{n-k+1}=(1+i)\,(1+i)^{n-k}$ da $\ddot s_{\overline n|}=(1+i)s_{\overline n|}$. Por último, el primer término de $\ddot a_{\overline n|}$ es $1$ y los $n-1$ restantes, $v+\cdots+v^{n-1}$, son $a_{\overline{n-1}|}$. $\blacksquare$
+**Demostración · [Teorema 6.9](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-ant).** Cada término de $\ddot a_{\overline n|}$ es el de $a_{\overline n|}$ del mismo lugar multiplicado por $(1+i)$: $1=(1+i)v$, $v=(1+i)v^2$, …, $v^{n-1}=(1+i)v^{n}$. Sumando, $\ddot a_{\overline n|}=(1+i)a_{\overline n|}$, y con el [Teorema 6.4](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-cerradas), $(1+i)\dfrac{1-v^n}{i}=\dfrac{1-v^n}{iv}=\dfrac{1-v^n}{d}$, porque $d=iv$ ([cap. 5](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html)). Igual, $(1+i)^{n-k+1}=(1+i)\,(1+i)^{n-k}$ da $\ddot s_{\overline n|}=(1+i)s_{\overline n|}$. Por último, el primer término de $\ddot a_{\overline n|}$ es $1$ y los $n-1$ restantes, $v+\cdots+v^{n-1}$, son $a_{\overline{n-1}|}$.
 
 ∎
 
@@ -2881,7 +2881,7 @@ Se lee «a diferida $k$ de ángulo $n$».
 
 **Teorema 6.12** (valor actual de la renta diferida). ${}_{k|}a_{\overline n|}=v^{k}\,a_{\overline n|}=a_{\overline{k+n}|}-a_{\overline k|}$. Con pagos anticipados, ${}_{k|}\ddot a_{\overline n|}=v^k\ddot a_{\overline n|}=\ddot a_{\overline{k+n}|}-\ddot a_{\overline k|}$.
 
-**Demostración · [Teorema 6.12](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-dif).** Sacando $v^k$ de factor común, $v^{k+1}+\cdots+v^{k+n}=v^{k}(v+\cdots+v^{n})=v^k a_{\overline n|}$. Por otro lado, $a_{\overline{k+n}|}=v+\cdots+v^k+v^{k+1}+\cdots+v^{k+n}=a_{\overline k|}+{}_{k|}a_{\overline n|}$, de donde la segunda igualdad. La demostración con $\ddot a$ es la misma, con $1,v,\dots$ en lugar de $v,v^2,\dots$ $\blacksquare$
+**Demostración · [Teorema 6.12](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-dif).** Sacando $v^k$ de factor común, $v^{k+1}+\cdots+v^{k+n}=v^{k}(v+\cdots+v^{n})=v^k a_{\overline n|}$. Por otro lado, $a_{\overline{k+n}|}=v+\cdots+v^k+v^{k+1}+\cdots+v^{k+n}=a_{\overline k|}+{}_{k|}a_{\overline n|}$, de donde la segunda igualdad. La demostración con $\ddot a$ es la misma, con $1,v,\dots$ en lugar de $v,v^2,\dots$
 
 ∎
 
@@ -2899,7 +2899,7 @@ Se lee de dos maneras: valorar la renta **al llegar** a la fecha $k$, donde es u
 
 **Teorema 6.15** (valor de las perpetuidades). Para $i>0$, $a_{\overline\infty|}=\dfrac1i$, $\ddot a_{\overline\infty|}=\dfrac1d$ y, diferida $k$ períodos, ${}_{k|}a_{\overline\infty|}=\dfrac{v^{k}}{i}$.
 
-**Demostración · [Teorema 6.15](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-perp).** Como $0<v<1$, $v^{n}\to0$ cuando $n\to\infty$. Por el [Teorema 6.4](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-cerradas), $a_{\overline n|}=(1-v^{n})/i\to1/i$, y por definición ese límite es $a_{\overline\infty|}$ (la serie geométrica de razón $v<1$ converge; [Sucesiones y series, cap. 4](https://aaramirez.github.io/mate-sucesiones-y-series/04-series-y-suma.html)). Igual, $\ddot a_{\overline n|}=(1-v^{n})/d\to1/d$. La diferida es $v^k$ por la perpetuidad inmediata, por el [Teorema 6.12](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-dif). $\blacksquare$
+**Demostración · [Teorema 6.15](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-perp).** Como $0<v<1$, $v^{n}\to0$ cuando $n\to\infty$. Por el [Teorema 6.4](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-cerradas), $a_{\overline n|}=(1-v^{n})/i\to1/i$, y por definición ese límite es $a_{\overline\infty|}$ (la serie geométrica de razón $v<1$ converge; [Sucesiones y series, cap. 4](https://aaramirez.github.io/mate-sucesiones-y-series/04-series-y-suma.html)). Igual, $\ddot a_{\overline n|}=(1-v^{n})/d\to1/d$. La diferida es $v^k$ por la perpetuidad inmediata, por el [Teorema 6.12](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-dif).
 
 ∎
 
@@ -2935,7 +2935,7 @@ $$
 
 En particular, $V$ es $R\,a_{\overline n|}$ un período antes del primer pago ($f=t_1-1$), $R\,\ddot a_{\overline n|}$ en el primer pago ($f=t_1$), $R\,s_{\overline n|}$ en el último ($f=t_1+n-1$) y $R\,\ddot s_{\overline n|}$ un período después del último ($f=t_1+n$).
 
-**Demostración · [Teorema 6.17](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-fecha).** El pago de la fecha $t_1+k-1$ ($k=1,\dots,n$) vale en $f$ lo mismo que en $t_1-1$ multiplicado por $(1+i)^{f-(t_1-1)}$, por el teorema de independencia de la fecha focal del [cap. 5](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html): una misma operación en otra fecha se multiplica por una potencia de $1+i$. En $t_1-1$, el pago $k$ está $k$ períodos adelante y vale $Rv^k$; la suma es $Ra_{\overline n|}$. Sustituir $f$ da los cuatro casos: $(1+i)^{0}=1$; $(1+i)^1$ da $\ddot a=(1+i)a$; $(1+i)^{n}$ da $s_{\overline n|}=(1+i)^{n}a_{\overline n|}$; y $(1+i)^{n+1}a_{\overline n|}=(1+i)s_{\overline n|}=\ddot s_{\overline n|}$. $\blacksquare$
+**Demostración · [Teorema 6.17](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-fecha).** El pago de la fecha $t_1+k-1$ ($k=1,\dots,n$) vale en $f$ lo mismo que en $t_1-1$ multiplicado por $(1+i)^{f-(t_1-1)}$, por el teorema de independencia de la fecha focal del [cap. 5](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html): una misma operación en otra fecha se multiplica por una potencia de $1+i$. En $t_1-1$, el pago $k$ está $k$ períodos adelante y vale $Rv^k$; la suma es $Ra_{\overline n|}$. Sustituir $f$ da los cuatro casos: $(1+i)^{0}=1$; $(1+i)^1$ da $\ddot a=(1+i)a$; $(1+i)^{n}$ da $s_{\overline n|}=(1+i)^{n}a_{\overline n|}$; y $(1+i)^{n+1}a_{\overline n|}=(1+i)s_{\overline n|}=\ddot s_{\overline n|}$.
 
 ∎
 
@@ -2961,7 +2961,7 @@ Del teorema salen, por sustitución, las identidades que se usan para pasar de u
 
 (d) $\dfrac1{a_{\overline n|}}=\dfrac1{s_{\overline n|}}+i$ (la [Proposición 6.6](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-recip)).
 
-**Demostración · [Proposición 6.18](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-relaciones).** (a) $\ddot a-a=(1+i)a-a=i\,a_{\overline n|}=1-v^{n}$ por [(6.2)](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#eq:mf06-cerradas); igual para $s$ con $i\,s_{\overline n|}=(1+i)^{n}-1$. (b) $\ddot s_{\overline n|}=(1+i)\,s_{\overline n|}=\dfrac{(1+i)^{n+1}-(1+i)}{i}=\dfrac{(1+i)^{n+1}-1}{i}-\dfrac ii=s_{\overline{n+1}|}-1$. La segunda es la última afirmación del [Teorema 6.9](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-ant). (c) Los $m+n$ pagos se separan en los primeros $m$, que valen $a_{\overline m|}$, y los últimos $n$, que son una renta diferida $m$ períodos y valen $v^{m}a_{\overline n|}$ ([Teorema 6.12](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-dif)). Para $s$, los primeros $m$ pagos valen $s_{\overline m|}$ en la fecha $m$ y se acumulan $n$ períodos más; los últimos $n$ valen $s_{\overline n|}$ en la fecha $m+n$. (d) Es la [Proposición 6.6](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-recip). $\blacksquare$
+**Demostración · [Proposición 6.18](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-relaciones).** (a) $\ddot a-a=(1+i)a-a=i\,a_{\overline n|}=1-v^{n}$ por [(6.2)](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#eq:mf06-cerradas); igual para $s$ con $i\,s_{\overline n|}=(1+i)^{n}-1$. (b) $\ddot s_{\overline n|}=(1+i)\,s_{\overline n|}=\dfrac{(1+i)^{n+1}-(1+i)}{i}=\dfrac{(1+i)^{n+1}-1}{i}-\dfrac ii=s_{\overline{n+1}|}-1$. La segunda es la última afirmación del [Teorema 6.9](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-ant). (c) Los $m+n$ pagos se separan en los primeros $m$, que valen $a_{\overline m|}$, y los últimos $n$, que son una renta diferida $m$ períodos y valen $v^{m}a_{\overline n|}$ ([Teorema 6.12](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-dif)). Para $s$, los primeros $m$ pagos valen $s_{\overline m|}$ en la fecha $m$ y se acumulan $n$ períodos más; los últimos $n$ valen $s_{\overline n|}$ en la fecha $m+n$. (d) Es la [Proposición 6.6](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-recip).
 
 ∎
 
@@ -3170,7 +3170,7 @@ $$
 a^{(m)}_{\overline{n}|}=\frac1m\,a_{\overline{mn}|j}=\frac1m\cdot\frac{1-(1+j)^{-mn}}{j}=\frac{1-v^n}{m\,j}=\frac{1-v^n}{i^{(m)}}.
 $$
 
-Para la anticipada, la tasa de descuento por período es $d_j=j/(1+j)$, y $d^{(m)}=m\,d_j$ cumple $(1-d^{(m)}/m)^m=v$; la renta anticipada vale $\frac1m\ddot a_{\overline{mn}|j}=\frac1m\cdot\frac{1-(1+j)^{-mn}}{d_j}=\frac{1-v^n}{d^{(m)}}$. Los valores finales salen de multiplicar por $(1+i)^n$: $s^{(m)}_{\overline{n}|}=(1+i)^n a^{(m)}_{\overline{n}|}$ y $(1+i)^n(1-v^n)=(1+i)^n-1$. $\blacksquare$
+Para la anticipada, la tasa de descuento por período es $d_j=j/(1+j)$, y $d^{(m)}=m\,d_j$ cumple $(1-d^{(m)}/m)^m=v$; la renta anticipada vale $\frac1m\ddot a_{\overline{mn}|j}=\frac1m\cdot\frac{1-(1+j)^{-mn}}{d_j}=\frac{1-v^n}{d^{(m)}}$. Los valores finales salen de multiplicar por $(1+i)^n$: $s^{(m)}_{\overline{n}|}=(1+i)^n a^{(m)}_{\overline{n}|}$ y $(1+i)^n(1-v^n)=(1+i)^n-1$.
 
 ∎
 
@@ -3184,7 +3184,7 @@ $$
 a^{(m)}_{\overline{n}|}=\frac{i}{i^{(m)}}\,a_{\overline{n}|},\qquad \ddot a^{(m)}_{\overline{n}|}=\frac{i}{d^{(m)}}\,a_{\overline{n}|}=(1+i)^{1/m}\,a^{(m)}_{\overline{n}|},\qquad s^{(m)}_{\overline{n}|}=\frac{i}{i^{(m)}}\,s_{\overline{n}|}.\tag{7.3}
 $$
 
-**Demostración · [Corolario 7.5](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-cor-razon).** Como $a_{\overline{n}|}=(1-v^n)/i$, se tiene $1-v^n=i\,a_{\overline{n}|}$, y al dividir entre $i^{(m)}$ o $d^{(m)}$ sale la razón. Para el factor $(1+i)^{1/m}$: $\ddot a^{(m)}_{\overline{n}|}/a^{(m)}_{\overline{n}|}=i^{(m)}/d^{(m)}$, y como $d^{(m)}=m(1-v^{1/m})$ e $i^{(m)}=m((1+i)^{1/m}-1)$, el cociente es $\dfrac{(1+i)^{1/m}-1}{1-(1+i)^{-1/m}}=(1+i)^{1/m}$. La tercera igualdad es $s^{(m)}=(1+i)^na^{(m)}$ con $s_{\overline{n}|}=(1+i)^na_{\overline{n}|}$. $\blacksquare$
+**Demostración · [Corolario 7.5](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-cor-razon).** Como $a_{\overline{n}|}=(1-v^n)/i$, se tiene $1-v^n=i\,a_{\overline{n}|}$, y al dividir entre $i^{(m)}$ o $d^{(m)}$ sale la razón. Para el factor $(1+i)^{1/m}$: $\ddot a^{(m)}_{\overline{n}|}/a^{(m)}_{\overline{n}|}=i^{(m)}/d^{(m)}$, y como $d^{(m)}=m(1-v^{1/m})$ e $i^{(m)}=m((1+i)^{1/m}-1)$, el cociente es $\dfrac{(1+i)^{1/m}-1}{1-(1+i)^{-1/m}}=(1+i)^{1/m}$. La tercera igualdad es $s^{(m)}=(1+i)^na^{(m)}$ con $s_{\overline{n}|}=(1+i)^na_{\overline{n}|}$.
 
 ∎
 
@@ -3216,7 +3216,7 @@ $$
 
 y la renta de $np$ pagos de $R$ vale $R\,a_{\overline{np}|j}$ (o $R\,s_{\overline{np}|j}$ al final). Si se da la tasa efectiva anual $i$, entonces $j=(1+i)^{1/p}-1$.
 
-**Demostración · [Teorema 7.8](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-teo-frec).** En un año los intereses se capitalizan $m$ veces, y un dólar crece hasta $(1+J/m)^m=1+i$. Un período de pago dura $1/p$ de año; en ese tiempo ocurren $m/p$ capitalizaciones (un número no necesariamente entero: la fórmula de interés compuesto vale para exponentes reales), así que el factor de crecimiento entre dos pagos consecutivos es $(1+J/m)^{m/p}$. Esa es $1+j$. Con la tasa efectiva, $(1+j)^p=1+i$. Una vez conocida $j$, los $np$ pagos forman una renta constante cuyos valores salen del [cap. 6](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html). $\blacksquare$
+**Demostración · [Teorema 7.8](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-teo-frec).** En un año los intereses se capitalizan $m$ veces, y un dólar crece hasta $(1+J/m)^m=1+i$. Un período de pago dura $1/p$ de año; en ese tiempo ocurren $m/p$ capitalizaciones (un número no necesariamente entero: la fórmula de interés compuesto vale para exponentes reales), así que el factor de crecimiento entre dos pagos consecutivos es $(1+J/m)^{m/p}$. Esa es $1+j$. Con la tasa efectiva, $(1+j)^p=1+i$. Una vez conocida $j$, los $np$ pagos forman una renta constante cuyos valores salen del [cap. 6](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html).
 
 ∎
 
@@ -3264,7 +3264,7 @@ $$
 \bar a_{\overline{n}|}=\frac{1-v^n}{\delta},\qquad \bar s_{\overline{n}|}=\frac{(1+i)^n-1}{\delta},\qquad \bar a_{\overline{\infty}|}=\frac1\delta.\tag{7.6}
 $$
 
-**Demostración · [Proposición 7.11](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-prop-abar).** Como $v^t=e^{-\delta t}$, el teorema fundamental del cálculo ([Cálculo, cap. 9](https://aaramirez.github.io/mate-calculo/09-teorema-fundamental.html)) da $\int_0^ne^{-\delta t}\,dt=\bigl[-e^{-\delta t}/\delta\bigr]_0^n=(1-e^{-\delta n})/\delta=(1-v^n)/\delta$. El valor final es $(1+i)^n$ veces eso, $((1+i)^n-1)/\delta$. Para $n\to\infty$, $v^n\to0$ (integral impropia, [Cálculo, cap. 12](https://aaramirez.github.io/mate-calculo/12-integrales-impropias.html)) y queda $1/\delta$. $\blacksquare$
+**Demostración · [Proposición 7.11](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-prop-abar).** Como $v^t=e^{-\delta t}$, el teorema fundamental del cálculo ([Cálculo, cap. 9](https://aaramirez.github.io/mate-calculo/09-teorema-fundamental.html)) da $\int_0^ne^{-\delta t}\,dt=\bigl[-e^{-\delta t}/\delta\bigr]_0^n=(1-e^{-\delta n})/\delta=(1-v^n)/\delta$. El valor final es $(1+i)^n$ veces eso, $((1+i)^n-1)/\delta$. Para $n\to\infty$, $v^n\to0$ (integral impropia, [Cálculo, cap. 12](https://aaramirez.github.io/mate-calculo/12-integrales-impropias.html)) y queda $1/\delta$.
 
 ∎
 
@@ -3272,7 +3272,7 @@ Es la fórmula de $a_{\overline{n}|}$ con $\delta$ en el lugar de $i$. El teorem
 
 **Lema 7.12** (i⁽ᵐ⁾ y d⁽ᵐ⁾ tienden a δ). $\displaystyle\lim_{m\to\infty}i^{(m)}=\lim_{m\to\infty}d^{(m)}=\delta$.
 
-**Demostración · [Lema 7.12](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-lema-lim).** Es la proposición de la tasa continua del [cap. 5](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html), que demuestra los dos límites con la derivada de la exponencial en 0. $\blacksquare$
+**Demostración · [Lema 7.12](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-lema-lim).** Es la proposición de la tasa continua del [cap. 5](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html), que demuestra los dos límites con la derivada de la exponencial en 0.
 
 ∎
 
@@ -3282,7 +3282,7 @@ $$
 a_{\overline{n}|}<a^{(m)}_{\overline{n}|}<\bar a_{\overline{n}|}<\ddot a^{(m)}_{\overline{n}|}<\ddot a_{\overline{n}|},\qquad \lim_{m\to\infty}a^{(m)}_{\overline{n}|}=\lim_{m\to\infty}\ddot a^{(m)}_{\overline{n}|}=\bar a_{\overline{n}|}.\tag{7.7}
 $$
 
-**Demostración · [Teorema 7.13](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-teo-orden).** La cadena $i>i^{(m)}>\delta>d^{(m)}>d$ del [cap. 5](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html) y la positividad de $1-v^n$ dan, al invertir y multiplicar por $1-v^n$: $\dfrac{1-v^n}{i}<\dfrac{1-v^n}{i^{(m)}}<\dfrac{1-v^n}{\delta}<\dfrac{1-v^n}{d^{(m)}}<\dfrac{1-v^n}{d}$, que es la cadena de las cinco rentas por las [(7.2)](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#eq:mf07-am), [(7.6)](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#eq:mf07-abar) y las fórmulas de $a_{\overline{n}|}$ y $\ddot a_{\overline{n}|}$. Los límites salen del [Lema 7.12](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-lema-lim): $a^{(m)}_{\overline{n}|}=(1-v^n)/i^{(m)}\to(1-v^n)/\delta=\bar a_{\overline{n}|}$, e igual la anticipada. $\blacksquare$
+**Demostración · [Teorema 7.13](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-teo-orden).** La cadena $i>i^{(m)}>\delta>d^{(m)}>d$ del [cap. 5](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html) y la positividad de $1-v^n$ dan, al invertir y multiplicar por $1-v^n$: $\dfrac{1-v^n}{i}<\dfrac{1-v^n}{i^{(m)}}<\dfrac{1-v^n}{\delta}<\dfrac{1-v^n}{d^{(m)}}<\dfrac{1-v^n}{d}$, que es la cadena de las cinco rentas por las [(7.2)](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#eq:mf07-am), [(7.6)](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#eq:mf07-abar) y las fórmulas de $a_{\overline{n}|}$ y $\ddot a_{\overline{n}|}$. Los límites salen del [Lema 7.12](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-lema-lim): $a^{(m)}_{\overline{n}|}=(1-v^n)/i^{(m)}\to(1-v^n)/\delta=\bar a_{\overline{n}|}$, e igual la anticipada.
 
 ∎
 
@@ -3401,7 +3401,7 @@ $$
 
 La razón $i/\delta=i/\ln(1+i)$ cumple $i/\delta=1+\frac i2-\frac{i^2}{12}+\cdots>1$.
 
-**Demostración · [Proposición 7.15](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-prop-razon).** De $\bar a_{\overline{n}|}=(1-v^n)/\delta$ y $1-v^n=i\,a_{\overline{n}|}=d\,\ddot a_{\overline{n}|}$ salen las dos primeras igualdades; la del valor final se obtiene multiplicando por $(1+i)^n$. Para el desarrollo, con $x=i$: $\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\cdots$, así que $\dfrac{\ln(1+x)}x=1-\frac x2+\frac{x^2}3-\cdots$ y su inverso es $1+\frac x2-\frac{x^2}{12}+\cdots$ (se verifica multiplicando las dos series término a término). $\blacksquare$
+**Demostración · [Proposición 7.15](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-prop-razon).** De $\bar a_{\overline{n}|}=(1-v^n)/\delta$ y $1-v^n=i\,a_{\overline{n}|}=d\,\ddot a_{\overline{n}|}$ salen las dos primeras igualdades; la del valor final se obtiene multiplicando por $(1+i)^n$. Para el desarrollo, con $x=i$: $\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\cdots$, así que $\dfrac{\ln(1+x)}x=1-\frac x2+\frac{x^2}3-\cdots$ y su inverso es $1+\frac x2-\frac{x^2}{12}+\cdots$ (se verifica multiplicando las dos series término a término).
 
 ∎
 
@@ -3579,7 +3579,7 @@ $$
 **Rebanadas para $(Da)$.** Ahora la capa $j$ ($j=1,\dots,n$) paga 1 en las fechas $1,\dots,j$, de modo que en la fecha $k$ hay una capa por cada $j\ge k$: $n-k+1$ unos, como pide la renta. La capa $j$ vale $a_{\overline{j}|}=(1-v^j)/i$ y
 
 $$
-(Da)_{\overline{n}|}=\sum_{j=1}^n\frac{1-v^j}{i}=\frac{n-a_{\overline{n}|}}{i}.\ \blacksquare
+(Da)_{\overline{n}|}=\sum_{j=1}^n\frac{1-v^j}{i}=\frac{n-a_{\overline{n}|}}{i}.
 $$
 
 ∎
@@ -3596,7 +3596,7 @@ $$
 
 y la perpetuidad creciente vale $(Ia)_{\overline{\infty}|}=1/(i\,d)$.
 
-**Demostración · [Corolario 8.4](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html#mf08-cor-suma).** En la fecha $k$ los pagos de las dos rentas suman $k+(n+1-k)=n+1$: son $n+1$ pagos iguales, una renta constante de $n+1$. Para la aritmética, $P+(k-1)Q=P+Q(k-1)$ y $\sum_{k=1}^n(k-1)v^k=(Ia)_{\overline{n}|}-a_{\overline{n}|}=\dfrac{\ddot a_{\overline{n}|}-nv^n-i\,a_{\overline{n}|}}{i}=\dfrac{a_{\overline{n}|}-nv^n}{i}$, pues $\ddot a_{\overline{n}|}=(1+i)a_{\overline{n}|}$. Para la perpetuidad, $v^n\to0$ y $nv^n\to0$ (el factor geométrico gana al lineal, [Sucesiones y series](https://aaramirez.github.io/mate-sucesiones-y-series/04-series-y-suma.html)), y $\ddot a_{\overline{\infty}|}=1/d$ da $(Ia)_{\overline{\infty}|}=1/(id)$. $\blacksquare$
+**Demostración · [Corolario 8.4](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html#mf08-cor-suma).** En la fecha $k$ los pagos de las dos rentas suman $k+(n+1-k)=n+1$: son $n+1$ pagos iguales, una renta constante de $n+1$. Para la aritmética, $P+(k-1)Q=P+Q(k-1)$ y $\sum_{k=1}^n(k-1)v^k=(Ia)_{\overline{n}|}-a_{\overline{n}|}=\dfrac{\ddot a_{\overline{n}|}-nv^n-i\,a_{\overline{n}|}}{i}=\dfrac{a_{\overline{n}|}-nv^n}{i}$, pues $\ddot a_{\overline{n}|}=(1+i)a_{\overline{n}|}$. Para la perpetuidad, $v^n\to0$ y $nv^n\to0$ (el factor geométrico gana al lineal, [Sucesiones y series](https://aaramirez.github.io/mate-sucesiones-y-series/04-series-y-suma.html)), y $\ddot a_{\overline{\infty}|}=1/d$ da $(Ia)_{\overline{\infty}|}=1/(id)$.
 
 ∎
 
@@ -3632,7 +3632,7 @@ $$
 \text{VA}=\sum_{k=1}^nP(1+g)^{k-1}v^k=\frac P{1+g}\sum_{k=1}^n\Bigl(\frac{1+g}{1+i}\Bigr)^k.
 $$
 
-La razón de la serie es $r=\dfrac{1+g}{1+i}$. Se define $i'$ por $r=\dfrac1{1+i'}$, es decir $1+i'=\dfrac{1+i}{1+g}$, de donde $i'=\dfrac{1+i}{1+g}-1=\dfrac{i-g}{1+g}$. Entonces $\sum_{k=1}^nr^k=\sum_{k=1}^n(1+i')^{-k}=a_{\overline{n}|i'}$, y sale la fórmula. Esto vale aunque $i'$ sea negativa, mientras $1+i'>0$, porque la suma geométrica finita no pide $|r|<1$. Si $g=i$, $r=1$ y la suma es $n$, así que $\text{VA}=nP/(1+g)$. Para la perpetuidad, con $g<i$ se tiene $0<r<1$ y la serie converge a $r/(1-r)=\dfrac{1+g}{i-g}$, de donde $\text{VA}=\dfrac P{1+g}\cdot\dfrac{1+g}{i-g}=\dfrac P{i-g}$. $\blacksquare$
+La razón de la serie es $r=\dfrac{1+g}{1+i}$. Se define $i'$ por $r=\dfrac1{1+i'}$, es decir $1+i'=\dfrac{1+i}{1+g}$, de donde $i'=\dfrac{1+i}{1+g}-1=\dfrac{i-g}{1+g}$. Entonces $\sum_{k=1}^nr^k=\sum_{k=1}^n(1+i')^{-k}=a_{\overline{n}|i'}$, y sale la fórmula. Esto vale aunque $i'$ sea negativa, mientras $1+i'>0$, porque la suma geométrica finita no pide $|r|<1$. Si $g=i$, $r=1$ y la suma es $n$, así que $\text{VA}=nP/(1+g)$. Para la perpetuidad, con $g<i$ se tiene $0<r<1$ y la serie converge a $r/(1-r)=\dfrac{1+g}{i-g}$, de donde $\text{VA}=\dfrac P{1+g}\cdot\dfrac{1+g}{i-g}=\dfrac P{i-g}$.
 
 ∎
 
@@ -3678,7 +3678,7 @@ $$
 (Ia)^{(m)}_{\overline{n}|}=\frac{\ddot a_{\overline{n}|}-nv^n}{i^{(m)}},\qquad (I^{(m)}a)^{(m)}_{\overline{n}|}=\frac{\ddot a^{(m)}_{\overline{n}|}-nv^n}{i^{(m)}},\qquad (Da)^{(m)}_{\overline{n}|}=\frac{n-a_{\overline{n}|}}{i^{(m)}}.\tag{8.7}
 $$
 
-**Demostración · [Proposición 8.10](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html#mf08-prop-iam).** (1) En el año $k$ las $m$ cuotas de $k/m$ valen, en el comienzo del año, $k\,a^{(m)}_{\overline{1}|}=k\,(1-v)/i^{(m)}$, y llevadas a hoy, $k\,v^{k-1}(1-v)/i^{(m)}=k\,v^{k}\,\frac{i}{i^{(m)}}$, porque $1-v=iv$. Sumando, $(Ia)^{(m)}_{\overline{n}|}=\frac i{i^{(m)}}(Ia)_{\overline{n}|}=\frac{\ddot a_{\overline{n}|}-nv^n}{i^{(m)}}$. (3) es igual con $(Da)$. (2) Con $j=i^{(m)}/m$, las $mn$ cuotas $r/m^2$ en $r=1,\dots,mn$ son $\frac1{m^2}$ veces la renta creciente de $mn$ pagos a la tasa $j$, cuyo valor es, por el [Teorema 8.3](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html#mf08-teo-ia), $\frac1{m^2}\cdot\frac{\ddot a_{\overline{mn}|j}-mn(1+j)^{-mn}}{j}$. Como $\ddot a_{\overline{mn}|j}=m\,\ddot a^{(m)}_{\overline{n}|}$ (la renta fraccionada de la sección anterior), $(1+j)^{-mn}=v^n$ y $j=i^{(m)}/m$, queda $\frac1{m^2}\cdot\frac{m(\ddot a^{(m)}_{\overline{n}|}-nv^n)}{i^{(m)}/m}=\frac{\ddot a^{(m)}_{\overline{n}|}-nv^n}{i^{(m)}}$. $\blacksquare$
+**Demostración · [Proposición 8.10](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html#mf08-prop-iam).** (1) En el año $k$ las $m$ cuotas de $k/m$ valen, en el comienzo del año, $k\,a^{(m)}_{\overline{1}|}=k\,(1-v)/i^{(m)}$, y llevadas a hoy, $k\,v^{k-1}(1-v)/i^{(m)}=k\,v^{k}\,\frac{i}{i^{(m)}}$, porque $1-v=iv$. Sumando, $(Ia)^{(m)}_{\overline{n}|}=\frac i{i^{(m)}}(Ia)_{\overline{n}|}=\frac{\ddot a_{\overline{n}|}-nv^n}{i^{(m)}}$. (3) es igual con $(Da)$. (2) Con $j=i^{(m)}/m$, las $mn$ cuotas $r/m^2$ en $r=1,\dots,mn$ son $\frac1{m^2}$ veces la renta creciente de $mn$ pagos a la tasa $j$, cuyo valor es, por el [Teorema 8.3](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html#mf08-teo-ia), $\frac1{m^2}\cdot\frac{\ddot a_{\overline{mn}|j}-mn(1+j)^{-mn}}{j}$. Como $\ddot a_{\overline{mn}|j}=m\,\ddot a^{(m)}_{\overline{n}|}$ (la renta fraccionada de la sección anterior), $(1+j)^{-mn}=v^n$ y $j=i^{(m)}/m$, queda $\frac1{m^2}\cdot\frac{m(\ddot a^{(m)}_{\overline{n}|}-nv^n)}{i^{(m)}/m}=\frac{\ddot a^{(m)}_{\overline{n}|}-nv^n}{i^{(m)}}$.
 
 ∎
 
@@ -3713,7 +3713,7 @@ $$
 \int_0^nt\,v^t\,dt=\Bigl[-\frac{t\,v^t}\delta\Bigr]_0^n+\frac1\delta\int_0^nv^t\,dt=-\frac{nv^n}\delta+\frac{\bar a_{\overline{n}|}}\delta.
 $$
 
-(3) $\int_0^n(n-t)v^t\,dt=n\bar a_{\overline{n}|}-(\bar I\bar a)_{\overline{n}|}=n\,\bar a_{\overline{n}|}-\frac{\bar a_{\overline{n}|}-nv^n}{\delta}$, y con $\bar a_{\overline{n}|}=(1-v^n)/\delta$ resulta $\dfrac{n-\bar a_{\overline{n}|}}{\delta}$ tras simplificar ($n\delta\bar a_{\overline{n}|}=n(1-v^n)$). $\blacksquare$
+(3) $\int_0^n(n-t)v^t\,dt=n\bar a_{\overline{n}|}-(\bar I\bar a)_{\overline{n}|}=n\,\bar a_{\overline{n}|}-\frac{\bar a_{\overline{n}|}-nv^n}{\delta}$, y con $\bar a_{\overline{n}|}=(1-v^n)/\delta$ resulta $\dfrac{n-\bar a_{\overline{n}|}}{\delta}$ tras simplificar ($n\delta\bar a_{\overline{n}|}=n(1-v^n)$).
 
 ∎
 
@@ -3733,7 +3733,7 @@ Los pagos de una renta son una **sucesión** $f(0),f(1),f(2),\dots$ Lo que sigue
 
 La idea: $E$ y $\Delta$ son desplazar y restar, y el binomio de Newton vale para operadores que conmutan; todo sale de $E=1+\Delta$.
 
-**Demostración · [Proposición 8.16](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html#mf08-prop-delta).** (a) $(1+\Delta)f(k)=f(k)+f(k+1)-f(k)=f(k+1)$. (b) La linealidad es la de la suma, y $\Delta Ef(k)=f(k+2)-f(k+1)=E\Delta f(k)$. (c) Como $E$ y $1$ conmutan, el binomio de Newton vale para $(E-1)^n$: $\Delta^n=(E-1)^n=\sum_r\binom nr(-1)^{n-r}E^r$, y $E^rf(k)=f(k+r)$. (d) $f(k)=E^kf(0)=(1+\Delta)^kf(0)=\sum_r\binom kr\Delta^rf(0)$, de nuevo por el binomio. (e) Los términos $f(k+1)-f(k)$ se cancelan de dos en dos, y queda $f(b)-f(a)$. (f) $f(k+1)g(k+1)-f(k)g(k)=f(k+1)[g(k+1)-g(k)]+g(k)[f(k+1)-f(k)]$. $\blacksquare$
+**Demostración · [Proposición 8.16](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html#mf08-prop-delta).** (a) $(1+\Delta)f(k)=f(k)+f(k+1)-f(k)=f(k+1)$. (b) La linealidad es la de la suma, y $\Delta Ef(k)=f(k+2)-f(k+1)=E\Delta f(k)$. (c) Como $E$ y $1$ conmutan, el binomio de Newton vale para $(E-1)^n$: $\Delta^n=(E-1)^n=\sum_r\binom nr(-1)^{n-r}E^r$, y $E^rf(k)=f(k+r)$. (d) $f(k)=E^kf(0)=(1+\Delta)^kf(0)=\sum_r\binom kr\Delta^rf(0)$, de nuevo por el binomio. (e) Los términos $f(k+1)-f(k)$ se cancelan de dos en dos, y queda $f(b)-f(a)$. (f) $f(k+1)g(k+1)-f(k)g(k)=f(k+1)[g(k+1)-g(k)]+g(k)[f(k+1)-f(k)]$.
 
 ∎
 
@@ -3745,7 +3745,7 @@ Dos sucesiones juegan el papel de $e^x$ y de $x^r$:
 
 La idea: la diferencia de $c^k$ y de $k^{(r)}$ sale de factorizar; para (c) se usa que $k^{(r)}$ tiene grado exacto $r$ y que $\Delta$ lo baja a $r-1$.
 
-**Demostración · [Proposición 8.17](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html#mf08-prop-reglas).** (a) $c^{k+1}-c^k=(c-1)c^k$; con $c=v$, $v-1=-(1-v)=-d$. (b) $(k+1)^{(r)}=(k+1)\,k^{(r-1)}$ y $k^{(r)}=k^{(r-1)}(k-r+1)$, así que $\Delta k^{(r)}=k^{(r-1)}[(k+1)-(k-r+1)]=r\,k^{(r-1)}$. (c) Los $k^{(r)}$ para $r=0,\dots,\deg f$ forman una base de los polinomios: $k^{(r)}$ tiene grado exacto $r$ (su coeficiente principal es 1), así que la matriz que expresa $1,k^{(1)},\dots,k^{(r)}$ en las potencias $1,k,\dots,k^{r}$ es triangular con unos en la diagonal y, por tanto, invertible. $\Delta$ baja un grado cada vez y la diferencia de orden $r$ de $k^{(r)}$ es $r!$, constante. $\blacksquare$
+**Demostración · [Proposición 8.17](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html#mf08-prop-reglas).** (a) $c^{k+1}-c^k=(c-1)c^k$; con $c=v$, $v-1=-(1-v)=-d$. (b) $(k+1)^{(r)}=(k+1)\,k^{(r-1)}$ y $k^{(r)}=k^{(r-1)}(k-r+1)$, así que $\Delta k^{(r)}=k^{(r-1)}[(k+1)-(k-r+1)]=r\,k^{(r-1)}$. (c) Los $k^{(r)}$ para $r=0,\dots,\deg f$ forman una base de los polinomios: $k^{(r)}$ tiene grado exacto $r$ (su coeficiente principal es 1), así que la matriz que expresa $1,k^{(1)},\dots,k^{(r)}$ en las potencias $1,k,\dots,k^{r}$ es triangular con unos en la diagonal y, por tanto, invertible. $\Delta$ baja un grado cada vez y la diferencia de orden $r$ de $k^{(r)}$ es $r!$, constante.
 
 ∎
 
@@ -3759,7 +3759,7 @@ $$
 \sum_{k=a}^{b-1}f(k)\,\Delta g(k)=f(b)g(b)-f(a)g(a)-\sum_{k=a}^{b-1}g(k+1)\,\Delta f(k).\tag{8.9}
 $$
 
-**Demostración · [Teorema 8.18](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html#mf08-teo-partes).** De la regla del producto, $f(k+1)g(k+1)-f(k)g(k)=f(k)\Delta g(k)+g(k+1)\Delta f(k)$ (se reordena $f(k+1)g(k+1)-f(k)g(k)=f(k)[g(k+1)-g(k)]+g(k+1)[f(k+1)-f(k)]$). Se suma de $k=a$ a $b-1$: el lado izquierdo es telescópico y vale $f(b)g(b)-f(a)g(a)$. Se pasa la segunda suma del lado derecho al izquierdo. $\blacksquare$
+**Demostración · [Teorema 8.18](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html#mf08-teo-partes).** De la regla del producto, $f(k+1)g(k+1)-f(k)g(k)=f(k)\Delta g(k)+g(k+1)\Delta f(k)$ (se reordena $f(k+1)g(k+1)-f(k)g(k)=f(k)[g(k+1)-g(k)]+g(k+1)[f(k+1)-f(k)]$). Se suma de $k=a$ a $b-1$: el lado izquierdo es telescópico y vale $f(b)g(b)-f(a)g(a)$. Se pasa la segunda suma del lado derecho al izquierdo.
 
 ∎
 
@@ -3798,7 +3798,7 @@ $$
 (Ia)_{\overline{n}|}=\frac{1-(n+1)v^n+a_{\overline{n}|}}i=\frac{\ddot a_{\overline{n}|}-nv^n}i,
 $$
 
-porque $\ddot a_{\overline{n}|}=1+a_{\overline{n}|}-v^n$ (se cambia el primer pago de la vencida al instante 0 y se quita el último). $\blacksquare$
+porque $\ddot a_{\overline{n}|}=1+a_{\overline{n}|}-v^n$ (se cambia el primer pago de la vencida al instante 0 y se quita el último).
 
 ∎
 
@@ -4061,7 +4061,7 @@ $$
 
 y entonces $\sum_{k=1}^nQ_k=S_0$.
 
-**Demostración · [Proposición 9.3](https://aaramirez.github.io/mate-matematica-financiera/09-sistemas-de-amortizacion.html#mf09-prop-cierre).** Multiplica la recurrencia por $v^k$: $S_kv^k=S_{k-1}v^{k-1}-c_kv^k$. Sumando de $k=1$ a $n$ se cancelan los términos del medio, y queda $S_nv^n=S_0-\sum_{k=1}^nc_kv^k$. Entonces $S_n=0$ equivale a [(9.2)](https://aaramirez.github.io/mate-matematica-financiera/09-sistemas-de-amortizacion.html#eq:mf09-cierre). Para la segunda afirmación, $S_n=S_0-\sum Q_k$ por la segunda forma de la recurrencia, así que $S_n=0$ equivale a $\sum Q_k=S_0$. $\blacksquare$
+**Demostración · [Proposición 9.3](https://aaramirez.github.io/mate-matematica-financiera/09-sistemas-de-amortizacion.html#mf09-prop-cierre).** Multiplica la recurrencia por $v^k$: $S_kv^k=S_{k-1}v^{k-1}-c_kv^k$. Sumando de $k=1$ a $n$ se cancelan los términos del medio, y queda $S_nv^n=S_0-\sum_{k=1}^nc_kv^k$. Entonces $S_n=0$ equivale a [(9.2)](https://aaramirez.github.io/mate-matematica-financiera/09-sistemas-de-amortizacion.html#eq:mf09-cierre). Para la segunda afirmación, $S_n=S_0-\sum Q_k$ por la segunda forma de la recurrencia, así que $S_n=0$ equivale a $\sum Q_k=S_0$.
 
 ∎
 
@@ -4097,7 +4097,7 @@ La forma de las cuotas es lo interesante. El interés es $I_1=0{,}0075\cdot120\,
 
 (c) Las amortizaciones hasta $k$ son una suma geométrica: $\sum_{m=1}^kQ_m=c\,v^n\sum_{m=1}^k(1+i)^{m-1}=c\,v^n\,s_{\overline{k}|}$. Entonces $S_k=S_0-c\,v^ns_{\overline{k}|}$. Como $v^n s_{\overline{k}|}=v^n\frac{(1+i)^k-1}{i}=\frac{v^{n-k}-v^n}{i}$ y $S_0=c\,\frac{1-v^n}{i}$, resulta $S_k=c\,\frac{1-v^{n-k}}{i}=c\,a_{\overline{n-k}|}$.
 
-(d) Suma de $I_k=c-Q_k$ sobre $k$, con $\sum Q_k=S_0$. $\blacksquare$
+(d) Suma de $I_k=c-Q_k$ sobre $k$, con $\sum Q_k=S_0$.
 
 ∎
 
@@ -4121,7 +4121,7 @@ El sistema **alemán** (*constant principal repayment*) fija la amortización: $
 
 **Proposición 9.7** (el cuadro del sistema alemán). Con $Q_k=S_0/n$: (a) $S_k=S_0\,\dfrac{n-k}{n}$; (b) $I_k=\dfrac{iS_0}{n}(n-k+1)$; (c) $c_k=\dfrac{S_0}{n}\bigl(1+i(n-k+1)\bigr)$, que forman una progresión aritmética decreciente de razón $-iS_0/n$; (d) los intereses totales son $\dfrac{iS_0(n+1)}{2}$.
 
-**Demostración · [Proposición 9.7](https://aaramirez.github.io/mate-matematica-financiera/09-sistemas-de-amortizacion.html#mf09-prop-aleman).** (a) Es $S_0$ menos $k$ veces $S_0/n$. (b) $I_k=iS_{k-1}=iS_0\frac{n-k+1}{n}$. (c) $c_k=Q_k+I_k$, y $c_{k+1}-c_k=I_{k+1}-I_k=-iS_0/n$. (d) $\sum_{k=1}^n(n-k+1)=\frac{n(n+1)}2$. $\blacksquare$
+**Demostración · [Proposición 9.7](https://aaramirez.github.io/mate-matematica-financiera/09-sistemas-de-amortizacion.html#mf09-prop-aleman).** (a) Es $S_0$ menos $k$ veces $S_0/n$. (b) $I_k=iS_{k-1}=iS_0\frac{n-k+1}{n}$. (c) $c_k=Q_k+I_k$, y $c_{k+1}-c_k=I_{k+1}-I_k=-iS_0/n$. (d) $\sum_{k=1}^n(n-k+1)=\frac{n(n+1)}2$.
 
 ∎
 
@@ -4141,7 +4141,7 @@ $$
 S_0=(c_1-d)\,a_{\overline{n}|}+d\,\frac{\ddot a_{\overline{n}|}-nv^n}{i},\qquad\text{es decir}\qquad c_1=\frac{S_0-d\Bigl(\dfrac{\ddot a_{\overline{n}|}-nv^n}{i}-a_{\overline{n}|}\Bigr)}{a_{\overline{n}|}}.\tag{9.4}
 $$
 
-**Demostración · [Teorema 9.9](https://aaramirez.github.io/mate-matematica-financiera/09-sistemas-de-amortizacion.html#mf09-teo-progresion).** Por [(9.2)](https://aaramirez.github.io/mate-matematica-financiera/09-sistemas-de-amortizacion.html#eq:mf09-cierre), $S_0=\sum_kc_kv^k=c_1\,a_{\overline{n}|}+d\sum_{k=1}^n(k-1)v^k$. Aparece la renta creciente $(Ia)_{\overline{n}|}=\sum_kk\,v^k$ del [cap. 8](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html), que vale $(\ddot a_{\overline{n}|}-nv^n)/i$. Como $\sum(k-1)v^k=(Ia)_{\overline{n}|}-a_{\overline{n}|}$, queda $S_0=c_1a_{\overline{n}|}+d\bigl((Ia)_{\overline{n}|}-a_{\overline{n}|}\bigr)$, que es la primera igualdad. Despejar $c_1$ da la segunda. $\blacksquare$
+**Demostración · [Teorema 9.9](https://aaramirez.github.io/mate-matematica-financiera/09-sistemas-de-amortizacion.html#mf09-teo-progresion).** Por [(9.2)](https://aaramirez.github.io/mate-matematica-financiera/09-sistemas-de-amortizacion.html#eq:mf09-cierre), $S_0=\sum_kc_kv^k=c_1\,a_{\overline{n}|}+d\sum_{k=1}^n(k-1)v^k$. Aparece la renta creciente $(Ia)_{\overline{n}|}=\sum_kk\,v^k$ del [cap. 8](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html), que vale $(\ddot a_{\overline{n}|}-nv^n)/i$. Como $\sum(k-1)v^k=(Ia)_{\overline{n}|}-a_{\overline{n}|}$, queda $S_0=c_1a_{\overline{n}|}+d\bigl((Ia)_{\overline{n}|}-a_{\overline{n}|}\bigr)$, que es la primera igualdad. Despejar $c_1$ da la segunda.
 
 ∎
 
@@ -4171,7 +4171,7 @@ $$
 \frac1{a_{\overline{n}|}}-\frac1{s_{\overline{n}|}}=\frac1{a_{\overline{n}|}}\bigl(1-v^n\bigr)=\frac{i\,a_{\overline{n}|}}{a_{\overline{n}|}}=i.
 $$
 
-Multiplicando por $S_0$: $S_0/a_{\overline{n}|}=iS_0+S_0/s_{\overline{n}|}$. Para $i'$ distinto, $s_{\overline{n}|i'}$ es creciente en $i'$ (cada término $(1+i')^m$ lo es), así que $D$ decrece al subir $i'$. $\blacksquare$
+Multiplicando por $S_0$: $S_0/a_{\overline{n}|}=iS_0+S_0/s_{\overline{n}|}$. Para $i'$ distinto, $s_{\overline{n}|i'}$ es creciente en $i'$ (cada término $(1+i')^m$ lo es), así que $D$ decrece al subir $i'$.
 
 ∎
 
@@ -4219,7 +4219,7 @@ $$
 S_0(1+i)^k=\sum_{m\le k}c_m(1+i)^{k-m}+\sum_{m>k}c_mv^{m-k}.
 $$
 
-Pasa la primera suma al otro lado: es exactamente $S_k^{\text{retro}}=S_k^{\text{pro}}$. $\blacksquare$
+Pasa la primera suma al otro lado: es exactamente $S_k^{\text{retro}}=S_k^{\text{pro}}$.
 
 ∎
 
@@ -4530,7 +4530,7 @@ El precio baja cuando sube el rendimiento, y por eso el valor de un bono es «se
 
 **Proposición 10.4** (el precio decrece con el rendimiento). Si $Fr>0$ o $C>0$, el precio $P(j)=\sum_{t=1}^nFr(1+j)^{-t}+C(1+j)^{-n}$ es continuo y estrictamente decreciente en $j>-1$, con $P\to Fr\cdot n+C$ cuando $j\to0$ por la derecha y $P\to0$ cuando $j\to\infty$.
 
-**Demostración · [Proposición 10.4](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#mf10-prop-monotonia).** Cada término $(1+j)^{-t}$, con $t\ge1$, es continuo y estrictamente decreciente en $j$; una suma de ellos con coeficientes positivos lo es también. Con $j=0$ todos valen 1, y la suma es $nFr+C$; cuando $j\to\infty$ cada término tiende a cero. $\blacksquare$
+**Demostración · [Proposición 10.4](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#mf10-prop-monotonia).** Cada término $(1+j)^{-t}$, con $t\ge1$, es continuo y estrictamente decreciente en $j$; una suma de ellos con coeficientes positivos lo es también. Con $j=0$ todos valen 1, y la suma es $nFr+C$; cuando $j\to\infty$ cada término tiende a cero.
 
 ∎
 
@@ -4560,7 +4560,7 @@ $$
 Fr\,a_{\overline{n}|j}=gC\,\frac{1-v_j^n}{j}=\frac gj\,\bigl(C-Cv_j^n\bigr)=\frac gj\,(C-K).
 $$
 
-Sumando el valor actual del reembolso, $K$, a [(10.1)](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#eq:mf10-precio), sale [(10.2)](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#eq:mf10-makeham). $\blacksquare$
+Sumando el valor actual del reembolso, $K$, a [(10.1)](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#eq:mf10-precio), sale [(10.2)](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#eq:mf10-makeham).
 
 ∎
 
@@ -4568,7 +4568,7 @@ Hay tres cosas útiles en la fórmula. Una: el precio es $K$ más un múltiplo d
 
 **Corolario 10.6** (prima, par y descuento). Si $j>0$: $P>C$ si y solo si $g>j$ (el bono se vende **con prima**); $P=C$ si y solo si $g=j$ (**a la par**); $P<C$ si y solo si $g<j$ (**con descuento**).
 
-**Demostración · [Corolario 10.6](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#mf10-cor-prima).** De [(10.2)](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#eq:mf10-makeham), $P-C=K+\frac gj(C-K)-C=(C-K)\bigl(\frac gj-1\bigr)=\frac{g-j}{j}(C-K)$, y $C-K=C(1-v_j^n)>0$. $\blacksquare$
+**Demostración · [Corolario 10.6](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#mf10-cor-prima).** De [(10.2)](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#eq:mf10-makeham), $P-C=K+\frac gj(C-K)-C=(C-K)\bigl(\frac gj-1\bigr)=\frac{g-j}{j}(C-K)$, y $C-K=C(1-v_j^n)>0$.
 
 ∎
 
@@ -4596,7 +4596,7 @@ El **interés ganado** en el período $k$ es $jB_{k-1}$, y la **amortización de
 
 **Proposición 10.9** (la prima se amortiza completa y en progresión geométrica). (a) $A_{k+1}=A_k(1+j)$, con $A_1=Fr-jP$. (b) $\sum_{k=1}^nA_k=P-C$.
 
-**Demostración · [Proposición 10.9](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#mf10-prop-prima).** (a) $A_{k+1}-A_k=-j(B_k-B_{k-1})$ y, por [(10.3)](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#eq:mf10-libro), $B_k-B_{k-1}=jB_{k-1}-Fr=-A_k$; luego $A_{k+1}-A_k=jA_k$. (b) De $B_k=B_{k-1}-A_k$ se obtiene $B_n=B_0-\sum A_k$, es decir, $C=P-\sum A_k$. $\blacksquare$
+**Demostración · [Proposición 10.9](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#mf10-prop-prima).** (a) $A_{k+1}-A_k=-j(B_k-B_{k-1})$ y, por [(10.3)](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#eq:mf10-libro), $B_k-B_{k-1}=jB_{k-1}-Fr=-A_k$; luego $A_{k+1}-A_k=jA_k$. (b) De $B_k=B_{k-1}-A_k$ se obtiene $B_n=B_0-\sum A_k$, es decir, $C=P-\sum A_k$.
 
 ∎
 
@@ -4648,7 +4648,7 @@ A veces se conoce el precio y se busca el rendimiento. Si Emilia ve el bono coti
 
 **Teorema 10.13** (existe un único rendimiento). Si $0<P<nFr+C$, la ecuación $P(j)=P$ tiene una única solución $j>0$.
 
-**Demostración · [Teorema 10.13](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#mf10-teo-rendimiento).** Por la [Proposición 10.4](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#mf10-prop-monotonia), $P(j)$ es continua y estrictamente decreciente en $(0,\infty)$, con límites $nFr+C$ en $0^+$ y $0$ en $\infty$. Por el teorema del valor intermedio toma cada valor intermedio, y por ser estrictamente decreciente lo toma una sola vez. $\blacksquare$
+**Demostración · [Teorema 10.13](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#mf10-teo-rendimiento).** Por la [Proposición 10.4](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#mf10-prop-monotonia), $P(j)$ es continua y estrictamente decreciente en $(0,\infty)$, con límites $nFr+C$ en $0^+$ y $0$ en $\infty$. Por el teorema del valor intermedio toma cada valor intermedio, y por ser estrictamente decreciente lo toma una sola vez.
 
 ∎
 
@@ -4668,7 +4668,7 @@ Un bono se puede dividir en dos derechos y vender cada uno por separado. El **us
 
 **Proposición 10.15** (el precio es nuda propiedad más usufructo). Al rendimiento $j$, el usufructo vale $U=Fr\,a_{\overline{n}|j}=\dfrac gj(C-K)$ y la nuda propiedad vale $N=K=C\,v_j^n$. Su suma es el precio: $P=N+U$.
 
-**Demostración · [Proposición 10.15](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#mf10-prop-nuda).** Es la fórmula del precio [(10.1)](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#eq:mf10-precio) y la de Makeham [(10.2)](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#eq:mf10-makeham), leídas como dos sumandos: el valor actual de los cupones y el valor actual del reembolso. $\blacksquare$
+**Demostración · [Proposición 10.15](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#mf10-prop-nuda).** Es la fórmula del precio [(10.1)](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#eq:mf10-precio) y la de Makeham [(10.2)](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#eq:mf10-makeham), leídas como dos sumandos: el valor actual de los cupones y el valor actual del reembolso.
 
 ∎
 
@@ -4940,7 +4940,7 @@ En un empréstito con lotes hay un segundo sorteo. Supón que el emisor reparte 
 **Demostración · [Proposición 11.2](https://aaramirez.github.io/mate-matematica-financiera/11-emprestitos-por-sorteo.html#mf11-premio).** El título participa del sorteo de lotes del año $k$ si estaba vivo al empezar el año, y eso ocurre con probabilidad $N_{k-1}/N$ (lo demuestra la [Proposición 11.6](https://aaramirez.github.io/mate-matematica-financiera/11-emprestitos-por-sorteo.html#mf11-prob-sale) más adelante: es la probabilidad de no haber salido antes). Si participa, gana en promedio $L/N_{k-1}$, porque el fondo $L$ se reparte entre $N_{k-1}$ títulos con la misma probabilidad. El premio esperado es el producto,
 
 $$
-\frac{N_{k-1}}{N}\cdot\frac{L}{N_{k-1}}=\frac LN.\qquad\blacksquare
+\frac{N_{k-1}}{N}\cdot\frac{L}{N_{k-1}}=\frac LN.
 $$
 
 ∎
@@ -4994,7 +4994,7 @@ Todos los títulos se reembolsan, así que $\sum_{k=1}^na_k=N$, y la suma geomé
 Los vivos tras $k$ sorteos son $N_k=N-a_1s_{\overline{k}|}=N\bigl(1-s_{\overline{k}|}/s_{\overline{n}|}\bigr)$. Como $s_{\overline{n}|}-s_{\overline{k}|}=(1+i)^k s_{\overline{n-k}|}$ y $s_{\overline{m}|}=(1+i)^ma_{\overline{m}|}$,
 
 $$
-N_k=N\,\frac{(1+i)^ks_{\overline{n-k}|}}{s_{\overline{n}|}}=N\,\frac{(1+i)^{n}a_{\overline{n-k}|}}{(1+i)^na_{\overline{n}|}}=N\,\frac{a_{\overline{n-k}|}}{a_{\overline{n}|}}.\qquad\blacksquare
+N_k=N\,\frac{(1+i)^ks_{\overline{n-k}|}}{s_{\overline{n}|}}=N\,\frac{(1+i)^{n}a_{\overline{n-k}|}}{(1+i)^na_{\overline{n}|}}=N\,\frac{a_{\overline{n-k}|}}{a_{\overline{n}|}}.
 $$
 
 ∎
@@ -5051,7 +5051,7 @@ $$
 \Bigl(1-\frac{a_1}{N_0}\Bigr)\Bigl(1-\frac{a_2}{N_1}\Bigr)\cdots\Bigl(1-\frac{a_{k-1}}{N_{k-2}}\Bigr)=\frac{N_1}{N_0}\cdot\frac{N_2}{N_1}\cdots\frac{N_{k-1}}{N_{k-2}}=\frac{N_{k-1}}{N},
 $$
 
-porque cada factor $1-a_j/N_{j-1}$ es $N_j/N_{j-1}$ y el producto se cancela en cadena. Multiplicando por la probabilidad condicional de salir en $k$, $\dfrac{N_{k-1}}{N}\cdot\dfrac{a_k}{N_{k-1}}=\dfrac{a_k}{N}$. $\blacksquare$
+porque cada factor $1-a_j/N_{j-1}$ es $N_j/N_{j-1}$ y el producto se cancela en cadena. Multiplicando por la probabilidad condicional de salir en $k$, $\dfrac{N_{k-1}}{N}\cdot\dfrac{a_k}{N_{k-1}}=\dfrac{a_k}{N}$.
 
 ∎
 
@@ -5119,7 +5119,7 @@ $$
 
 usando $q^n/s_{\overline{n}|}=1/a_{\overline{n}|}$.
 
-**La vida matemática.** Aquí se descuenta a la misma tasa $i$ del cupón, con $v=(1+i)^{-1}$. Por [(11.2)](https://aaramirez.github.io/mate-matematica-financiera/11-emprestitos-por-sorteo.html#eq:mf11-ak), $a_kv^k=a_1(1+i)^{k-1}(1+i)^{-k}=a_1v$ no depende de $k$. Los pesos de la ponderación por valor actual son todos iguales y $\tilde k$ es el promedio simple de $1,\dots,n$, $(n+1)/2$. $\blacksquare$
+**La vida matemática.** Aquí se descuenta a la misma tasa $i$ del cupón, con $v=(1+i)^{-1}$. Por [(11.2)](https://aaramirez.github.io/mate-matematica-financiera/11-emprestitos-por-sorteo.html#eq:mf11-ak), $a_kv^k=a_1(1+i)^{k-1}(1+i)^{-k}=a_1v$ no depende de $k$. Los pesos de la ponderación por valor actual son todos iguales y $\tilde k$ es el promedio simple de $1,\dots,n$, $(n+1)/2$.
 
 ∎
 
@@ -5135,7 +5135,7 @@ $$
 2\operatorname{Cov}(K,v^K)=E\bigl[(K-K')(v^K-v^{K'})\bigr]\le0,
 $$
 
-porque $K\mapsto K$ crece y $K\mapsto v^K$ decrece (si $i\ge0$ y $v\le1$), así que los dos factores tienen signos opuestos o son cero. La igualdad sale de desarrollar el producto y usar que $K$ y $K'$ son independientes. $\blacksquare$
+porque $K\mapsto K$ crece y $K\mapsto v^K$ decrece (si $i\ge0$ y $v\le1$), así que los dos factores tienen signos opuestos o son cero. La igualdad sale de desarrollar el producto y usar que $K$ y $K'$ son independientes.
 
 ∎
 
@@ -5391,7 +5391,7 @@ $$
 
 **Proposición 12.2** (el valor baja y es convexo). Si todos los pagos son no negativos y alguno es positivo con $t>0$, para cada $i>-1$ se tiene $V'(i)<0$ y $V''(i)>0$: el valor actual **decrece y es convexo** como función de la tasa.
 
-**Demostración · [Proposición 12.2](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#mf12-V).** Por [(12.2)](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#eq:mf12-derivadas), $V'$ es la suma, cambiada de signo, de términos $tF_t(1+i)^{-t-1}\ge0$, de los cuales alguno es positivo (el del pago positivo con $t>0$); y $V''$ es la suma de términos $t(t+1)F_t(1+i)^{-t-2}\ge0$, y ese mismo término es positivo. Una función con segunda derivada positiva es convexa. $\blacksquare$
+**Demostración · [Proposición 12.2](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#mf12-V).** Por [(12.2)](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#eq:mf12-derivadas), $V'$ es la suma, cambiada de signo, de términos $tF_t(1+i)^{-t-1}\ge0$, de los cuales alguno es positivo (el del pago positivo con $t>0$); y $V''$ es la suma de términos $t(t+1)F_t(1+i)^{-t-2}\ge0$, y ese mismo término es positivo. Una función con segunda derivada positiva es convexa.
 
 ∎
 
@@ -5431,7 +5431,7 @@ Los pesos son positivos y suman 1.
 
 (c) $\dfrac{dV}{d\delta}=-\sum_ttF_te^{-\delta t}$, y dividiendo por $V$ y cambiando de signo sale $\sum tw_t=D$. En términos de $i$, por la regla de la cadena $\frac{dV}{di}=\frac{dV}{d\delta}\frac{d\delta}{di}=\frac1{1+i}\frac{dV}{d\delta}$, que es (a).
 
-(d) $D=-V_\delta/V$ y $\dfrac{dD}{d\delta}=-\dfrac{V_{\delta\delta}V-V_\delta^2}{V^2}=-\Bigl(\dfrac{V_{\delta\delta}}V-D^2\Bigr)$. Pero $V_{\delta\delta}/V=\sum t^2w_t=E_w(t^2)$, así que el paréntesis es $E_w(t^2)-E_w(t)^2=\operatorname{Var}_w(t)$, que no es negativa. $\blacksquare$
+(d) $D=-V_\delta/V$ y $\dfrac{dD}{d\delta}=-\dfrac{V_{\delta\delta}V-V_\delta^2}{V^2}=-\Bigl(\dfrac{V_{\delta\delta}}V-D^2\Bigr)$. Pero $V_{\delta\delta}/V=\sum t^2w_t=E_w(t^2)$, así que el paréntesis es $E_w(t^2)-E_w(t)^2=\operatorname{Var}_w(t)$, que no es negativa.
 
 ∎
 
@@ -5491,7 +5491,7 @@ $$
 
 A igual duración, más dispersión de los plazos significa más convexidad.
 
-**Demostración · [Proposición 12.7](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#mf12-conv-disp).** Como $t(t+1)=t^2+t$, [(12.4)](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#eq:mf12-conv) da $\operatorname{Conv}=(1+i)^{-2}\sum w_t(t^2+t)=(1+i)^{-2}\bigl(E_w(t^2)+E_w(t)\bigr)$. Con $E_w(t)=D$ y $E_w(t^2)=D^2+\operatorname{Var}_w(t)$ sale la fórmula. $\blacksquare$
+**Demostración · [Proposición 12.7](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#mf12-conv-disp).** Como $t(t+1)=t^2+t$, [(12.4)](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#eq:mf12-conv) da $\operatorname{Conv}=(1+i)^{-2}\sum w_t(t^2+t)=(1+i)^{-2}\bigl(E_w(t^2)+E_w(t)\bigr)$. Con $E_w(t)=D$ y $E_w(t^2)=D^2+\operatorname{Var}_w(t)$ sale la fórmula.
 
 ∎
 
@@ -5501,7 +5501,7 @@ Para un cupón cero a $n$ años, la varianza es cero y $\operatorname{Conv}=n(n+
 
 **Proposición 12.9** (el signo del error). Con flujos no negativos: (a) la aproximación por duración **siempre subestima** el precio, para cualquier $\Delta\ne0$; (b) la aproximación de segundo orden **subestima** si la tasa baja ($\Delta<0$) y **sobrestima** si sube ($\Delta>0$).
 
-**Demostración · [Proposición 12.9](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#mf12-error).** (a) $V$ es convexa por la [Proposición 12.2](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#mf12-V), así que queda por encima de su tangente. (b) Por Taylor con resto de Lagrange, $V(i+\Delta)=V+V'\Delta+\tfrac12V''\Delta^2+\tfrac16V'''(\xi)\Delta^3$ para algún $\xi$ entre $i$ y $i+\Delta$. Derivando [(12.2)](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#eq:mf12-derivadas) otra vez, $V'''=-\sum t(t+1)(t+2)F_t(1+i)^{-t-3}<0$. Entonces el error, definido siempre como **aproximación menos exacto**, es $-\tfrac16V'''(\xi)\Delta^3$: negativo si $\Delta<0$ (la aproximación subestima) y positivo si $\Delta>0$ (sobrestima). En (a), ese error es menos la distancia de la curva a su tangente, y es negativo. $\blacksquare$
+**Demostración · [Proposición 12.9](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#mf12-error).** (a) $V$ es convexa por la [Proposición 12.2](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#mf12-V), así que queda por encima de su tangente. (b) Por Taylor con resto de Lagrange, $V(i+\Delta)=V+V'\Delta+\tfrac12V''\Delta^2+\tfrac16V'''(\xi)\Delta^3$ para algún $\xi$ entre $i$ y $i+\Delta$. Derivando [(12.2)](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#eq:mf12-derivadas) otra vez, $V'''=-\sum t(t+1)(t+2)F_t(1+i)^{-t-3}<0$. Entonces el error, definido siempre como **aproximación menos exacto**, es $-\tfrac16V'''(\xi)\Delta^3$: negativo si $\Delta<0$ (la aproximación subestima) y positivo si $\Delta>0$ (sobrestima). En (a), ese error es menos la distancia de la curva a su tangente, y es negativo.
 
 ∎
 
@@ -5617,7 +5617,7 @@ $$
 S(i)=S(i_0)+S'(i_0)(i-i_0)+\tfrac12S''(i_0)(i-i_0)^2+o\bigl((i-i_0)^2\bigr)=(i-i_0)^2\Bigl(\tfrac12S''(i_0)+o(1)\Bigr).
 $$
 
-Como $S''(i_0)>0$, existe $\varepsilon>0$ tal que $\tfrac12S''(i_0)+o(1)>0$ para $0<|i-i_0|<\varepsilon$, y entonces $S(i)>0$. $\blacksquare$
+Como $S''(i_0)>0$, existe $\varepsilon>0$ tal que $\tfrac12S''(i_0)+o(1)>0$ para $0<|i-i_0|<\varepsilon$, y entonces $S(i)>0$.
 
 ∎
 
@@ -5667,7 +5667,7 @@ $$
 \sum_jw_j\,g(t_j)\ \ge\ g\Bigl(\sum_jw_jt_j\Bigr)=g(t_0)=r^{t_0}.
 $$
 
-Multiplicando por $V$, $V_A(i)\ge V_L(i)$ para todo $i>-1$. La igualdad exige $r=1$ (es decir $i=i_0$) o que todos los $t_j$ sean iguales, que se excluyó. $\blacksquare$
+Multiplicando por $V$, $V_A(i)\ge V_L(i)$ para todo $i>-1$. La igualdad exige $r=1$ (es decir $i=i_0$) o que todos los $t_j$ sean iguales, que se excluyó.
 
 ∎
 
@@ -5889,7 +5889,7 @@ $$
 \frac{P^{(m)}}{P}=\frac{\ddot s_{\overline n|}}{\ddot s^{(m)}_{\overline n|}}=\frac{d^{(m)}}{d}.
 $$
 
-La desigualdad $d^{(m)}>d$ es la cadena $i>i^{(m)}>\delta>d^{(m)}>d$ del [cap. 5](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html), donde $d=d^{(1)}$ es el primer valor de una sucesión que crece con $m$ hacia $\delta$. $\blacksquare$
+La desigualdad $d^{(m)}>d$ es la cadena $i>i^{(m)}>\delta>d^{(m)}>d$ del [cap. 5](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html), donde $d=d^{(1)}$ es el primer valor de una sucesión que crece con $m$ hacia $\delta$.
 
 ∎
 
@@ -5983,7 +5983,7 @@ $$
 \begin{aligned}C\,v^{n-k}-P\,\ddot a_{\overline{n-k}|}&=v^{n-k}\Bigl(P\,\ddot s_{\overline n|}-P\,\ddot s_{\overline{n-k}|}\Bigr)\\&=v^{n-k}\,P\,\ddot s_{\overline k|}(1+i)^{n-k}=P\,\ddot s_{\overline k|}.\end{aligned}
 $$
 
-En el segundo paso se sustituyó $\ddot s_{\overline n|}-\ddot s_{\overline{n-k}|}=\ddot s_{\overline k|}(1+i)^{n-k}$, que es la partición anterior; en el tercero, $v^{n-k}(1+i)^{n-k}=1$. $\blacksquare$
+En el segundo paso se sustituyó $\ddot s_{\overline n|}-\ddot s_{\overline{n-k}|}=\ddot s_{\overline k|}(1+i)^{n-k}$, que es la partición anterior; en el tercero, $v^{n-k}(1+i)^{n-k}=1$.
 
 ∎
 
@@ -6027,7 +6027,7 @@ $$
 \ddot s_{\overline{k+1}|}=(1+i)\Bigl(1+\sum_{j=1}^{k}(1+i)^{j}\Bigr)=(1+i)\bigl(1+\ddot s_{\overline k|}\bigr).
 $$
 
-Multiplicando por $P$, ${}_{k+1}V=(P+P\,\ddot s_{\overline k|})(1+i)=({}_kV+P)(1+i)$. La condición inicial es ${}_0V=P\,\ddot s_{\overline 0|}=0$. $\blacksquare$
+Multiplicando por $P$, ${}_{k+1}V=(P+P\,\ddot s_{\overline k|})(1+i)=({}_kV+P)(1+i)$. La condición inicial es ${}_0V=P\,\ddot s_{\overline 0|}=0$.
 
 ∎
 
@@ -6331,7 +6331,7 @@ Cuatro reglas cubren lo que usa el cálculo financiero:
 
 (b) Si $D_k=rB_{k-1}$, entonces $B_k=B_{k-1}-rB_{k-1}=(1-r)B_{k-1}$, de donde $B_k=V(1-r)^k$ por inducción. La condición $B_n=S$ es $(1-r)^n=S/V$. Se necesita $S>0$: con $S=0$ habría que tomar $r=1$ y el activo se acabaría el primer año.
 
-(c) Un depósito de $D$ al final de cada año forma $D\,s_{\overline k|}$ al final del año $k$ (el [cap. 6](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html)); la condición $D\,s_{\overline n|}=V-S$ da $D$. El aumento del fondo en el año $k$ es $D\,(s_{\overline k|}-s_{\overline{k-1}|})=D\,(1+i)^{k-1}$, porque $s_{\overline k|}=\sum_{j=0}^{k-1}(1+i)^j$. Es el depósito más el interés que ganan los anteriores. $\blacksquare$
+(c) Un depósito de $D$ al final de cada año forma $D\,s_{\overline k|}$ al final del año $k$ (el [cap. 6](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html)); la condición $D\,s_{\overline n|}=V-S$ da $D$. El aumento del fondo en el año $k$ es $D\,(s_{\overline k|}-s_{\overline{k-1}|})=D\,(1+i)^{k-1}$, porque $s_{\overline k|}=\sum_{j=0}^{k-1}(1+i)^j$. Es el depósito más el interés que ganan los anteriores.
 
 ∎
 
@@ -6358,7 +6358,7 @@ $$
 
 Es decir, los dos métodos acelerados nunca quedan por encima de la línea recta, y el fondo nunca queda por debajo.
 
-**Demostración · [Proposición 14.5](https://aaramirez.github.io/mate-matematica-financiera/14-depreciacion-y-calculo-de-la-tasa.html#mf14-orden).** La línea recta es el segmento que une $(0,V)$ con $(n,S)$. *Saldo decreciente:* $k\mapsto V(1-r)^k$ es convexa (es una exponencial) y vale $V$ en 0 y $S$ en $n$; una función convexa queda por debajo de su cuerda, que es la recta. *Suma de dígitos:* por la proposición [Proposición 14.3](https://aaramirez.github.io/mate-matematica-financiera/14-depreciacion-y-calculo-de-la-tasa.html#mf14-metodos), $B^{\text{dígitos}}_k\le B^{\text{recta}}_k$ equivale a $\dfrac{k(2n-k+1)}{n(n+1)}\ge\dfrac kn$, es decir, $2n-k+1\ge n+1$, que es $k\le n$. *Fondo:* $k\mapsto(1+i)^k-1$ es convexa y nula en 0, así que $(1+i)^k-1\le\frac kn\bigl((1+i)^n-1\bigr)$, o sea $s_{\overline k|}\le\frac kn s_{\overline n|}$. Entonces $D\,s_{\overline k|}\le\frac kn(V-S)$ y $B^{\text{fondo}}_k=V-D\,s_{\overline k|}\ge V-\frac kn(V-S)$. $\blacksquare$
+**Demostración · [Proposición 14.5](https://aaramirez.github.io/mate-matematica-financiera/14-depreciacion-y-calculo-de-la-tasa.html#mf14-orden).** La línea recta es el segmento que une $(0,V)$ con $(n,S)$. *Saldo decreciente:* $k\mapsto V(1-r)^k$ es convexa (es una exponencial) y vale $V$ en 0 y $S$ en $n$; una función convexa queda por debajo de su cuerda, que es la recta. *Suma de dígitos:* por la proposición [Proposición 14.3](https://aaramirez.github.io/mate-matematica-financiera/14-depreciacion-y-calculo-de-la-tasa.html#mf14-metodos), $B^{\text{dígitos}}_k\le B^{\text{recta}}_k$ equivale a $\dfrac{k(2n-k+1)}{n(n+1)}\ge\dfrac kn$, es decir, $2n-k+1\ge n+1$, que es $k\le n$. *Fondo:* $k\mapsto(1+i)^k-1$ es convexa y nula en 0, así que $(1+i)^k-1\le\frac kn\bigl((1+i)^n-1\bigr)$, o sea $s_{\overline k|}\le\frac kn s_{\overline n|}$. Entonces $D\,s_{\overline k|}\le\frac kn(V-S)$ y $B^{\text{fondo}}_k=V-D\,s_{\overline k|}\ge V-\frac kn(V-S)$.
 
 ∎
 
@@ -6388,7 +6388,7 @@ $$
 
 La **tasa constante equivalente** (*equivalent constant rate*) es la media geométrica de los factores, $i_{\text{eq}}=\bigl(\prod(1+i_j)\bigr)^{1/n}-1$, y nunca supera al promedio aritmético de las tasas: $i_{\text{eq}}\le\frac1n\sum i_j$, con igualdad solo si todas las tasas son iguales.
 
-**Demostración · [Proposición 14.6](https://aaramirez.github.io/mate-matematica-financiera/14-depreciacion-y-calculo-de-la-tasa.html#mf14-tramos).** La función de acumulación es continua y, al terminar el tramo $j$, el saldo se multiplica por $(1+i_j)$; encadenar los $n$ tramos da el producto. Para la comparación, el logaritmo es una función cóncava (su segunda derivada, $-1/x^2$, es negativa; [cap. 4 de Cálculo](https://aaramirez.github.io/mate-calculo/04-derivada.html)), de modo que, por la desigualdad de Jensen (una función cóncava toma en la media de los puntos un valor al menos igual a la media de sus valores; el [cap. 5](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html) la demuestra para una convexa con la recta tangente, y con una cóncava se invierte), $\frac1n\sum\ln(1+i_j)\le\ln\bigl(\frac1n\sum(1+i_j)\bigr)$. Tomando exponencial, la media geométrica de los factores es a lo sumo su media aritmética, $1+i_{\text{eq}}\le1+\frac1n\sum i_j$. La igualdad en Jensen exige que todos los factores coincidan. $\blacksquare$
+**Demostración · [Proposición 14.6](https://aaramirez.github.io/mate-matematica-financiera/14-depreciacion-y-calculo-de-la-tasa.html#mf14-tramos).** La función de acumulación es continua y, al terminar el tramo $j$, el saldo se multiplica por $(1+i_j)$; encadenar los $n$ tramos da el producto. Para la comparación, el logaritmo es una función cóncava (su segunda derivada, $-1/x^2$, es negativa; [cap. 4 de Cálculo](https://aaramirez.github.io/mate-calculo/04-derivada.html)), de modo que, por la desigualdad de Jensen (una función cóncava toma en la media de los puntos un valor al menos igual a la media de sus valores; el [cap. 5](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html) la demuestra para una convexa con la recta tangente, y con una cóncava se invierte), $\frac1n\sum\ln(1+i_j)\le\ln\bigl(\frac1n\sum(1+i_j)\bigr)$. Tomando exponencial, la media geométrica de los factores es a lo sumo su media aritmética, $1+i_{\text{eq}}\le1+\frac1n\sum i_j$. La igualdad en Jensen exige que todos los factores coincidan.
 
 ∎
 
@@ -6492,7 +6492,7 @@ La idea: la paridad sale de mirar cómo se comporta $p$ en $0$ y en $\infty$, y 
 
 **Cota, por inducción en $N$.** Si $N=0$, $Z=\nu=0$. Sea $N\ge1$ y supón el resultado para los grados menores. La derivada es $p'(x)=a_1+2a_2x+\dots+Na_Nx^{N-1}$. Escribe $p'=x^mq$ con $q(0)\ne0$ y $\deg q<N$; las raíces positivas de $p'$ son las de $q$, con la misma multiplicidad, y los coeficientes de $q$ son los de $p'$ sin los ceros iniciales, así que $\nu(q)$ es el número de cambios de signo de $(a_1,\dots,a_N)$ (los factores $2,3,\dots,N$ son positivos). Quitar el primer término de una sucesión no puede aumentar sus cambios de signo, de modo que $\nu(q)\le \nu(p)$.
 
-Por el teorema de Rolle (entre dos ceros de una función derivable hay un cero de su derivada; [Cálculo](https://aaramirez.github.io/mate-calculo/05-valor-medio.html)), si $p$ tiene raíces positivas distintas $x_1<\dots<x_r$ de multiplicidades $m_1,\dots,m_r$, entonces $p'$ se anula en cada $x_j$ con multiplicidad $m_j-1$ y, además, en al menos un punto de cada intervalo $(x_j,x_{j+1})$: hay $r-1$ de esos intervalos. Así $Z(p')\ge\sum(m_j-1)+(r-1)=Z(p)-1$, es decir, $Z(p)\le Z(q)+1$. Con la hipótesis de inducción, $Z(p)\le \nu(q)+1\le \nu(p)+1$. Como $Z(p)\equiv \nu(p)\pmod 2$, $Z(p)\le \nu(p)+1$ obliga a $Z(p)\le \nu(p)$. $\blacksquare$
+Por el teorema de Rolle (entre dos ceros de una función derivable hay un cero de su derivada; [Cálculo](https://aaramirez.github.io/mate-calculo/05-valor-medio.html)), si $p$ tiene raíces positivas distintas $x_1<\dots<x_r$ de multiplicidades $m_1,\dots,m_r$, entonces $p'$ se anula en cada $x_j$ con multiplicidad $m_j-1$ y, además, en al menos un punto de cada intervalo $(x_j,x_{j+1})$: hay $r-1$ de esos intervalos. Así $Z(p')\ge\sum(m_j-1)+(r-1)=Z(p)-1$, es decir, $Z(p)\le Z(q)+1$. Con la hipótesis de inducción, $Z(p)\le \nu(q)+1\le \nu(p)+1$. Como $Z(p)\equiv \nu(p)\pmod 2$, $Z(p)\le \nu(p)+1$ obliga a $Z(p)\le \nu(p)$.
 
 ∎
 
@@ -6500,7 +6500,7 @@ Aplicada al polinomio $p(v)=\sum F_kv^k$ de un flujo (quitando los ceros extremo
 
 **Corolario 14.14** (flujo convencional). Si el flujo $F_0,\dots,F_n$ tiene un solo cambio de signo (una inversión inicial seguida de cobros, o al revés), tiene **exactamente una** tasa interna. Si no tiene ningún cambio de signo (solo cobros o solo pagos), no tiene tasa interna. Con $\nu\ge2$ cambios, tiene a lo sumo $\nu$ tasas internas, y el número de ellas, contando multiplicidades, tiene la misma paridad que $\nu$.
 
-**Demostración · [Corolario 14.14](https://aaramirez.github.io/mate-matematica-financiera/14-depreciacion-y-calculo-de-la-tasa.html#mf14-convencional).** Con $\nu=0$, la cota $Z\le \nu$ da $Z=0$. Con $\nu=1$, $Z\le1$ y $\nu-Z$ es par, así que $Z=1$. Para $\nu\ge2$ se aplica el teorema. Las raíces $v>0$ corresponden una a una con las tasas $i=1/v-1>-1$. $\blacksquare$
+**Demostración · [Corolario 14.14](https://aaramirez.github.io/mate-matematica-financiera/14-depreciacion-y-calculo-de-la-tasa.html#mf14-convencional).** Con $\nu=0$, la cota $Z\le \nu$ da $Z=0$. Con $\nu=1$, $Z\le1$ y $\nu-Z$ es par, así que $Z=1$. Para $\nu\ge2$ se aplica el teorema. Las raíces $v>0$ corresponden una a una con las tasas $i=1/v-1>-1$.
 
 ∎
 
@@ -6522,7 +6522,7 @@ $$
 h(v)=\frac{g(v)}{v^m}=-\sum_{k<m}|\tilde\Sigma_k|\,v^{k-m}+\sum_{k\ge m}\tilde\Sigma_k\,v^{k-m},\qquad 0<v<1.
 $$
 
-En la primera suma, cada término $-|\tilde\Sigma_k|v^{k-m}$ tiene exponente negativo y es creciente en $v$ (estrictamente si $\tilde\Sigma_k\ne0$); en la segunda, cada término tiene exponente $\ge0$ y es no decreciente. Así $h$ es estrictamente creciente. Cuando $v\to0^+$, los términos negativos tienden a $-\infty$ y los demás quedan acotados, así que $h\to-\infty$. Cuando $v\to1^-$, la segunda suma es al menos $\Sigma_n\sum_{k>n}v^{k-m}=\Sigma_nv^{n+1-m}/(1-v)\to+\infty$, mientras que el resto queda acotado: $h\to+\infty$. Una función continua, estrictamente creciente, de $-\infty$ a $+\infty$ se anula exactamente una vez. $\blacksquare$
+En la primera suma, cada término $-|\tilde\Sigma_k|v^{k-m}$ tiene exponente negativo y es creciente en $v$ (estrictamente si $\tilde\Sigma_k\ne0$); en la segunda, cada término tiene exponente $\ge0$ y es no decreciente. Así $h$ es estrictamente creciente. Cuando $v\to0^+$, los términos negativos tienden a $-\infty$ y los demás quedan acotados, así que $h\to-\infty$. Cuando $v\to1^-$, la segunda suma es al menos $\Sigma_n\sum_{k>n}v^{k-m}=\Sigma_nv^{n+1-m}/(1-v)\to+\infty$, mientras que el resto queda acotado: $h\to+\infty$. Una función continua, estrictamente creciente, de $-\infty$ a $+\infty$ se anula exactamente una vez.
 
 ∎
 
@@ -6664,7 +6664,7 @@ Cuando un banco anuncia «9 % anual», ese número es la tasa del contrato, y el
 
 **Proposición 14.19** (recibir menos encarece la tasa). Si las cuotas son positivas y el cliente recibe $0<R<L$, donde $L$ es el monto sobre el que se calcularon las cuotas a la tasa del contrato $t_0$, entonces el costo efectivo por período $t^*$ cumple $t^*>t_0$, y es único.
 
-**Demostración · [Proposición 14.19](https://aaramirez.github.io/mate-matematica-financiera/14-depreciacion-y-calculo-de-la-tasa.html#mf14-costo-mayor).** El valor actual de las cuotas, $\Pi(t)=\sum_k c_k(1+t)^{-k}$ con $c_k>0$, es estrictamente decreciente en $t>-1$, porque cada término lo es. La tasa del contrato cumple $\Pi(t_0)=L$ y el costo efectivo $\Pi(t^*)=R$. Como $R<L$ y $\Pi$ es estrictamente decreciente, $t^*>t_0$; y como es estrictamente monótona, la solución es única. $\blacksquare$
+**Demostración · [Proposición 14.19](https://aaramirez.github.io/mate-matematica-financiera/14-depreciacion-y-calculo-de-la-tasa.html#mf14-costo-mayor).** El valor actual de las cuotas, $\Pi(t)=\sum_k c_k(1+t)^{-k}$ con $c_k>0$, es estrictamente decreciente en $t>-1$, porque cada término lo es. La tasa del contrato cumple $\Pi(t_0)=L$ y el costo efectivo $\Pi(t^*)=R$. Como $R<L$ y $\Pi$ es estrictamente decreciente, $t^*>t_0$; y como es estrictamente monótona, la solución es única.
 
 ∎
 

@@ -62,7 +62,7 @@ El precio baja cuando sube el rendimiento, y por eso el valor de un bono es «se
 
 **Proposición 10.4** (el precio decrece con el rendimiento). Si $Fr>0$ o $C>0$, el precio $P(j)=\sum_{t=1}^nFr(1+j)^{-t}+C(1+j)^{-n}$ es continuo y estrictamente decreciente en $j>-1$, con $P\to Fr\cdot n+C$ cuando $j\to0$ por la derecha y $P\to0$ cuando $j\to\infty$.
 
-**Demostración · [Proposición 10.4](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#mf10-prop-monotonia).** Cada término $(1+j)^{-t}$, con $t\ge1$, es continuo y estrictamente decreciente en $j$; una suma de ellos con coeficientes positivos lo es también. Con $j=0$ todos valen 1, y la suma es $nFr+C$; cuando $j\to\infty$ cada término tiende a cero. $\blacksquare$
+**Demostración · [Proposición 10.4](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#mf10-prop-monotonia).** Cada término $(1+j)^{-t}$, con $t\ge1$, es continuo y estrictamente decreciente en $j$; una suma de ellos con coeficientes positivos lo es también. Con $j=0$ todos valen 1, y la suma es $nFr+C$; cuando $j\to\infty$ cada término tiende a cero.
 
 ∎
 
@@ -92,7 +92,7 @@ $$
 Fr\,a_{\overline{n}|j}=gC\,\frac{1-v_j^n}{j}=\frac gj\,\bigl(C-Cv_j^n\bigr)=\frac gj\,(C-K).
 $$
 
-Sumando el valor actual del reembolso, $K$, a [(10.1)](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#eq:mf10-precio), sale [(10.2)](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#eq:mf10-makeham). $\blacksquare$
+Sumando el valor actual del reembolso, $K$, a [(10.1)](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#eq:mf10-precio), sale [(10.2)](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#eq:mf10-makeham).
 
 ∎
 
@@ -100,7 +100,7 @@ Hay tres cosas útiles en la fórmula. Una: el precio es $K$ más un múltiplo d
 
 **Corolario 10.6** (prima, par y descuento). Si $j>0$: $P>C$ si y solo si $g>j$ (el bono se vende **con prima**); $P=C$ si y solo si $g=j$ (**a la par**); $P<C$ si y solo si $g<j$ (**con descuento**).
 
-**Demostración · [Corolario 10.6](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#mf10-cor-prima).** De [(10.2)](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#eq:mf10-makeham), $P-C=K+\frac gj(C-K)-C=(C-K)\bigl(\frac gj-1\bigr)=\frac{g-j}{j}(C-K)$, y $C-K=C(1-v_j^n)>0$. $\blacksquare$
+**Demostración · [Corolario 10.6](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#mf10-cor-prima).** De [(10.2)](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#eq:mf10-makeham), $P-C=K+\frac gj(C-K)-C=(C-K)\bigl(\frac gj-1\bigr)=\frac{g-j}{j}(C-K)$, y $C-K=C(1-v_j^n)>0$.
 
 ∎
 
@@ -128,7 +128,7 @@ El **interés ganado** en el período $k$ es $jB_{k-1}$, y la **amortización de
 
 **Proposición 10.9** (la prima se amortiza completa y en progresión geométrica). (a) $A_{k+1}=A_k(1+j)$, con $A_1=Fr-jP$. (b) $\sum_{k=1}^nA_k=P-C$.
 
-**Demostración · [Proposición 10.9](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#mf10-prop-prima).** (a) $A_{k+1}-A_k=-j(B_k-B_{k-1})$ y, por [(10.3)](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#eq:mf10-libro), $B_k-B_{k-1}=jB_{k-1}-Fr=-A_k$; luego $A_{k+1}-A_k=jA_k$. (b) De $B_k=B_{k-1}-A_k$ se obtiene $B_n=B_0-\sum A_k$, es decir, $C=P-\sum A_k$. $\blacksquare$
+**Demostración · [Proposición 10.9](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#mf10-prop-prima).** (a) $A_{k+1}-A_k=-j(B_k-B_{k-1})$ y, por [(10.3)](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#eq:mf10-libro), $B_k-B_{k-1}=jB_{k-1}-Fr=-A_k$; luego $A_{k+1}-A_k=jA_k$. (b) De $B_k=B_{k-1}-A_k$ se obtiene $B_n=B_0-\sum A_k$, es decir, $C=P-\sum A_k$.
 
 ∎
 
@@ -180,7 +180,7 @@ A veces se conoce el precio y se busca el rendimiento. Si Emilia ve el bono coti
 
 **Teorema 10.13** (existe un único rendimiento). Si $0<P<nFr+C$, la ecuación $P(j)=P$ tiene una única solución $j>0$.
 
-**Demostración · [Teorema 10.13](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#mf10-teo-rendimiento).** Por la [Proposición 10.4](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#mf10-prop-monotonia), $P(j)$ es continua y estrictamente decreciente en $(0,\infty)$, con límites $nFr+C$ en $0^+$ y $0$ en $\infty$. Por el teorema del valor intermedio toma cada valor intermedio, y por ser estrictamente decreciente lo toma una sola vez. $\blacksquare$
+**Demostración · [Teorema 10.13](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#mf10-teo-rendimiento).** Por la [Proposición 10.4](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#mf10-prop-monotonia), $P(j)$ es continua y estrictamente decreciente en $(0,\infty)$, con límites $nFr+C$ en $0^+$ y $0$ en $\infty$. Por el teorema del valor intermedio toma cada valor intermedio, y por ser estrictamente decreciente lo toma una sola vez.
 
 ∎
 
@@ -200,7 +200,7 @@ Un bono se puede dividir en dos derechos y vender cada uno por separado. El **us
 
 **Proposición 10.15** (el precio es nuda propiedad más usufructo). Al rendimiento $j$, el usufructo vale $U=Fr\,a_{\overline{n}|j}=\dfrac gj(C-K)$ y la nuda propiedad vale $N=K=C\,v_j^n$. Su suma es el precio: $P=N+U$.
 
-**Demostración · [Proposición 10.15](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#mf10-prop-nuda).** Es la fórmula del precio [(10.1)](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#eq:mf10-precio) y la de Makeham [(10.2)](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#eq:mf10-makeham), leídas como dos sumandos: el valor actual de los cupones y el valor actual del reembolso. $\blacksquare$
+**Demostración · [Proposición 10.15](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#mf10-prop-nuda).** Es la fórmula del precio [(10.1)](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#eq:mf10-precio) y la de Makeham [(10.2)](https://aaramirez.github.io/mate-matematica-financiera/10-bonos-y-emprestitos.html#eq:mf10-makeham), leídas como dos sumandos: el valor actual de los cupones y el valor actual del reembolso.
 
 ∎
 

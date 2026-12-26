@@ -37,7 +37,7 @@ $$
 
 **Proposición 12.2** (el valor baja y es convexo). Si todos los pagos son no negativos y alguno es positivo con $t>0$, para cada $i>-1$ se tiene $V'(i)<0$ y $V''(i)>0$: el valor actual **decrece y es convexo** como función de la tasa.
 
-**Demostración · [Proposición 12.2](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#mf12-V).** Por [(12.2)](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#eq:mf12-derivadas), $V'$ es la suma, cambiada de signo, de términos $tF_t(1+i)^{-t-1}\ge0$, de los cuales alguno es positivo (el del pago positivo con $t>0$); y $V''$ es la suma de términos $t(t+1)F_t(1+i)^{-t-2}\ge0$, y ese mismo término es positivo. Una función con segunda derivada positiva es convexa. $\blacksquare$
+**Demostración · [Proposición 12.2](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#mf12-V).** Por [(12.2)](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#eq:mf12-derivadas), $V'$ es la suma, cambiada de signo, de términos $tF_t(1+i)^{-t-1}\ge0$, de los cuales alguno es positivo (el del pago positivo con $t>0$); y $V''$ es la suma de términos $t(t+1)F_t(1+i)^{-t-2}\ge0$, y ese mismo término es positivo. Una función con segunda derivada positiva es convexa.
 
 ∎
 
@@ -77,7 +77,7 @@ Los pesos son positivos y suman 1.
 
 (c) $\dfrac{dV}{d\delta}=-\sum_ttF_te^{-\delta t}$, y dividiendo por $V$ y cambiando de signo sale $\sum tw_t=D$. En términos de $i$, por la regla de la cadena $\frac{dV}{di}=\frac{dV}{d\delta}\frac{d\delta}{di}=\frac1{1+i}\frac{dV}{d\delta}$, que es (a).
 
-(d) $D=-V_\delta/V$ y $\dfrac{dD}{d\delta}=-\dfrac{V_{\delta\delta}V-V_\delta^2}{V^2}=-\Bigl(\dfrac{V_{\delta\delta}}V-D^2\Bigr)$. Pero $V_{\delta\delta}/V=\sum t^2w_t=E_w(t^2)$, así que el paréntesis es $E_w(t^2)-E_w(t)^2=\operatorname{Var}_w(t)$, que no es negativa. $\blacksquare$
+(d) $D=-V_\delta/V$ y $\dfrac{dD}{d\delta}=-\dfrac{V_{\delta\delta}V-V_\delta^2}{V^2}=-\Bigl(\dfrac{V_{\delta\delta}}V-D^2\Bigr)$. Pero $V_{\delta\delta}/V=\sum t^2w_t=E_w(t^2)$, así que el paréntesis es $E_w(t^2)-E_w(t)^2=\operatorname{Var}_w(t)$, que no es negativa.
 
 ∎
 
@@ -137,7 +137,7 @@ $$
 
 A igual duración, más dispersión de los plazos significa más convexidad.
 
-**Demostración · [Proposición 12.7](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#mf12-conv-disp).** Como $t(t+1)=t^2+t$, [(12.4)](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#eq:mf12-conv) da $\operatorname{Conv}=(1+i)^{-2}\sum w_t(t^2+t)=(1+i)^{-2}\bigl(E_w(t^2)+E_w(t)\bigr)$. Con $E_w(t)=D$ y $E_w(t^2)=D^2+\operatorname{Var}_w(t)$ sale la fórmula. $\blacksquare$
+**Demostración · [Proposición 12.7](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#mf12-conv-disp).** Como $t(t+1)=t^2+t$, [(12.4)](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#eq:mf12-conv) da $\operatorname{Conv}=(1+i)^{-2}\sum w_t(t^2+t)=(1+i)^{-2}\bigl(E_w(t^2)+E_w(t)\bigr)$. Con $E_w(t)=D$ y $E_w(t^2)=D^2+\operatorname{Var}_w(t)$ sale la fórmula.
 
 ∎
 
@@ -147,7 +147,7 @@ Para un cupón cero a $n$ años, la varianza es cero y $\operatorname{Conv}=n(n+
 
 **Proposición 12.9** (el signo del error). Con flujos no negativos: (a) la aproximación por duración **siempre subestima** el precio, para cualquier $\Delta\ne0$; (b) la aproximación de segundo orden **subestima** si la tasa baja ($\Delta<0$) y **sobrestima** si sube ($\Delta>0$).
 
-**Demostración · [Proposición 12.9](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#mf12-error).** (a) $V$ es convexa por la [Proposición 12.2](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#mf12-V), así que queda por encima de su tangente. (b) Por Taylor con resto de Lagrange, $V(i+\Delta)=V+V'\Delta+\tfrac12V''\Delta^2+\tfrac16V'''(\xi)\Delta^3$ para algún $\xi$ entre $i$ y $i+\Delta$. Derivando [(12.2)](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#eq:mf12-derivadas) otra vez, $V'''=-\sum t(t+1)(t+2)F_t(1+i)^{-t-3}<0$. Entonces el error, definido siempre como **aproximación menos exacto**, es $-\tfrac16V'''(\xi)\Delta^3$: negativo si $\Delta<0$ (la aproximación subestima) y positivo si $\Delta>0$ (sobrestima). En (a), ese error es menos la distancia de la curva a su tangente, y es negativo. $\blacksquare$
+**Demostración · [Proposición 12.9](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#mf12-error).** (a) $V$ es convexa por la [Proposición 12.2](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#mf12-V), así que queda por encima de su tangente. (b) Por Taylor con resto de Lagrange, $V(i+\Delta)=V+V'\Delta+\tfrac12V''\Delta^2+\tfrac16V'''(\xi)\Delta^3$ para algún $\xi$ entre $i$ y $i+\Delta$. Derivando [(12.2)](https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html#eq:mf12-derivadas) otra vez, $V'''=-\sum t(t+1)(t+2)F_t(1+i)^{-t-3}<0$. Entonces el error, definido siempre como **aproximación menos exacto**, es $-\tfrac16V'''(\xi)\Delta^3$: negativo si $\Delta<0$ (la aproximación subestima) y positivo si $\Delta>0$ (sobrestima). En (a), ese error es menos la distancia de la curva a su tangente, y es negativo.
 
 ∎
 
@@ -263,7 +263,7 @@ $$
 S(i)=S(i_0)+S'(i_0)(i-i_0)+\tfrac12S''(i_0)(i-i_0)^2+o\bigl((i-i_0)^2\bigr)=(i-i_0)^2\Bigl(\tfrac12S''(i_0)+o(1)\Bigr).
 $$
 
-Como $S''(i_0)>0$, existe $\varepsilon>0$ tal que $\tfrac12S''(i_0)+o(1)>0$ para $0<|i-i_0|<\varepsilon$, y entonces $S(i)>0$. $\blacksquare$
+Como $S''(i_0)>0$, existe $\varepsilon>0$ tal que $\tfrac12S''(i_0)+o(1)>0$ para $0<|i-i_0|<\varepsilon$, y entonces $S(i)>0$.
 
 ∎
 
@@ -313,7 +313,7 @@ $$
 \sum_jw_j\,g(t_j)\ \ge\ g\Bigl(\sum_jw_jt_j\Bigr)=g(t_0)=r^{t_0}.
 $$
 
-Multiplicando por $V$, $V_A(i)\ge V_L(i)$ para todo $i>-1$. La igualdad exige $r=1$ (es decir $i=i_0$) o que todos los $t_j$ sean iguales, que se excluyó. $\blacksquare$
+Multiplicando por $V$, $V_A(i)\ge V_L(i)$ para todo $i>-1$. La igualdad exige $r=1$ (es decir $i=i_0$) o que todos los $t_j$ sean iguales, que se excluyó.
 
 ∎
 

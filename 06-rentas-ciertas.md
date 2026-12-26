@@ -67,7 +67,7 @@ $$
 
 Restar $A$ de $(1+i)A$ cancela los términos de $v$ a $v^{n-1}$ y deja $iA=1-v^{n}$, de donde $A=(1-v^n)/i$.
 
-Para $s_{\overline n|}$, cada término es $(1+i)^{n}$ por el término de $a_{\overline n|}$ del mismo año: $(1+i)^{n}v^{k}=(1+i)^{n-k}$, y la suma de $k=1$ a $n$ de $(1+i)^{n-k}$ es $s_{\overline n|}$. Así $s_{\overline n|}=(1+i)^{n}a_{\overline n|}=\dfrac{(1+i)^{n}-1}{i}$, porque $(1+i)^{n}(1-v^{n})=(1+i)^{n}-1$. $\blacksquare$
+Para $s_{\overline n|}$, cada término es $(1+i)^{n}$ por el término de $a_{\overline n|}$ del mismo año: $(1+i)^{n}v^{k}=(1+i)^{n-k}$, y la suma de $k=1$ a $n$ de $(1+i)^{n-k}$ es $s_{\overline n|}$. Así $s_{\overline n|}=(1+i)^{n}a_{\overline n|}=\dfrac{(1+i)^{n}-1}{i}$, porque $(1+i)^{n}(1-v^{n})=(1+i)^{n}-1$.
 
 ∎
 
@@ -89,7 +89,7 @@ Una relación entre $a$ y $s$ explica por qué un préstamo con cuota constante 
 
 **Proposición 6.6** (1/aₙ = 1/sₙ + i). Para todo $n\ge1$, $\dfrac1{a_{\overline n|}}=\dfrac1{s_{\overline n|}}+i$.
 
-**Demostración · [Proposición 6.6](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-recip).** Por el [Teorema 6.4](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-cerradas), $\dfrac1{a_{\overline n|}}=\dfrac{i}{1-v^n}$ y $\dfrac1{s_{\overline n|}}=\dfrac{i}{(1+i)^n-1}=\dfrac{i\,v^{n}}{1-v^{n}}$ (se multiplica numerador y denominador por $v^n$). Restando, $\dfrac1{a_{\overline n|}}-\dfrac1{s_{\overline n|}}=\dfrac{i(1-v^n)}{1-v^n}=i$. $\blacksquare$
+**Demostración · [Proposición 6.6](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-recip).** Por el [Teorema 6.4](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-cerradas), $\dfrac1{a_{\overline n|}}=\dfrac{i}{1-v^n}$ y $\dfrac1{s_{\overline n|}}=\dfrac{i}{(1+i)^n-1}=\dfrac{i\,v^{n}}{1-v^{n}}$ (se multiplica numerador y denominador por $v^n$). Restando, $\dfrac1{a_{\overline n|}}-\dfrac1{s_{\overline n|}}=\dfrac{i(1-v^n)}{1-v^n}=i$.
 
 ∎
 
@@ -221,7 +221,7 @@ $$
 \ddot a_{\overline n|}=(1+i)\,a_{\overline n|}=\frac{1-v^{n}}{d},\qquad \ddot s_{\overline n|}=(1+i)\,s_{\overline n|}=\frac{(1+i)^{n}-1}{d},\qquad \ddot a_{\overline n|}=1+a_{\overline{n-1}|}.\tag{6.5}
 $$
 
-**Demostración · [Teorema 6.9](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-ant).** Cada término de $\ddot a_{\overline n|}$ es el de $a_{\overline n|}$ del mismo lugar multiplicado por $(1+i)$: $1=(1+i)v$, $v=(1+i)v^2$, …, $v^{n-1}=(1+i)v^{n}$. Sumando, $\ddot a_{\overline n|}=(1+i)a_{\overline n|}$, y con el [Teorema 6.4](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-cerradas), $(1+i)\dfrac{1-v^n}{i}=\dfrac{1-v^n}{iv}=\dfrac{1-v^n}{d}$, porque $d=iv$ ([cap. 5](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html)). Igual, $(1+i)^{n-k+1}=(1+i)\,(1+i)^{n-k}$ da $\ddot s_{\overline n|}=(1+i)s_{\overline n|}$. Por último, el primer término de $\ddot a_{\overline n|}$ es $1$ y los $n-1$ restantes, $v+\cdots+v^{n-1}$, son $a_{\overline{n-1}|}$. $\blacksquare$
+**Demostración · [Teorema 6.9](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-ant).** Cada término de $\ddot a_{\overline n|}$ es el de $a_{\overline n|}$ del mismo lugar multiplicado por $(1+i)$: $1=(1+i)v$, $v=(1+i)v^2$, …, $v^{n-1}=(1+i)v^{n}$. Sumando, $\ddot a_{\overline n|}=(1+i)a_{\overline n|}$, y con el [Teorema 6.4](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-cerradas), $(1+i)\dfrac{1-v^n}{i}=\dfrac{1-v^n}{iv}=\dfrac{1-v^n}{d}$, porque $d=iv$ ([cap. 5](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html)). Igual, $(1+i)^{n-k+1}=(1+i)\,(1+i)^{n-k}$ da $\ddot s_{\overline n|}=(1+i)s_{\overline n|}$. Por último, el primer término de $\ddot a_{\overline n|}$ es $1$ y los $n-1$ restantes, $v+\cdots+v^{n-1}$, son $a_{\overline{n-1}|}$.
 
 ∎
 
@@ -245,7 +245,7 @@ Se lee «a diferida $k$ de ángulo $n$».
 
 **Teorema 6.12** (valor actual de la renta diferida). ${}_{k|}a_{\overline n|}=v^{k}\,a_{\overline n|}=a_{\overline{k+n}|}-a_{\overline k|}$. Con pagos anticipados, ${}_{k|}\ddot a_{\overline n|}=v^k\ddot a_{\overline n|}=\ddot a_{\overline{k+n}|}-\ddot a_{\overline k|}$.
 
-**Demostración · [Teorema 6.12](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-dif).** Sacando $v^k$ de factor común, $v^{k+1}+\cdots+v^{k+n}=v^{k}(v+\cdots+v^{n})=v^k a_{\overline n|}$. Por otro lado, $a_{\overline{k+n}|}=v+\cdots+v^k+v^{k+1}+\cdots+v^{k+n}=a_{\overline k|}+{}_{k|}a_{\overline n|}$, de donde la segunda igualdad. La demostración con $\ddot a$ es la misma, con $1,v,\dots$ en lugar de $v,v^2,\dots$ $\blacksquare$
+**Demostración · [Teorema 6.12](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-dif).** Sacando $v^k$ de factor común, $v^{k+1}+\cdots+v^{k+n}=v^{k}(v+\cdots+v^{n})=v^k a_{\overline n|}$. Por otro lado, $a_{\overline{k+n}|}=v+\cdots+v^k+v^{k+1}+\cdots+v^{k+n}=a_{\overline k|}+{}_{k|}a_{\overline n|}$, de donde la segunda igualdad. La demostración con $\ddot a$ es la misma, con $1,v,\dots$ en lugar de $v,v^2,\dots$
 
 ∎
 
@@ -263,7 +263,7 @@ Se lee de dos maneras: valorar la renta **al llegar** a la fecha $k$, donde es u
 
 **Teorema 6.15** (valor de las perpetuidades). Para $i>0$, $a_{\overline\infty|}=\dfrac1i$, $\ddot a_{\overline\infty|}=\dfrac1d$ y, diferida $k$ períodos, ${}_{k|}a_{\overline\infty|}=\dfrac{v^{k}}{i}$.
 
-**Demostración · [Teorema 6.15](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-perp).** Como $0<v<1$, $v^{n}\to0$ cuando $n\to\infty$. Por el [Teorema 6.4](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-cerradas), $a_{\overline n|}=(1-v^{n})/i\to1/i$, y por definición ese límite es $a_{\overline\infty|}$ (la serie geométrica de razón $v<1$ converge; [Sucesiones y series, cap. 4](https://aaramirez.github.io/mate-sucesiones-y-series/04-series-y-suma.html)). Igual, $\ddot a_{\overline n|}=(1-v^{n})/d\to1/d$. La diferida es $v^k$ por la perpetuidad inmediata, por el [Teorema 6.12](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-dif). $\blacksquare$
+**Demostración · [Teorema 6.15](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-perp).** Como $0<v<1$, $v^{n}\to0$ cuando $n\to\infty$. Por el [Teorema 6.4](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-cerradas), $a_{\overline n|}=(1-v^{n})/i\to1/i$, y por definición ese límite es $a_{\overline\infty|}$ (la serie geométrica de razón $v<1$ converge; [Sucesiones y series, cap. 4](https://aaramirez.github.io/mate-sucesiones-y-series/04-series-y-suma.html)). Igual, $\ddot a_{\overline n|}=(1-v^{n})/d\to1/d$. La diferida es $v^k$ por la perpetuidad inmediata, por el [Teorema 6.12](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-dif).
 
 ∎
 
@@ -299,7 +299,7 @@ $$
 
 En particular, $V$ es $R\,a_{\overline n|}$ un período antes del primer pago ($f=t_1-1$), $R\,\ddot a_{\overline n|}$ en el primer pago ($f=t_1$), $R\,s_{\overline n|}$ en el último ($f=t_1+n-1$) y $R\,\ddot s_{\overline n|}$ un período después del último ($f=t_1+n$).
 
-**Demostración · [Teorema 6.17](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-fecha).** El pago de la fecha $t_1+k-1$ ($k=1,\dots,n$) vale en $f$ lo mismo que en $t_1-1$ multiplicado por $(1+i)^{f-(t_1-1)}$, por el teorema de independencia de la fecha focal del [cap. 5](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html): una misma operación en otra fecha se multiplica por una potencia de $1+i$. En $t_1-1$, el pago $k$ está $k$ períodos adelante y vale $Rv^k$; la suma es $Ra_{\overline n|}$. Sustituir $f$ da los cuatro casos: $(1+i)^{0}=1$; $(1+i)^1$ da $\ddot a=(1+i)a$; $(1+i)^{n}$ da $s_{\overline n|}=(1+i)^{n}a_{\overline n|}$; y $(1+i)^{n+1}a_{\overline n|}=(1+i)s_{\overline n|}=\ddot s_{\overline n|}$. $\blacksquare$
+**Demostración · [Teorema 6.17](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-fecha).** El pago de la fecha $t_1+k-1$ ($k=1,\dots,n$) vale en $f$ lo mismo que en $t_1-1$ multiplicado por $(1+i)^{f-(t_1-1)}$, por el teorema de independencia de la fecha focal del [cap. 5](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html): una misma operación en otra fecha se multiplica por una potencia de $1+i$. En $t_1-1$, el pago $k$ está $k$ períodos adelante y vale $Rv^k$; la suma es $Ra_{\overline n|}$. Sustituir $f$ da los cuatro casos: $(1+i)^{0}=1$; $(1+i)^1$ da $\ddot a=(1+i)a$; $(1+i)^{n}$ da $s_{\overline n|}=(1+i)^{n}a_{\overline n|}$; y $(1+i)^{n+1}a_{\overline n|}=(1+i)s_{\overline n|}=\ddot s_{\overline n|}$.
 
 ∎
 
@@ -325,7 +325,7 @@ Del teorema salen, por sustitución, las identidades que se usan para pasar de u
 
 (d) $\dfrac1{a_{\overline n|}}=\dfrac1{s_{\overline n|}}+i$ (la [Proposición 6.6](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-recip)).
 
-**Demostración · [Proposición 6.18](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-relaciones).** (a) $\ddot a-a=(1+i)a-a=i\,a_{\overline n|}=1-v^{n}$ por [(6.2)](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#eq:mf06-cerradas); igual para $s$ con $i\,s_{\overline n|}=(1+i)^{n}-1$. (b) $\ddot s_{\overline n|}=(1+i)\,s_{\overline n|}=\dfrac{(1+i)^{n+1}-(1+i)}{i}=\dfrac{(1+i)^{n+1}-1}{i}-\dfrac ii=s_{\overline{n+1}|}-1$. La segunda es la última afirmación del [Teorema 6.9](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-ant). (c) Los $m+n$ pagos se separan en los primeros $m$, que valen $a_{\overline m|}$, y los últimos $n$, que son una renta diferida $m$ períodos y valen $v^{m}a_{\overline n|}$ ([Teorema 6.12](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-dif)). Para $s$, los primeros $m$ pagos valen $s_{\overline m|}$ en la fecha $m$ y se acumulan $n$ períodos más; los últimos $n$ valen $s_{\overline n|}$ en la fecha $m+n$. (d) Es la [Proposición 6.6](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-recip). $\blacksquare$
+**Demostración · [Proposición 6.18](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-relaciones).** (a) $\ddot a-a=(1+i)a-a=i\,a_{\overline n|}=1-v^{n}$ por [(6.2)](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#eq:mf06-cerradas); igual para $s$ con $i\,s_{\overline n|}=(1+i)^{n}-1$. (b) $\ddot s_{\overline n|}=(1+i)\,s_{\overline n|}=\dfrac{(1+i)^{n+1}-(1+i)}{i}=\dfrac{(1+i)^{n+1}-1}{i}-\dfrac ii=s_{\overline{n+1}|}-1$. La segunda es la última afirmación del [Teorema 6.9](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-ant). (c) Los $m+n$ pagos se separan en los primeros $m$, que valen $a_{\overline m|}$, y los últimos $n$, que son una renta diferida $m$ períodos y valen $v^{m}a_{\overline n|}$ ([Teorema 6.12](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-dif)). Para $s$, los primeros $m$ pagos valen $s_{\overline m|}$ en la fecha $m$ y se acumulan $n$ períodos más; los últimos $n$ valen $s_{\overline n|}$ en la fecha $m+n$. (d) Es la [Proposición 6.6](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html#mf06-recip).
 
 ∎
 

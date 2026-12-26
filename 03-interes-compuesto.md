@@ -33,7 +33,7 @@ $$
 
 **Teorema 3.3** (monto a interés compuesto). Si un capital $C$ está a interés compuesto con tasa $i$ por período, entonces para todo entero $n\ge0$, $A(n)=C\,(1+i)^n$. El interés ganado en el período $n$ es $I_n=A(n)-A(n-1)=C\,i\,(1+i)^{n-1}$.
 
-**Demostración · [Teorema 3.3](https://aaramirez.github.io/mate-matematica-financiera/03-interes-compuesto.html#mf03-monto).** Por inducción sobre $n$. Para $n=0$, $A(0)=C=C(1+i)^0$. Si $A(n-1)=C(1+i)^{n-1}$, la recurrencia [(3.1)](https://aaramirez.github.io/mate-matematica-financiera/03-interes-compuesto.html#eq:mf03-recurrencia) da $A(n)=C(1+i)^{n-1}(1+i)=C(1+i)^n$. El interés del período es $A(n)-A(n-1)=C(1+i)^{n-1}[(1+i)-1]=C\,i\,(1+i)^{n-1}$. $\blacksquare$
+**Demostración · [Teorema 3.3](https://aaramirez.github.io/mate-matematica-financiera/03-interes-compuesto.html#mf03-monto).** Por inducción sobre $n$. Para $n=0$, $A(0)=C=C(1+i)^0$. Si $A(n-1)=C(1+i)^{n-1}$, la recurrencia [(3.1)](https://aaramirez.github.io/mate-matematica-financiera/03-interes-compuesto.html#eq:mf03-recurrencia) da $A(n)=C(1+i)^{n-1}(1+i)=C(1+i)^n$. El interés del período es $A(n)-A(n-1)=C(1+i)^{n-1}[(1+i)-1]=C\,i\,(1+i)^{n-1}$.
 
 ∎
 
@@ -80,7 +80,7 @@ $$
 a(s+t)=a(s)\,a(t).\tag{3.3}
 $$
 
-**Demostración · [Proposición 3.5](https://aaramirez.github.io/mate-matematica-financiera/03-interes-compuesto.html#mf03-caracteristica).** $(1+i)^{s+t}=(1+i)^s(1+i)^t$. $\blacksquare$
+**Demostración · [Proposición 3.5](https://aaramirez.github.io/mate-matematica-financiera/03-interes-compuesto.html#mf03-caracteristica).** $(1+i)^{s+t}=(1+i)^s(1+i)^t$.
 
 ∎
 
@@ -122,7 +122,7 @@ $$
 (1+i)^{r_k}\le a(t)\le(1+i)^{r_k'}.
 $$
 
-Cuando $k\to\infty$, las dos cotas tienden a $(1+i)^t$ por la continuidad de la exponencial, y $a(t)$ queda atrapada: $a(t)=(1+i)^t$. Si $a$ es continua en vez de monótona, el paso 4 es directo: $a(t)=\lim a(r_k)=(1+i)^t$. $\blacksquare$
+Cuando $k\to\infty$, las dos cotas tienden a $(1+i)^t$ por la continuidad de la exponencial, y $a(t)$ queda atrapada: $a(t)=(1+i)^t$. Si $a$ es continua en vez de monótona, el paso 4 es directo: $a(t)=\lim a(r_k)=(1+i)^t$.
 
 ∎
 
@@ -192,7 +192,7 @@ $$
 
 es la **pendiente de la secante** de $\varphi$ entre $0$ y $u$. La función $\varphi$ es **convexa** (*convex*: su gráfica se curva hacia arriba; esa propiedad es la **convexidad**, *convexity*), porque $\varphi''(u)=\bigl(\ln(1+i)\bigr)^2(1+i)^u>0$. Y para una función convexa la pendiente de la secante desde un punto fijo crece con el otro extremo: es el lema de las tres cuerdas. Si $x<y<z$, se escribe $y=\lambda x+(1-\lambda)z$ con $\lambda=\frac{z-y}{z-x}$ y la convexidad da $\varphi(y)\le\lambda\varphi(x)+(1-\lambda)\varphi(z)$; como $1-\lambda=\frac{y-x}{z-x}$, al reordenar queda $\frac{\varphi(y)-\varphi(x)}{y-x}\le\frac{\varphi(z)-\varphi(x)}{z-x}$. Al crecer $m$, $u=1/m$ decrece y la pendiente decrece. Con $m=1$ la secante va de $0$ a $1$ y su pendiente es $(1+i)-1=i$.
 
-(b) Sea $i_m$ la efectiva equivalente a la nominal fija $j$ con $m$ conversiones, es decir, $i^{(m)}(i_m)=j$ en la notación de (a), que depende de $i$. Para $m$ fijo, $i\mapsto i^{(m)}$ es creciente. Por (a), a la misma efectiva $i_m$ la nominal con $m+1$ conversiones es menor: $i^{(m+1)}(i_m)<i^{(m)}(i_m)=j=i^{(m+1)}(i_{m+1})$. Como $i\mapsto i^{(m+1)}$ es creciente, esto fuerza $i_m<i_{m+1}$. $\blacksquare$
+(b) Sea $i_m$ la efectiva equivalente a la nominal fija $j$ con $m$ conversiones, es decir, $i^{(m)}(i_m)=j$ en la notación de (a), que depende de $i$. Para $m$ fijo, $i\mapsto i^{(m)}$ es creciente. Por (a), a la misma efectiva $i_m$ la nominal con $m+1$ conversiones es menor: $i^{(m+1)}(i_m)<i^{(m)}(i_m)=j=i^{(m+1)}(i_{m+1})$. Como $i\mapsto i^{(m+1)}$ es creciente, esto fuerza $i_m<i_{m+1}$.
 
 ∎
 
@@ -299,7 +299,7 @@ $$
 \varphi(1)<\Bigl(1-\frac1t\Bigr)\varphi(0)+\frac1t\,\varphi(t),\quad\text{es decir,}\quad 1+i<1-\frac1t+\frac{\varphi(t)}t.
 $$
 
-Multiplicando por $t>0$ y despejando, $\varphi(t)>t(1+i)-t+1=1+it$. El caso $t=1$ es igualdad por definición. $\blacksquare$
+Multiplicando por $t>0$ y despejando, $\varphi(t)>t(1+i)-t+1=1+it$. El caso $t=1$ es igualdad por definición.
 
 ∎
 

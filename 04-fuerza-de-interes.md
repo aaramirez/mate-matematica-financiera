@@ -49,7 +49,7 @@ $$
 \Bigl[\Bigl(1+\frac xm\Bigr)^m\cdot1\Bigr]^{1/(m+1)}\le\frac{m\bigl(1+\frac xm\bigr)+1}{m+1}=\frac{m+1+x}{m+1}=1+\frac x{m+1}.
 $$
 
-Al elevar a la $m+1$ queda $\bigl(1+\frac xm\bigr)^m\le\bigl(1+\frac x{m+1}\bigr)^{m+1}$. La igualdad exige que los $m+1$ números sean iguales, es decir, $1+x/m=1$, y eso es imposible con $x>0$: la desigualdad es estricta. $\blacksquare$
+Al elevar a la $m+1$ queda $\bigl(1+\frac xm\bigr)^m\le\bigl(1+\frac x{m+1}\bigr)^{m+1}$. La igualdad exige que los $m+1$ números sean iguales, es decir, $1+x/m=1$, y eso es imposible con $x>0$: la desigualdad es estricta.
 
 ∎
 
@@ -61,7 +61,7 @@ Las dos pruebas usan hechos del curso de [Cálculo](https://aaramirez.github.io/
 
 **Corolario 4.3** (la efectiva de una nominal tiene techo). Para una nominal $j>0$ y todo $m\ge1$, la tasa efectiva $\bigl(1+j/m\bigr)^m-1$ crece con $m$ y es menor que $e^{j}-1$; y se acerca a $e^j-1$ tanto como se quiera para $m$ grande.
 
-**Demostración · [Corolario 4.3](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#mf04-tope).** Es el [Teorema 4.2](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#mf04-limite) con $x=j$: la sucesión es estrictamente creciente con supremo $e^j$. Restando 1 queda el enunciado. $\blacksquare$
+**Demostración · [Corolario 4.3](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#mf04-tope).** Es el [Teorema 4.2](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#mf04-limite) con $x=j$: la sucesión es estrictamente creciente con supremo $e^j$. Restando 1 queda el enunciado.
 
 ∎
 
@@ -105,7 +105,7 @@ $$
 i^{(m)}=\frac{\varphi(1/m)-\varphi(0)}{1/m-0}\xrightarrow[m\to\infty]{}\varphi'(0)=\ln(1+i)=\delta.
 $$
 
-Una sucesión estrictamente decreciente queda siempre por encima de su límite, así que $i^{(m)}>\delta$ para todo $m$. $\blacksquare$
+Una sucesión estrictamente decreciente queda siempre por encima de su límite, así que $i^{(m)}>\delta$ para todo $m$.
 
 ∎
 
@@ -148,7 +148,7 @@ Es la nominal $i^{(m)}$ con $h=1/m$, calculada en el instante $t$, cuando $m\to\
 
 **Proposición 4.8** (la derivada logarítmica). Si $a$ es derivable y positiva, entonces $\ln a$ es derivable y $\delta(t)=\dfrac{d}{dt}\ln a(t)$.
 
-**Demostración · [Proposición 4.8](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#mf04-logaritmo).** Por la regla de la cadena, $\dfrac{d}{dt}\ln a(t)=\dfrac1{a(t)}\,a'(t)=\delta(t)$. $\blacksquare$
+**Demostración · [Proposición 4.8](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#mf04-logaritmo).** Por la regla de la cadena, $\dfrac{d}{dt}\ln a(t)=\dfrac1{a(t)}\,a'(t)=\delta(t)$.
 
 ∎
 
@@ -188,7 +188,7 @@ $$
 
 Como $a(0)=1$, $\ln a(0)=0$, y aplicando la exponencial a los dos lados queda [(4.5)](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#eq:mf04-exp-int).
 
-Recíprocamente, sea $G(t)=\int_0^t\delta(s)\,ds$. Por el teorema fundamental, $G$ es derivable con $G'=\delta$ (porque $\delta$ es continua) y $G(0)=0$. Entonces $a=e^{G}$ cumple $a(0)=1$, $a>0$ y, por la regla de la cadena, $a'=G'e^G=\delta\,a$, es decir, $a'/a=\delta$. $\blacksquare$
+Recíprocamente, sea $G(t)=\int_0^t\delta(s)\,ds$. Por el teorema fundamental, $G$ es derivable con $G'=\delta$ (porque $\delta$ es continua) y $G(0)=0$. Entonces $a=e^{G}$ cumple $a(0)=1$, $a>0$ y, por la regla de la cadena, $a'=G'e^G=\delta\,a$, es decir, $a'/a=\delta$.
 
 ∎
 
@@ -202,7 +202,7 @@ $$
 C\,\frac{a(t)}{a(s)}=C\exp\Bigl(\int_s^t\delta(u)\,du\Bigr).
 $$
 
-**Demostración · [Corolario 4.11](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#mf04-entre-fechas).** Por la [(4.5)](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#eq:mf04-exp-int), $\dfrac{a(t)}{a(s)}=\exp\Bigl(\int_0^t\delta-\int_0^s\delta\Bigr)=\exp\int_s^t\delta$. El capital $C$ en $s$ equivale a $C/a(s)$ en $0$, que crece a $C\,a(t)/a(s)$ en $t$. $\blacksquare$
+**Demostración · [Corolario 4.11](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#mf04-entre-fechas).** Por la [(4.5)](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#eq:mf04-exp-int), $\dfrac{a(t)}{a(s)}=\exp\Bigl(\int_0^t\delta-\int_0^s\delta\Bigr)=\exp\int_s^t\delta$. El capital $C$ en $s$ equivale a $C/a(s)$ en $0$, que crece a $C\,a(t)/a(s)$ en $t$.
 
 ∎
 
@@ -210,7 +210,7 @@ Este cociente se usa tanto que merece nombre: $a(s,t):=a(t)/a(s)$ es el **factor
 
 **Corolario 4.12** (fuerza constante y interés compuesto). Sea $a>0$ derivable con $a(0)=1$ y $\delta$ continua. Son equivalentes: (a) $a(s+t)=a(s)\,a(t)$ para todo $s,t\ge0$; (b) $\delta$ es constante; (c) $a(t)=e^{\delta t}=(1+i)^t$ con $1+i=e^\delta$.
 
-**Demostración · [Corolario 4.12](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#mf04-constante).** (a)$\Rightarrow$(b): derivando $a(s+t)=a(s)a(t)$ respecto de $s$, $a'(s+t)=a'(s)a(t)$; con $s=0$, $a'(t)=a'(0)a(t)$, es decir, $\delta(t)=a'(0)=\delta(0)$ para todo $t$. (b)$\Rightarrow$(c): con $\delta$ constante, $\int_0^t\delta=\delta t$ y el [Teorema 4.10](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#mf04-exp-int) da $a(t)=e^{\delta t}$. (c)$\Rightarrow$(a): $e^{\delta(s+t)}=e^{\delta s}e^{\delta t}$. $\blacksquare$
+**Demostración · [Corolario 4.12](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#mf04-constante).** (a)$\Rightarrow$(b): derivando $a(s+t)=a(s)a(t)$ respecto de $s$, $a'(s+t)=a'(s)a(t)$; con $s=0$, $a'(t)=a'(0)a(t)$, es decir, $\delta(t)=a'(0)=\delta(0)$ para todo $t$. (b)$\Rightarrow$(c): con $\delta$ constante, $\int_0^t\delta=\delta t$ y el [Teorema 4.10](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html#mf04-exp-int) da $a(t)=e^{\delta t}$. (c)$\Rightarrow$(a): $e^{\delta(s+t)}=e^{\delta s}e^{\delta t}$.
 
 ∎
 

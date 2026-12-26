@@ -69,7 +69,7 @@ La brecha entre los dos tiene una forma exacta.
 
 **Proposición 2.5** (comercial frente a racional). Con la misma tasa $r$ ($d=i=r$) y el mismo plazo, (a) $D_c=D_r(1+rt)$, así que $D_c>D_r$ y $V_c<V_r$; (b) $D_c-D_r=\dfrac{D_c\,D_r}{N}$.
 
-**Demostración · [Proposición 2.5](https://aaramirez.github.io/mate-matematica-financiera/02-descuento-simple.html#mf02-comparacion).** (a) $D_c=Nrt$ y $D_r=\dfrac{Nrt}{1+rt}$, de donde $D_c=D_r(1+rt)$. Como $rt>0$, $D_c>D_r$, y como $V=N-D$, $V_c<V_r$. (b) $D_c-D_r=D_r\,rt$ por (a), y $D_c\,D_r/N=Nrt\cdot D_r/N=D_r\,rt$. $\blacksquare$
+**Demostración · [Proposición 2.5](https://aaramirez.github.io/mate-matematica-financiera/02-descuento-simple.html#mf02-comparacion).** (a) $D_c=Nrt$ y $D_r=\dfrac{Nrt}{1+rt}$, de donde $D_c=D_r(1+rt)$. Como $rt>0$, $D_c>D_r$, y como $V=N-D$, $V_c<V_r$. (b) $D_c-D_r=D_r\,rt$ por (a), y $D_c\,D_r/N=Nrt\cdot D_r/N=D_r\,rt$.
 
 ∎
 
@@ -97,7 +97,7 @@ $$
 i=\frac{d}{1-d\,t}\qquad\Longleftrightarrow\qquad d=\frac{i}{1+i\,t}.\tag{2.3}
 $$
 
-**Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-matematica-financiera/02-descuento-simple.html#mf02-equiv-formula).** La igualdad $N(1-dt)=N/(1+it)$ equivale a $(1-dt)(1+it)=1$. Se desarrolla: $1+it-dt-d\,i\,t^2=1$, o sea $t\,(i-d-d\,i\,t)=0$. Como $t>0$, $i-d-d\,i\,t=0$, es decir, $i(1-dt)=d$, y de ahí $i=d/(1-dt)$ (posible porque $1-dt>0$). Despejando $d$ de la misma ecuación, $d(1+it)=i$. $\blacksquare$
+**Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-matematica-financiera/02-descuento-simple.html#mf02-equiv-formula).** La igualdad $N(1-dt)=N/(1+it)$ equivale a $(1-dt)(1+it)=1$. Se desarrolla: $1+it-dt-d\,i\,t^2=1$, o sea $t\,(i-d-d\,i\,t)=0$. Como $t>0$, $i-d-d\,i\,t=0$, es decir, $i(1-dt)=d$, y de ahí $i=d/(1-dt)$ (posible porque $1-dt>0$). Despejando $d$ de la misma ecuación, $d(1+it)=i$.
 
 ∎
 
@@ -180,7 +180,7 @@ La fórmula $V_c=N(1-dt)$ es lineal en $t$, y una recta que baja termina cruzand
 
 **Proposición 2.9** (los defectos del descuento comercial). Sea $d>0$. (a) $V_c(t)=N(1-dt)$ se anula en $t=1/d$ y es negativo para $t>1/d$. (b) La tasa de interés equivalente $i(t)=d/(1-dt)$ es estrictamente creciente en $(0,1/d)$ y $i(t)\to\infty$ cuando $t\to1/d$. (c) Descontar en dos pasos no es descontar en uno: $N(1-dt_1)(1-dt_2)-N\bigl(1-d(t_1+t_2)\bigr)=N\,d^2t_1t_2>0$.
 
-**Demostración · [Proposición 2.9](https://aaramirez.github.io/mate-matematica-financiera/02-descuento-simple.html#mf02-inconsistente).** (a) $1-dt=0$ si y solo si $t=1/d$, y es negativo después. (b) La derivada es $i'(t)=\dfrac{d^2}{(1-dt)^2}>0$, y el denominador $1-dt$ tiende a 0 desde arriba, así que $i(t)\to+\infty$. (c) Se desarrolla el producto: $(1-dt_1)(1-dt_2)=1-d(t_1+t_2)+d^2t_1t_2$. $\blacksquare$
+**Demostración · [Proposición 2.9](https://aaramirez.github.io/mate-matematica-financiera/02-descuento-simple.html#mf02-inconsistente).** (a) $1-dt=0$ si y solo si $t=1/d$, y es negativo después. (b) La derivada es $i'(t)=\dfrac{d^2}{(1-dt)^2}>0$, y el denominador $1-dt$ tiende a 0 desde arriba, así que $i(t)\to+\infty$. (c) Se desarrolla el producto: $(1-dt_1)(1-dt_2)=1-d(t_1+t_2)+d^2t_1t_2$.
 
 ∎
 
@@ -244,7 +244,7 @@ $$
 
 el promedio de los vencimientos ponderado por los nominales, y no depende de $d$.
 
-**Demostración · [Teorema 2.13](https://aaramirez.github.io/mate-matematica-financiera/02-descuento-simple.html#mf02-medio-teo).** Sea $S=\sum N_k$. La condición es $S\,(1-d\bar t)=\sum_kN_k(1-dt_k)$. El lado derecho vale $S-d\sum N_kt_k$ y el izquierdo, $S-dS\bar t$. Cancelando $S$ y dividiendo por $-d\ne0$ queda $S\bar t=\sum N_kt_k$. $\blacksquare$
+**Demostración · [Teorema 2.13](https://aaramirez.github.io/mate-matematica-financiera/02-descuento-simple.html#mf02-medio-teo).** Sea $S=\sum N_k$. La condición es $S\,(1-d\bar t)=\sum_kN_k(1-dt_k)$. El lado derecho vale $S-d\sum N_kt_k$ y el izquierdo, $S-dS\bar t$. Cancelando $S$ y dividiendo por $-d\ne0$ queda $S\bar t=\sum N_kt_k$.
 
 ∎
 
@@ -260,7 +260,7 @@ Con el descuento racional el promedio ya no es exacto.
 
 **Proposición 2.15** (vencimiento medio racional). Con descuento racional a la tasa $i$, el vencimiento medio $\bar t_r$ cumple $\dfrac{S}{1+i\bar t_r}=\sum_k\dfrac{N_k}{1+it_k}$, y $\bar t_r\le\bar t$: es menor o igual que el promedio ponderado, con igualdad si y solo si todos los vencimientos coinciden.
 
-**Demostración · [Proposición 2.15](https://aaramirez.github.io/mate-matematica-financiera/02-descuento-simple.html#mf02-medio-racional).** La función $\varphi(t)=1/(1+it)$ es continua, estrictamente decreciente y estrictamente **convexa** (*convex*, se curva hacia arriba) para $t\ge0$, porque $\varphi''(t)=2i^2/(1+it)^3>0$; además $\varphi$ lleva $[0,\infty)$ sobre $(0,1]$, de modo que es una biyección. Con los pesos $w_k=N_k/S$, el número $\sum_kw_k\varphi(t_k)$ es un promedio de valores de $(0,1]$, así que está en $(0,1]$ y existe un único $\bar t_r\ge0$ con $\varphi(\bar t_r)=\sum_kw_k\varphi(t_k)$: el vencimiento medio racional existe. Ahora, la **desigualdad de Jensen** (*Jensen's inequality*; [Probabilidad, cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html)) da $\sum_kw_k\,\varphi(t_k)\ge\varphi(\sum_kw_kt_k)=\varphi(\bar t)$, con igualdad solo si todos los $t_k$ coinciden. El lado izquierdo es $\varphi(\bar t_r)$ por definición, así que $\varphi(\bar t_r)\ge\varphi(\bar t)$, y como $\varphi$ es decreciente, $\bar t_r\le\bar t$. $\blacksquare$
+**Demostración · [Proposición 2.15](https://aaramirez.github.io/mate-matematica-financiera/02-descuento-simple.html#mf02-medio-racional).** La función $\varphi(t)=1/(1+it)$ es continua, estrictamente decreciente y estrictamente **convexa** (*convex*, se curva hacia arriba) para $t\ge0$, porque $\varphi''(t)=2i^2/(1+it)^3>0$; además $\varphi$ lleva $[0,\infty)$ sobre $(0,1]$, de modo que es una biyección. Con los pesos $w_k=N_k/S$, el número $\sum_kw_k\varphi(t_k)$ es un promedio de valores de $(0,1]$, así que está en $(0,1]$ y existe un único $\bar t_r\ge0$ con $\varphi(\bar t_r)=\sum_kw_k\varphi(t_k)$: el vencimiento medio racional existe. Ahora, la **desigualdad de Jensen** (*Jensen's inequality*; [Probabilidad, cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html)) da $\sum_kw_k\,\varphi(t_k)\ge\varphi(\sum_kw_kt_k)=\varphi(\bar t)$, con igualdad solo si todos los $t_k$ coinciden. El lado izquierdo es $\varphi(\bar t_r)$ por definición, así que $\varphi(\bar t_r)\ge\varphi(\bar t)$, y como $\varphi$ es decreciente, $\bar t_r\le\bar t$.
 
 ∎
 

@@ -41,7 +41,7 @@ $$
 d_n=\frac{i}{1+i}=:d.\tag{5.2}
 $$
 
-**Demostración · [Proposición 5.3](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-d-const).** $I_n=A(n)-A(n-1)=A(0)(1+i)^{n-1}\,[(1+i)-1]=A(0)(1+i)^{n-1}\,i$, y $A(n)=A(0)(1+i)^{n}$. El cociente es $\dfrac{i}{1+i}$, que no depende de $n$. $\blacksquare$
+**Demostración · [Proposición 5.3](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-d-const).** $I_n=A(n)-A(n-1)=A(0)(1+i)^{n-1}\,[(1+i)-1]=A(0)(1+i)^{n-1}\,i$, y $A(n)=A(0)(1+i)^{n}$. El cociente es $\dfrac{i}{1+i}$, que no depende de $n$.
 
 ∎
 
@@ -99,7 +99,7 @@ $$
 
 La idea: escribir $d^{(m)}$ como $\delta$ por un cociente que tiende a 1, igual que se hizo con $i^{(m)}$ en el cap. 4.
 
-**Demostración · [Proposición 5.7](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-limite).** El límite de $i^{(m)}$ ya se demostró en el [cap. 4](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html). Falta el de $d^{(m)}$. Sea $\delta=\ln(1+i)$, de modo que $v^{1/m}=e^{-\delta/m}$. Entonces $d^{(m)}=m\,(1-e^{-\delta/m})=\delta\cdot\dfrac{1-e^{-x}}{x}$ con $x=\delta/m$. Cuando $m\to\infty$, $x\to0^+$ y, por la definición de la derivada de $e^{-x}$ en 0, $\dfrac{1-e^{-x}}{x}\to1$ (límite que se calcula en [Cálculo, cap. 2](https://aaramirez.github.io/mate-calculo/02-limites.html) y [cap. 4](https://aaramirez.github.io/mate-calculo/04-derivada.html)). Luego $d^{(m)}\to\delta$. Con el del cap. 4, las dos nominales tienen el mismo límite. $\blacksquare$
+**Demostración · [Proposición 5.7](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-limite).** El límite de $i^{(m)}$ ya se demostró en el [cap. 4](https://aaramirez.github.io/mate-matematica-financiera/04-fuerza-de-interes.html). Falta el de $d^{(m)}$. Sea $\delta=\ln(1+i)$, de modo que $v^{1/m}=e^{-\delta/m}$. Entonces $d^{(m)}=m\,(1-e^{-\delta/m})=\delta\cdot\dfrac{1-e^{-x}}{x}$ con $x=\delta/m$. Cuando $m\to\infty$, $x\to0^+$ y, por la definición de la derivada de $e^{-x}$ en 0, $\dfrac{1-e^{-x}}{x}\to1$ (límite que se calcula en [Cálculo, cap. 2](https://aaramirez.github.io/mate-calculo/02-limites.html) y [cap. 4](https://aaramirez.github.io/mate-calculo/04-derivada.html)). Luego $d^{(m)}\to\delta$. Con el del cap. 4, las dos nominales tienen el mismo límite.
 
 ∎
 
@@ -123,7 +123,7 @@ Las cuatro medidas $i$, $d$, $v$ y $\delta$ no son independientes: cada una dete
 
 La idea: (a) y (b) son álgebra de fracciones con denominador $1+i$; (c) es la definición de $\delta$ más la propiedad del logaritmo de un inverso; (d) y (e) salen de las anteriores.
 
-**Demostración · [Teorema 5.8](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-identidades).** (a) Es la [Proposición 5.3](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-d-const), escrita con $v$: $\dfrac{i}{1+i}=i\cdot\dfrac1{1+i}=iv$. (b) $1-v=1-\dfrac1{1+i}=\dfrac{(1+i)-1}{1+i}=\dfrac{i}{1+i}=d$. (c) $\delta=\ln(1+i)$ por definición, y $\ln v=\ln(1+i)^{-1}=-\ln(1+i)$, de donde $\delta=-\ln v$ y, al exponenciar, $v=e^{-\delta}$. (d) Por (a), $i-d=i-iv=i(1-v)=id$ usando (b). Dividiendo $i-d=id$ por $id$ resulta $\dfrac1d-\dfrac1i=1$. (e) De (b), $v=1-d$, así que $1+i=1/v=1/(1-d)$ y $i=\dfrac1{1-d}-1=\dfrac{d}{1-d}$. Y $1+i=e^{\delta}$ por (c). $\blacksquare$
+**Demostración · [Teorema 5.8](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-identidades).** (a) Es la [Proposición 5.3](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-d-const), escrita con $v$: $\dfrac{i}{1+i}=i\cdot\dfrac1{1+i}=iv$. (b) $1-v=1-\dfrac1{1+i}=\dfrac{(1+i)-1}{1+i}=\dfrac{i}{1+i}=d$. (c) $\delta=\ln(1+i)$ por definición, y $\ln v=\ln(1+i)^{-1}=-\ln(1+i)$, de donde $\delta=-\ln v$ y, al exponenciar, $v=e^{-\delta}$. (d) Por (a), $i-d=i-iv=i(1-v)=id$ usando (b). Dividiendo $i-d=id$ por $id$ resulta $\dfrac1d-\dfrac1i=1$. (e) De (b), $v=1-d$, así que $1+i=1/v=1/(1-d)$ y $i=\dfrac1{1-d}-1=\dfrac{d}{1-d}$. Y $1+i=e^{\delta}$ por (c).
 
 ∎
 
@@ -141,7 +141,7 @@ Hay además un orden entre las tres tasas, que se demuestra con una sola desigua
 
 **Proposición 5.9** (orden entre d, δ e i). Para $i>0$, $\;0<d<\delta<i$.
 
-**Demostración · [Proposición 5.9](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-orden).** La función exponencial queda por encima de su tangente en 0: $e^{x}>1+x$ para todo $x\ne0$ (la segunda derivada $e^{x}$ es positiva, [Cálculo, cap. 7](https://aaramirez.github.io/mate-calculo/07-taylor.html)). Con $x=\delta>0$: $1+i=e^{\delta}>1+\delta$, de donde $\delta<i$. Con $x=-\delta$: $v=e^{-\delta}>1-\delta$, es decir, $1-d>1-\delta$ y $d<\delta$. $\blacksquare$
+**Demostración · [Proposición 5.9](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-orden).** La función exponencial queda por encima de su tangente en 0: $e^{x}>1+x$ para todo $x\ne0$ (la segunda derivada $e^{x}$ es positiva, [Cálculo, cap. 7](https://aaramirez.github.io/mate-calculo/07-taylor.html)). Con $x=\delta>0$: $1+i=e^{\delta}>1+\delta$, de donde $\delta<i$. Con $x=-\delta$: $v=e^{-\delta}>1-\delta$, es decir, $1-d>1-\delta$ y $d<\delta$.
 
 ∎
 
@@ -173,7 +173,7 @@ La idea: las dos tasas nominales son $\delta$ multiplicado por una función mon�
 
 *La función $g$ decrece.* $g'(x)=\dfrac{xe^{-x}-(1-e^{-x})}{x^{2}}=\dfrac{e^{-x}\,(x+1-e^{x})}{x^{2}}$, negativa porque $e^{x}>1+x$. Como $g(x)\to1$ cuando $x\to0^{+}$, resulta $g(x)<1$ para $x>0$.
 
-Ahora $m\mapsto x=\delta/m$ es decreciente. Como $h$ crece, $i^{(m)}=\delta h(\delta/m)$ decrece con $m$ y es mayor que $\delta$ (pues $h>1$). Como $g$ decrece, $d^{(m)}=\delta g(\delta/m)$ crece con $m$ y es menor que $\delta$ (pues $g<1$). Con $m=1$ se tiene $i^{(1)}=i$ y $d^{(1)}=d$, así que para $m>1$ queda $i>i^{(m)}$ y $d<d^{(m)}$. Juntando todo, vale [(5.8)](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#eq:mf05-cadena). $\blacksquare$
+Ahora $m\mapsto x=\delta/m$ es decreciente. Como $h$ crece, $i^{(m)}=\delta h(\delta/m)$ decrece con $m$ y es mayor que $\delta$ (pues $h>1$). Como $g$ decrece, $d^{(m)}=\delta g(\delta/m)$ crece con $m$ y es menor que $\delta$ (pues $g<1$). Con $m=1$ se tiene $i^{(1)}=i$ y $d^{(1)}=d$, así que para $m>1$ queda $i>i^{(m)}$ y $d<d^{(m)}$. Juntando todo, vale [(5.8)](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#eq:mf05-cadena).
 
 ∎
 
@@ -189,7 +189,7 @@ Una consecuencia sencilla de la ecuación maestra es una versión de la identida
 
 **Corolario 5.12** (reciprocidad nominal). Para todo $m\ge1$, $\;\dfrac1{d^{(m)}}-\dfrac1{i^{(m)}}=\dfrac1m$.
 
-**Demostración · [Corolario 5.12](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-recipr).** Sea $u=(1+i)^{1/m}$, de modo que $i^{(m)}/m=u-1$ y $d^{(m)}/m=1-1/u=(u-1)/u$. Entonces $\dfrac m{d^{(m)}}=\dfrac u{u-1}$ y $\dfrac m{i^{(m)}}=\dfrac1{u-1}$, y su diferencia es $\dfrac{u-1}{u-1}=1$. Dividiendo por $m$ queda el resultado. $\blacksquare$
+**Demostración · [Corolario 5.12](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-recipr).** Sea $u=(1+i)^{1/m}$, de modo que $i^{(m)}/m=u-1$ y $d^{(m)}/m=1-1/u=(u-1)/u$. Entonces $\dfrac m{d^{(m)}}=\dfrac u{u-1}$ y $\dfrac m{i^{(m)}}=\dfrac1{u-1}$, y su diferencia es $\dfrac{u-1}{u-1}=1$. Dividiendo por $m$ queda el resultado.
 
 ∎
 
@@ -307,7 +307,7 @@ $$
 \sum_jw_j\,\phi(t_j)\ \ge\ \phi(\bar t_a)+\phi'(\bar t_a)\sum_jw_j(t_j-\bar t_a)=\phi(\bar t_a),
 $$
 
-porque $\sum w_j(t_j-\bar t_a)=0$. Por la definición de $\bar t$, el lado izquierdo es $\phi(\bar t)$. Luego $v^{\bar t}\ge v^{\bar t_a}$, y como $v^t$ es estrictamente decreciente, $\bar t\le\bar t_a$. La convexidad es estricta, así que hay igualdad solo si todos los $t_j$ coinciden. $\blacksquare$
+porque $\sum w_j(t_j-\bar t_a)=0$. Por la definición de $\bar t$, el lado izquierdo es $\phi(\bar t)$. Luego $v^{\bar t}\ge v^{\bar t_a}$, y como $v^t$ es estrictamente decreciente, $\bar t\le\bar t_a$. La convexidad es estricta, así que hay igualdad solo si todos los $t_j$ coinciden.
 
 ∎
 
@@ -341,7 +341,7 @@ $$
 \mathrm{V}(f)=(1+i)^{f}\sum_jC_j\,(1+i)^{-t_j}=(1+i)^{f}\,\mathrm{V}(0).\tag{5.11}
 $$
 
-Como $(1+i)^{f}>0$, $\mathrm{V}(f)=0$ equivale a $\mathrm{V}(0)=0$, sea cual sea $f$. $\blacksquare$
+Como $(1+i)^{f}>0$, $\mathrm{V}(f)=0$ equivale a $\mathrm{V}(0)=0$, sea cual sea $f$.
 
 ∎
 
@@ -357,7 +357,7 @@ La independencia no es un detalle técnico: caracteriza al interés compuesto.
 
 La idea: se lleva el mismo dólar de hoy a $s+t$ por dos caminos y se exige, por la independencia de la fecha focal, que lleguen al mismo número.
 
-**Demostración · [Proposición 5.19](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-caracteriza).** Un dólar en 0 equivale, por definición de $a$, a $a(s+t)$ dólares en $s+t$. También equivale a $a(s)$ dólares en $s$, y por (H2) esos $a(s)$ dólares, invertidos en $s$, equivalen a $a(s)\,a(t)$ en $s+t$. Los dos montos en $s+t$ son equivalentes al mismo dólar de 0, así que por (H1) son iguales: $a(s+t)=a(s)\,a(t)$. $\blacksquare$
+**Demostración · [Proposición 5.19](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html#mf05-caracteriza).** Un dólar en 0 equivale, por definición de $a$, a $a(s+t)$ dólares en $s+t$. También equivale a $a(s)$ dólares en $s$, y por (H2) esos $a(s)$ dólares, invertidos en $s$, equivalen a $a(s)\,a(t)$ en $s+t$. Los dos montos en $s+t$ son equivalentes al mismo dólar de 0, así que por (H1) son iguales: $a(s+t)=a(s)\,a(t)$.
 
 ∎
 

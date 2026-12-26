@@ -75,7 +75,7 @@ $$
 a^{(m)}_{\overline{n}|}=\frac1m\,a_{\overline{mn}|j}=\frac1m\cdot\frac{1-(1+j)^{-mn}}{j}=\frac{1-v^n}{m\,j}=\frac{1-v^n}{i^{(m)}}.
 $$
 
-Para la anticipada, la tasa de descuento por período es $d_j=j/(1+j)$, y $d^{(m)}=m\,d_j$ cumple $(1-d^{(m)}/m)^m=v$; la renta anticipada vale $\frac1m\ddot a_{\overline{mn}|j}=\frac1m\cdot\frac{1-(1+j)^{-mn}}{d_j}=\frac{1-v^n}{d^{(m)}}$. Los valores finales salen de multiplicar por $(1+i)^n$: $s^{(m)}_{\overline{n}|}=(1+i)^n a^{(m)}_{\overline{n}|}$ y $(1+i)^n(1-v^n)=(1+i)^n-1$. $\blacksquare$
+Para la anticipada, la tasa de descuento por período es $d_j=j/(1+j)$, y $d^{(m)}=m\,d_j$ cumple $(1-d^{(m)}/m)^m=v$; la renta anticipada vale $\frac1m\ddot a_{\overline{mn}|j}=\frac1m\cdot\frac{1-(1+j)^{-mn}}{d_j}=\frac{1-v^n}{d^{(m)}}$. Los valores finales salen de multiplicar por $(1+i)^n$: $s^{(m)}_{\overline{n}|}=(1+i)^n a^{(m)}_{\overline{n}|}$ y $(1+i)^n(1-v^n)=(1+i)^n-1$.
 
 ∎
 
@@ -89,7 +89,7 @@ $$
 a^{(m)}_{\overline{n}|}=\frac{i}{i^{(m)}}\,a_{\overline{n}|},\qquad \ddot a^{(m)}_{\overline{n}|}=\frac{i}{d^{(m)}}\,a_{\overline{n}|}=(1+i)^{1/m}\,a^{(m)}_{\overline{n}|},\qquad s^{(m)}_{\overline{n}|}=\frac{i}{i^{(m)}}\,s_{\overline{n}|}.\tag{7.3}
 $$
 
-**Demostración · [Corolario 7.5](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-cor-razon).** Como $a_{\overline{n}|}=(1-v^n)/i$, se tiene $1-v^n=i\,a_{\overline{n}|}$, y al dividir entre $i^{(m)}$ o $d^{(m)}$ sale la razón. Para el factor $(1+i)^{1/m}$: $\ddot a^{(m)}_{\overline{n}|}/a^{(m)}_{\overline{n}|}=i^{(m)}/d^{(m)}$, y como $d^{(m)}=m(1-v^{1/m})$ e $i^{(m)}=m((1+i)^{1/m}-1)$, el cociente es $\dfrac{(1+i)^{1/m}-1}{1-(1+i)^{-1/m}}=(1+i)^{1/m}$. La tercera igualdad es $s^{(m)}=(1+i)^na^{(m)}$ con $s_{\overline{n}|}=(1+i)^na_{\overline{n}|}$. $\blacksquare$
+**Demostración · [Corolario 7.5](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-cor-razon).** Como $a_{\overline{n}|}=(1-v^n)/i$, se tiene $1-v^n=i\,a_{\overline{n}|}$, y al dividir entre $i^{(m)}$ o $d^{(m)}$ sale la razón. Para el factor $(1+i)^{1/m}$: $\ddot a^{(m)}_{\overline{n}|}/a^{(m)}_{\overline{n}|}=i^{(m)}/d^{(m)}$, y como $d^{(m)}=m(1-v^{1/m})$ e $i^{(m)}=m((1+i)^{1/m}-1)$, el cociente es $\dfrac{(1+i)^{1/m}-1}{1-(1+i)^{-1/m}}=(1+i)^{1/m}$. La tercera igualdad es $s^{(m)}=(1+i)^na^{(m)}$ con $s_{\overline{n}|}=(1+i)^na_{\overline{n}|}$.
 
 ∎
 
@@ -121,7 +121,7 @@ $$
 
 y la renta de $np$ pagos de $R$ vale $R\,a_{\overline{np}|j}$ (o $R\,s_{\overline{np}|j}$ al final). Si se da la tasa efectiva anual $i$, entonces $j=(1+i)^{1/p}-1$.
 
-**Demostración · [Teorema 7.8](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-teo-frec).** En un año los intereses se capitalizan $m$ veces, y un dólar crece hasta $(1+J/m)^m=1+i$. Un período de pago dura $1/p$ de año; en ese tiempo ocurren $m/p$ capitalizaciones (un número no necesariamente entero: la fórmula de interés compuesto vale para exponentes reales), así que el factor de crecimiento entre dos pagos consecutivos es $(1+J/m)^{m/p}$. Esa es $1+j$. Con la tasa efectiva, $(1+j)^p=1+i$. Una vez conocida $j$, los $np$ pagos forman una renta constante cuyos valores salen del [cap. 6](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html). $\blacksquare$
+**Demostración · [Teorema 7.8](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-teo-frec).** En un año los intereses se capitalizan $m$ veces, y un dólar crece hasta $(1+J/m)^m=1+i$. Un período de pago dura $1/p$ de año; en ese tiempo ocurren $m/p$ capitalizaciones (un número no necesariamente entero: la fórmula de interés compuesto vale para exponentes reales), así que el factor de crecimiento entre dos pagos consecutivos es $(1+J/m)^{m/p}$. Esa es $1+j$. Con la tasa efectiva, $(1+j)^p=1+i$. Una vez conocida $j$, los $np$ pagos forman una renta constante cuyos valores salen del [cap. 6](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html).
 
 ∎
 
@@ -169,7 +169,7 @@ $$
 \bar a_{\overline{n}|}=\frac{1-v^n}{\delta},\qquad \bar s_{\overline{n}|}=\frac{(1+i)^n-1}{\delta},\qquad \bar a_{\overline{\infty}|}=\frac1\delta.\tag{7.6}
 $$
 
-**Demostración · [Proposición 7.11](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-prop-abar).** Como $v^t=e^{-\delta t}$, el teorema fundamental del cálculo ([Cálculo, cap. 9](https://aaramirez.github.io/mate-calculo/09-teorema-fundamental.html)) da $\int_0^ne^{-\delta t}\,dt=\bigl[-e^{-\delta t}/\delta\bigr]_0^n=(1-e^{-\delta n})/\delta=(1-v^n)/\delta$. El valor final es $(1+i)^n$ veces eso, $((1+i)^n-1)/\delta$. Para $n\to\infty$, $v^n\to0$ (integral impropia, [Cálculo, cap. 12](https://aaramirez.github.io/mate-calculo/12-integrales-impropias.html)) y queda $1/\delta$. $\blacksquare$
+**Demostración · [Proposición 7.11](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-prop-abar).** Como $v^t=e^{-\delta t}$, el teorema fundamental del cálculo ([Cálculo, cap. 9](https://aaramirez.github.io/mate-calculo/09-teorema-fundamental.html)) da $\int_0^ne^{-\delta t}\,dt=\bigl[-e^{-\delta t}/\delta\bigr]_0^n=(1-e^{-\delta n})/\delta=(1-v^n)/\delta$. El valor final es $(1+i)^n$ veces eso, $((1+i)^n-1)/\delta$. Para $n\to\infty$, $v^n\to0$ (integral impropia, [Cálculo, cap. 12](https://aaramirez.github.io/mate-calculo/12-integrales-impropias.html)) y queda $1/\delta$.
 
 ∎
 
@@ -177,7 +177,7 @@ Es la fórmula de $a_{\overline{n}|}$ con $\delta$ en el lugar de $i$. El teorem
 
 **Lema 7.12** (i⁽ᵐ⁾ y d⁽ᵐ⁾ tienden a δ). $\displaystyle\lim_{m\to\infty}i^{(m)}=\lim_{m\to\infty}d^{(m)}=\delta$.
 
-**Demostración · [Lema 7.12](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-lema-lim).** Es la proposición de la tasa continua del [cap. 5](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html), que demuestra los dos límites con la derivada de la exponencial en 0. $\blacksquare$
+**Demostración · [Lema 7.12](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-lema-lim).** Es la proposición de la tasa continua del [cap. 5](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html), que demuestra los dos límites con la derivada de la exponencial en 0.
 
 ∎
 
@@ -187,7 +187,7 @@ $$
 a_{\overline{n}|}<a^{(m)}_{\overline{n}|}<\bar a_{\overline{n}|}<\ddot a^{(m)}_{\overline{n}|}<\ddot a_{\overline{n}|},\qquad \lim_{m\to\infty}a^{(m)}_{\overline{n}|}=\lim_{m\to\infty}\ddot a^{(m)}_{\overline{n}|}=\bar a_{\overline{n}|}.\tag{7.7}
 $$
 
-**Demostración · [Teorema 7.13](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-teo-orden).** La cadena $i>i^{(m)}>\delta>d^{(m)}>d$ del [cap. 5](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html) y la positividad de $1-v^n$ dan, al invertir y multiplicar por $1-v^n$: $\dfrac{1-v^n}{i}<\dfrac{1-v^n}{i^{(m)}}<\dfrac{1-v^n}{\delta}<\dfrac{1-v^n}{d^{(m)}}<\dfrac{1-v^n}{d}$, que es la cadena de las cinco rentas por las [(7.2)](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#eq:mf07-am), [(7.6)](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#eq:mf07-abar) y las fórmulas de $a_{\overline{n}|}$ y $\ddot a_{\overline{n}|}$. Los límites salen del [Lema 7.12](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-lema-lim): $a^{(m)}_{\overline{n}|}=(1-v^n)/i^{(m)}\to(1-v^n)/\delta=\bar a_{\overline{n}|}$, e igual la anticipada. $\blacksquare$
+**Demostración · [Teorema 7.13](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-teo-orden).** La cadena $i>i^{(m)}>\delta>d^{(m)}>d$ del [cap. 5](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html) y la positividad de $1-v^n$ dan, al invertir y multiplicar por $1-v^n$: $\dfrac{1-v^n}{i}<\dfrac{1-v^n}{i^{(m)}}<\dfrac{1-v^n}{\delta}<\dfrac{1-v^n}{d^{(m)}}<\dfrac{1-v^n}{d}$, que es la cadena de las cinco rentas por las [(7.2)](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#eq:mf07-am), [(7.6)](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#eq:mf07-abar) y las fórmulas de $a_{\overline{n}|}$ y $\ddot a_{\overline{n}|}$. Los límites salen del [Lema 7.12](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-lema-lim): $a^{(m)}_{\overline{n}|}=(1-v^n)/i^{(m)}\to(1-v^n)/\delta=\bar a_{\overline{n}|}$, e igual la anticipada.
 
 ∎
 
@@ -306,7 +306,7 @@ $$
 
 La razón $i/\delta=i/\ln(1+i)$ cumple $i/\delta=1+\frac i2-\frac{i^2}{12}+\cdots>1$.
 
-**Demostración · [Proposición 7.15](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-prop-razon).** De $\bar a_{\overline{n}|}=(1-v^n)/\delta$ y $1-v^n=i\,a_{\overline{n}|}=d\,\ddot a_{\overline{n}|}$ salen las dos primeras igualdades; la del valor final se obtiene multiplicando por $(1+i)^n$. Para el desarrollo, con $x=i$: $\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\cdots$, así que $\dfrac{\ln(1+x)}x=1-\frac x2+\frac{x^2}3-\cdots$ y su inverso es $1+\frac x2-\frac{x^2}{12}+\cdots$ (se verifica multiplicando las dos series término a término). $\blacksquare$
+**Demostración · [Proposición 7.15](https://aaramirez.github.io/mate-matematica-financiera/07-rentas-fraccionadas-y-continuas.html#mf07-prop-razon).** De $\bar a_{\overline{n}|}=(1-v^n)/\delta$ y $1-v^n=i\,a_{\overline{n}|}=d\,\ddot a_{\overline{n}|}$ salen las dos primeras igualdades; la del valor final se obtiene multiplicando por $(1+i)^n$. Para el desarrollo, con $x=i$: $\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\cdots$, así que $\dfrac{\ln(1+x)}x=1-\frac x2+\frac{x^2}3-\cdots$ y su inverso es $1+\frac x2-\frac{x^2}{12}+\cdots$ (se verifica multiplicando las dos series término a término).
 
 ∎
 

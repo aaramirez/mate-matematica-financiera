@@ -75,7 +75,7 @@ $$
 \frac{P^{(m)}}{P}=\frac{\ddot s_{\overline n|}}{\ddot s^{(m)}_{\overline n|}}=\frac{d^{(m)}}{d}.
 $$
 
-La desigualdad $d^{(m)}>d$ es la cadena $i>i^{(m)}>\delta>d^{(m)}>d$ del [cap. 5](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html), donde $d=d^{(1)}$ es el primer valor de una sucesión que crece con $m$ hacia $\delta$. $\blacksquare$
+La desigualdad $d^{(m)}>d$ es la cadena $i>i^{(m)}>\delta>d^{(m)}>d$ del [cap. 5](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html), donde $d=d^{(1)}$ es el primer valor de una sucesión que crece con $m$ hacia $\delta$.
 
 ∎
 
@@ -169,7 +169,7 @@ $$
 \begin{aligned}C\,v^{n-k}-P\,\ddot a_{\overline{n-k}|}&=v^{n-k}\Bigl(P\,\ddot s_{\overline n|}-P\,\ddot s_{\overline{n-k}|}\Bigr)\\&=v^{n-k}\,P\,\ddot s_{\overline k|}(1+i)^{n-k}=P\,\ddot s_{\overline k|}.\end{aligned}
 $$
 
-En el segundo paso se sustituyó $\ddot s_{\overline n|}-\ddot s_{\overline{n-k}|}=\ddot s_{\overline k|}(1+i)^{n-k}$, que es la partición anterior; en el tercero, $v^{n-k}(1+i)^{n-k}=1$. $\blacksquare$
+En el segundo paso se sustituyó $\ddot s_{\overline n|}-\ddot s_{\overline{n-k}|}=\ddot s_{\overline k|}(1+i)^{n-k}$, que es la partición anterior; en el tercero, $v^{n-k}(1+i)^{n-k}=1$.
 
 ∎
 
@@ -213,7 +213,7 @@ $$
 \ddot s_{\overline{k+1}|}=(1+i)\Bigl(1+\sum_{j=1}^{k}(1+i)^{j}\Bigr)=(1+i)\bigl(1+\ddot s_{\overline k|}\bigr).
 $$
 
-Multiplicando por $P$, ${}_{k+1}V=(P+P\,\ddot s_{\overline k|})(1+i)=({}_kV+P)(1+i)$. La condición inicial es ${}_0V=P\,\ddot s_{\overline 0|}=0$. $\blacksquare$
+Multiplicando por $P$, ${}_{k+1}V=(P+P\,\ddot s_{\overline k|})(1+i)=({}_kV+P)(1+i)$. La condición inicial es ${}_0V=P\,\ddot s_{\overline 0|}=0$.
 
 ∎
 

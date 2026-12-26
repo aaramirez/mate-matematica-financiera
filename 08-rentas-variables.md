@@ -52,7 +52,7 @@ $$
 **Rebanadas para $(Da)$.** Ahora la capa $j$ ($j=1,\dots,n$) paga 1 en las fechas $1,\dots,j$, de modo que en la fecha $k$ hay una capa por cada $j\ge k$: $n-k+1$ unos, como pide la renta. La capa $j$ vale $a_{\overline{j}|}=(1-v^j)/i$ y
 
 $$
-(Da)_{\overline{n}|}=\sum_{j=1}^n\frac{1-v^j}{i}=\frac{n-a_{\overline{n}|}}{i}.\ \blacksquare
+(Da)_{\overline{n}|}=\sum_{j=1}^n\frac{1-v^j}{i}=\frac{n-a_{\overline{n}|}}{i}.
 $$
 
 ∎
@@ -69,7 +69,7 @@ $$
 
 y la perpetuidad creciente vale $(Ia)_{\overline{\infty}|}=1/(i\,d)$.
 
-**Demostración · [Corolario 8.4](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html#mf08-cor-suma).** En la fecha $k$ los pagos de las dos rentas suman $k+(n+1-k)=n+1$: son $n+1$ pagos iguales, una renta constante de $n+1$. Para la aritmética, $P+(k-1)Q=P+Q(k-1)$ y $\sum_{k=1}^n(k-1)v^k=(Ia)_{\overline{n}|}-a_{\overline{n}|}=\dfrac{\ddot a_{\overline{n}|}-nv^n-i\,a_{\overline{n}|}}{i}=\dfrac{a_{\overline{n}|}-nv^n}{i}$, pues $\ddot a_{\overline{n}|}=(1+i)a_{\overline{n}|}$. Para la perpetuidad, $v^n\to0$ y $nv^n\to0$ (el factor geométrico gana al lineal, [Sucesiones y series](https://aaramirez.github.io/mate-sucesiones-y-series/04-series-y-suma.html)), y $\ddot a_{\overline{\infty}|}=1/d$ da $(Ia)_{\overline{\infty}|}=1/(id)$. $\blacksquare$
+**Demostración · [Corolario 8.4](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html#mf08-cor-suma).** En la fecha $k$ los pagos de las dos rentas suman $k+(n+1-k)=n+1$: son $n+1$ pagos iguales, una renta constante de $n+1$. Para la aritmética, $P+(k-1)Q=P+Q(k-1)$ y $\sum_{k=1}^n(k-1)v^k=(Ia)_{\overline{n}|}-a_{\overline{n}|}=\dfrac{\ddot a_{\overline{n}|}-nv^n-i\,a_{\overline{n}|}}{i}=\dfrac{a_{\overline{n}|}-nv^n}{i}$, pues $\ddot a_{\overline{n}|}=(1+i)a_{\overline{n}|}$. Para la perpetuidad, $v^n\to0$ y $nv^n\to0$ (el factor geométrico gana al lineal, [Sucesiones y series](https://aaramirez.github.io/mate-sucesiones-y-series/04-series-y-suma.html)), y $\ddot a_{\overline{\infty}|}=1/d$ da $(Ia)_{\overline{\infty}|}=1/(id)$.
 
 ∎
 
@@ -105,7 +105,7 @@ $$
 \text{VA}=\sum_{k=1}^nP(1+g)^{k-1}v^k=\frac P{1+g}\sum_{k=1}^n\Bigl(\frac{1+g}{1+i}\Bigr)^k.
 $$
 
-La razón de la serie es $r=\dfrac{1+g}{1+i}$. Se define $i'$ por $r=\dfrac1{1+i'}$, es decir $1+i'=\dfrac{1+i}{1+g}$, de donde $i'=\dfrac{1+i}{1+g}-1=\dfrac{i-g}{1+g}$. Entonces $\sum_{k=1}^nr^k=\sum_{k=1}^n(1+i')^{-k}=a_{\overline{n}|i'}$, y sale la fórmula. Esto vale aunque $i'$ sea negativa, mientras $1+i'>0$, porque la suma geométrica finita no pide $|r|<1$. Si $g=i$, $r=1$ y la suma es $n$, así que $\text{VA}=nP/(1+g)$. Para la perpetuidad, con $g<i$ se tiene $0<r<1$ y la serie converge a $r/(1-r)=\dfrac{1+g}{i-g}$, de donde $\text{VA}=\dfrac P{1+g}\cdot\dfrac{1+g}{i-g}=\dfrac P{i-g}$. $\blacksquare$
+La razón de la serie es $r=\dfrac{1+g}{1+i}$. Se define $i'$ por $r=\dfrac1{1+i'}$, es decir $1+i'=\dfrac{1+i}{1+g}$, de donde $i'=\dfrac{1+i}{1+g}-1=\dfrac{i-g}{1+g}$. Entonces $\sum_{k=1}^nr^k=\sum_{k=1}^n(1+i')^{-k}=a_{\overline{n}|i'}$, y sale la fórmula. Esto vale aunque $i'$ sea negativa, mientras $1+i'>0$, porque la suma geométrica finita no pide $|r|<1$. Si $g=i$, $r=1$ y la suma es $n$, así que $\text{VA}=nP/(1+g)$. Para la perpetuidad, con $g<i$ se tiene $0<r<1$ y la serie converge a $r/(1-r)=\dfrac{1+g}{i-g}$, de donde $\text{VA}=\dfrac P{1+g}\cdot\dfrac{1+g}{i-g}=\dfrac P{i-g}$.
 
 ∎
 
@@ -151,7 +151,7 @@ $$
 (Ia)^{(m)}_{\overline{n}|}=\frac{\ddot a_{\overline{n}|}-nv^n}{i^{(m)}},\qquad (I^{(m)}a)^{(m)}_{\overline{n}|}=\frac{\ddot a^{(m)}_{\overline{n}|}-nv^n}{i^{(m)}},\qquad (Da)^{(m)}_{\overline{n}|}=\frac{n-a_{\overline{n}|}}{i^{(m)}}.\tag{8.7}
 $$
 
-**Demostración · [Proposición 8.10](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html#mf08-prop-iam).** (1) En el año $k$ las $m$ cuotas de $k/m$ valen, en el comienzo del año, $k\,a^{(m)}_{\overline{1}|}=k\,(1-v)/i^{(m)}$, y llevadas a hoy, $k\,v^{k-1}(1-v)/i^{(m)}=k\,v^{k}\,\frac{i}{i^{(m)}}$, porque $1-v=iv$. Sumando, $(Ia)^{(m)}_{\overline{n}|}=\frac i{i^{(m)}}(Ia)_{\overline{n}|}=\frac{\ddot a_{\overline{n}|}-nv^n}{i^{(m)}}$. (3) es igual con $(Da)$. (2) Con $j=i^{(m)}/m$, las $mn$ cuotas $r/m^2$ en $r=1,\dots,mn$ son $\frac1{m^2}$ veces la renta creciente de $mn$ pagos a la tasa $j$, cuyo valor es, por el [Teorema 8.3](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html#mf08-teo-ia), $\frac1{m^2}\cdot\frac{\ddot a_{\overline{mn}|j}-mn(1+j)^{-mn}}{j}$. Como $\ddot a_{\overline{mn}|j}=m\,\ddot a^{(m)}_{\overline{n}|}$ (la renta fraccionada de la sección anterior), $(1+j)^{-mn}=v^n$ y $j=i^{(m)}/m$, queda $\frac1{m^2}\cdot\frac{m(\ddot a^{(m)}_{\overline{n}|}-nv^n)}{i^{(m)}/m}=\frac{\ddot a^{(m)}_{\overline{n}|}-nv^n}{i^{(m)}}$. $\blacksquare$
+**Demostración · [Proposición 8.10](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html#mf08-prop-iam).** (1) En el año $k$ las $m$ cuotas de $k/m$ valen, en el comienzo del año, $k\,a^{(m)}_{\overline{1}|}=k\,(1-v)/i^{(m)}$, y llevadas a hoy, $k\,v^{k-1}(1-v)/i^{(m)}=k\,v^{k}\,\frac{i}{i^{(m)}}$, porque $1-v=iv$. Sumando, $(Ia)^{(m)}_{\overline{n}|}=\frac i{i^{(m)}}(Ia)_{\overline{n}|}=\frac{\ddot a_{\overline{n}|}-nv^n}{i^{(m)}}$. (3) es igual con $(Da)$. (2) Con $j=i^{(m)}/m$, las $mn$ cuotas $r/m^2$ en $r=1,\dots,mn$ son $\frac1{m^2}$ veces la renta creciente de $mn$ pagos a la tasa $j$, cuyo valor es, por el [Teorema 8.3](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html#mf08-teo-ia), $\frac1{m^2}\cdot\frac{\ddot a_{\overline{mn}|j}-mn(1+j)^{-mn}}{j}$. Como $\ddot a_{\overline{mn}|j}=m\,\ddot a^{(m)}_{\overline{n}|}$ (la renta fraccionada de la sección anterior), $(1+j)^{-mn}=v^n$ y $j=i^{(m)}/m$, queda $\frac1{m^2}\cdot\frac{m(\ddot a^{(m)}_{\overline{n}|}-nv^n)}{i^{(m)}/m}=\frac{\ddot a^{(m)}_{\overline{n}|}-nv^n}{i^{(m)}}$.
 
 ∎
 
@@ -186,7 +186,7 @@ $$
 \int_0^nt\,v^t\,dt=\Bigl[-\frac{t\,v^t}\delta\Bigr]_0^n+\frac1\delta\int_0^nv^t\,dt=-\frac{nv^n}\delta+\frac{\bar a_{\overline{n}|}}\delta.
 $$
 
-(3) $\int_0^n(n-t)v^t\,dt=n\bar a_{\overline{n}|}-(\bar I\bar a)_{\overline{n}|}=n\,\bar a_{\overline{n}|}-\frac{\bar a_{\overline{n}|}-nv^n}{\delta}$, y con $\bar a_{\overline{n}|}=(1-v^n)/\delta$ resulta $\dfrac{n-\bar a_{\overline{n}|}}{\delta}$ tras simplificar ($n\delta\bar a_{\overline{n}|}=n(1-v^n)$). $\blacksquare$
+(3) $\int_0^n(n-t)v^t\,dt=n\bar a_{\overline{n}|}-(\bar I\bar a)_{\overline{n}|}=n\,\bar a_{\overline{n}|}-\frac{\bar a_{\overline{n}|}-nv^n}{\delta}$, y con $\bar a_{\overline{n}|}=(1-v^n)/\delta$ resulta $\dfrac{n-\bar a_{\overline{n}|}}{\delta}$ tras simplificar ($n\delta\bar a_{\overline{n}|}=n(1-v^n)$).
 
 ∎
 
@@ -206,7 +206,7 @@ Los pagos de una renta son una **sucesión** $f(0),f(1),f(2),\dots$ Lo que sigue
 
 La idea: $E$ y $\Delta$ son desplazar y restar, y el binomio de Newton vale para operadores que conmutan; todo sale de $E=1+\Delta$.
 
-**Demostración · [Proposición 8.16](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html#mf08-prop-delta).** (a) $(1+\Delta)f(k)=f(k)+f(k+1)-f(k)=f(k+1)$. (b) La linealidad es la de la suma, y $\Delta Ef(k)=f(k+2)-f(k+1)=E\Delta f(k)$. (c) Como $E$ y $1$ conmutan, el binomio de Newton vale para $(E-1)^n$: $\Delta^n=(E-1)^n=\sum_r\binom nr(-1)^{n-r}E^r$, y $E^rf(k)=f(k+r)$. (d) $f(k)=E^kf(0)=(1+\Delta)^kf(0)=\sum_r\binom kr\Delta^rf(0)$, de nuevo por el binomio. (e) Los términos $f(k+1)-f(k)$ se cancelan de dos en dos, y queda $f(b)-f(a)$. (f) $f(k+1)g(k+1)-f(k)g(k)=f(k+1)[g(k+1)-g(k)]+g(k)[f(k+1)-f(k)]$. $\blacksquare$
+**Demostración · [Proposición 8.16](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html#mf08-prop-delta).** (a) $(1+\Delta)f(k)=f(k)+f(k+1)-f(k)=f(k+1)$. (b) La linealidad es la de la suma, y $\Delta Ef(k)=f(k+2)-f(k+1)=E\Delta f(k)$. (c) Como $E$ y $1$ conmutan, el binomio de Newton vale para $(E-1)^n$: $\Delta^n=(E-1)^n=\sum_r\binom nr(-1)^{n-r}E^r$, y $E^rf(k)=f(k+r)$. (d) $f(k)=E^kf(0)=(1+\Delta)^kf(0)=\sum_r\binom kr\Delta^rf(0)$, de nuevo por el binomio. (e) Los términos $f(k+1)-f(k)$ se cancelan de dos en dos, y queda $f(b)-f(a)$. (f) $f(k+1)g(k+1)-f(k)g(k)=f(k+1)[g(k+1)-g(k)]+g(k)[f(k+1)-f(k)]$.
 
 ∎
 
@@ -218,7 +218,7 @@ Dos sucesiones juegan el papel de $e^x$ y de $x^r$:
 
 La idea: la diferencia de $c^k$ y de $k^{(r)}$ sale de factorizar; para (c) se usa que $k^{(r)}$ tiene grado exacto $r$ y que $\Delta$ lo baja a $r-1$.
 
-**Demostración · [Proposición 8.17](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html#mf08-prop-reglas).** (a) $c^{k+1}-c^k=(c-1)c^k$; con $c=v$, $v-1=-(1-v)=-d$. (b) $(k+1)^{(r)}=(k+1)\,k^{(r-1)}$ y $k^{(r)}=k^{(r-1)}(k-r+1)$, así que $\Delta k^{(r)}=k^{(r-1)}[(k+1)-(k-r+1)]=r\,k^{(r-1)}$. (c) Los $k^{(r)}$ para $r=0,\dots,\deg f$ forman una base de los polinomios: $k^{(r)}$ tiene grado exacto $r$ (su coeficiente principal es 1), así que la matriz que expresa $1,k^{(1)},\dots,k^{(r)}$ en las potencias $1,k,\dots,k^{r}$ es triangular con unos en la diagonal y, por tanto, invertible. $\Delta$ baja un grado cada vez y la diferencia de orden $r$ de $k^{(r)}$ es $r!$, constante. $\blacksquare$
+**Demostración · [Proposición 8.17](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html#mf08-prop-reglas).** (a) $c^{k+1}-c^k=(c-1)c^k$; con $c=v$, $v-1=-(1-v)=-d$. (b) $(k+1)^{(r)}=(k+1)\,k^{(r-1)}$ y $k^{(r)}=k^{(r-1)}(k-r+1)$, así que $\Delta k^{(r)}=k^{(r-1)}[(k+1)-(k-r+1)]=r\,k^{(r-1)}$. (c) Los $k^{(r)}$ para $r=0,\dots,\deg f$ forman una base de los polinomios: $k^{(r)}$ tiene grado exacto $r$ (su coeficiente principal es 1), así que la matriz que expresa $1,k^{(1)},\dots,k^{(r)}$ en las potencias $1,k,\dots,k^{r}$ es triangular con unos en la diagonal y, por tanto, invertible. $\Delta$ baja un grado cada vez y la diferencia de orden $r$ de $k^{(r)}$ es $r!$, constante.
 
 ∎
 
@@ -232,7 +232,7 @@ $$
 \sum_{k=a}^{b-1}f(k)\,\Delta g(k)=f(b)g(b)-f(a)g(a)-\sum_{k=a}^{b-1}g(k+1)\,\Delta f(k).\tag{8.9}
 $$
 
-**Demostración · [Teorema 8.18](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html#mf08-teo-partes).** De la regla del producto, $f(k+1)g(k+1)-f(k)g(k)=f(k)\Delta g(k)+g(k+1)\Delta f(k)$ (se reordena $f(k+1)g(k+1)-f(k)g(k)=f(k)[g(k+1)-g(k)]+g(k+1)[f(k+1)-f(k)]$). Se suma de $k=a$ a $b-1$: el lado izquierdo es telescópico y vale $f(b)g(b)-f(a)g(a)$. Se pasa la segunda suma del lado derecho al izquierdo. $\blacksquare$
+**Demostración · [Teorema 8.18](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html#mf08-teo-partes).** De la regla del producto, $f(k+1)g(k+1)-f(k)g(k)=f(k)\Delta g(k)+g(k+1)\Delta f(k)$ (se reordena $f(k+1)g(k+1)-f(k)g(k)=f(k)[g(k+1)-g(k)]+g(k+1)[f(k+1)-f(k)]$). Se suma de $k=a$ a $b-1$: el lado izquierdo es telescópico y vale $f(b)g(b)-f(a)g(a)$. Se pasa la segunda suma del lado derecho al izquierdo.
 
 ∎
 
@@ -271,7 +271,7 @@ $$
 (Ia)_{\overline{n}|}=\frac{1-(n+1)v^n+a_{\overline{n}|}}i=\frac{\ddot a_{\overline{n}|}-nv^n}i,
 $$
 
-porque $\ddot a_{\overline{n}|}=1+a_{\overline{n}|}-v^n$ (se cambia el primer pago de la vencida al instante 0 y se quita el último). $\blacksquare$
+porque $\ddot a_{\overline{n}|}=1+a_{\overline{n}|}-v^n$ (se cambia el primer pago de la vencida al instante 0 y se quita el último).
 
 ∎
 

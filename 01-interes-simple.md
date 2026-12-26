@@ -103,7 +103,7 @@ $$
 
 que decrece con $n$ y tiende a 0.
 
-**Demostración · [Proposición 1.7](https://aaramirez.github.io/mate-matematica-financiera/01-interes-simple.html#mf01-in-simple).** (a) $A(s+t)-A(s)=C\bigl(1+i(s+t)\bigr)-C(1+is)=C\,i\,t$. Con $s=n-1$ y $t=1$ sale $I_n=Ci$. (b) Por [(1.3)](https://aaramirez.github.io/mate-matematica-financiera/01-interes-simple.html#eq:mf01-in), $i_n=\dfrac{Ci}{C(1+i(n-1))}$, y el denominador crece con $n$ porque $i>0$. Cuando $n\to\infty$ el denominador tiende a infinito y $i_n\to0$. $\blacksquare$
+**Demostración · [Proposición 1.7](https://aaramirez.github.io/mate-matematica-financiera/01-interes-simple.html#mf01-in-simple).** (a) $A(s+t)-A(s)=C\bigl(1+i(s+t)\bigr)-C(1+is)=C\,i\,t$. Con $s=n-1$ y $t=1$ sale $I_n=Ci$. (b) Por [(1.3)](https://aaramirez.github.io/mate-matematica-financiera/01-interes-simple.html#eq:mf01-in), $i_n=\dfrac{Ci}{C(1+i(n-1))}$, y el denominador crece con $n$ porque $i>0$. Cuando $n\to\infty$ el denominador tiende a infinito y $i_n\to0$.
 
 ∎
 
@@ -121,7 +121,7 @@ Una pregunta natural es por qué esta función y no otra. La respuesta es que el
 
 *Reales.* Como $a$ es creciente, $h$ también. Dado $t\ge0$ real y dos racionales $q_1\le t\le q_2$, la monotonía da $q_1h(1)=h(q_1)\le h(t)\le h(q_2)=q_2h(1)$. Haciendo que $q_1$ y $q_2$ se acerquen a $t$, el único valor posible es $h(t)=t\,h(1)$.
 
-Entonces $a(t)=1+h(1)\,t=1+it$, con $i=h(1)=a(1)-1$. $\blacksquare$
+Entonces $a(t)=1+h(1)\,t=1+it$, con $i=h(1)=a(1)-1$.
 
 ∎
 
@@ -151,7 +151,7 @@ La relación entre las dos primeras no depende de los datos.
 
 **Proposición 1.10** (ordinario y exacto). Para los mismos $C$, $i$ y $n$, $\;I_{\text{ord}}=\dfrac{365}{360}I_{\text{ex}}=\dfrac{73}{72}I_{\text{ex}}$. La diferencia es $I_{\text{ord}}-I_{\text{ex}}=C\,i\,n\left(\dfrac1{360}-\dfrac1{365}\right)=\dfrac{C\,i\,n}{26\,280}$.
 
-**Demostración · [Proposición 1.10](https://aaramirez.github.io/mate-matematica-financiera/01-interes-simple.html#mf01-exacto-ordinario).** El cociente es $\dfrac{Cin/360}{Cin/365}=\dfrac{365}{360}=\dfrac{73}{72}$, porque $365=5\cdot73$ y $360=5\cdot72$. Y $\dfrac1{360}-\dfrac1{365}=\dfrac{365-360}{360\cdot365}=\dfrac{5}{131\,400}=\dfrac1{26\,280}$. $\blacksquare$
+**Demostración · [Proposición 1.10](https://aaramirez.github.io/mate-matematica-financiera/01-interes-simple.html#mf01-exacto-ordinario).** El cociente es $\dfrac{Cin/360}{Cin/365}=\dfrac{365}{360}=\dfrac{73}{72}$, porque $365=5\cdot73$ y $360=5\cdot72$. Y $\dfrac1{360}-\dfrac1{365}=\dfrac{365-360}{360\cdot365}=\dfrac{5}{131\,400}=\dfrac1{26\,280}$.
 
 ∎
 
@@ -261,7 +261,7 @@ Ese contraste de la derecha es una consecuencia del interés simple que hay que 
 
 **Proposición 1.12** (el interés simple no se compone). Para $i>0$, trasladar un capital dos veces, de 0 a $s$ y de $s$ a $s+t$, da más que trasladarlo de una vez: $(1+is)(1+it)>1+i(s+t)$.
 
-**Demostración · [Proposición 1.12](https://aaramirez.github.io/mate-matematica-financiera/01-interes-simple.html#mf01-no-transitiva).** Se desarrolla: $(1+is)(1+it)=1+i(s+t)+i^2st$, y $i^2st>0$ si $i,s,t>0$. $\blacksquare$
+**Demostración · [Proposición 1.12](https://aaramirez.github.io/mate-matematica-financiera/01-interes-simple.html#mf01-no-transitiva).** Se desarrolla: $(1+is)(1+it)=1+i(s+t)+i^2st$, y $i^2st>0$ si $i,s,t>0$.
 
 ∎
 
@@ -319,7 +319,7 @@ $$
 S(1+iF)-iT=x\,(1+iF-it),
 $$
 
-que es de primer grado en $F$ en los dos lados. Si $x$ la resuelve para $F$ y para $F'$, se restan las dos ecuaciones: $iS(F-F')=i\,x\,(F-F')$, y como $i>0$ y $F\ne F'$, $x=S$. Con $x=S$, la ecuación queda $-iT=-iSt$, es decir, $t=T/S=\bar t$. Recíprocamente, con $x=S$ y $t=\bar t$ la ecuación se cumple para todo $F$. $\blacksquare$
+que es de primer grado en $F$ en los dos lados. Si $x$ la resuelve para $F$ y para $F'$, se restan las dos ecuaciones: $iS(F-F')=i\,x\,(F-F')$, y como $i>0$ y $F\ne F'$, $x=S$. Con $x=S$, la ecuación queda $-iT=-iSt$, es decir, $t=T/S=\bar t$. Recíprocamente, con $x=S$ y $t=\bar t$ la ecuación se cumple para todo $F$.
 
 ∎
 

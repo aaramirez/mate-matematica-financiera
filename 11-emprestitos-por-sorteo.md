@@ -56,7 +56,7 @@ En un empréstito con lotes hay un segundo sorteo. Supón que el emisor reparte 
 **Demostración · [Proposición 11.2](https://aaramirez.github.io/mate-matematica-financiera/11-emprestitos-por-sorteo.html#mf11-premio).** El título participa del sorteo de lotes del año $k$ si estaba vivo al empezar el año, y eso ocurre con probabilidad $N_{k-1}/N$ (lo demuestra la [Proposición 11.6](https://aaramirez.github.io/mate-matematica-financiera/11-emprestitos-por-sorteo.html#mf11-prob-sale) más adelante: es la probabilidad de no haber salido antes). Si participa, gana en promedio $L/N_{k-1}$, porque el fondo $L$ se reparte entre $N_{k-1}$ títulos con la misma probabilidad. El premio esperado es el producto,
 
 $$
-\frac{N_{k-1}}{N}\cdot\frac{L}{N_{k-1}}=\frac LN.\qquad\blacksquare
+\frac{N_{k-1}}{N}\cdot\frac{L}{N_{k-1}}=\frac LN.
 $$
 
 ∎
@@ -110,7 +110,7 @@ Todos los títulos se reembolsan, así que $\sum_{k=1}^na_k=N$, y la suma geomé
 Los vivos tras $k$ sorteos son $N_k=N-a_1s_{\overline{k}|}=N\bigl(1-s_{\overline{k}|}/s_{\overline{n}|}\bigr)$. Como $s_{\overline{n}|}-s_{\overline{k}|}=(1+i)^k s_{\overline{n-k}|}$ y $s_{\overline{m}|}=(1+i)^ma_{\overline{m}|}$,
 
 $$
-N_k=N\,\frac{(1+i)^ks_{\overline{n-k}|}}{s_{\overline{n}|}}=N\,\frac{(1+i)^{n}a_{\overline{n-k}|}}{(1+i)^na_{\overline{n}|}}=N\,\frac{a_{\overline{n-k}|}}{a_{\overline{n}|}}.\qquad\blacksquare
+N_k=N\,\frac{(1+i)^ks_{\overline{n-k}|}}{s_{\overline{n}|}}=N\,\frac{(1+i)^{n}a_{\overline{n-k}|}}{(1+i)^na_{\overline{n}|}}=N\,\frac{a_{\overline{n-k}|}}{a_{\overline{n}|}}.
 $$
 
 ∎
@@ -167,7 +167,7 @@ $$
 \Bigl(1-\frac{a_1}{N_0}\Bigr)\Bigl(1-\frac{a_2}{N_1}\Bigr)\cdots\Bigl(1-\frac{a_{k-1}}{N_{k-2}}\Bigr)=\frac{N_1}{N_0}\cdot\frac{N_2}{N_1}\cdots\frac{N_{k-1}}{N_{k-2}}=\frac{N_{k-1}}{N},
 $$
 
-porque cada factor $1-a_j/N_{j-1}$ es $N_j/N_{j-1}$ y el producto se cancela en cadena. Multiplicando por la probabilidad condicional de salir en $k$, $\dfrac{N_{k-1}}{N}\cdot\dfrac{a_k}{N_{k-1}}=\dfrac{a_k}{N}$. $\blacksquare$
+porque cada factor $1-a_j/N_{j-1}$ es $N_j/N_{j-1}$ y el producto se cancela en cadena. Multiplicando por la probabilidad condicional de salir en $k$, $\dfrac{N_{k-1}}{N}\cdot\dfrac{a_k}{N_{k-1}}=\dfrac{a_k}{N}$.
 
 ∎
 
@@ -235,7 +235,7 @@ $$
 
 usando $q^n/s_{\overline{n}|}=1/a_{\overline{n}|}$.
 
-**La vida matemática.** Aquí se descuenta a la misma tasa $i$ del cupón, con $v=(1+i)^{-1}$. Por [(11.2)](https://aaramirez.github.io/mate-matematica-financiera/11-emprestitos-por-sorteo.html#eq:mf11-ak), $a_kv^k=a_1(1+i)^{k-1}(1+i)^{-k}=a_1v$ no depende de $k$. Los pesos de la ponderación por valor actual son todos iguales y $\tilde k$ es el promedio simple de $1,\dots,n$, $(n+1)/2$. $\blacksquare$
+**La vida matemática.** Aquí se descuenta a la misma tasa $i$ del cupón, con $v=(1+i)^{-1}$. Por [(11.2)](https://aaramirez.github.io/mate-matematica-financiera/11-emprestitos-por-sorteo.html#eq:mf11-ak), $a_kv^k=a_1(1+i)^{k-1}(1+i)^{-k}=a_1v$ no depende de $k$. Los pesos de la ponderación por valor actual son todos iguales y $\tilde k$ es el promedio simple de $1,\dots,n$, $(n+1)/2$.
 
 ∎
 
@@ -251,7 +251,7 @@ $$
 2\operatorname{Cov}(K,v^K)=E\bigl[(K-K')(v^K-v^{K'})\bigr]\le0,
 $$
 
-porque $K\mapsto K$ crece y $K\mapsto v^K$ decrece (si $i\ge0$ y $v\le1$), así que los dos factores tienen signos opuestos o son cero. La igualdad sale de desarrollar el producto y usar que $K$ y $K'$ son independientes. $\blacksquare$
+porque $K\mapsto K$ crece y $K\mapsto v^K$ decrece (si $i\ge0$ y $v\le1$), así que los dos factores tienen signos opuestos o son cero. La igualdad sale de desarrollar el producto y usar que $K$ y $K'$ son independientes.
 
 ∎
 

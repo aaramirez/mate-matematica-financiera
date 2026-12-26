@@ -47,7 +47,7 @@ $$
 
 y entonces $\sum_{k=1}^nQ_k=S_0$.
 
-**Demostración · [Proposición 9.3](https://aaramirez.github.io/mate-matematica-financiera/09-sistemas-de-amortizacion.html#mf09-prop-cierre).** Multiplica la recurrencia por $v^k$: $S_kv^k=S_{k-1}v^{k-1}-c_kv^k$. Sumando de $k=1$ a $n$ se cancelan los términos del medio, y queda $S_nv^n=S_0-\sum_{k=1}^nc_kv^k$. Entonces $S_n=0$ equivale a [(9.2)](https://aaramirez.github.io/mate-matematica-financiera/09-sistemas-de-amortizacion.html#eq:mf09-cierre). Para la segunda afirmación, $S_n=S_0-\sum Q_k$ por la segunda forma de la recurrencia, así que $S_n=0$ equivale a $\sum Q_k=S_0$. $\blacksquare$
+**Demostración · [Proposición 9.3](https://aaramirez.github.io/mate-matematica-financiera/09-sistemas-de-amortizacion.html#mf09-prop-cierre).** Multiplica la recurrencia por $v^k$: $S_kv^k=S_{k-1}v^{k-1}-c_kv^k$. Sumando de $k=1$ a $n$ se cancelan los términos del medio, y queda $S_nv^n=S_0-\sum_{k=1}^nc_kv^k$. Entonces $S_n=0$ equivale a [(9.2)](https://aaramirez.github.io/mate-matematica-financiera/09-sistemas-de-amortizacion.html#eq:mf09-cierre). Para la segunda afirmación, $S_n=S_0-\sum Q_k$ por la segunda forma de la recurrencia, así que $S_n=0$ equivale a $\sum Q_k=S_0$.
 
 ∎
 
@@ -83,7 +83,7 @@ La forma de las cuotas es lo interesante. El interés es $I_1=0{,}0075\cdot120\,
 
 (c) Las amortizaciones hasta $k$ son una suma geométrica: $\sum_{m=1}^kQ_m=c\,v^n\sum_{m=1}^k(1+i)^{m-1}=c\,v^n\,s_{\overline{k}|}$. Entonces $S_k=S_0-c\,v^ns_{\overline{k}|}$. Como $v^n s_{\overline{k}|}=v^n\frac{(1+i)^k-1}{i}=\frac{v^{n-k}-v^n}{i}$ y $S_0=c\,\frac{1-v^n}{i}$, resulta $S_k=c\,\frac{1-v^{n-k}}{i}=c\,a_{\overline{n-k}|}$.
 
-(d) Suma de $I_k=c-Q_k$ sobre $k$, con $\sum Q_k=S_0$. $\blacksquare$
+(d) Suma de $I_k=c-Q_k$ sobre $k$, con $\sum Q_k=S_0$.
 
 ∎
 
@@ -107,7 +107,7 @@ El sistema **alemán** (*constant principal repayment*) fija la amortización: $
 
 **Proposición 9.7** (el cuadro del sistema alemán). Con $Q_k=S_0/n$: (a) $S_k=S_0\,\dfrac{n-k}{n}$; (b) $I_k=\dfrac{iS_0}{n}(n-k+1)$; (c) $c_k=\dfrac{S_0}{n}\bigl(1+i(n-k+1)\bigr)$, que forman una progresión aritmética decreciente de razón $-iS_0/n$; (d) los intereses totales son $\dfrac{iS_0(n+1)}{2}$.
 
-**Demostración · [Proposición 9.7](https://aaramirez.github.io/mate-matematica-financiera/09-sistemas-de-amortizacion.html#mf09-prop-aleman).** (a) Es $S_0$ menos $k$ veces $S_0/n$. (b) $I_k=iS_{k-1}=iS_0\frac{n-k+1}{n}$. (c) $c_k=Q_k+I_k$, y $c_{k+1}-c_k=I_{k+1}-I_k=-iS_0/n$. (d) $\sum_{k=1}^n(n-k+1)=\frac{n(n+1)}2$. $\blacksquare$
+**Demostración · [Proposición 9.7](https://aaramirez.github.io/mate-matematica-financiera/09-sistemas-de-amortizacion.html#mf09-prop-aleman).** (a) Es $S_0$ menos $k$ veces $S_0/n$. (b) $I_k=iS_{k-1}=iS_0\frac{n-k+1}{n}$. (c) $c_k=Q_k+I_k$, y $c_{k+1}-c_k=I_{k+1}-I_k=-iS_0/n$. (d) $\sum_{k=1}^n(n-k+1)=\frac{n(n+1)}2$.
 
 ∎
 
@@ -127,7 +127,7 @@ $$
 S_0=(c_1-d)\,a_{\overline{n}|}+d\,\frac{\ddot a_{\overline{n}|}-nv^n}{i},\qquad\text{es decir}\qquad c_1=\frac{S_0-d\Bigl(\dfrac{\ddot a_{\overline{n}|}-nv^n}{i}-a_{\overline{n}|}\Bigr)}{a_{\overline{n}|}}.\tag{9.4}
 $$
 
-**Demostración · [Teorema 9.9](https://aaramirez.github.io/mate-matematica-financiera/09-sistemas-de-amortizacion.html#mf09-teo-progresion).** Por [(9.2)](https://aaramirez.github.io/mate-matematica-financiera/09-sistemas-de-amortizacion.html#eq:mf09-cierre), $S_0=\sum_kc_kv^k=c_1\,a_{\overline{n}|}+d\sum_{k=1}^n(k-1)v^k$. Aparece la renta creciente $(Ia)_{\overline{n}|}=\sum_kk\,v^k$ del [cap. 8](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html), que vale $(\ddot a_{\overline{n}|}-nv^n)/i$. Como $\sum(k-1)v^k=(Ia)_{\overline{n}|}-a_{\overline{n}|}$, queda $S_0=c_1a_{\overline{n}|}+d\bigl((Ia)_{\overline{n}|}-a_{\overline{n}|}\bigr)$, que es la primera igualdad. Despejar $c_1$ da la segunda. $\blacksquare$
+**Demostración · [Teorema 9.9](https://aaramirez.github.io/mate-matematica-financiera/09-sistemas-de-amortizacion.html#mf09-teo-progresion).** Por [(9.2)](https://aaramirez.github.io/mate-matematica-financiera/09-sistemas-de-amortizacion.html#eq:mf09-cierre), $S_0=\sum_kc_kv^k=c_1\,a_{\overline{n}|}+d\sum_{k=1}^n(k-1)v^k$. Aparece la renta creciente $(Ia)_{\overline{n}|}=\sum_kk\,v^k$ del [cap. 8](https://aaramirez.github.io/mate-matematica-financiera/08-rentas-variables.html), que vale $(\ddot a_{\overline{n}|}-nv^n)/i$. Como $\sum(k-1)v^k=(Ia)_{\overline{n}|}-a_{\overline{n}|}$, queda $S_0=c_1a_{\overline{n}|}+d\bigl((Ia)_{\overline{n}|}-a_{\overline{n}|}\bigr)$, que es la primera igualdad. Despejar $c_1$ da la segunda.
 
 ∎
 
@@ -157,7 +157,7 @@ $$
 \frac1{a_{\overline{n}|}}-\frac1{s_{\overline{n}|}}=\frac1{a_{\overline{n}|}}\bigl(1-v^n\bigr)=\frac{i\,a_{\overline{n}|}}{a_{\overline{n}|}}=i.
 $$
 
-Multiplicando por $S_0$: $S_0/a_{\overline{n}|}=iS_0+S_0/s_{\overline{n}|}$. Para $i'$ distinto, $s_{\overline{n}|i'}$ es creciente en $i'$ (cada término $(1+i')^m$ lo es), así que $D$ decrece al subir $i'$. $\blacksquare$
+Multiplicando por $S_0$: $S_0/a_{\overline{n}|}=iS_0+S_0/s_{\overline{n}|}$. Para $i'$ distinto, $s_{\overline{n}|i'}$ es creciente en $i'$ (cada término $(1+i')^m$ lo es), así que $D$ decrece al subir $i'$.
 
 ∎
 
@@ -205,7 +205,7 @@ $$
 S_0(1+i)^k=\sum_{m\le k}c_m(1+i)^{k-m}+\sum_{m>k}c_mv^{m-k}.
 $$
 
-Pasa la primera suma al otro lado: es exactamente $S_k^{\text{retro}}=S_k^{\text{pro}}$. $\blacksquare$
+Pasa la primera suma al otro lado: es exactamente $S_k^{\text{retro}}=S_k^{\text{pro}}$.
 
 ∎
 

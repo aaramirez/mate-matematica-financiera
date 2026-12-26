@@ -44,7 +44,7 @@ Cuatro reglas cubren lo que usa el cálculo financiero:
 
 (b) Si $D_k=rB_{k-1}$, entonces $B_k=B_{k-1}-rB_{k-1}=(1-r)B_{k-1}$, de donde $B_k=V(1-r)^k$ por inducción. La condición $B_n=S$ es $(1-r)^n=S/V$. Se necesita $S>0$: con $S=0$ habría que tomar $r=1$ y el activo se acabaría el primer año.
 
-(c) Un depósito de $D$ al final de cada año forma $D\,s_{\overline k|}$ al final del año $k$ (el [cap. 6](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html)); la condición $D\,s_{\overline n|}=V-S$ da $D$. El aumento del fondo en el año $k$ es $D\,(s_{\overline k|}-s_{\overline{k-1}|})=D\,(1+i)^{k-1}$, porque $s_{\overline k|}=\sum_{j=0}^{k-1}(1+i)^j$. Es el depósito más el interés que ganan los anteriores. $\blacksquare$
+(c) Un depósito de $D$ al final de cada año forma $D\,s_{\overline k|}$ al final del año $k$ (el [cap. 6](https://aaramirez.github.io/mate-matematica-financiera/06-rentas-ciertas.html)); la condición $D\,s_{\overline n|}=V-S$ da $D$. El aumento del fondo en el año $k$ es $D\,(s_{\overline k|}-s_{\overline{k-1}|})=D\,(1+i)^{k-1}$, porque $s_{\overline k|}=\sum_{j=0}^{k-1}(1+i)^j$. Es el depósito más el interés que ganan los anteriores.
 
 ∎
 
@@ -71,7 +71,7 @@ $$
 
 Es decir, los dos métodos acelerados nunca quedan por encima de la línea recta, y el fondo nunca queda por debajo.
 
-**Demostración · [Proposición 14.5](https://aaramirez.github.io/mate-matematica-financiera/14-depreciacion-y-calculo-de-la-tasa.html#mf14-orden).** La línea recta es el segmento que une $(0,V)$ con $(n,S)$. *Saldo decreciente:* $k\mapsto V(1-r)^k$ es convexa (es una exponencial) y vale $V$ en 0 y $S$ en $n$; una función convexa queda por debajo de su cuerda, que es la recta. *Suma de dígitos:* por la proposición [Proposición 14.3](https://aaramirez.github.io/mate-matematica-financiera/14-depreciacion-y-calculo-de-la-tasa.html#mf14-metodos), $B^{\text{dígitos}}_k\le B^{\text{recta}}_k$ equivale a $\dfrac{k(2n-k+1)}{n(n+1)}\ge\dfrac kn$, es decir, $2n-k+1\ge n+1$, que es $k\le n$. *Fondo:* $k\mapsto(1+i)^k-1$ es convexa y nula en 0, así que $(1+i)^k-1\le\frac kn\bigl((1+i)^n-1\bigr)$, o sea $s_{\overline k|}\le\frac kn s_{\overline n|}$. Entonces $D\,s_{\overline k|}\le\frac kn(V-S)$ y $B^{\text{fondo}}_k=V-D\,s_{\overline k|}\ge V-\frac kn(V-S)$. $\blacksquare$
+**Demostración · [Proposición 14.5](https://aaramirez.github.io/mate-matematica-financiera/14-depreciacion-y-calculo-de-la-tasa.html#mf14-orden).** La línea recta es el segmento que une $(0,V)$ con $(n,S)$. *Saldo decreciente:* $k\mapsto V(1-r)^k$ es convexa (es una exponencial) y vale $V$ en 0 y $S$ en $n$; una función convexa queda por debajo de su cuerda, que es la recta. *Suma de dígitos:* por la proposición [Proposición 14.3](https://aaramirez.github.io/mate-matematica-financiera/14-depreciacion-y-calculo-de-la-tasa.html#mf14-metodos), $B^{\text{dígitos}}_k\le B^{\text{recta}}_k$ equivale a $\dfrac{k(2n-k+1)}{n(n+1)}\ge\dfrac kn$, es decir, $2n-k+1\ge n+1$, que es $k\le n$. *Fondo:* $k\mapsto(1+i)^k-1$ es convexa y nula en 0, así que $(1+i)^k-1\le\frac kn\bigl((1+i)^n-1\bigr)$, o sea $s_{\overline k|}\le\frac kn s_{\overline n|}$. Entonces $D\,s_{\overline k|}\le\frac kn(V-S)$ y $B^{\text{fondo}}_k=V-D\,s_{\overline k|}\ge V-\frac kn(V-S)$.
 
 ∎
 
@@ -101,7 +101,7 @@ $$
 
 La **tasa constante equivalente** (*equivalent constant rate*) es la media geométrica de los factores, $i_{\text{eq}}=\bigl(\prod(1+i_j)\bigr)^{1/n}-1$, y nunca supera al promedio aritmético de las tasas: $i_{\text{eq}}\le\frac1n\sum i_j$, con igualdad solo si todas las tasas son iguales.
 
-**Demostración · [Proposición 14.6](https://aaramirez.github.io/mate-matematica-financiera/14-depreciacion-y-calculo-de-la-tasa.html#mf14-tramos).** La función de acumulación es continua y, al terminar el tramo $j$, el saldo se multiplica por $(1+i_j)$; encadenar los $n$ tramos da el producto. Para la comparación, el logaritmo es una función cóncava (su segunda derivada, $-1/x^2$, es negativa; [cap. 4 de Cálculo](https://aaramirez.github.io/mate-calculo/04-derivada.html)), de modo que, por la desigualdad de Jensen (una función cóncava toma en la media de los puntos un valor al menos igual a la media de sus valores; el [cap. 5](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html) la demuestra para una convexa con la recta tangente, y con una cóncava se invierte), $\frac1n\sum\ln(1+i_j)\le\ln\bigl(\frac1n\sum(1+i_j)\bigr)$. Tomando exponencial, la media geométrica de los factores es a lo sumo su media aritmética, $1+i_{\text{eq}}\le1+\frac1n\sum i_j$. La igualdad en Jensen exige que todos los factores coincidan. $\blacksquare$
+**Demostración · [Proposición 14.6](https://aaramirez.github.io/mate-matematica-financiera/14-depreciacion-y-calculo-de-la-tasa.html#mf14-tramos).** La función de acumulación es continua y, al terminar el tramo $j$, el saldo se multiplica por $(1+i_j)$; encadenar los $n$ tramos da el producto. Para la comparación, el logaritmo es una función cóncava (su segunda derivada, $-1/x^2$, es negativa; [cap. 4 de Cálculo](https://aaramirez.github.io/mate-calculo/04-derivada.html)), de modo que, por la desigualdad de Jensen (una función cóncava toma en la media de los puntos un valor al menos igual a la media de sus valores; el [cap. 5](https://aaramirez.github.io/mate-matematica-financiera/05-descuento-compuesto.html) la demuestra para una convexa con la recta tangente, y con una cóncava se invierte), $\frac1n\sum\ln(1+i_j)\le\ln\bigl(\frac1n\sum(1+i_j)\bigr)$. Tomando exponencial, la media geométrica de los factores es a lo sumo su media aritmética, $1+i_{\text{eq}}\le1+\frac1n\sum i_j$. La igualdad en Jensen exige que todos los factores coincidan.
 
 ∎
 
@@ -205,7 +205,7 @@ La idea: la paridad sale de mirar cómo se comporta $p$ en $0$ y en $\infty$, y 
 
 **Cota, por inducción en $N$.** Si $N=0$, $Z=\nu=0$. Sea $N\ge1$ y supón el resultado para los grados menores. La derivada es $p'(x)=a_1+2a_2x+\dots+Na_Nx^{N-1}$. Escribe $p'=x^mq$ con $q(0)\ne0$ y $\deg q<N$; las raíces positivas de $p'$ son las de $q$, con la misma multiplicidad, y los coeficientes de $q$ son los de $p'$ sin los ceros iniciales, así que $\nu(q)$ es el número de cambios de signo de $(a_1,\dots,a_N)$ (los factores $2,3,\dots,N$ son positivos). Quitar el primer término de una sucesión no puede aumentar sus cambios de signo, de modo que $\nu(q)\le \nu(p)$.
 
-Por el teorema de Rolle (entre dos ceros de una función derivable hay un cero de su derivada; [Cálculo](https://aaramirez.github.io/mate-calculo/05-valor-medio.html)), si $p$ tiene raíces positivas distintas $x_1<\dots<x_r$ de multiplicidades $m_1,\dots,m_r$, entonces $p'$ se anula en cada $x_j$ con multiplicidad $m_j-1$ y, además, en al menos un punto de cada intervalo $(x_j,x_{j+1})$: hay $r-1$ de esos intervalos. Así $Z(p')\ge\sum(m_j-1)+(r-1)=Z(p)-1$, es decir, $Z(p)\le Z(q)+1$. Con la hipótesis de inducción, $Z(p)\le \nu(q)+1\le \nu(p)+1$. Como $Z(p)\equiv \nu(p)\pmod 2$, $Z(p)\le \nu(p)+1$ obliga a $Z(p)\le \nu(p)$. $\blacksquare$
+Por el teorema de Rolle (entre dos ceros de una función derivable hay un cero de su derivada; [Cálculo](https://aaramirez.github.io/mate-calculo/05-valor-medio.html)), si $p$ tiene raíces positivas distintas $x_1<\dots<x_r$ de multiplicidades $m_1,\dots,m_r$, entonces $p'$ se anula en cada $x_j$ con multiplicidad $m_j-1$ y, además, en al menos un punto de cada intervalo $(x_j,x_{j+1})$: hay $r-1$ de esos intervalos. Así $Z(p')\ge\sum(m_j-1)+(r-1)=Z(p)-1$, es decir, $Z(p)\le Z(q)+1$. Con la hipótesis de inducción, $Z(p)\le \nu(q)+1\le \nu(p)+1$. Como $Z(p)\equiv \nu(p)\pmod 2$, $Z(p)\le \nu(p)+1$ obliga a $Z(p)\le \nu(p)$.
 
 ∎
 
@@ -213,7 +213,7 @@ Aplicada al polinomio $p(v)=\sum F_kv^k$ de un flujo (quitando los ceros extremo
 
 **Corolario 14.14** (flujo convencional). Si el flujo $F_0,\dots,F_n$ tiene un solo cambio de signo (una inversión inicial seguida de cobros, o al revés), tiene **exactamente una** tasa interna. Si no tiene ningún cambio de signo (solo cobros o solo pagos), no tiene tasa interna. Con $\nu\ge2$ cambios, tiene a lo sumo $\nu$ tasas internas, y el número de ellas, contando multiplicidades, tiene la misma paridad que $\nu$.
 
-**Demostración · [Corolario 14.14](https://aaramirez.github.io/mate-matematica-financiera/14-depreciacion-y-calculo-de-la-tasa.html#mf14-convencional).** Con $\nu=0$, la cota $Z\le \nu$ da $Z=0$. Con $\nu=1$, $Z\le1$ y $\nu-Z$ es par, así que $Z=1$. Para $\nu\ge2$ se aplica el teorema. Las raíces $v>0$ corresponden una a una con las tasas $i=1/v-1>-1$. $\blacksquare$
+**Demostración · [Corolario 14.14](https://aaramirez.github.io/mate-matematica-financiera/14-depreciacion-y-calculo-de-la-tasa.html#mf14-convencional).** Con $\nu=0$, la cota $Z\le \nu$ da $Z=0$. Con $\nu=1$, $Z\le1$ y $\nu-Z$ es par, así que $Z=1$. Para $\nu\ge2$ se aplica el teorema. Las raíces $v>0$ corresponden una a una con las tasas $i=1/v-1>-1$.
 
 ∎
 
@@ -235,7 +235,7 @@ $$
 h(v)=\frac{g(v)}{v^m}=-\sum_{k<m}|\tilde\Sigma_k|\,v^{k-m}+\sum_{k\ge m}\tilde\Sigma_k\,v^{k-m},\qquad 0<v<1.
 $$
 
-En la primera suma, cada término $-|\tilde\Sigma_k|v^{k-m}$ tiene exponente negativo y es creciente en $v$ (estrictamente si $\tilde\Sigma_k\ne0$); en la segunda, cada término tiene exponente $\ge0$ y es no decreciente. Así $h$ es estrictamente creciente. Cuando $v\to0^+$, los términos negativos tienden a $-\infty$ y los demás quedan acotados, así que $h\to-\infty$. Cuando $v\to1^-$, la segunda suma es al menos $\Sigma_n\sum_{k>n}v^{k-m}=\Sigma_nv^{n+1-m}/(1-v)\to+\infty$, mientras que el resto queda acotado: $h\to+\infty$. Una función continua, estrictamente creciente, de $-\infty$ a $+\infty$ se anula exactamente una vez. $\blacksquare$
+En la primera suma, cada término $-|\tilde\Sigma_k|v^{k-m}$ tiene exponente negativo y es creciente en $v$ (estrictamente si $\tilde\Sigma_k\ne0$); en la segunda, cada término tiene exponente $\ge0$ y es no decreciente. Así $h$ es estrictamente creciente. Cuando $v\to0^+$, los términos negativos tienden a $-\infty$ y los demás quedan acotados, así que $h\to-\infty$. Cuando $v\to1^-$, la segunda suma es al menos $\Sigma_n\sum_{k>n}v^{k-m}=\Sigma_nv^{n+1-m}/(1-v)\to+\infty$, mientras que el resto queda acotado: $h\to+\infty$. Una función continua, estrictamente creciente, de $-\infty$ a $+\infty$ se anula exactamente una vez.
 
 ∎
 
@@ -377,7 +377,7 @@ Cuando un banco anuncia «9 % anual», ese número es la tasa del contrato, y el
 
 **Proposición 14.19** (recibir menos encarece la tasa). Si las cuotas son positivas y el cliente recibe $0<R<L$, donde $L$ es el monto sobre el que se calcularon las cuotas a la tasa del contrato $t_0$, entonces el costo efectivo por período $t^*$ cumple $t^*>t_0$, y es único.
 
-**Demostración · [Proposición 14.19](https://aaramirez.github.io/mate-matematica-financiera/14-depreciacion-y-calculo-de-la-tasa.html#mf14-costo-mayor).** El valor actual de las cuotas, $\Pi(t)=\sum_k c_k(1+t)^{-k}$ con $c_k>0$, es estrictamente decreciente en $t>-1$, porque cada término lo es. La tasa del contrato cumple $\Pi(t_0)=L$ y el costo efectivo $\Pi(t^*)=R$. Como $R<L$ y $\Pi$ es estrictamente decreciente, $t^*>t_0$; y como es estrictamente monótona, la solución es única. $\blacksquare$
+**Demostración · [Proposición 14.19](https://aaramirez.github.io/mate-matematica-financiera/14-depreciacion-y-calculo-de-la-tasa.html#mf14-costo-mayor).** El valor actual de las cuotas, $\Pi(t)=\sum_k c_k(1+t)^{-k}$ con $c_k>0$, es estrictamente decreciente en $t>-1$, porque cada término lo es. La tasa del contrato cumple $\Pi(t_0)=L$ y el costo efectivo $\Pi(t^*)=R$. Como $R<L$ y $\Pi$ es estrictamente decreciente, $t^*>t_0$; y como es estrictamente monótona, la solución es única.
 
 ∎
 
